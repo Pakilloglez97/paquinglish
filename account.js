@@ -20,12 +20,20 @@
     return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
   }
   /* ---------- progreso ---------- */
-  const push = async () => { clearTimeout(timer); if (me) await call('save', { token: me.token, progress: JSON.stringify(Store.state) }); };
+  // base: fecha de lo último que sabemos que hay en la cuenta. Si otro móvil ha guardado entre medias, el servidor lo devuelve, se junta y se guarda otra vez
+  let base = 0, line = Promise.resolve();
+  function join(saved) { Store.adopt(me.user, saved); base = saved?.t || 0; Store.state.t = Math.max(Date.now(), base + 1); }
+  async function send(n = 0) {
+    clearTimeout(timer); if (!me) return; const t = Store.state.t, r = await call('save', { token: me.token, progress: JSON.stringify(Store.state), base });
+    if (!r.conflict) { base = t; return; } if (n > 3) throw new Error('No se ha podido guardar. Prueba otra vez.');
+    join(JSON.parse(r.progress)); return send(n + 1);
+  }
+  const push = () => line = line.catch(() => {}).then(() => send()); // de uno en uno
   // Hasta haber traído lo del servidor no se sube nada, para no pisarlo
   const sync = () => ready ? push() : pull(), soft = () => { if (!document.activeElement?.matches('input')) redraw(); };
   async function pull() {
     const r = await call('load', { token: me.token }); email = r.email;
-    Store.adopt(me.user, r.progress ? JSON.parse(r.progress) : null); ready = true; push().catch(() => {});
+    join(r.progress ? JSON.parse(r.progress) : null); ready = true; push().catch(() => {});
   }
   function enter(r) { ready = false; clearTimeout(timer); setMe({ user: r.user, token: r.token }); rank = null; asked = 0; if (r.recovery) recovery = r.recovery; }
   // El progreso llega después: la pantalla no lo espera
@@ -91,7 +99,7 @@
     if (Date.now() - asked > 3e4) { asked = Date.now(); sync().then(() => call('ranking', { token: me.token })).then(r => { rank = r; redraw(); }).catch(() => { rank = rank || 'mal'; redraw(); }); }
     if (!rank) return '<p>Cargando…</p>'; if (rank === 'mal') return '<p>No se ha podido cargar. Prueba más tarde.</p>';
     const li = x => `<li class="${x.yo ? 'me' : ''}"><i>${x.pos}</i><b>${esc(x.user)}<small><span class="mini">${Art.rank(x.cat)}</span>${esc(cats[x.cat].name)}</small></b><small>${x.logros} ${x.logros === 1 ? 'logro' : 'logros'}</small></li>`;
-    return `<ol class="cats">${rank.top.map(li).join('')}${rank.top.some(x => x.yo) ? '' : li(rank.yo)}</ol>`;
+    return `<ol class="cats">${rank.top.map(li).join('')}${rank.top.some(x => x.yo) ? '' : (rank.yo.pos > rank.top.length + 1 ? '<li class="hueco" aria-hidden="true">···</li>' : '') + li(rank.yo)}</ol>`;
   }
   window.Account = {
     ranking, report: items => call('report', { token: me.token, items }),

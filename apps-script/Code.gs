@@ -72,9 +72,13 @@ var ACCIONES = {
   },
   save: function (d) {
     var r = conSesion_(d), s = String(d.progress || '');
+    // base: la fecha de lo último que este móvil sabe que hay guardado. Si otro ha guardado después, se le devuelve para que lo junte
+    var hay = COLS.slice(-TROZOS).map(function (c) { return r[c].slice(1); }).join('');
+    if (d.base !== undefined && hay && Number(JSON.parse(hay).t) !== Number(d.base)) return { conflict: true, progress: hay };
     var p = JSON.parse(s); if (s.length > TROZO * TROZOS) throw fallo_('El progreso ocupa demasiado.');
     for (var i = 0; i < TROZOS; i++) r['p' + (i + 1)] = '.' + s.slice(i * TROZO, (i + 1) * TROZO); // el punto evita que la hoja quite un apóstrofo inicial
-    r.logros = Math.min(30, Object.keys((p && p.got) || {}).length); r.cat = Math.max(0, Math.min(6, Math.floor(Number(p && p.cat)) || 0));
+    // Un logro o una categoría no se quitan nunca
+    r.logros = Math.max(Number(r.logros) || 0, Math.min(100, Object.keys((p && p.got) || {}).length)); r.cat = Math.max(Number(r.cat) || 0, Math.min(6, Math.floor(Number(p && p.cat)) || 0));
     escribir_(r);
   },
   // Solo usuario, categoría y número de logros. Nunca correos

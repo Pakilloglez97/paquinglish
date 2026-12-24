@@ -6,7 +6,8 @@
 .duel .two p{margin:0;background:var(--field);border-radius:14px;padding:12px;text-align:center;overflow-wrap:anywhere}.duel .two span{display:block}.duel .two b{font:400 40px/1.1 "Lilita One",Overpass,sans-serif}
 .seg.three{margin:0}.seg.three button{min-height:48px;font-weight:600;font-size:16px}
 .rgrid{display:flex;gap:5px;margin:0}.rgrid i{flex:1;max-width:26px;height:14px;border-radius:4px;border:2px solid #fff;box-sizing:border-box}.rgrid i.y{background:var(--yellow);border-color:var(--yellow)}
-.retors{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.retors li{display:flex;justify-content:space-between;gap:12px;background:var(--bg);border-radius:12px;padding:12px 14px}.retors .me{outline:2px solid var(--ink)}
+.retors{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.retors li{display:flex;justify-content:space-between;gap:12px;background:var(--bg);border-radius:12px;padding:12px 14px}.retors i{font:400 20px/28px "Lilita One",Overpass,sans-serif;width:28px;height:28px;border-radius:50%;text-align:center;flex:none}.retors .p1 i{background:var(--yellow);color:#10202f}.retors .p2 i{background:#c9d3dc;color:#10202f}.retors .p3 i{background:#d99a63;color:#10202f}.retors li span{flex:1;min-width:0;overflow-wrap:anywhere}.retors .me{outline:2px solid var(--ink)}
+#r-tabla>.soft{margin:10px 0 0}
 .rline{display:flex;flex-wrap:wrap;gap:8px;min-height:66px;align-items:center;border-bottom:2px solid var(--line);padding-bottom:10px}.rchips{display:flex;flex-wrap:wrap;gap:8px}
 .rchip{min-height:48px;border:0;border-radius:12px;background:var(--yellow);color:#10202f;font-size:18px;font-weight:700;padding:0 14px}.rchip:disabled{cursor:default}.rchips .rchip:disabled{opacity:.25}
 .rfail{grid-template-columns:minmax(0,1fr)}.rfail p{margin:0}section>h2+.rows{margin-top:12px}a.btn{display:grid;place-items:center;text-decoration:none;box-sizing:border-box}

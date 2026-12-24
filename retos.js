@@ -138,14 +138,22 @@ window.Retos = (() => {
   /* ---------- con cuenta: lo de hoy entre todos ---------- */
   const online = () => Account.on && Account.user && Account.reto;
   // Pide la lista del día y, si ya lo has hecho, manda de paso tu resultado. El servidor se queda con el primero
-  function ask(r) {
-    const k = keyOf(r.d, r.lv, ''), me = saved()[k]; if (askedKey === k && Date.now() - asked < 3e4) return; askedKey = k; asked = Date.now();
-    const put = l => { if (askedKey !== k) return; board = { k, l }; if (['retos', 'retado'].includes(api.view()) && !document.activeElement?.matches('input')) api.refresh(); };
+  function ask(r, gap = 3e4) {
+    const k = keyOf(r.d, r.lv, ''), me = saved()[k]; if (askedKey === k && Date.now() - asked < gap) return; askedKey = k; asked = Date.now();
+    // Se cambia solo la tabla, sin redibujar la pantalla
+    const put = l => { if (askedKey !== k) return; board = l ? { k, l, at: Date.now() } : { ...(board?.k === k && board), k, off: true }; const t = $('#r-tabla'); if (t && table) t.outerHTML = ranking(table, true); };
     Account.reto({ day: r.d, lv: r.lv, ...(me && { hits: hits(me.marks), n: me.marks.length }) }).then(x => put(x.list)).catch(() => put(null));
   }
-  function ranking(r) {
-    if (!online() || !r.d || Math.abs(r.d - today()) > 1) return ''; ask(r); const b = board?.k === keyOf(r.d, r.lv, '') ? board : null, l = b?.l;
-    return `<section class="gap"><h2>Así va el reto, ${r.lv}</h2>${!l ? `<p class="soft">${b ? 'No hay conexión con el servidor.' : 'Cargando…'}</p>` : l.length ? `<ol class="retors">${l.map(x => `<li class="${x.yo ? 'me' : ''}"><span>${x.pos}. ${esc(x.user)}</span><b>${x.hits} de ${x.n}</b></li>`).join('')}</ol>` : '<p>Todavía no lo ha hecho nadie. Sé el primero.</p>'}</section>`;
+  // Con la tabla delante se vuelve a pedir cada 45 segundos y al volver a la app. Si nadie toca la pantalla en 10 minutos, para
+  let table = null, touched = Date.now();
+  function again(gap) { if (!document.hidden && table && $('#r-tabla') && online() && Date.now() - touched < 6e5) ask(table, gap); }
+  function ranking(r, got) {
+    table = null; if (!Account.on || !r.d || Math.abs(r.d - today()) > 1) return ''; const open = (b, x = '') => `<section class="gap" id="r-tabla"><h2>${r.d === today() ? 'Ranking de hoy' : 'Ranking del ' + date(r.d)}, ${r.lv}</h2>${b}${x}</section>`;
+    if (!online()) return open('<p>Entra en tu cuenta para ver cómo van los demás y salir en la tabla.</p><button class="btn alt" data-a="go" data-v="cuenta">Entrar</button>');
+    table = r; if (!got) ask(r); const b = board?.k === keyOf(r.d, r.lv, '') ? board : null, l = b?.l;
+    const at = b?.at ? new Date(b.at).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : '';
+    return open(!l ? `<p class="soft">${b ? 'No hay conexión con el servidor.' : 'Cargando…'}</p>` : l.length ? `<ol class="retors">${l.map(x => `<li class="${x.yo ? 'me' : ''} ${x.pos < 4 ? 'p' + x.pos : ''}"><i>${x.pos}</i><span>${esc(x.user)}</span><b>${x.hits} de ${x.n}</b></li>`).join('')}</ol>` : '<p>Todavía no lo ha hecho nadie. Sé el primero.</p>',
+      l ? `<p class="soft">Cuenta el primer intento. ${b.off ? `Sin conexión, esto es de las ${at}.` : `Se actualiza sola, última vez a las ${at}.`}</p>` : '');
   }
 
   /* ---------- pantallas ---------- */
@@ -229,6 +237,8 @@ ${qs.length ? `<section class="gap"><h2>Lo que has fallado</h2><p class="soft">V
   function init(a) {
     api = a;
     document.addEventListener('input', e => { const t = e.target; if (t.id === 'r-ans' && R) R.text = t.value; if (t.id === 'r-code') paste = t.value; if (t.id === 'r-name') { Store.local.set(NAME, t.value.trim().slice(0, 20)); $('#r-wa').href = 'https://wa.me/?text=' + encodeURIComponent(text(saved()[seen])); } });
+    addEventListener('pointerdown', () => { touched = Date.now(); again(6e4); }); setInterval(() => again(4e4), 45e3);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { touched = Date.now(); again(1e4); } });
     document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.isComposing) return; if (e.target.id === 'r-ans') { e.preventDefault(); $('#main').click(); } if (e.target.id === 'r-code') { e.preventDefault(); actions.rpegar(); } });
   }
   return { init, leave, link, merge, card, actions, views: { retos, reto, retado }, test: { daily, pick, encode, decode, solve, versus, mark, today, pool, PLAN, now: () => item(cur()) } };

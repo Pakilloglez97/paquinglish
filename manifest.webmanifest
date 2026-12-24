@@ -3,6 +3,7 @@
   "short_name": "Paquinglish",
   "description": "Inglés de B1 a C1, a ratos y con guasa malagueña",
   "lang": "es",
+  "id": "/paquinglish/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -13,3 +13,9 @@
 .wrongbit{font-size:22px;font-weight:700}.chatday .rule .link{margin-top:4px}.chatday .aside{margin-left:60px}
 .chatday input[type=text]{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 14px;font-size:18px}
 @media (prefers-reduced-motion:no-preference){.msg.new{animation:llega .35s ease-out both;animation-delay:calc(var(--n)*.55s)}@keyframes llega{from{opacity:0;transform:translateY(12px)}}}
+/* Instalar en el móvil */
+.inst{background:var(--yellow);color:#10202f}.inst small{color:#10202f}.inst img{border-radius:11px;display:block}
+.instbox .link{display:block;margin:0 auto}
+.pasos{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:12px}.pasos li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr) 96px;gap:12px;align-items:center;background:var(--bg);border-radius:18px;padding:12px}.pasos p{margin:0;line-height:1.35}
+.pasos li:before{content:counter(p);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font:700 18px/34px Overpass,sans-serif;text-align:center}
+.ipic{width:96px;height:76px;display:block}.hecho{display:grid;place-items:center;align-content:center;gap:4px}.hecho img{border-radius:12px}.hecho small{font-size:13px}

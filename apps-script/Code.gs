@@ -97,7 +97,7 @@ var ACCIONES = {
     l = l.map(function (r) { return { user: r.user, hits: Number(r.hits), n: Number(r.n), yo: r.user === user }; });
     l.sort(function (a, b) { return b.hits / b.n - a.hits / a.n || (a.user < b.user ? -1 : 1); });
     l.forEach(function (x, i) { x.pos = i && l[i - 1].hits / l[i - 1].n === x.hits / x.n ? l[i - 1].pos : i + 1; });
-    return { list: l.slice(0, 20) };
+    return { list: l.filter(function (x, i) { return i < 20 || x.yo; }) }; // los 20 primeros, y tú aunque vayas detrás
   },
   logout: function (d) { cerrar_(function (s) { return s.token === huella_(String(d.token), 'sesion'); }); },
 

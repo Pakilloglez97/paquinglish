@@ -320,6 +320,7 @@ function inicio() {
   const due = dueIds().length, saved = Store.local.get(SAVED);
   return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on ? `<button data-a="go" data-v="cuenta">${esc(Account.user || 'Entrar')}</button>` : ''}</div></div></header>${Art.bay()}<div class="in">
 <button class="talk me" data-a="go" data-v="logros">${Art.rank(st().cat)}<span class="bubble"><b>${esc(rank().name)}</b><span>${esc(rank().line)}</span></span></button>
+${Instalar.card()}
 ${saved ? `<section class="resume stack"><h3>Dejaste algo a medias</h3><button class="btn" data-a="resume">Continuar</button><button class="link" data-a="discard">Descartar</button></section>` : ''}
 <button class="five" data-a="cinco"><span><b>5 minutos</b><small>Lo que dura un café. Un poco de todo.</small></span>${Escenas.fondo('cinco')}</button>
 ${Retos.card()}
@@ -571,7 +572,7 @@ function detail(s, i) {
   return `<details data-d="${i}" ${open.has(S.id + i) ? 'open' : ''}><summary><span class="pill ${v === null ? '' : v >= .75 ? 'g' : 'b'}">${v === null ? 'Por valorar' : v === 1 ? 'Bien' : v === 0 ? 'Mal' : pct(v)}</span> ${esc(name)}</summary><div class="stack">${h}${wrongBtn(i)}</div></details>`;
 }
 
-const VIEWS = { inicio, cafes, ver, logros, gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
+const VIEWS = { inicio, cafes, ver, logros, gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
 // Cada sección tiene su color, en la cabecera y en los botones
 const SEC = { chat: 'chat', semana: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', examen: 'examen', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
 function render(top) {
@@ -597,7 +598,7 @@ function route() {
   if (v === 'visita' && !Mapa.active()) return go('bloques');
   if (v !== 'visita') Mapa.stop();
   if (v !== 'practica' && S) { Exam.stop(); Sound.stop(); Sound.stopRecording(); keep(); S = null; }
-  clearInterval(tick); view = v; msg = ''; Chat.leave(); Clase.leave(); Profe.leave(v); Practicar.leave(v); Libreta.leave(v); Retos.leave(v); Avisos.leave(); render(true);
+  clearInterval(tick); view = v; msg = ''; Chat.leave(); Clase.leave(); Profe.leave(v); Practicar.leave(v); Libreta.leave(v); Retos.leave(v); Avisos.leave(); render(true); Instalar.enter(v);
 }
 function go(v) { if (location.hash.slice(1) === v) route(); else location.hash = v; }
 const refresh = () => { const y = scrollY; render(); scrollTo(0, y); };
@@ -657,7 +658,7 @@ const A = {
   over(v, n) { S.over[n] = true; if (S.done) { st().review[S.steps[n].id] = { step: 0, due: null, at: Date.now() }; saveMarks(); } refresh(); },
   async copy(v) { try { await navigator.clipboard.writeText(S.ans[v]); msg = 'Texto copiado.'; } catch { msg = 'No he podido copiar. Selecciona el texto a mano.'; } refresh(); }
 };
-Object.assign(A, Exam.actions, Clase.actions, Profe.actions, Chat.actions, Practicar.actions, Libreta.actions, Retos.actions, Avisos.actions, Mapa.actions, Phrasal.actions, Conectores.actions);
+Object.assign(A, Exam.actions, Clase.actions, Profe.actions, Chat.actions, Practicar.actions, Libreta.actions, Retos.actions, Avisos.actions, Instalar.actions, Mapa.actions, Phrasal.actions, Conectores.actions);
 Clase.init({ head, glass, mix: shuffle, levels: LEVELS, arrow: ARROW, level, complete, goal, learnt, render, refresh, note, topics: () => TOPICS, themes: () => VOC.filter(t => !t.pv), add: x => { byId[x.id] = x; },
   draw: (items, n) => pickFrom(items, n), start: ids => start('clase', ['grammar'], { ids }), say(t) { msg = t; refresh(); }, ear: id => byId[id], pickEar: (lv, not) => pickFrom(EARS.filter(x => x.level === lv && x.id !== not), 1)[0] || pickFrom(EARS.filter(x => x.id !== not), 1)[0] });
 Profe.init({ head, mix: shuffle, arrow: ARROW, render, refresh, go, note, view: () => view, say(t) { msg = t; refresh(); }, item: id => byId[id], add: x => { byId[x.id] = x; }, theme: id => VOC.find(t => t.id === id),
@@ -679,7 +680,7 @@ const words = {
 Libreta.init(words); Practicar.init(words);
 Retos.init({ ...words, arrow: ARROW, topics: () => TOPICS, item: id => byId[id], setLevel(v) { st().vlevel = v; Store.save(); },
   mark(id, ok, typed) { if (typed && ok) st().voc[id] = 1; mapApi.mark(id, ok); } });
-Avisos.init({ head, refresh, view: () => view }); Progreso.init({ head, talk, level: vlevel, glass, cafe, box, done: level, topics: lv => TOPICS.filter(t => t.level === lv), words: lv => VOC.filter(t => t.level === lv).flatMap(t => t.items),
+Avisos.init({ head, refresh, view: () => view }); Instalar.init({ head, refresh, go, arrow: ARROW, view: () => view }); Progreso.init({ head, talk, level: vlevel, glass, cafe, box, done: level, topics: lv => TOPICS.filter(t => t.level === lv), words: lv => VOC.filter(t => t.level === lv).flatMap(t => t.items),
   // Todos los ejercicios de un tipo que hay en un nivel, los mismos que salen al azar
   items: (k, lv) => [...TOPICS.filter(t => t.level === lv).flatMap(t => t[k] || []), ...(k === 'audios' ? EARS.filter(x => x.level === lv) : k === 'dictation' ? EARS.filter(x => x.level === lv).flatMap(x => x.dictation || []) : k === 'talk' || k === 'mini' ? VOC.filter(t => t.level === lv).flatMap(t => t[k + 's'] || []) : [])],
   lios: () => PLACES.flatMap(p => p.what.map(w => p.id + '.' + w.id)) });

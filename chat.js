@@ -115,7 +115,7 @@ ${!s.done && !s.a.length && LEVELS.filter(l => of(l).length).length > 1 ? `<div 
     const y = scrollY; fresh = from; api.render(false); fresh = -1; scrollTo(0, y);
     const e = $('#turn') || document.querySelectorAll('.chatday .msg.new')[0]; e?.scrollIntoView({ block: e.id ? 'end' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
-  function finish(x, s) { s.done = 1; s.t = Date.now(); C().seen[x.id] = today(); C().n = (C().n || 0) + 1; kept = api.done().join(', '); }
+  function finish(x, s) { s.done = 1; s.t = Date.now(); C().seen[x.id] = today(); C().n = (C().n || 0) + 1; if (x.who === 'loli' && s.a.every(a => a.ok)) Store.state.n.loli = (Store.state.n.loli || 0) + 1; kept = api.done().join(', '); }
   function answer(v) {
     const x = now(), s = open(x), n = s.a.length, ok = right(x, n, v); if (s.done) return;
     s.a.push({ v, ok: ok ? 1 : 0 }); text = msg = ''; ask = false; api.mark(`${x.id}-${n + 1}`, ok, x.fixes[n].topic);

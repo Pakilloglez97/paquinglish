@@ -1,0 +1,6 @@
+/* Pantalla de logros */
+.lgr summary{display:flex;justify-content:space-between;align-items:center;gap:14px}.lgr summary small{font-weight:400;color:var(--soft);flex:none}
+.lgr details>div>.meter{padding-inline:0;border-radius:0}.lgr details>div>.meter:last-child{border-bottom:0}
+.lsec{color:var(--soft)}
+.cats li.hueco{display:block;text-align:center;padding:4px}
+.lrk{margin-top:16px}

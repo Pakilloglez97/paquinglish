@@ -202,15 +202,13 @@ const complete = t => st().fixed[t.id] !== undefined && randoms(t.id) >= RANDOM_
 const mastered = l => TOPICS.filter(t => (!l || t.level === l) && complete(t)).length;
 // Mejor racha de días seguidos
 const streak = () => { const t = Object.keys(st().days).map(k => { const [y, m, d] = k.split('-'); return Math.round(Date.UTC(y, m - 1, d) / DAY); }).sort((a, b) => a - b); let best = 0, n = 0; t.forEach((d, i) => { n = d === t[i - 1] + 1 ? n + 1 : 1; best = Math.max(best, n); }); return best; };
-const stat = k => ({ racha: streak, fijo: () => Math.round(Math.max(0, ...Object.values(st().fixed)) * 100), dias: () => Object.keys(st().days).length, vocab: () => Object.keys(st().voc).length, temas: () => mastered(), temasB2: () => mastered('B2'), temasC1: () => mastered('C1') }[k] || (() => st().n[k] || 0))();
-// Logros que aún no se pueden conseguir porque falta contenido en la app
-const soon = a => TOPICS.length < (a.needsTopics || 0) || VOC.reduce((n, t) => n + t.items.length, 0) < (a.needsVocab || 0) || TOPICS.filter(t => t.level === 'C1').length < (a.needsC1 || 0);
+const stat = k => ({ racha: streak, fijo: () => Math.round(Math.max(0, ...Object.values(st().fixed)) * 100), dias: () => Object.keys(st().days).length, vocab: () => Object.keys(st().voc).length, temas: () => mastered(), temasB1: () => mastered('B1'), temasB2: () => mastered('B2'), temasC1: () => mastered('C1') }[k] || (() => st().n[k] || 0))();
 const rank = () => LOG.categories[Math.min(st().cat, LOG.categories.length - 1)];
 function award() {
-  const won = LOG.awards.filter(a => !st().got[a.id] && stat(a.stat) >= a.goal); won.forEach(a => st().got[a.id] = Date.now());
-  const n = LOG.awards.filter(a => st().got[a.id]).length, c = LOG.categories.filter(x => x.need <= n).length - 1;
-  if (S && won.length) S.won = [...(S.won || []), ...won.map(a => a.name)];
-  if (c > st().cat) { st().cat = c; if (S) S.up = true; } // nunca se baja
+  const r = Logros.check(); if (!S) return r;
+  if (r.won.length) S.won = [...(S.won || []), ...r.won.map(a => a.name)];
+  if (r.up) S.up = true;
+  return r;
 }
 function saveMarks() {
   if (S.mode === 'fijos') st().fixed[S.topic] = Math.max(st().fixed[S.topic] || 0, blockScore()); else
@@ -235,7 +233,7 @@ function finish() {
     else if (v !== null && s.k !== 'mini' && s.k !== 'email') schedule(s.id, v >= .99);
   });
   const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1;
-  if (S.mode === 'cinco') count('cinco');
+  if (S.mode === 'cinco') { count('cinco'); Logros.five(S.steps.flatMap((s, i) => isSelf(s.k) || score(i) === null ? [] : [score(i)])); }
   if (S.mode === 'oir') st().ears[S.steps[0].id] = Math.max(st().ears[S.steps[0].id] || 0, score(0));
   Clase.did(S);
   S.steps.forEach((s, i) => { const x = byId[s.id], t = s.k === 'escrito' ? Exam.task(x, S, i) : ['mini', 'email'].includes(s.k) && x; if (t && Clase.keepText(s.k === 'escrito' ? 'Examen, ' + Exam.KIND[t.type].toLowerCase() : x.title || 'Redacción corta', t.q, String(S.ans[i] || '').trim())) S.kept = true; });
@@ -320,6 +318,7 @@ function inicio() {
   const due = dueIds().length, saved = Store.local.get(SAVED);
   return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on ? `<button data-a="go" data-v="cuenta">${esc(Account.user || 'Entrar')}</button>` : ''}</div></div></header>${Art.bay()}<div class="in">
 <button class="talk me" data-a="go" data-v="logros">${Art.rank(st().cat)}<span class="bubble"><b>${esc(rank().name)}</b><span>${esc(rank().line)}</span></span></button>
+${Logros.card()}
 ${Instalar.card()}
 ${saved ? `<section class="resume stack"><h3>Dejaste algo a medias</h3><button class="btn" data-a="resume">Continuar</button><button class="link" data-a="discard">Descartar</button></section>` : ''}
 <button class="five" data-a="cinco"><span><b>5 minutos</b><small>Lo que dura un café. Un poco de todo.</small></span>${Escenas.fondo('cinco')}</button>
@@ -421,12 +420,6 @@ function fallos() {
   return `${head('Mis fallos', 'Todo lo que fallas viene aquí. Al acertarlo vuelve a los 3, 7 y 21 días, y luego desaparece.', 'inicio', 'Inicio', Art.motif('fallos'))}<div class="in">
 ${now.length ? `<div class="act"><button class="btn" data-a="fallos">Repasar ${now.length > 10 ? '10 de ' + now.length : now.length}</button></div><section class="gap"><h2>Para repasar ahora</h2>${now.map(item).join('')}</section>` : `<div class="vacio">${Escenas.bit('sombrilla')}<p>${later.length ? 'Ahora mismo no te toca repasar nada. A la playa.' : 'Aún no tienes fallos guardados.'}</p></div>`}
 ${later.length ? `<section class="gap"><h2>Vuelven más adelante</h2>${later.map(([id, r]) => `<p class="later"><span>${esc(String(byId[id].q || byId[id].title || byId[id].text || Check.expand(byId[id].a[0])[0]))}</span><b>${days(r)}</b></p>`).join('')}</section>` : ''}</div>`;
-}
-function logros() {
-  const n = LOG.awards.filter(a => st().got[a.id]).length, i = st().cat, nx = LOG.categories[i + 1], order = a => st().got[a.id] ? 0 : soon(a) ? 2 : 1;
-  return `${head(esc(rank().name), nx ? `Tienes ${n} ${n === 1 ? 'logro' : 'logros'}. ${nx.need - n === 1 ? 'Te falta 1' : `Te faltan ${Math.max(1, nx.need - n)}`} para subir de categoría.` : `Tienes ${n} logros. No hay nada más alto.`, 'inicio', 'Inicio', `<span class="motif face">${Art.rank(i)}</span>`)}<div class="in">
-<ol class="cats gap">${LOG.categories.map((c, k) => `<li class="${k === i ? 'me' : k < i ? 'was' : ''}" ${k === i ? 'aria-current="true"' : ''}>${Art.rank(k)}<b>${esc(c.name)}<small>${esc(c.line)}</small></b><small>${c.need ? c.need + ' logros' : 'Salida'}</small></li>`).join('')}</ol>
-${Account.on ? `<section class="gap"><h2>Ranking</h2>${Account.ranking(LOG.categories)}</section>` : ''}<section class="gap"><h2>Logros</h2>${[...LOG.awards].sort((a, b) => order(a) - order(b)).map(a => { const v = Math.min(stat(a.stat), a.goal), ok = st().got[a.id]; return `<div class="meter"><span><b>${esc(a.name)}</b><br><span class="soft">${esc(a.desc)}</span></span><b class="${ok ? 'pill g' : ''}">${ok ? 'Conseguido' : soon(a) ? 'Más adelante' : ['examen', 'fijo'].includes(a.stat) ? (v ? v + ' %' : '') : `${v}/${a.goal}`}</b>${ok || soon(a) ? '' : `<div><i style="width:${v / a.goal * 100}%"></i></div>`}</div>`; }).join('')}</section></div>`;
 }
 const wonBox = () => S.won || S.up ? `<div class="won">${(S.won || []).map(w => `<p>Logro conseguido: <b>${esc(w)}</b></p>`).join('')}${S.up ? `<p>Subes a <b>${esc(rank().name)}</b></p>` : ''}</div>` : '';
 const note = () => msg ? `<p class="toast" role="status">${esc(msg)}</p>` : '';
@@ -572,9 +565,9 @@ function detail(s, i) {
   return `<details data-d="${i}" ${open.has(S.id + i) ? 'open' : ''}><summary><span class="pill ${v === null ? '' : v >= .75 ? 'g' : 'b'}">${v === null ? 'Por valorar' : v === 1 ? 'Bien' : v === 0 ? 'Mal' : pct(v)}</span> ${esc(name)}</summary><div class="stack">${h}${wrongBtn(i)}</div></details>`;
 }
 
-const VIEWS = { inicio, cafes, ver, logros, gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
+const VIEWS = { inicio, cafes, ver, logros: () => Logros.view(), ranking: () => Logros.ranking(), gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
 // Cada sección tiene su color, en la cabecera y en los botones
-const SEC = { chat: 'chat', semana: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', examen: 'examen', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
+const SEC = { ranking: 'logros', chat: 'chat', semana: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', examen: 'examen', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
 function render(top) {
   document.documentElement.dataset.sec = (view === 'practica' ? SEC[S?.mode] : TOPICS.some(t => t.id === view) ? 'gramatica' : VOC.some(t => t.id === view) ? 'vocabulario' : SEC[view]) || '';
   const t = TOPICS.find(t => t.id === view);
@@ -598,7 +591,7 @@ function route() {
   if (v === 'visita' && !Mapa.active()) return go('bloques');
   if (v !== 'visita') Mapa.stop();
   if (v !== 'practica' && S) { Exam.stop(); Sound.stop(); Sound.stopRecording(); keep(); S = null; }
-  clearInterval(tick); view = v; msg = ''; Chat.leave(); Clase.leave(); Profe.leave(v); Practicar.leave(v); Libreta.leave(v); Retos.leave(v); Avisos.leave(); render(true); Instalar.enter(v);
+  clearInterval(tick); view = v; msg = ''; Chat.leave(); Clase.leave(); Profe.leave(v); Practicar.leave(v); Libreta.leave(v); Retos.leave(v); Avisos.leave(); if (['inicio', 'logros', 'ranking'].includes(v)) Logros.tell(award()); render(true); Instalar.enter(v);
 }
 function go(v) { if (location.hash.slice(1) === v) route(); else location.hash = v; }
 const refresh = () => { const y = scrollY; render(); scrollTo(0, y); };
@@ -663,6 +656,7 @@ Clase.init({ head, glass, mix: shuffle, levels: LEVELS, arrow: ARROW, level, com
   draw: (items, n) => pickFrom(items, n), start: ids => start('clase', ['grammar'], { ids }), say(t) { msg = t; refresh(); }, ear: id => byId[id], pickEar: (lv, not) => pickFrom(EARS.filter(x => x.level === lv && x.id !== not), 1)[0] || pickFrom(EARS.filter(x => x.id !== not), 1)[0] });
 Profe.init({ head, mix: shuffle, arrow: ARROW, render, refresh, go, note, view: () => view, say(t) { msg = t; refresh(); }, item: id => byId[id], add: x => { byId[x.id] = x; }, theme: id => VOC.find(t => t.id === id),
   topics: () => TOPICS, themes: () => VOC.filter(t => !t.pv), level: () => st().nivel?.level || TOPICS.find(t => t.id === st().week?.topic)?.level || st().level || 'B2' });
+Logros.init({ head, stat, box, places: () => PLACES, face: i => Art.rank(i) });
 Phrasal.init({ head, sayBtn, levels: LEVELS, refresh, route });
 Conectores.init({ head, row, sayBtn, split, arrow: ARROW, levels: LEVELS, refresh, route, topicOf: id => TOPICS.find(t => t.id === id), start: (k, items) => start('lazos', ['vocab'], { id: k, ids: pickFrom(items, k === 'textos' ? 1 : 8) }) });
 // Practicar y Mi libreta: palabras, memoria y pantallas de siempre
@@ -688,7 +682,7 @@ Exam.init({ shuffle, opts, recorder, refresh, say, item: id => byId[id], play: (
 const mapApi = { head, arrow: ARROW, mix: shuffle, skills, quiz, go, count, render: top => { if (view === 'visita') render(top); },
   keep: (t, q, text) => Clase.keepText(t, q, text),
   mark(id, ok) { touch(id); schedule(id, ok); if (byId[id].kind === 'vocab') remember(id, ok); Progreso.answer(byId[id], ok ? 1 : 0); count('ejercicios'); Store.save(); },
-  done(v) { Progreso.lio(v); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); award(); Store.save(); } };
+  done(v) { Progreso.lio(v); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b.dataset.v, b.dataset.n); });
 document.addEventListener('input', e => {
   const t = e.target;
@@ -716,7 +710,7 @@ document.addEventListener('toggle', e => { const d = e.target.dataset?.d, p = e.
     // Todo a la vez, para que abra igual de rápido aunque crezca el contenido
     const many = fs => Promise.all((fs || []).map(get)), one = async f => f && get(f);
     const [topics, exams, chat, voc, log, ears, places, phrasal, linkers] = await Promise.all([many(ix.topics), many(ix.exams), one(ix.chat), many(ix.vocabulary), one(ix.awards), one(ix.listening), one(ix.places), one(ix.phrasal), one(ix.linkers)]);
-    TOPICS = topics; Chat.load(chat); LOG = log; EARS = ears.items; PLACES = places?.places || []; VOC = voc.flatMap(v => v.themes);
+    TOPICS = topics; Chat.load(chat); LOG = log; Logros.load(log); EARS = ears.items; PLACES = places?.places || []; VOC = voc.flatMap(v => v.themes);
     // Un nivel puede venir en varios archivos: se juntan sus partes por id
     for (const e of exams) { const was = EXAMS.find(x => x.level === e.level); if (!was) EXAMS.push(e); else for (const p of e.parts) { const q = was.parts.find(x => x.id === p.id); if (q) { q.items.push(...p.items); q.min = Math.max(q.min, p.min); } else was.parts.push(p); } }
     if (linkers) { Conectores.load(linkers); VOC.push(...Conectores.themes()); }
@@ -759,6 +753,6 @@ document.addEventListener('toggle', e => { const d = e.target.dataset?.d, p = e.
   if (Retos.link()) S = null;
   location.hash === '#retos' ? route() : S ? go('practica') : midway ? go('visita') : route();
   Avisos.send();
-  Account.start(top => ['cuenta', 'logros'].includes(view) && render(top), () => view !== 'practica' && refresh());
+  Account.start(top => ['cuenta', 'ranking'].includes(view) && render(top), () => view !== 'practica' && refresh());
 })();
 }

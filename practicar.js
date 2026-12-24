@@ -102,7 +102,7 @@ window.Practicar = (() => {
   function commit() { const s = R && !R.done && cur(); if (s?.shown && !s.saved) { s.saved = true; mark(s.x, right(s), s.k === 'escribir' || !!s.type); } }
   function next() {
     commit(); Sound.stop(); R.text = '';
-    if (++R.i >= R.steps.length) { R.done = true; R.won = api.done(); return api.render(true); }
+    if (++R.i >= R.steps.length) { R.done = true; Store.state.n['modo-' + R.k] = 1; R.won = api.done(); return api.render(true); }
     api.render(true); if (cur().k === 'escuchar') play(1);
   }
   const play = rate => { const s = cur(), me = R; if (s?.x) Sound.say({ text: phrase(s.x), pack: s.x.pack }, rate).then(e => { if (e === 'fail' && R === me && cur() === s) { s.mute = true; api.refresh(); } }); };

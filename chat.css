@@ -19,3 +19,4 @@
 .pasos{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:12px}.pasos li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr) 96px;gap:12px;align-items:center;background:var(--bg);border-radius:18px;padding:12px}.pasos p{margin:0;line-height:1.35}
 .pasos li:before{content:counter(p);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font:700 18px/34px Overpass,sans-serif;text-align:center}
 .ipic{width:96px;height:76px;display:block}.hecho{display:grid;place-items:center;align-content:center;gap:4px}.hecho img{border-radius:12px}.hecho small{font-size:13px}
+.inst .arr path{stroke:#10202f}

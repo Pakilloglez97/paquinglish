@@ -189,7 +189,7 @@ ${all.length ? `<button class="btn" data-a="cosave">${n ? `Guardar ${n} en los r
   const forget = id => { drop('correg', id); delete st().review[id]; };
 
   /* ---------- preguntas para hablar ---------- */
-  const load = async () => { if (bank) return; try { const r = await fetch('content/preguntas.json'); if (!r.ok) throw 0; bank = await r.json(); failed = false; } catch { failed = true; } if (['hablar', 'preparar'].includes(api.view())) api.refresh(); };
+  const load = async () => { if (bank) return; try { const r = await fetch('content/preguntas.json', { cache: 'no-cache' }); if (!r.ok) throw 0; bank = await r.json(); failed = false; } catch { failed = true; } if (['hablar', 'preparar'].includes(api.view())) api.refresh(); };
   const quests = th => (bank?.[th] || []).map(x => ({ ...x, th }));
   const uses = h => h.use.map(u => api.item(u) || { term: u });
   function hablar() {

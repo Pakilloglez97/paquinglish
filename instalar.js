@@ -6,7 +6,7 @@ window.Instalar = (() => {
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
   const inside = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
   let web = !!window.CONFIG?.appUrl; try { web = web && window.top === window.self; } catch { web = false; }
-  let api = null, ask = null, seen = null, old = false;
+  let api = null, ask = null, seen = window.VERSION || null, old = false;
   const home = () => api && api.view() === 'inicio' && api.refresh();
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; if (Store.local.get(KEY)) { Store.local.set(KEY, null); home(); } if (api?.view() === 'instalar') api.refresh(); }); // si el navegador lo ofrece, es que no está instalada
   addEventListener('appinstalled', () => { ask = null; Store.local.set(KEY, 1); if (api?.view() === 'instalar') api.go('inicio'); else home(); });
@@ -15,7 +15,7 @@ window.Instalar = (() => {
   // Navegadores metidos dentro de otra app (Instagram, Facebook...) y los que no son Chrome: ahí no sale el aviso de instalar
   const metido = /; wv\)|FBAN|FBAV|Instagram|Line\//.test(ua), chrome = /Chrome\//.test(ua) && !metido && !/SamsungBrowser|OPR\/|EdgA|Firefox/.test(ua), crios = /CriOS/.test(ua);
   const here = () => CONFIG.appUrl;
-  const card = () => show() ? `<div class="instbox"><button class="chrow inst" data-a="instalar"><img src="icono/192.png" alt="" width="44" height="44"><span><b>Instalar en el móvil</b><small>Crea su icono, como otra app</small></span>${api.arrow}</button><button class="link" data-a="go" data-v="instalar">Cómo se hace</button></div>` : '';
+  const card = () => (stuck ? '<button class="chrow inst gap" data-a="renovar"><img src="icono/192.png" alt="" width="44" height="44"><span><b>Hay una versión nueva</b><small>Toca para actualizar</small></span></button>' : '') + (show() ? `<div class="instbox"><button class="chrow inst" data-a="instalar"><img src="icono/192.png" alt="" width="44" height="44"><span><b>Instalar en el móvil</b><small>Crea su icono, como otra app</small></span>${api.arrow}</button><button class="link" data-a="go" data-v="instalar">Cómo se hace</button></div>` : '');
 
   /* Dibujos de los pasos: un trozo de pantalla con lo que hay que tocar en amarillo */
   const pic = x => `<svg class="ipic" viewBox="0 0 96 76" aria-hidden="true"><rect x="2" y="2" width="92" height="72" rx="12" fill="var(--field)" stroke="var(--line)" stroke-width="2"/>${x}</svg>`;
@@ -53,18 +53,22 @@ ${ask ? '' : `<button class="btn alt" data-a="icopiar">Copiar el enlace</button>
   const actions = {
     async instalar() { if (!ask) return api.go('instalar'); const e = ask; ask = null; try { await e.prompt(); await e.userChoice; } catch { api.go('instalar'); } },
     async icopiar() { try { await navigator.clipboard.writeText(here()); copied = 'Copiado. Pégalo en el navegador.'; } catch { copied = esc(here()); } api.refresh(); },
+    renovar() { renew(); },
     instalada() { Store.local.set(KEY, 1); api.go('inicio'); }
   };
 
   /* ---------- al día ---------- */
-  // Si hay una versión nueva, se recarga al volver al inicio, nunca a mitad de un ejercicio. Todo lo hecho ya está guardado
+  // subir-web.sh escribe en index.html la versión de la página (window.VERSION). Si en la web hay otra, se recarga en el inicio, nunca a mitad de un ejercicio.
+  // Se intenta sola una vez por versión; si la página sigue siendo la vieja, sale un botón
   const last = () => fetch('version.json', { cache: 'no-store' }).then(r => r.json()).then(x => x.v).catch(() => null);
-  let looked = 0;
+  let looked = 0, stuck = false;
   async function look() {
     if (!web || document.hidden || Date.now() - looked < 6e4) return; looked = Date.now();
-    const v = await last(); if (!v) return; if (!seen) seen = v; else if (v !== seen) old = true; enter(api.view());
+    const v = await last(); if (!v) return; if (!seen) seen = v; old = v !== seen && v; enter(api.view());
   }
-  function enter(v) { if (old && v === 'inicio') { old = false; location.reload(); } }
+  const tried = v => { try { const t = sessionStorage.getItem('pq-version') === v; sessionStorage.setItem('pq-version', v); return t; } catch { return true; } };
+  async function renew() { try { await fetch(location.pathname, { cache: 'reload' }); } catch { return; } if (api.view() === 'inicio') location.reload(); }
+  function enter(v) { if (old && !stuck && v === 'inicio') { if (tried(old)) { stuck = true; if (document.querySelector('.tiles')) api.refresh(); } else renew(); } }
   function init(a) {
     api = a; if (!web) return; look(); setInterval(look, 18e5); document.addEventListener('visibilitychange', look);
     navigator.serviceWorker?.register('sw.js').catch(() => {});

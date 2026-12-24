@@ -704,7 +704,7 @@ document.addEventListener('toggle', e => { const d = e.target.dataset?.d, p = e.
 
 (async () => {
   try {
-    const get = async f => { const r = await fetch(f); if (!r.ok) throw r.status; return r.json(); };
+    const get = async f => { const r = await fetch(f, { cache: 'no-cache' }); if (!r.ok) throw r.status; return r.json(); };
     const ix = await get('content/index.json');
     Sound.groups(ix.packs);
     // Todo a la vez, para que abra igual de rápido aunque crezca el contenido

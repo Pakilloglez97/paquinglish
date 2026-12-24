@@ -113,7 +113,7 @@ ${r.map(x => `<section class="panel stack dibujo">${Escenas.bit({ topic: 'cafes'
 
   /* ---------- test de nivel ---------- */
   const KEY = 'paquinglish-nivel'; let bank = null, N = Store.local.get(KEY);
-  const loadBank = async () => { if (bank) return; try { const r = await fetch('content/nivel.json'); if (!r.ok) throw 0; bank = await r.json(); if (N && !N.end && !bank.items.some(x => x.id === N.q)) N = null; } catch { bank = null; api.say('No se ha podido cargar el test. Comprueba la conexión y prueba otra vez.'); } api.refresh(); };
+  const loadBank = async () => { if (bank) return; try { const r = await fetch('content/nivel.json', { cache: 'no-cache' }); if (!r.ok) throw 0; bank = await r.json(); if (N && !N.end && !bank.items.some(x => x.id === N.q)) N = null; } catch { bank = null; api.say('No se ha podido cargar el test. Comprueba la conexión y prueba otra vez.'); } api.refresh(); };
   const keepN = () => Store.local.set(KEY, N);
   function ask() {
     const q = Nivel.next(bank, N.answers, st().nivelUsed || {});

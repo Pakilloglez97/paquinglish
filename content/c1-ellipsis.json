@@ -1,0 +1,399 @@
+{
+ "id": "c1-ellipsis",
+ "level": "C1",
+ "title": "Ellipsis and substitution",
+ "intro": "Para no repetir. Es de lo que más natural hace sonar el inglés.",
+ "theory": [
+  {
+   "title": "Dejar el auxiliar",
+   "use": "Repites solo el auxiliar y quitas lo demás.",
+   "form": "sujeto + auxiliar",
+   "more": [
+    "I've finished, but she hasn't.",
+    "He said he'd come, and he did."
+   ]
+  },
+  {
+   "title": "So do I, neither do I",
+   "use": "Yo también, yo tampoco. El auxiliar es el mismo de la frase anterior y va antes del sujeto.",
+   "form": "so / neither + auxiliar + sujeto",
+   "more": [
+    "I love it. So do I.",
+    "I can't swim. Neither can I."
+   ]
+  },
+  {
+   "title": "So, not, one, ones",
+   "use": "So y not sustituyen una frase entera. One y ones, un nombre.",
+   "form": "I think so, I hope not / a red one",
+   "more": [
+    "Is it open? I think so.",
+    "Will it rain? I hope not.",
+    "I like the blue ones."
+   ]
+  },
+  {
+   "title": "To solo y do so",
+   "use": "Puedes acabar en to. Do so es más formal que do it.",
+   "form": "want to, used to / do so",
+   "more": [
+    "I'd like to, but I can't.",
+    "Press the button only when asked to do so."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I think yes.",
+   "good": "I think so.",
+   "why": "I think so, I hope so. En negativa: I don't think so, I hope not."
+  },
+  {
+   "bad": "So I do. (yo también)",
+   "good": "So do I.",
+   "why": "El auxiliar va antes. So I do es «pues es verdad»."
+  },
+  {
+   "bad": "I don't hope so.",
+   "good": "I hope not.",
+   "why": "Hope lleva not: I hope not."
+  }
+ ],
+ "fixed": [
+  "c1-ellipsis-8",
+  "c1-ellipsis-9",
+  "c1-ellipsis-10",
+  "c1-ellipsis-11",
+  "c1-ellipsis-12",
+  "c1-ellipsis-13",
+  "c1-ellipsis-14",
+  "c1-ellipsis-15"
+ ],
+ "grammar": [
+  {
+   "id": "c1-ellipsis-8",
+   "type": "choice",
+   "q": "I really enjoyed the film. ___.",
+   "opts": [
+    "So did I",
+    "So I did",
+    "So do I",
+    "Neither did I"
+   ],
+   "a": 0,
+   "why": "Enjoyed es pasado: so did I."
+  },
+  {
+   "id": "c1-ellipsis-9",
+   "type": "choice",
+   "q": "Is she coming? I ___.",
+   "opts": [
+    "hope so",
+    "hope yes",
+    "hope it",
+    "so hope"
+   ],
+   "a": 0,
+   "why": "Espero que sí: I hope so."
+  },
+  {
+   "id": "c1-ellipsis-10",
+   "type": "gap",
+   "q": "I don't eat meat, and ___ does my wife.",
+   "a": [
+    "neither",
+    "nor"
+   ],
+   "why": "Tampoco: neither o nor."
+  },
+  {
+   "id": "c1-ellipsis-11",
+   "type": "fix",
+   "q": "Will we be late? I don't hope so.",
+   "a": [
+    "I hope not.",
+    "Will we be late? I hope not."
+   ],
+   "why": "Espero que no: I hope not."
+  },
+  {
+   "id": "c1-ellipsis-12",
+   "type": "choice",
+   "q": "She said she would help, but she ___.",
+   "opts": [
+    "didn't",
+    "hasn't it",
+    "wouldn't it",
+    "not"
+   ],
+   "a": 0,
+   "why": "Didn't help: basta con didn't."
+  },
+  {
+   "id": "c1-ellipsis-13",
+   "type": "gap",
+   "q": "These glasses are dirty. Can I have some clean ___?",
+   "a": [
+    "ones"
+   ],
+   "why": "Sustituye a glasses: ones."
+  },
+  {
+   "id": "c1-ellipsis-14",
+   "type": "choice",
+   "q": "Would you like to join us? I'd ___, but I'm busy.",
+   "opts": [
+    "love to",
+    "love",
+    "love it to",
+    "love to do"
+   ],
+   "a": 0,
+   "why": "Se acaba en to."
+  },
+  {
+   "id": "c1-ellipsis-15",
+   "type": "transform",
+   "q": "He is tired and I'm tired too.",
+   "stem": "He is tired and so",
+   "a": [
+    "He is tired and so am I."
+   ],
+   "why": "So + am + I."
+  },
+  {
+   "id": "c1-ellipsis-16",
+   "type": "choice",
+   "q": "I've never been there. ___.",
+   "opts": [
+    "Neither have I",
+    "Neither I have",
+    "So have I",
+    "Nor did I have"
+   ],
+   "a": 0,
+   "why": "Neither + have + I."
+  },
+  {
+   "id": "c1-ellipsis-17",
+   "type": "choice",
+   "q": "He runs faster than I ___.",
+   "opts": [
+    "do",
+    "run it",
+    "am",
+    "does"
+   ],
+   "a": 0,
+   "why": "Than I do."
+  },
+  {
+   "id": "c1-ellipsis-18",
+   "type": "choice",
+   "q": "Applicants must sign the form. Failure to ___ may cause delays.",
+   "opts": [
+    "do so",
+    "do",
+    "so",
+    "do one"
+   ],
+   "a": 0,
+   "why": "Formal: do so."
+  },
+  {
+   "id": "c1-ellipsis-19",
+   "type": "gap",
+   "q": "Tom can drive, but his sister ___.",
+   "a": [
+    "cannot",
+    "cannot drive"
+   ],
+   "why": "Can't drive: basta con can't."
+  },
+  {
+   "id": "c1-ellipsis-20",
+   "type": "gap",
+   "q": "I don't play now, but I used ___.",
+   "a": [
+    "to",
+    "to play",
+    "to play it"
+   ],
+   "why": "Used to: el to se queda, y no hace falta repetir play."
+  },
+  {
+   "id": "c1-ellipsis-21",
+   "type": "gap",
+   "q": "Is the shop closed? I'm afraid ___.",
+   "a": [
+    "so",
+    "it is",
+    "it is closed"
+   ],
+   "why": "Me temo que sí: I'm afraid so."
+  },
+  {
+   "id": "c1-ellipsis-22",
+   "type": "fix",
+   "q": "I like this shirt, but I prefer the blue.",
+   "a": [
+    "I like this shirt, but I prefer the blue {one|shirt}.",
+    "I prefer the blue {one|shirt}."
+   ],
+   "why": "El adjetivo no va solo: the blue one."
+  },
+  {
+   "id": "c1-ellipsis-23",
+   "type": "fix",
+   "q": "She didn't like it and I didn't like it neither.",
+   "a": [
+    "She didn't like it and neither did I.",
+    "She didn't like it and nor did I.",
+    "She didn't like it and I didn't like it either.",
+    "She didn't like it and I didn't either."
+   ],
+   "why": "Neither did I, o I didn't either."
+  },
+  {
+   "id": "c1-ellipsis-24",
+   "type": "transform",
+   "q": "My brother plays chess and I play chess too.",
+   "stem": "My brother plays chess and so",
+   "a": [
+    "My brother plays chess and so do I."
+   ],
+   "why": "So + do + I."
+  },
+  {
+   "id": "c1-ellipsis-25",
+   "type": "transform",
+   "q": "I haven't seen it. She hasn't seen it.",
+   "stem": "I haven't seen it and neither",
+   "a": [
+    "I haven't seen it and neither has she."
+   ],
+   "why": "Neither + has + she."
+  },
+  {
+   "id": "c1-ellipsis-26",
+   "type": "translate",
+   "q": "Creo que sí.",
+   "a": [
+    "I {think|believe} so."
+   ],
+   "why": "So sustituye a toda la frase."
+  },
+  {
+   "id": "c1-ellipsis-27",
+   "type": "translate",
+   "q": "Yo tampoco. (Respondes a: I didn't sleep.)",
+   "a": [
+    "Neither did I.",
+    "Nor did I.",
+    "Me neither.",
+    "I did not {sleep |}either."
+   ],
+   "why": "Neither + did + I."
+  },
+  {
+   "id": "c1-ellipsis-28",
+   "type": "translate",
+   "q": "Me gustaría, pero no puedo.",
+   "a": [
+    "I would {like|love} to, but I {can't|cannot}."
+   ],
+   "why": "I'd like to: el to no se quita."
+  }
+ ],
+ "order": [
+  {
+   "id": "c1-ellipsis-29",
+   "words": [
+    "you",
+    "can",
+    "stay",
+    "if",
+    "you",
+    "want",
+    "to"
+   ],
+   "a": [
+    "You can stay if you want to.",
+    "If you want to you can stay."
+   ],
+   "why": "Want to, sin repetir stay."
+  },
+  {
+   "id": "c1-ellipsis-30",
+   "words": [
+    "she",
+    "speaks",
+    "better",
+    "than",
+    "her",
+    "brother",
+    "does"
+   ],
+   "a": [
+    "She speaks better than her brother does.",
+    "Her brother speaks better than she does."
+   ],
+   "why": "Does sustituye a speaks."
+  },
+  {
+   "id": "c1-ellipsis-31",
+   "words": [
+    "I",
+    "thought",
+    "he",
+    "had",
+    "paid",
+    "but",
+    "he",
+    "hadn't"
+   ],
+   "a": [
+    "I thought he had paid but he hadn't.",
+    "He thought I had paid but he hadn't.",
+    "He thought he had paid but I hadn't."
+   ],
+   "why": "Hadn't, sin repetir paid."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "c1-ellipsis-32",
+   "text": "I don't think so, but I'll check."
+  },
+  {
+   "id": "c1-ellipsis-33",
+   "text": "She wanted to go, but she wasn't able to."
+  },
+  {
+   "id": "c1-ellipsis-34",
+   "text": "I'd rather have the smaller one."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "c1-ellipsis-35",
+   "text": "So do I.",
+   "tip": "La fuerza va en I."
+  },
+  {
+   "id": "c1-ellipsis-36",
+   "text": "Neither can I.",
+   "tip": "Neither: «náidhə» o «nídhə»."
+  },
+  {
+   "id": "c1-ellipsis-37",
+   "text": "I'm afraid not.",
+   "tip": "Me temo que no."
+  },
+  {
+   "id": "c1-ellipsis-38",
+   "text": "I'd love to, but I can't tonight.",
+   "tip": "To al final suena «tu», no «tə»."
+  }
+ ]
+}

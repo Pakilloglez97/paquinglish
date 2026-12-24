@@ -1,0 +1,415 @@
+{
+ "id": "b1-word-order",
+ "level": "B1",
+ "title": "Word order",
+ "intro": "Para poner cada palabra en su sitio, que en inglés se mueve menos.",
+ "theory": [
+  {
+   "title": "Verbo y complemento, juntos",
+   "use": "No se mete nada entre el verbo y lo que le sigue.",
+   "form": "verbo + complemento + resto",
+   "more": [
+    "I like football very much.",
+    "She speaks French well."
+   ]
+  },
+  {
+   "title": "Primero dónde y luego cuándo",
+   "use": "El lugar va delante del tiempo. El tiempo también puede abrir la frase.",
+   "form": "verbo + lugar + tiempo",
+   "more": [
+    "I went to the beach on Sunday.",
+    "We'll be at home all day."
+   ]
+  },
+  {
+   "title": "Always, never, also, still",
+   "use": "Van delante del verbo normal, detrás de be y entre el auxiliar y el verbo.",
+   "form": "sujeto + always + verbo / be + always",
+   "more": [
+    "I always have breakfast.",
+    "He is always late."
+   ]
+  },
+  {
+   "title": "Still, yet, already",
+   "use": "Still: todavía sigue. Yet: todavía no, al final. Already: ya, antes de lo esperado.",
+   "form": "still + verbo / not… yet / already",
+   "more": [
+    "It's still raining.",
+    "I haven't finished yet."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I like very much this song.",
+   "good": "I like this song very much.",
+   "why": "Nada entre el verbo y su complemento."
+  },
+  {
+   "bad": "We went last night to a concert.",
+   "good": "We went to a concert last night.",
+   "why": "Primero el lugar y luego el tiempo."
+  },
+  {
+   "bad": "Is raining a lot.",
+   "good": "It is raining a lot.",
+   "why": "En inglés la frase siempre lleva sujeto."
+  }
+ ],
+ "fixed": [
+  "b1-word-order-8",
+  "b1-word-order-9",
+  "b1-word-order-10",
+  "b1-word-order-11",
+  "b1-word-order-12",
+  "b1-word-order-13",
+  "b1-word-order-14",
+  "b1-word-order-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-word-order-8",
+   "type": "choice",
+   "q": "She ___ to work.",
+   "opts": [
+    "always walks",
+    "walks always",
+    "always is walk",
+    "does always walk"
+   ],
+   "a": 0,
+   "why": "Always, delante del verbo."
+  },
+  {
+   "id": "b1-word-order-9",
+   "type": "fix",
+   "q": "I drink every morning coffee.",
+   "a": [
+    "I drink coffee every morning.",
+    "Every morning I drink coffee.",
+    "Every morning, I drink coffee."
+   ],
+   "why": "Verbo y complemento, juntos."
+  },
+  {
+   "id": "b1-word-order-10",
+   "type": "choice",
+   "q": "They ___ late.",
+   "opts": [
+    "are never",
+    "never they are",
+    "are not never",
+    "don't never be"
+   ],
+   "a": 0,
+   "why": "Never, detrás de be."
+  },
+  {
+   "id": "b1-word-order-11",
+   "type": "gap",
+   "q": "He's 85 and he ___ plays tennis every week. (sigue haciéndolo)",
+   "a": [
+    "still"
+   ],
+   "why": "Still, delante del verbo."
+  },
+  {
+   "id": "b1-word-order-12",
+   "type": "choice",
+   "q": "I haven't had lunch ___.",
+   "opts": [
+    "yet",
+    "already",
+    "still",
+    "more"
+   ],
+   "a": 0,
+   "why": "Todavía no: yet, al final."
+  },
+  {
+   "id": "b1-word-order-13",
+   "type": "fix",
+   "q": "She speaks very well English.",
+   "a": [
+    "She speaks English very well.",
+    "She speaks very good English."
+   ],
+   "why": "Verbo y complemento, juntos."
+  },
+  {
+   "id": "b1-word-order-14",
+   "type": "transform",
+   "q": "I have a bicycle. I have a motorbike, too. (also)",
+   "stem": "I also",
+   "a": [
+    "I also have a {motorbike|motorcycle}."
+   ],
+   "why": "Also, delante del verbo."
+  },
+  {
+   "id": "b1-word-order-15",
+   "type": "fix",
+   "q": "Is very cold today.",
+   "a": [
+    "It is very cold today.",
+    "Today it is very cold.",
+    "Today, it is very cold."
+   ],
+   "why": "Falta el sujeto: it."
+  },
+  {
+   "id": "b1-word-order-16",
+   "type": "choice",
+   "q": "We ___ finished. You can come in.",
+   "opts": [
+    "have already",
+    "already have been",
+    "have yet",
+    "have still"
+   ],
+   "a": 0,
+   "why": "Ya: entre have y el participio."
+  },
+  {
+   "id": "b1-word-order-17",
+   "type": "choice",
+   "q": "He put ___.",
+   "opts": [
+    "the book on the table",
+    "on the table the book",
+    "the book in table",
+    "on table the book"
+   ],
+   "a": 0,
+   "why": "Primero el complemento y luego el lugar."
+  },
+  {
+   "id": "b1-word-order-18",
+   "type": "choice",
+   "q": "I ___ understand him when he talks fast.",
+   "opts": [
+    "can never",
+    "never can to",
+    "can not never",
+    "can ever"
+   ],
+   "a": 0,
+   "why": "Never, entre can y el verbo."
+  },
+  {
+   "id": "b1-word-order-19",
+   "type": "choice",
+   "q": "She doesn't live here ___.",
+   "opts": [
+    "any more",
+    "no more",
+    "already",
+    "not more"
+   ],
+   "a": 0,
+   "why": "Ya no: not… any more."
+  },
+  {
+   "id": "b1-word-order-20",
+   "type": "gap",
+   "q": "Have you done your homework ___? It's almost ten. (ya)",
+   "a": [
+    "yet",
+    "already"
+   ],
+   "why": "En pregunta, yet."
+  },
+  {
+   "id": "b1-word-order-21",
+   "type": "gap",
+   "q": "___ is a pharmacy next to the bank. (hay)",
+   "a": [
+    "There"
+   ],
+   "why": "Hay: there is."
+  },
+  {
+   "id": "b1-word-order-22",
+   "type": "gap",
+   "q": "___ was very late (la hora) when we got home.",
+   "a": [
+    "It"
+   ],
+   "why": "Para la hora, it."
+  },
+  {
+   "id": "b1-word-order-23",
+   "type": "fix",
+   "q": "He goes often to the gym.",
+   "a": [
+    "He often goes to the gym.",
+    "He goes to the gym often."
+   ],
+   "why": "Often, delante del verbo."
+  },
+  {
+   "id": "b1-word-order-24",
+   "type": "fix",
+   "q": "I yet am waiting.",
+   "a": [
+    "I am still waiting."
+   ],
+   "why": "Sigo esperando: still, detrás de be."
+  },
+  {
+   "id": "b1-word-order-25",
+   "type": "fix",
+   "q": "We watched on TV the match.",
+   "a": [
+    "We watched the match on {|the }TV."
+   ],
+   "why": "Verbo y complemento, juntos."
+  },
+  {
+   "id": "b1-word-order-26",
+   "type": "transform",
+   "q": "He doesn't smoke now, but he smoked before. (any more)",
+   "stem": "He doesn't",
+   "a": [
+    "He doesn't smoke {any more|anymore}."
+   ],
+   "why": "Ya no: not… any more."
+  },
+  {
+   "id": "b1-word-order-27",
+   "type": "transform",
+   "q": "I am working at the moment and I was working two hours ago, too. (still)",
+   "stem": "I am",
+   "a": [
+    "I am still working{| at the moment| now}."
+   ],
+   "why": "Still, detrás de be."
+  },
+  {
+   "id": "b1-word-order-28",
+   "type": "translate",
+   "q": "Siempre llega tarde.",
+   "a": [
+    "{He|She} is always late.",
+    "{He|She} always arrives late.",
+    "It is always late.",
+    "It always arrives late.",
+    "{He|She} always comes late.",
+    "You are always late."
+   ],
+   "why": "Always, detrás de be o delante del verbo."
+  },
+  {
+   "id": "b1-word-order-29",
+   "type": "translate",
+   "q": "Todavía no he comido.",
+   "a": [
+    "I have not eaten yet.",
+    "I still have not eaten.",
+    "I have not had lunch yet.",
+    "I have not yet eaten.",
+    "I still have not had lunch."
+   ],
+   "why": "Todavía no: yet, al final."
+  },
+  {
+   "id": "b1-word-order-30",
+   "type": "translate",
+   "q": "Me gusta mucho tu casa.",
+   "a": [
+    "I like your {house|home|place} {very much|a lot}.",
+    "I really like your {house|home|place}.",
+    "I love your {house|home|place}."
+   ],
+   "why": "Very much, al final."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-word-order-31",
+   "words": [
+    "we",
+    "usually",
+    "have",
+    "dinner",
+    "at",
+    "nine"
+   ],
+   "a": [
+    "We usually have dinner at nine.",
+    "Usually we have dinner at nine."
+   ],
+   "why": "Usually, delante del verbo."
+  },
+  {
+   "id": "b1-word-order-32",
+   "words": [
+    "I",
+    "have",
+    "never",
+    "been",
+    "to",
+    "Scotland"
+   ],
+   "a": [
+    "I have never been to Scotland."
+   ],
+   "why": "Never, entre have y el participio."
+  },
+  {
+   "id": "b1-word-order-33",
+   "words": [
+    "she",
+    "was",
+    "at",
+    "the",
+    "library",
+    "all",
+    "morning"
+   ],
+   "a": [
+    "She was at the library all morning.",
+    "All morning she was at the library."
+   ],
+   "why": "Primero el lugar y luego el tiempo."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-word-order-34",
+   "text": "I've already told you the answer twice."
+  },
+  {
+   "id": "b1-word-order-35",
+   "text": "They're still living in the same flat."
+  },
+  {
+   "id": "b1-word-order-36",
+   "text": "We went to the market early on Saturday."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-word-order-37",
+   "text": "I still don't get it.",
+   "tip": "Get it: «guétit»."
+  },
+  {
+   "id": "b1-word-order-38",
+   "text": "Have you finished yet?",
+   "tip": "La voz sube al final."
+  },
+  {
+   "id": "b1-word-order-39",
+   "text": "I like it very much.",
+   "tip": "Like it va unido: «láikit»."
+  },
+  {
+   "id": "b1-word-order-40",
+   "text": "He's never on time.",
+   "tip": "Never on se une: «névaron»."
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "categories": [
+  {
+   "name": "Analfaberto",
+   "line": "No pasas del yes, yes",
+   "need": 0
+  },
+  {
+   "name": "Guiri recién aterrizao",
+   "line": "Aún buscando la salida del aeropuerto",
+   "need": 3
+  },
+  {
+   "name": "Guiri de calcetín y sandalia",
+   "line": "Ya vas de uniforme",
+   "need": 7
+  },
+  {
+   "name": "Gamba de la Malagueta",
+   "line": "Tres horas al sol sin crema",
+   "need": 12
+  },
+  {
+   "name": "Míster Espeto",
+   "line": "Pide sardinas en El Palo y se come hasta la raspa",
+   "need": 18
+  },
+  {
+   "name": "Guiri empadronao",
+   "line": "Veinte años aquí y sigue pidiendo en inglés",
+   "need": 24
+  },
+  {
+   "name": "God Save the Queen",
+   "line": "Ya te saludan desde Buckingham",
+   "need": 30
+  }
+ ],
+ "awards": [
+  {
+   "id": "km0",
+   "name": "Kilómetro cero",
+   "desc": "Termina tu primera sesión de 5 minutos",
+   "stat": "cinco",
+   "goal": 1
+  },
+  {
+   "id": "cinco20",
+   "name": "Vicio sano",
+   "desc": "Termina 20 sesiones de 5 minutos",
+   "stat": "cinco",
+   "goal": 20
+  },
+  {
+   "id": "semana",
+   "name": "Una semana sin excusas",
+   "desc": "Practica 7 días, aunque no sean seguidos",
+   "stat": "dias",
+   "goal": 7
+  },
+  {
+   "id": "mes",
+   "name": "Ni en agosto se cierra",
+   "desc": "Practica 30 días",
+   "stat": "dias",
+   "goal": 30
+  },
+  {
+   "id": "tema1",
+   "name": "If I had studied…",
+   "desc": "Completa un tema: sus ejercicios y 15 al azar",
+   "stat": "temas",
+   "goal": 1
+  },
+  {
+   "id": "fallos25",
+   "name": "Donde dije digo",
+   "desc": "Corrige 25 ejercicios de Mis fallos",
+   "stat": "corregidos",
+   "goal": 25
+  },
+  {
+   "id": "fallos100",
+   "name": "Tropezar dos veces, no",
+   "desc": "Corrige 100 ejercicios de Mis fallos",
+   "stat": "corregidos",
+   "goal": 100
+  },
+  {
+   "id": "vocab30",
+   "name": "Diccionario con patas",
+   "desc": "Escribe bien, sin opciones, 30 expresiones distintas de Vocabulario",
+   "stat": "vocab",
+   "goal": 30
+  },
+  {
+   "id": "dict15",
+   "name": "Oído cocina",
+   "desc": "Haz 15 dictados perfectos",
+   "stat": "dictados",
+   "goal": 15
+  },
+  {
+   "id": "rec50",
+   "name": "Pico de oro",
+   "desc": "Graba 50 frases o respuestas en Speaking",
+   "stat": "grabaciones",
+   "goal": 50
+  },
+  {
+   "id": "textos10",
+   "name": "Cervantes de Oxford",
+   "desc": "Escribe 10 textos de al menos 25 palabras",
+   "stat": "textos",
+   "goal": 10
+  },
+  {
+   "id": "exam80",
+   "name": "Sin despeinarse",
+   "desc": "Saca más de un 80 % en un examen con las 4 partes de Use of English",
+   "stat": "examen",
+   "goal": 81
+  },
+  {
+   "id": "temas5",
+   "name": "Cinco de cinco",
+   "desc": "Completa 5 temas",
+   "stat": "temas",
+   "goal": 5,
+   "needsTopics": 5
+  },
+  {
+   "id": "temasb2",
+   "name": "Ya no me engañas",
+   "desc": "Completa 10 temas de B2",
+   "stat": "temasB2",
+   "goal": 10,
+   "needsTopics": 10
+  },
+  {
+   "id": "vocab150",
+   "name": "Se me entiende hasta en Glasgow",
+   "desc": "Escribe bien 150 expresiones distintas",
+   "stat": "vocab",
+   "goal": 150,
+   "needsVocab": 150
+  },
+  {
+   "id": "temac1",
+   "name": "Had I known…",
+   "desc": "Completa tu primer tema de C1",
+   "stat": "temasC1",
+   "goal": 1,
+   "needsC1": 1
+  },
+  {
+   "id": "temasc1",
+   "name": "Me han dado llave de Buckingham",
+   "desc": "Completa 5 temas de C1",
+   "stat": "temasC1",
+   "goal": 5,
+   "needsC1": 5
+  },
+  {
+   "id": "vocab10",
+   "name": "Primeras palabras",
+   "desc": "Escribe bien, sin opciones, 10 expresiones distintas de Vocabulario",
+   "stat": "vocab",
+   "goal": 10
+  },
+  {
+   "id": "exam1",
+   "name": "Bautismo de fuego",
+   "desc": "Termina un examen con las 4 partes de Use of English",
+   "stat": "examenes",
+   "goal": 1
+  },
+  {
+   "id": "perfecta",
+   "name": "Pleno al quince",
+   "desc": "Haz una práctica de Grammar sin un solo fallo",
+   "stat": "perfectas",
+   "goal": 1
+  },
+  {
+   "id": "fijo100",
+   "name": "De libro",
+   "desc": "Saca un 100 % en los ejercicios fijos de un tema",
+   "stat": "fijo",
+   "goal": 100
+  },
+  {
+   "id": "racha7",
+   "name": "Siete de siete",
+   "desc": "Practica 7 días seguidos",
+   "stat": "racha",
+   "goal": 7
+  },
+  {
+   "id": "audios10",
+   "name": "Todo oídos",
+   "desc": "Acierta todas las preguntas de 10 audios",
+   "stat": "audios",
+   "goal": 10
+  },
+  {
+   "id": "ej500",
+   "name": "Picando piedra",
+   "desc": "Haz 500 ejercicios",
+   "stat": "ejercicios",
+   "goal": 500
+  },
+  {
+   "id": "dict50",
+   "name": "Orejas de murciélago",
+   "desc": "Haz 50 dictados perfectos",
+   "stat": "dictados",
+   "goal": 50
+  },
+  {
+   "id": "rec200",
+   "name": "No me callan ni debajo del agua",
+   "desc": "Graba 200 frases o respuestas en Speaking",
+   "stat": "grabaciones",
+   "goal": 200
+  },
+  {
+   "id": "cinco100",
+   "name": "Cinco minutitos más",
+   "desc": "Termina 100 sesiones de 5 minutos",
+   "stat": "cinco",
+   "goal": 100
+  },
+  {
+   "id": "exam10",
+   "name": "Carne de academia",
+   "desc": "Termina 10 exámenes con las 4 partes de Use of English",
+   "stat": "examenes",
+   "goal": 10
+  },
+  {
+   "id": "exam95",
+   "name": "Matrícula de honor",
+   "desc": "Saca un 95 % en un examen con las 4 partes de Use of English",
+   "stat": "examen",
+   "goal": 95
+  },
+  {
+   "id": "dias100",
+   "name": "Cien días de compañía",
+   "desc": "Practica 100 días",
+   "stat": "dias",
+   "goal": 100
+  }
+ ]
+}

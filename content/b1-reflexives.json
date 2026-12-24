@@ -1,0 +1,409 @@
+{
+ "id": "b1-reflexives",
+ "level": "B1",
+ "title": "Myself, each other and own",
+ "intro": "Para decir a mí mismo, el uno al otro, solo y propio.",
+ "theory": [
+  {
+   "title": "Myself, yourself…",
+   "use": "Cuando haces algo y te lo haces a ti.",
+   "form": "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves",
+   "more": [
+    "I cut myself.",
+    "Help yourself to some cake."
+   ]
+  },
+  {
+   "title": "Cuando en inglés no se pone",
+   "use": "Muchos verbos con «me» o «se» en español no llevan nada: relax, feel, meet, wake up.",
+   "form": "verbo sin pronombre",
+   "more": [
+    "I feel tired.",
+    "Let's meet at six."
+   ]
+  },
+  {
+   "title": "Each other",
+   "use": "El uno al otro. No es lo mismo que themselves.",
+   "form": "verbo + each other",
+   "more": [
+    "They love each other.",
+    "We help each other with homework."
+   ]
+  },
+  {
+   "title": "Solo y propio",
+   "use": "By myself es solo. My own es mío propio, y siempre lleva my, your, his delante.",
+   "form": "by + myself / my own + nombre",
+   "more": [
+    "She lives by herself.",
+    "I'd like to have my own room."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I feel myself tired.",
+   "good": "I feel tired.",
+   "why": "Feel no lleva pronombre."
+  },
+  {
+   "bad": "We know us since 2010.",
+   "good": "We have known each other since 2010.",
+   "why": "Uno a otro: each other."
+  },
+  {
+   "bad": "She wants an own car.",
+   "good": "She wants her own car.",
+   "why": "Own siempre lleva un posesivo."
+  }
+ ],
+ "fixed": [
+  "b1-reflexives-8",
+  "b1-reflexives-9",
+  "b1-reflexives-10",
+  "b1-reflexives-11",
+  "b1-reflexives-12",
+  "b1-reflexives-13",
+  "b1-reflexives-14",
+  "b1-reflexives-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-reflexives-8",
+   "type": "choice",
+   "q": "Mind that broken glass, Leo. You'll cut ___.",
+   "opts": [
+    "yourself",
+    "you",
+    "your own",
+    "each other"
+   ],
+   "a": 0,
+   "why": "Te cortas tú a ti."
+  },
+  {
+   "id": "b1-reflexives-9",
+   "type": "choice",
+   "q": "Tom and Lucy text ___ every day.",
+   "opts": [
+    "each other",
+    "themselves",
+    "theirs",
+    "theirselves"
+   ],
+   "a": 0,
+   "why": "Uno a otro: each other."
+  },
+  {
+   "id": "b1-reflexives-10",
+   "type": "gap",
+   "q": "My grandmother lives by ___, but she's never lonely.",
+   "a": [
+    "herself"
+   ],
+   "why": "By herself: sola."
+  },
+  {
+   "id": "b1-reflexives-11",
+   "type": "fix",
+   "q": "I need to relax myself this weekend.",
+   "a": [
+    "I need to relax this weekend."
+   ],
+   "why": "Relax no lleva pronombre."
+  },
+  {
+   "id": "b1-reflexives-12",
+   "type": "choice",
+   "q": "Do you have ___ bathroom, or do you share one?",
+   "opts": [
+    "your own",
+    "an own",
+    "yourself",
+    "own"
+   ],
+   "a": 0,
+   "why": "Own siempre lleva un posesivo."
+  },
+  {
+   "id": "b1-reflexives-13",
+   "type": "gap",
+   "q": "We painted the kitchen ___. It took two days. (nosotros mismos)",
+   "a": [
+    "ourselves"
+   ],
+   "why": "Nosotros mismos: ourselves."
+  },
+  {
+   "id": "b1-reflexives-14",
+   "type": "choice",
+   "q": "Where shall we ___?",
+   "opts": [
+    "meet",
+    "meet us",
+    "meet ourselves",
+    "meet each other's"
+   ],
+   "a": 0,
+   "why": "Meet no lleva pronombre."
+  },
+  {
+   "id": "b1-reflexives-15",
+   "type": "fix",
+   "q": "They enjoyed at the party.",
+   "a": [
+    "They enjoyed themselves at the party.",
+    "They enjoyed the party."
+   ],
+   "why": "Pasarlo bien: enjoy yourself."
+  },
+  {
+   "id": "b1-reflexives-16",
+   "type": "choice",
+   "q": "The children made this cake by ___.",
+   "opts": [
+    "themselves",
+    "theirselves",
+    "them",
+    "their own"
+   ],
+   "a": 0,
+   "why": "Theirselves no existe."
+  },
+  {
+   "id": "b1-reflexives-17",
+   "type": "choice",
+   "q": "He looked at ___ in the mirror and smiled.",
+   "opts": [
+    "himself",
+    "hisself",
+    "he",
+    "his own"
+   ],
+   "a": 0,
+   "why": "Se miró a sí mismo. Hisself no existe."
+  },
+  {
+   "id": "b1-reflexives-18",
+   "type": "choice",
+   "q": "We've known ___ since we were children.",
+   "opts": [
+    "each other",
+    "us",
+    "ourselves",
+    "our own"
+   ],
+   "a": 0,
+   "why": "Uno a otro: each other."
+  },
+  {
+   "id": "b1-reflexives-19",
+   "type": "choice",
+   "q": "Hurry up and ___! We're late.",
+   "opts": [
+    "get dressed",
+    "dress you",
+    "get dress",
+    "dressed yourself"
+   ],
+   "a": 0,
+   "why": "Vestirse: get dressed."
+  },
+  {
+   "id": "b1-reflexives-20",
+   "type": "gap",
+   "q": "Come in, sit down and make ___ at home, Marta.",
+   "a": [
+    "yourself"
+   ],
+   "why": "Make yourself at home: estás en tu casa."
+  },
+  {
+   "id": "b1-reflexives-21",
+   "type": "gap",
+   "q": "The cat washes ___ every morning.",
+   "a": [
+    "itself",
+    "himself",
+    "herself"
+   ],
+   "why": "Un animal: itself."
+  },
+  {
+   "id": "b1-reflexives-22",
+   "type": "gap",
+   "q": "I'd love to start my ___ business. (propio)",
+   "a": [
+    "own"
+   ],
+   "why": "Mi propio negocio: my own."
+  },
+  {
+   "id": "b1-reflexives-23",
+   "type": "fix",
+   "q": "I always wake up me at seven.",
+   "a": [
+    "I always wake up at seven."
+   ],
+   "why": "Wake up no lleva pronombre."
+  },
+  {
+   "id": "b1-reflexives-24",
+   "type": "fix",
+   "q": "She has an own style.",
+   "a": [
+    "She has her own style.",
+    "She has a style of her own."
+   ],
+   "why": "Own siempre lleva un posesivo."
+  },
+  {
+   "id": "b1-reflexives-25",
+   "type": "fix",
+   "q": "They haven't seen themselves for years.",
+   "a": [
+    "They haven't seen each other for years.",
+    "They haven't seen one another for years."
+   ],
+   "why": "El uno al otro: each other."
+  },
+  {
+   "id": "b1-reflexives-26",
+   "type": "transform",
+   "q": "I went to the cinema alone.",
+   "stem": "I went",
+   "a": [
+    "I went to the cinema {by myself|on my own}.",
+    "I went {by myself|on my own} to the cinema."
+   ],
+   "why": "Solo: by myself."
+  },
+  {
+   "id": "b1-reflexives-27",
+   "type": "transform",
+   "q": "Ana helps Luis and Luis helps Ana.",
+   "stem": "Ana and Luis",
+   "a": [
+    "Ana and Luis help {each other|one another}."
+   ],
+   "why": "Uno a otro: each other."
+  },
+  {
+   "id": "b1-reflexives-28",
+   "type": "translate",
+   "q": "Me siento bien.",
+   "a": [
+    "I feel {good|well|fine|great|OK|okay}.",
+    "I am feeling {good|well|fine|great|OK|okay}."
+   ],
+   "why": "Feel no lleva pronombre."
+  },
+  {
+   "id": "b1-reflexives-29",
+   "type": "translate",
+   "q": "Vivo solo.",
+   "a": [
+    "I live {alone|by myself|on my own}."
+   ],
+   "why": "By myself u on my own."
+  },
+  {
+   "id": "b1-reflexives-30",
+   "type": "translate",
+   "q": "Nos vemos todos los días.",
+   "a": [
+    "We see each other {every day|daily}.",
+    "We see one another every day.",
+    "We meet every day."
+   ],
+   "why": "Uno a otro: each other."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-reflexives-31",
+   "words": [
+    "I",
+    "taught",
+    "myself",
+    "to",
+    "play",
+    "the",
+    "guitar"
+   ],
+   "a": [
+    "I taught myself to play the guitar."
+   ],
+   "why": "Aprendí solo: taught myself."
+  },
+  {
+   "id": "b1-reflexives-32",
+   "words": [
+    "they",
+    "don't",
+    "talk",
+    "to",
+    "each",
+    "other"
+   ],
+   "a": [
+    "They don't talk to each other."
+   ],
+   "why": "To each other."
+  },
+  {
+   "id": "b1-reflexives-33",
+   "words": [
+    "she",
+    "has",
+    "her",
+    "own",
+    "way",
+    "of",
+    "doing",
+    "things"
+   ],
+   "a": [
+    "She has her own way of doing things."
+   ],
+   "why": "Her own + nombre."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-reflexives-34",
+   "text": "He burnt himself while he was cooking."
+  },
+  {
+   "id": "b1-reflexives-35",
+   "text": "We only see each other at Christmas."
+  },
+  {
+   "id": "b1-reflexives-36",
+   "text": "I'd rather do it on my own, thanks."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-reflexives-37",
+   "text": "Did you enjoy yourself?",
+   "tip": "La fuerza de yourself va en self."
+  },
+  {
+   "id": "b1-reflexives-38",
+   "text": "They don't like each other.",
+   "tip": "Each other se une: «icháder»."
+  },
+  {
+   "id": "b1-reflexives-39",
+   "text": "I did it by myself.",
+   "tip": "By myself: la fuerza cae en self."
+  },
+  {
+   "id": "b1-reflexives-40",
+   "text": "Make yourselves at home.",
+   "tip": "Yourselves acaba en /vz/."
+  }
+ ]
+}

@@ -1,0 +1,424 @@
+{
+ "id": "b1-countable",
+ "level": "B1",
+ "title": "Countable and uncountable nouns",
+ "intro": "Para saber qué se puede contar en inglés y qué no.",
+ "theory": [
+  {
+   "title": "Lo que se cuenta",
+   "use": "Tiene singular y plural. En singular siempre lleva algo delante: a, the, my.",
+   "form": "a + singular / plural",
+   "more": [
+    "I need a chair.",
+    "Dogs are great company."
+   ]
+  },
+  {
+   "title": "Lo que no se cuenta",
+   "use": "No tiene plural ni lleva a o an, y el verbo va en singular.",
+   "form": "some / much + nombre + verbo en singular",
+   "more": [
+    "The information was wrong.",
+    "We need some advice."
+   ]
+  },
+  {
+   "title": "Cómo contarlo",
+   "use": "Se pone delante una medida o un trozo.",
+   "form": "a piece of / a cup of / a loaf of + nombre",
+   "more": [
+    "Let me give you a piece of advice.",
+    "Can you buy a loaf of bread?"
+   ]
+  },
+  {
+   "title": "Plurales que engañan",
+   "use": "People es plural. News es singular. Trousers, glasses y scissors van siempre en plural.",
+   "form": "people are / the news is / trousers are",
+   "more": [
+    "People are strange.",
+    "The news is good."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I have a good news.",
+   "good": "I have some good news.",
+   "why": "News no se cuenta: sin a."
+  },
+  {
+   "bad": "She gave me some advices.",
+   "good": "She gave me some advice.",
+   "why": "Advice no tiene plural."
+  },
+  {
+   "bad": "The people is very friendly here.",
+   "good": "The people are very friendly here.",
+   "why": "People es plural."
+  }
+ ],
+ "fixed": [
+  "b1-countable-8",
+  "b1-countable-9",
+  "b1-countable-10",
+  "b1-countable-11",
+  "b1-countable-12",
+  "b1-countable-13",
+  "b1-countable-14",
+  "b1-countable-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-countable-8",
+   "type": "choice",
+   "q": "Can I have some ___ about the course?",
+   "opts": [
+    "information",
+    "informations",
+    "an information",
+    "informative"
+   ],
+   "a": 0,
+   "why": "Information no tiene plural."
+  },
+  {
+   "id": "b1-countable-9",
+   "type": "choice",
+   "q": "The furniture in this room ___ very old.",
+   "opts": [
+    "is",
+    "are",
+    "were",
+    "be"
+   ],
+   "a": 0,
+   "why": "Furniture va en singular."
+  },
+  {
+   "id": "b1-countable-10",
+   "type": "gap",
+   "q": "A lot of people ___ (be) afraid of flying.",
+   "a": [
+    "are"
+   ],
+   "why": "People es plural."
+  },
+  {
+   "id": "b1-countable-11",
+   "type": "choice",
+   "q": "Let me give you ___ advice.",
+   "opts": [
+    "a piece of",
+    "an",
+    "a",
+    "a few"
+   ],
+   "a": 0,
+   "why": "Un consejo: a piece of advice."
+  },
+  {
+   "id": "b1-countable-12",
+   "type": "fix",
+   "q": "I have a lot of homeworks tonight.",
+   "a": [
+    "I have a lot of homework tonight."
+   ],
+   "why": "Homework no tiene plural."
+  },
+  {
+   "id": "b1-countable-13",
+   "type": "choice",
+   "q": "There isn't ___ milk left.",
+   "opts": [
+    "much",
+    "many",
+    "a",
+    "few"
+   ],
+   "a": 0,
+   "why": "Milk no se cuenta: much."
+  },
+  {
+   "id": "b1-countable-14",
+   "type": "gap",
+   "q": "The news ___ (be) on at nine every evening.",
+   "a": [
+    "is"
+   ],
+   "why": "News es singular."
+  },
+  {
+   "id": "b1-countable-15",
+   "type": "fix",
+   "q": "I bought a new trousers.",
+   "a": [
+    "I bought some new trousers.",
+    "I bought {a|one} new pair of trousers.",
+    "I bought a pair of new trousers.",
+    "I bought new trousers."
+   ],
+   "why": "Trousers es plural: some, o a pair of."
+  },
+  {
+   "id": "b1-countable-16",
+   "type": "choice",
+   "q": "How ___ luggage have you got?",
+   "opts": [
+    "much",
+    "many",
+    "few",
+    "lots"
+   ],
+   "a": 0,
+   "why": "Luggage no se cuenta: much."
+  },
+  {
+   "id": "b1-countable-17",
+   "type": "choice",
+   "q": "We had ___ weather in Ireland.",
+   "opts": [
+    "terrible",
+    "a terrible",
+    "terribles",
+    "the terrible"
+   ],
+   "a": 0,
+   "why": "Weather no lleva a."
+  },
+  {
+   "id": "b1-countable-18",
+   "type": "choice",
+   "q": "Would you like ___ toast?",
+   "opts": [
+    "another piece of",
+    "one",
+    "a",
+    "many"
+   ],
+   "a": 0,
+   "why": "Toast no se cuenta: a piece of."
+  },
+  {
+   "id": "b1-countable-19",
+   "type": "choice",
+   "q": "The police ___ looking for a man in a red coat.",
+   "opts": [
+    "are",
+    "is",
+    "be",
+    "was"
+   ],
+   "a": 0,
+   "why": "Police es plural."
+  },
+  {
+   "id": "b1-countable-20",
+   "type": "choice",
+   "q": "I need a new pair of ___.",
+   "opts": [
+    "glasses",
+    "glass",
+    "a glass",
+    "glassed"
+   ],
+   "a": 0,
+   "why": "Las gafas: glasses."
+  },
+  {
+   "id": "b1-countable-21",
+   "type": "gap",
+   "q": "These scissors ___ (not / be) very sharp.",
+   "a": [
+    "are not"
+   ],
+   "why": "Scissors es plural."
+  },
+  {
+   "id": "b1-countable-22",
+   "type": "gap",
+   "q": "We bought two ___ (loaf) of bread.",
+   "a": [
+    "loaves"
+   ],
+   "why": "Loaf hace el plural en loaves."
+  },
+  {
+   "id": "b1-countable-23",
+   "type": "gap",
+   "q": "Is there ___ bread, or shall I buy some?",
+   "a": [
+    "any",
+    "some",
+    "enough",
+    "more"
+   ],
+   "why": "En pregunta, lo normal es any."
+  },
+  {
+   "id": "b1-countable-24",
+   "type": "fix",
+   "q": "My hairs are too long.",
+   "a": [
+    "My hair is too long."
+   ],
+   "why": "El pelo no se cuenta: hair is."
+  },
+  {
+   "id": "b1-countable-25",
+   "type": "fix",
+   "q": "There was too many traffic.",
+   "a": [
+    "There was too much traffic.",
+    "There was a lot of traffic."
+   ],
+   "why": "Traffic no se cuenta: much."
+  },
+  {
+   "id": "b1-countable-26",
+   "type": "fix",
+   "q": "He gave me an useful information.",
+   "a": [
+    "He gave me {some|a piece of|a bit of} useful information.",
+    "He gave me useful information."
+   ],
+   "why": "Information no lleva an."
+  },
+  {
+   "id": "b1-countable-27",
+   "type": "transform",
+   "q": "We don't have a lot of time.",
+   "stem": "We don't",
+   "a": [
+    "We don't have much time."
+   ],
+   "why": "Time no se cuenta: much."
+  },
+  {
+   "id": "b1-countable-28",
+   "type": "transform",
+   "q": "This luggage belongs to me.",
+   "stem": "This is",
+   "a": [
+    "This is my luggage."
+   ],
+   "why": "Luggage va en singular."
+  },
+  {
+   "id": "b1-countable-29",
+   "type": "translate",
+   "q": "Necesito un consejo.",
+   "a": [
+    "I need {some|a piece of|a bit of} advice.",
+    "I need advice."
+   ],
+   "why": "Advice no lleva an."
+  },
+  {
+   "id": "b1-countable-30",
+   "type": "translate",
+   "q": "La gente está cansada.",
+   "a": [
+    "People are tired.",
+    "The people are tired."
+   ],
+   "why": "People es plural."
+  },
+  {
+   "id": "b1-countable-31",
+   "type": "translate",
+   "q": "¿Cuánto dinero tienes?",
+   "a": [
+    "How much money do you have?",
+    "How much money have you got?"
+   ],
+   "why": "Money no se cuenta: much."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-countable-32",
+   "words": [
+    "there",
+    "is",
+    "too",
+    "much",
+    "noise",
+    "in",
+    "here"
+   ],
+   "a": [
+    "There is too much noise in here."
+   ],
+   "why": "Noise, aquí, no se cuenta."
+  },
+  {
+   "id": "b1-countable-33",
+   "words": [
+    "can",
+    "I",
+    "have",
+    "two",
+    "cups",
+    "of",
+    "coffee"
+   ],
+   "a": [
+    "Can I have two cups of coffee?"
+   ],
+   "why": "Two cups of, y coffee no cambia."
+  },
+  {
+   "id": "b1-countable-34",
+   "words": [
+    "these",
+    "jeans",
+    "are",
+    "too",
+    "small",
+    "for",
+    "me"
+   ],
+   "a": [
+    "These jeans are too small for me."
+   ],
+   "why": "Jeans es plural."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-countable-35",
+   "text": "There were a lot of people but not much space."
+  },
+  {
+   "id": "b1-countable-36",
+   "text": "Could you give me some information, please?"
+  },
+  {
+   "id": "b1-countable-37",
+   "text": "I've got two pieces of good news."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-countable-38",
+   "text": "Can I give you some advice?",
+   "tip": "Advice acaba en /s/. Advise, el verbo, en /z/."
+  },
+  {
+   "id": "b1-countable-39",
+   "text": "The news was better than I expected.",
+   "tip": "News acaba en /z/."
+  },
+  {
+   "id": "b1-countable-40",
+   "text": "We've got too much luggage.",
+   "tip": "Luggage: «láguich», con la fuerza al principio."
+  },
+  {
+   "id": "b1-countable-41",
+   "text": "How many people are coming?",
+   "tip": "People: /pí-pol/."
+  }
+ ]
+}

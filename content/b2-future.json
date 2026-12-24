@@ -1,0 +1,395 @@
+{
+ "id": "b2-future",
+ "level": "B2",
+ "title": "Future continuous and future perfect",
+ "intro": "Para situarte en un momento del futuro y mirar qué estará pasando o qué estará ya hecho.",
+ "theory": [
+  {
+   "title": "Futuro continuo",
+   "use": "En ese momento, la acción estará en marcha.",
+   "form": "will be + -ing",
+   "more": [
+    "This time tomorrow, I'll be flying to Rome.",
+    "Don't call at nine. We'll be having dinner."
+   ]
+  },
+  {
+   "title": "Futuro perfecto",
+   "use": "Antes de ese momento, ya estará terminado. Casi siempre con by.",
+   "form": "will have + participio",
+   "more": [
+    "I'll have finished by six.",
+    "By next year, they'll have built the new road."
+   ]
+  },
+  {
+   "title": "Planes ya previstos",
+   "use": "El futuro continuo también sirve para preguntar por planes con educación.",
+   "form": "will you be + -ing",
+   "more": [
+    "Will you be using the car tonight?",
+    "I'll be passing the shop, so I can buy some bread."
+   ]
+  },
+  {
+   "title": "Duración hasta un momento futuro",
+   "use": "Cuánto llevarás haciendo algo.",
+   "form": "will have been + -ing",
+   "more": [
+    "In May, I'll have been working here for ten years."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I will finish the report by Friday, so on Friday it will finished.",
+   "good": "By Friday, I will have finished the report.",
+   "why": "By + momento pide will have + participio."
+  },
+  {
+   "bad": "I'll be knowing the answer tomorrow.",
+   "good": "I'll know the answer tomorrow.",
+   "why": "Know no se usa en continuo."
+  },
+  {
+   "bad": "When I will arrive, I'll call you.",
+   "good": "When I arrive, I'll call you.",
+   "why": "Después de when, as soon as o until va presente, no will."
+  }
+ ],
+ "fixed": [
+  "b2-future-8",
+  "b2-future-9",
+  "b2-future-10",
+  "b2-future-11",
+  "b2-future-12",
+  "b2-future-13",
+  "b2-future-14",
+  "b2-future-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-future-8",
+   "type": "choice",
+   "q": "This time tomorrow, we ___ on the beach.",
+   "opts": [
+    "will be lying",
+    "will have lain",
+    "lie",
+    "are lying"
+   ],
+   "a": 0,
+   "why": "En ese momento estará en marcha: will be + -ing."
+  },
+  {
+   "id": "b2-future-9",
+   "type": "gap",
+   "q": "I ___ (finish) this book by Sunday.",
+   "a": [
+    "will have finished"
+   ],
+   "why": "By Sunday: ya terminado, will have finished."
+  },
+  {
+   "id": "b2-future-10",
+   "type": "choice",
+   "q": "Don't phone at eight. I ___ dinner.",
+   "opts": [
+    "will be having",
+    "will have had",
+    "have",
+    "had"
+   ],
+   "a": 0,
+   "why": "A las ocho estaré cenando."
+  },
+  {
+   "id": "b2-future-11",
+   "type": "choice",
+   "q": "By 2030, they ___ the new metro line.",
+   "opts": [
+    "will have opened",
+    "will be opening",
+    "open",
+    "are opening"
+   ],
+   "a": 0,
+   "why": "By + año: will have + participio."
+  },
+  {
+   "id": "b2-future-12",
+   "type": "fix",
+   "q": "By next month, I will have save enough money.",
+   "a": [
+    "By next month, I will have saved enough money.",
+    "I will have saved enough money by next month."
+   ],
+   "why": "Will have + participio: saved."
+  },
+  {
+   "id": "b2-future-13",
+   "type": "choice",
+   "q": "I'll call you when I ___ home.",
+   "opts": [
+    "get",
+    "will get",
+    "will be getting",
+    "got"
+   ],
+   "a": 0,
+   "why": "Después de when, presente."
+  },
+  {
+   "id": "b2-future-14",
+   "type": "gap",
+   "q": "___ (you / use) the car tonight? I need it.",
+   "a": [
+    "will you be using",
+    "are you using",
+    "are you going to use",
+    "will you use"
+   ],
+   "why": "Preguntar por planes con tacto: will you be using."
+  },
+  {
+   "id": "b2-future-15",
+   "type": "transform",
+   "q": "They'll finish the bridge before June.",
+   "stem": "By June,",
+   "a": [
+    "By June, they will have finished the bridge."
+   ],
+   "why": "Terminado antes de junio: will have finished."
+  },
+  {
+   "id": "b2-future-16",
+   "type": "choice",
+   "q": "In July, she ___ here for twenty years.",
+   "opts": [
+    "will have been working",
+    "will be working",
+    "is working",
+    "works"
+   ],
+   "a": 0,
+   "why": "Duración hasta un punto futuro: will have been + -ing."
+  },
+  {
+   "id": "b2-future-17",
+   "type": "choice",
+   "q": "At ten o'clock tonight, I ___ the match.",
+   "opts": [
+    "will be watching",
+    "will have watch",
+    "watched",
+    "watch"
+   ],
+   "a": 0,
+   "why": "Acción en marcha a esa hora."
+  },
+  {
+   "id": "b2-future-18",
+   "type": "choice",
+   "q": "You can have the report at five. I ___ it by then.",
+   "opts": [
+    "will have written",
+    "will be writing",
+    "write",
+    "am writing"
+   ],
+   "a": 0,
+   "why": "By then: ya estará escrito."
+  },
+  {
+   "id": "b2-future-19",
+   "type": "gap",
+   "q": "Hurry up! The film ___ (start) by the time we get there.",
+   "a": [
+    "will have started"
+   ],
+   "why": "By the time we get there: ya habrá empezado."
+  },
+  {
+   "id": "b2-future-20",
+   "type": "gap",
+   "q": "At this time next week, I ___ (drive) through France.",
+   "a": [
+    "will be driving"
+   ],
+   "why": "En ese momento, en marcha."
+  },
+  {
+   "id": "b2-future-21",
+   "type": "gap",
+   "q": "We'll start as soon as everyone ___ (arrive).",
+   "a": [
+    "arrives",
+    "has arrived"
+   ],
+   "why": "As soon as + presente."
+  },
+  {
+   "id": "b2-future-22",
+   "type": "fix",
+   "q": "When I will see her, I'll tell her.",
+   "a": [
+    "When I see her, I will tell her.",
+    "I will tell her when I see her."
+   ],
+   "why": "Nada de will detrás de when."
+  },
+  {
+   "id": "b2-future-23",
+   "type": "fix",
+   "q": "This time tomorrow I will flying to Oslo.",
+   "a": [
+    "This time tomorrow I will be flying to Oslo.",
+    "I will be flying to Oslo this time tomorrow."
+   ],
+   "why": "Falta be: will be flying."
+  },
+  {
+   "id": "b2-future-24",
+   "type": "transform",
+   "q": "My train arrives at 9. The meeting starts at 8.30.",
+   "stem": "When my train arrives, the meeting",
+   "a": [
+    "When my train arrives, the meeting {will already have|will have already|will have} {started|begun}."
+   ],
+   "why": "A las 9 ya habrá empezado."
+  },
+  {
+   "id": "b2-future-25",
+   "type": "transform",
+   "q": "Our flight is from 3 to 5 tomorrow.",
+   "stem": "At four o'clock tomorrow, we",
+   "a": [
+    "At four o'clock tomorrow, we will be flying."
+   ],
+   "why": "A las cuatro estaremos volando."
+  },
+  {
+   "id": "b2-future-26",
+   "type": "translate",
+   "q": "Mañana a esta hora estaré trabajando.",
+   "a": [
+    "This time tomorrow{,|} I will be working.",
+    "Tomorrow at this time{,|} I will be working.",
+    "At this time tomorrow{,|} I will be working.",
+    "I will be working {this time tomorrow|at this time tomorrow}."
+   ],
+   "why": "Estaré trabajando: will be working."
+  },
+  {
+   "id": "b2-future-27",
+   "type": "translate",
+   "q": "Habré terminado para las seis.",
+   "a": [
+    "I will have finished by {six|6} {o'clock|}."
+   ],
+   "why": "«Para las seis» como límite es by six."
+  },
+  {
+   "id": "b2-future-28",
+   "type": "translate",
+   "q": "Te llamaré cuando llegue.",
+   "a": [
+    "I will {call|phone|ring} you when I {arrive|get there}.",
+    "When I {arrive|get there}, I will {call|phone|ring} you."
+   ],
+   "why": "Cuando llegue: when + presente."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-future-29",
+   "words": [
+    "they",
+    "will",
+    "have",
+    "left",
+    "by",
+    "the",
+    "time",
+    "you",
+    "wake",
+    "up"
+   ],
+   "a": [
+    "They will have left by the time you wake up.",
+    "By the time you wake up they will have left.",
+    "You will have left by the time they wake up.",
+    "By the time they wake up you will have left."
+   ],
+   "why": "By the time + presente, will have + participio."
+  },
+  {
+   "id": "b2-future-30",
+   "words": [
+    "will",
+    "you",
+    "be",
+    "seeing",
+    "Tom",
+    "this",
+    "week"
+   ],
+   "a": [
+    "Will you be seeing Tom this week?"
+   ],
+   "why": "Will va delante del sujeto."
+  },
+  {
+   "id": "b2-future-31",
+   "words": [
+    "I",
+    "will",
+    "be",
+    "waiting",
+    "for",
+    "you",
+    "outside"
+   ],
+   "a": [
+    "I will be waiting for you outside."
+   ],
+   "why": "Will be + -ing."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-future-32",
+   "text": "I'll have finished by Friday."
+  },
+  {
+   "id": "b2-future-33",
+   "text": "We'll be staying near the station."
+  },
+  {
+   "id": "b2-future-34",
+   "text": "Will you be needing the car tomorrow?"
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-future-35",
+   "text": "This time next week, I'll be lying on a beach.",
+   "tip": "I'll be: «áilbi»."
+  },
+  {
+   "id": "b2-future-36",
+   "text": "They'll have left by now.",
+   "tip": "They'll have: «dhéiləv»."
+  },
+  {
+   "id": "b2-future-37",
+   "text": "Will you be coming with us?",
+   "tip": "Coming with: une la g con la w."
+  },
+  {
+   "id": "b2-future-38",
+   "text": "I'll have forgotten it by tomorrow.",
+   "tip": "Forgotten: la o de got es corta."
+  }
+ ]
+}

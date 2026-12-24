@@ -1,0 +1,4828 @@
+{
+ "places": [
+  {
+   "id": "chiringuito",
+   "name": "El chiringuito de Loli",
+   "where": "El Palo",
+   "x": 85,
+   "y": 80,
+   "go": "Huele a sardinas y hay cola para sentarse.",
+   "who": [
+    {
+     "id": "lq-chiringuito-barry",
+     "name": "Barry",
+     "sex": "M",
+     "voice": "george",
+     "face": "old bald cap red",
+     "desc": "Jubilado de Leeds. Lleva tres días aquí y ya es color gamba.",
+     "hello": "Hello, mate. You speak English, don't you? Thank heavens for that.",
+     "bye": [
+      "You're a star. If you're ever in Leeds, the tea's on me.",
+      "Well, we got there in the end. Cheers, mate.",
+      "Right. I think I'll ask that dog over there."
+     ]
+    },
+    {
+     "id": "lq-chiringuito-sue",
+     "name": "Sue",
+     "sex": "F",
+     "voice": "emma",
+     "face": "old bun glasses teal",
+     "desc": "De Bristol. Viaja con una guía de 1987.",
+     "hello": "Excuse me, dear. Could you help me with something? My guidebook's no use at all.",
+     "bye": [
+      "What a lovely person you are. I'm going to write your name in my guidebook.",
+      "Thank you, dear. I think I understood most of that.",
+      "Never mind, dear. I'll look it up in the guidebook."
+     ]
+    },
+    {
+     "id": "lq-chiringuito-kayla",
+     "name": "Kayla",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "young long veil pink",
+     "desc": "Está de despedida de soltera y ha perdido a las otras once.",
+     "hello": "Oh my days, hiya! You look like you know what you're doing. Can you help me?",
+     "bye": [
+      "I love you! You're coming to the wedding. I'm serious.",
+      "Okay, I sort of get it. Thanks, babe!",
+      "Aw, bless you. I've no idea what you just said."
+     ]
+    },
+    {
+     "id": "lq-chiringuito-josh",
+     "name": "Josh",
+     "sex": "M",
+     "voice": "fable",
+     "face": "young messy shades yellow",
+     "desc": "Influencer. Lo graba todo, también esto.",
+     "hello": "Hey, sorry, quick one. You're local, right? Don't worry, I'm not filming. Well, I am a bit.",
+     "bye": [
+      "That was gold. You've just made my best video of the summer.",
+      "Nice one. I'll fix it when I edit it.",
+      "Yeah, I'm going to have to cut that bit out."
+     ]
+    },
+    {
+     "id": "lq-chiringuito-moira",
+     "name": "Moira",
+     "sex": "F",
+     "voice": "emma",
+     "face": "mid curly none green",
+     "desc": "Profesora de Cork. Corrige hasta la carta del bar.",
+     "hello": "Hello there. I hope you don't mind me asking, but you seem to know the place.",
+     "bye": [
+      "Beautifully explained. Ten out of ten, and I never give tens.",
+      "Not bad at all. Seven out of ten. Keep at it.",
+      "Hmm. See me after class."
+     ]
+    },
+    {
+     "id": "lq-chiringuito-nigel",
+     "name": "Nigel",
+     "sex": "M",
+     "voice": "george",
+     "face": "nigel",
+     "desc": "El de siempre. Vive aquí, pero sigue sin enterarse.",
+     "hello": "Ah, it's you! Perfect. I've got myself into a bit of a mess again.",
+     "bye": [
+      "What would I do without you? Don't answer that.",
+      "Right. I'll pretend I understood everything, as usual.",
+      "I'm more confused than before, and that's saying something."
+     ]
+    }
+   ],
+   "what": [
+    {
+     "id": "lp-chiringuito-cuenta",
+     "title": "El pan de la discordia",
+     "gift": [
+      "🥖",
+      "Una rebanada de pan"
+     ],
+     "d": [
+      "They've just brought me the bill, and there's something odd. It says bread, four euros eighty. I never ordered any bread!",
+      "Mind you, I did eat it. All of it."
+     ],
+     "r": [
+      [
+       "If you eat it, you pay for it, I'm afraid. That's how it works here.",
+       "Oh, I see. So that's how they get you. Fair enough.",
+       "I'm afraid suaviza la mala noticia. Muy inglés."
+      ],
+      [
+       "You have to pay it. It is normal.",
+       "Normal? Four eighty? All right, if you say so.",
+       "Se entiende, pero suena seco. Y se paga for algo: pay for it."
+      ],
+      [
+       "You ate the bread, you pay the pain.",
+       "The pain? What pain? Nobody told me it was dangerous!",
+       "Pain es dolor. El pan es bread."
+      ]
+     ],
+     "q": {
+      "q": "What's the problem with the bill?",
+      "opts": [
+       "It includes something that wasn't ordered.",
+       "It's for another table.",
+       "The bread was stale."
+      ],
+      "why": "I never ordered any bread: no lo pidió, pero sale en la cuenta."
+     },
+     "talk": {
+      "prompt": "So how does it work in bars around here? What do I have to pay for, and should I leave a tip?",
+      "q": "Explícale cómo va lo del pan y las tapas, y si se deja propina.",
+      "model": "Well, in a lot of places they bring you bread, and if you eat it, they charge you for it. If you don't want it, just say so at the start. As for the tip, it's up to you. Nobody will chase you down the street, but a couple of euros is always nice."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo que ha pasado con el pan.",
+      "model": "You won't believe this. I met {a} who didn't want to pay for the bread because {he} hadn't ordered it. {He}'d eaten the whole basket! I had to explain how it works here."
+     }
+    },
+    {
+     "id": "lp-chiringuito-sardinas",
+     "title": "Tenedor para el espeto",
+     "gift": [
+      "🐟",
+      "Una raspa limpia"
+     ],
+     "d": [
+      "I've ordered these sardines, and they've come on a stick. With no knife and fork!",
+      "Everybody's staring at me. How on earth am I supposed to eat them?"
+     ],
+     "r": [
+      [
+       "Just use your fingers. Everybody does. Hold the head and the tail.",
+       "With my fingers? In public? Oh, go on, then. When in Rome.",
+       "Just quita importancia: tú usa los dedos y ya está."
+      ],
+      [
+       "You must to eat with the hands.",
+       "I must? Is it the law? Right, here goes.",
+       "Must va sin to: you must eat. Y para un consejo, mejor you can o just."
+      ],
+      [
+       "You eat it with the fingers of the foot.",
+       "With my toes? In front of all these people?",
+       "Los dedos de la mano son fingers y los del pie, toes."
+      ]
+     ],
+     "q": {
+      "q": "Why is this person embarrassed?",
+      "opts": [
+       "They don't know how to eat the food.",
+       "They've dropped the plate.",
+       "They can't pay for the food."
+      ],
+      "why": "How on earth da énfasis: ¿cómo demonios...?"
+     },
+     "talk": {
+      "prompt": "And what do I do with the bones? And my hands? They're going to smell for days, aren't they?",
+      "q": "Explícale qué se hace con la raspa y cómo se quita el olor.",
+      "model": "You eat one side, then you lift the bone off and eat the other. Leave the bones on your plate. As for your hands, rub them with a bit of lemon and then wash them. They'll still smell a little, but that's how you know you've had a good day."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo cómo le has enseñado a comerse un espeto.",
+      "model": "I've just taught {a} how to eat sardines! {He} was looking for a knife and fork. I told {him} to use {his} fingers, and in the end {he} ordered another plate."
+     }
+    },
+    {
+     "id": "lp-chiringuito-movil",
+     "title": "Un móvil en la arena",
+     "gift": [
+      "📱",
+      "Una funda llena de arena"
+     ],
+     "d": [
+      "I've lost my phone. I had it when I went for a swim, and now it's gone.",
+      "It must be somewhere in the sand. I've been digging holes for half an hour."
+     ],
+     "r": [
+      [
+       "Don't worry. Give me your number and I'll call it.",
+       "Why didn't I think of that? You're a genius.",
+       "I'll para ofrecerte en el momento: ya lo llamo yo."
+      ],
+      [
+       "I call you, and we listen.",
+       "Sorry? Oh, you'll call it! Good idea.",
+       "Al ofrecerte, usa I'll: I'll call it. Y se llama al teléfono, it."
+      ],
+      [
+       "Tranquil. I will ring your bell.",
+       "My bell? I haven't got a bell. I've lost my phone!",
+       "Tranquilo es don't worry o calm down. Y ring your bell es llamar al timbre."
+      ]
+     ],
+     "q": {
+      "q": "What does this person think has happened to the phone?",
+      "opts": [
+       "It's buried in the sand.",
+       "Somebody has stolen it.",
+       "It fell into the sea."
+      ],
+      "why": "It must be: está casi seguro de que está ahí."
+     },
+     "talk": {
+      "prompt": "I can't hear anything ringing. I think it's on silent. What would you do if you were me?",
+      "q": "Dale dos o tres consejos para encontrarlo.",
+      "model": "If I were you, I'd go back to exactly where you left your towel and start from there. I'd also ask the people sitting nearby, in case someone's picked it up. And have a word with Loli. People always hand things in at the bar."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo cómo habéis buscado el móvil y dónde ha aparecido. Invéntate el final.",
+      "model": "I spent my whole lunch looking for a phone! {A} had lost it in the sand, and it was on silent. We dug about twenty holes. In the end, it was in {his} shoe."
+     }
+    },
+    {
+     "id": "lp-chiringuito-alergia",
+     "title": "¿Esto lleva gambas?",
+     "gift": [
+      "🦐",
+      "Una gamba de goma"
+     ],
+     "d": [
+      "I need to be careful. I'm allergic to prawns, and I can't understand a word of this menu.",
+      "The waiter said something and ran off. I don't want to end up in hospital!"
+     ],
+     "r": [
+      [
+       "Let me have a look. I'll ask the kitchen, just to be on the safe side.",
+       "Oh, thank you. Better safe than sorry.",
+       "To be on the safe side: por si acaso."
+      ],
+      [
+       "I think it doesn't have, but I'm not sure.",
+       "You think? That's not very comforting.",
+       "Falta el objeto: it doesn't have any. Y con una alergia, mejor preguntar."
+      ],
+      [
+       "Relax. A few prawns will do you good.",
+       "Do me good? They'll do me in!",
+       "Do somebody good es sentar bien. Aquí, ni en broma."
+      ]
+     ],
+     "q": {
+      "q": "What does this person need?",
+      "opts": [
+       "To know which dishes are safe.",
+       "To find a doctor.",
+       "To change tables."
+      ],
+      "why": "Allergic to algo. Y end up in: acabar en."
+     },
+     "talk": {
+      "prompt": "So what could I order here? Tell me about a couple of dishes that would be all right for me.",
+      "q": "Recomiéndale dos platos sin marisco y dile qué llevan.",
+      "model": "You could try the salad with peppers. It's just roasted peppers, onion and olive oil. And the aubergines are delicious. They're fried and served with honey. But tell them about the allergy, because they might fry everything in the same oil."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo a quién has ayudado con la carta y qué ha comido.",
+      "model": "I helped {a} with the menu today. {He}'s allergic to prawns and couldn't read a thing. We asked the kitchen, and {he} had aubergines with honey. {He} loved them."
+     }
+    },
+    {
+     "id": "lp-chiringuito-paella",
+     "title": "Paella a las siete de la tarde",
+     "gift": [
+      "🥘",
+      "Un grano de arroz con suerte"
+     ],
+     "d": [
+      "I'm starving. I've asked for a paella, and they just laughed at me.",
+      "It's seven o'clock. That's dinner time, isn't it? They say the kitchen's closed!"
+     ],
+     "r": [
+      [
+       "The kitchen doesn't open until half past eight. And paella's more of a lunch thing.",
+       "Half past eight? I'm usually in my pyjamas by then!",
+       "Not until: hasta las ocho y media, no."
+      ],
+      [
+       "The kitchen opens at the eight and a half.",
+       "Eight and a half what? Minutes? Oh, half past eight!",
+       "La hora: half past eight, sin the."
+      ],
+      [
+       "At seven we are still doing the nap.",
+       "Doing the what? You're all asleep?",
+       "Se dice having a nap. Y a las siete, tampoco tanto."
+      ]
+     ],
+     "q": {
+      "q": "Why can't this person have dinner now?",
+      "opts": [
+       "It's too early.",
+       "It's too late.",
+       "The place is full."
+      ],
+      "why": "A las siete aquí la cocina aún no ha abierto."
+     },
+     "talk": {
+      "prompt": "Half past eight! Why does everybody eat so late here? And what am I going to do until then?",
+      "q": "Explícale por qué se cena tarde y dale un plan hasta que abra la cocina.",
+      "model": "We have lunch really late, so nobody's hungry at seven. Besides, in summer it's too hot to eat before the sun goes down. If I were you, I'd go for a walk along the beach and then come back for a drink and some olives. By the time the kitchen opens, you'll be starving."
+     },
+     "write": {
+      "q": "Dile a un amigo a qué hora vais a cenar y cuéntale lo de la paella.",
+      "model": "Dinner's at nine tonight. By the way, I met {a} who wanted paella at seven! I told {him} the kitchen didn't open until half past eight. You should have seen {his} face."
+     }
+    },
+    {
+     "id": "lp-chiringuito-gaviota",
+     "title": "La gaviota ladrona",
+     "gift": [
+      "🪶",
+      "La pluma del delito"
+     ],
+     "d": [
+      "Did you see that? A seagull has just stolen my lunch!",
+      "It flew off with the whole sandwich. I turned round for two seconds!"
+     ],
+     "r": [
+      [
+       "Oh no, not again! That one does it every day. Are you all right?",
+       "I'm fine, but my sandwich isn't. So it's famous, then?",
+       "Primero la reacción y luego la pregunta. Así suena cercano."
+      ],
+      [
+       "It is a pity for the sandwich.",
+       "It is. It was a very good sandwich.",
+       "Correcto, pero lo natural es what a shame!"
+      ],
+      [
+       "Congratulations! It brings good luck.",
+       "Good luck? I've got nothing to eat!",
+       "Eso se dice cuando te cae otra cosa del cielo."
+      ]
+     ],
+     "q": {
+      "q": "What happened to the sandwich?",
+      "opts": [
+       "A bird took it.",
+       "It fell in the sand.",
+       "Somebody else ate it."
+      ],
+      "why": "Fly off with something: irse volando con algo."
+     },
+     "talk": {
+      "prompt": "Has anything like that ever happened to you? Go on, cheer me up.",
+      "q": "Cuéntale algo parecido que te haya pasado, o invéntatelo.",
+      "model": "Actually, yes. Last summer I was eating an ice cream on the beach when a seagull came out of nowhere and took the whole thing. I was so shocked that I just stood there holding nothing. Everybody was laughing, so in the end I laughed too and bought another one."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la gaviota.",
+      "model": "The seagull's done it again! It stole {a}'s sandwich while {he} wasn't looking. {He} ran after it all along the beach, but there was nothing we could do."
+     }
+    },
+    {
+     "id": "lp-chiringuito-hamaca",
+     "title": "Esa hamaca era mía",
+     "gift": [
+      "🏖️",
+      "Una toalla olvidada"
+     ],
+     "d": [
+      "I put my towel on that sunbed at eight this morning. I've come back, and there's a man asleep on it.",
+      "My towel's on the floor. Can he do that?"
+     ],
+     "r": [
+      [
+       "You can't really save them with a towel here. You have to rent them.",
+       "Rent them? But I always do it at the hotel! Oh well.",
+       "You can't really: no se puede, dicho con suavidad."
+      ],
+      [
+       "It is not possible to reserve with towel.",
+       "Isn't it? Well, somebody should put up a sign.",
+       "Se entiende. Mejor: with a towel."
+      ],
+      [
+       "He has reason. You are guilty.",
+       "Guilty? I only left a towel!",
+       "Tener razón es to be right: he's right."
+      ]
+     ],
+     "q": {
+      "q": "What is this person complaining about?",
+      "opts": [
+       "Somebody's lying on the sunbed they had saved.",
+       "The sunbed is broken.",
+       "The towel has been stolen."
+      ],
+      "why": "Dejar la toalla para guardar sitio: un clásico."
+     },
+     "talk": {
+      "prompt": "What should I do now? Shall I wake him up? What would you say to him?",
+      "q": "Dile qué harías tú y qué le dirías al señor.",
+      "model": "I wouldn't wake him up. He looks quite big. I'd talk to the man who rents the sunbeds and ask if there's another one free. If you really want to say something, be nice about it. Say, excuse me, I think there's been a misunderstanding. That usually works better than shouting."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo la discusión por la hamaca.",
+      "model": "There was nearly a fight on the beach today. {A} had left a towel on a sunbed at eight in the morning, and when {he} came back, there was a man asleep on it. I explained that you have to rent them."
+     }
+    },
+    {
+     "id": "lp-chiringuito-gamba",
+     "title": "Color gamba",
+     "gift": [
+      "🧴",
+      "Crema del cincuenta"
+     ],
+     "d": [
+      "Tell me the truth. How bad is my back? It feels like it's on fire.",
+      "I only fell asleep for an hour. All right, three hours."
+     ],
+     "r": [
+      [
+       "It's pretty red. You should get out of the sun and drink some water.",
+       "That bad? Okay, I'm moving into the shade right now.",
+       "Should para aconsejar. Y pretty red: bastante rojo."
+      ],
+      [
+       "You are very red. Go to the shadow.",
+       "The shadow? That sounds a bit scary.",
+       "La sombra donde te pones es the shade. Shadow es la que proyectas."
+      ],
+      [
+       "You are constipated of sun.",
+       "I beg your pardon? My stomach's perfectly fine!",
+       "Constipated es estreñido. Quemado por el sol: sunburnt."
+      ]
+     ],
+     "q": {
+      "q": "What has happened to this person?",
+      "opts": [
+       "They've got sunburnt.",
+       "They've hurt their back swimming.",
+       "They've got too close to the barbecue."
+      ],
+      "why": "Se durmió tres horas al sol."
+     },
+     "talk": {
+      "prompt": "It really hurts. What do people here do when they get burnt? And how do I avoid it tomorrow?",
+      "q": "Dale remedios y consejos para mañana.",
+      "model": "First of all, have a cool shower and put some aloe vera on it. Don't put any ice on your skin, though. And tomorrow, stay out of the sun between twelve and five. That's why we're all indoors having lunch. Wear a hat, and put on more sun cream every couple of hours, even if it's cloudy."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo cómo estaba y qué le has aconsejado.",
+      "model": "I met {a} who'd fallen asleep in the sun for three hours. {He} was as red as a prawn! I told {him} to stay in the shade and drink lots of water. I hope {he}'s feeling better."
+     }
+    }
+   ],
+   "twist": [
+    {
+     "id": "lg-chiringuito-prisa",
+     "not": [],
+     "d": [
+      "Sorry to rush you, but my taxi's coming in two minutes. Can you give me the short version?"
+     ],
+     "r": [
+      [
+       "Of course. In short, don't worry. It's all sorted.",
+       "Perfect. That's all I needed to hear.",
+       "In short: en resumen. Sorted: arreglado."
+      ],
+      [
+       "Yes, I go quickly.",
+       "You're going? No, no, stay! Just talk faster!",
+       "I go quickly es que te vas. Mejor: I'll be quick."
+      ],
+      [
+       "Don't have hurry. The taxi will wait you.",
+       "Will it? You don't know this driver.",
+       "Prisa: don't rush. Y wait for you."
+      ]
+     ]
+    },
+    {
+     "id": "lg-chiringuito-duda",
+     "not": [],
+     "d": [
+      "Are you sure about that? The man at the next table told me the exact opposite."
+     ],
+     "r": [
+      [
+       "Trust me, I'm from here. He's been wrong about everything today.",
+       "Ha! All right, I'll take your word for it.",
+       "Take somebody's word for it: fiarte de lo que dice."
+      ],
+      [
+       "I am sure. He is not right.",
+       "Okay, okay. I was only asking.",
+       "Correcto, aunque un poco tajante. Trust me suaviza."
+      ],
+      [
+       "He is a liar. Don't make him case.",
+       "Make him what? Is this going to court?",
+       "No hacer caso es ignore him o don't listen to him."
+      ]
+     ]
+    },
+    {
+     "id": "lg-chiringuito-lagrima",
+     "not": [
+      "lq-chiringuito-josh"
+     ],
+     "d": [
+      "I'm sorry, I think I'm going to cry. It's been one of those days, and you're being so kind."
+     ],
+     "r": [
+      [
+       "Hey, it's all right. Sit down for a minute. Would you like some water?",
+       "Thank you. A glass of water would be lovely.",
+       "It's all right para consolar. Y un ofrecimiento con would you like."
+      ],
+      [
+       "Don't cry, please. People are looking.",
+       "Oh. Sorry. I'll try to cry more quietly.",
+       "Bien dicho, pero no ayuda mucho."
+      ],
+      [
+       "Cry, cry. It's free.",
+       "That's strangely comforting, actually.",
+       "Traducido tal cual suena raro. Mejor: let it all out."
+      ]
+     ]
+    },
+    {
+     "id": "lg-chiringuito-sordo",
+     "not": [
+      "lq-chiringuito-kayla",
+      "lq-chiringuito-josh",
+      "lq-chiringuito-moira",
+      "lq-chiringuito-nigel"
+     ],
+     "d": [
+      "You'll have to speak up. I'm deaf in this ear, and that music isn't helping."
+     ],
+     "r": [
+      [
+       "Sorry! Shall we move over there? It's much quieter.",
+       "Good thinking. Lead the way.",
+       "Shall we para proponer."
+      ],
+      [
+       "I SAID DON'T WORRY!",
+       "All right, no need to shout! Well, a bit of need.",
+       "Speak up es hablar más alto, no gritar."
+      ],
+      [
+       "Are you deaf or what?",
+       "Yes. That's exactly what I just said.",
+       "Or what suena muy borde."
+      ]
+     ]
+    },
+    {
+     "id": "lg-chiringuito-cerveza",
+     "not": [],
+     "d": [
+      "You've been so helpful. Let me buy you a drink. What are you having?"
+     ],
+     "r": [
+      [
+       "That's very kind of you. I'll have a small beer, please.",
+       "Coming right up. You've earned it.",
+       "Para pedir: I'll have."
+      ],
+      [
+       "I want a beer.",
+       "Right you are. One beer, coming up.",
+       "I want suena a orden. Mejor: I'd love a beer."
+      ],
+      [
+       "I'm drunk already, thanks. I drank one before.",
+       "Drunk on one beer? You really are cheap to invite.",
+       "Ya he bebido es I've already had one. Drunk es borracho."
+      ]
+     ]
+    }
+   ],
+   "combos": 200
+  },
+  {
+   "id": "aeropuerto",
+   "name": "El aeropuerto",
+   "where": "Junto a Guadalmar",
+   "x": 16,
+   "y": 79,
+   "go": "Unos llegan blancos y otros se van color gamba.",
+   "who": [
+    {
+     "id": "lq-aeropuerto-trevor",
+     "name": "Trevor",
+     "sex": "M",
+     "voice": "george",
+     "face": "old grey none navy",
+     "desc": "Ha llegado con cinco horas de antelación. Por si acaso.",
+     "hello": "Excuse me. Sorry to bother you. I've been here since five in the morning.",
+     "bye": [
+      "Marvellous. I've still got three hours. I might read you my diary.",
+      "Thank you. I'll go and check again, just in case.",
+      "I knew I should have come yesterday."
+     ]
+    },
+    {
+     "id": "lq-aeropuerto-priya",
+     "name": "Priya",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "young long glasses purple",
+     "desc": "Viaja con un portátil, dos móviles y ningún enchufe.",
+     "hello": "Hi, sorry, do you have a second? I'm having the worst morning.",
+     "bye": [
+      "You've saved my whole trip. Five stars.",
+      "Great, that helps. I think.",
+      "Okay, I'll just search for it online."
+     ]
+    },
+    {
+     "id": "lq-aeropuerto-dot",
+     "name": "Dot",
+     "sex": "F",
+     "voice": "emma",
+     "face": "old curly hat lilac",
+     "desc": "Tiene 84 años y es la primera vez que vuela sola.",
+     "hello": "Hello, sweetheart. You've got a kind face. Can I ask you something?",
+     "bye": [
+      "Bless you. My granddaughter's single, you know.",
+      "Thank you, sweetheart. I'll have a sit-down and think about it.",
+      "Oh dear. I'll ask that nice policeman."
+     ]
+    },
+    {
+     "id": "lq-aeropuerto-callum",
+     "name": "Callum",
+     "sex": "M",
+     "voice": "fable",
+     "face": "young ginger none orange",
+     "desc": "Escocés. Ha venido en manga corta porque hacía seis grados.",
+     "hello": "All right, pal? You couldn't give me a hand, could you?",
+     "bye": [
+      "Pure class. If you come to Glasgow, bring a coat.",
+      "Aye, that'll do. Cheers, pal.",
+      "And folk say my accent's hard to follow."
+     ]
+    },
+    {
+     "id": "lq-aeropuerto-fiona",
+     "name": "Fiona",
+     "sex": "F",
+     "voice": "emma",
+     "face": "mid bob none red",
+     "desc": "Viaja con tres niños. Ahora mismo ve dos.",
+     "hello": "Hi! Quick question, while they're not fighting. Do you know this airport?",
+     "bye": [
+      "You're amazing. Do you babysit?",
+      "Thanks! Kids, stop that! Sorry, what? Never mind.",
+      "Right, everybody, back to the car. Oh, we haven't got a car."
+     ]
+    },
+    {
+     "id": "lq-aeropuerto-leo",
+     "name": "Leo",
+     "sex": "M",
+     "voice": "fable",
+     "face": "young messy shades green",
+     "desc": "Viene a un festival. No sabe en qué ciudad es.",
+     "hello": "Hey! Do you speak English? Tell me this is Malaga.",
+     "bye": [
+      "Legend! I'm putting your name on my tent.",
+      "Cool, cool. I'll work it out.",
+      "Maybe I am in Mallorca, after all."
+     ]
+    }
+   ],
+   "what": [
+    {
+     "id": "lp-aeropuerto-maleta",
+     "title": "La maleta que se fue a Oslo",
+     "gift": [
+      "🧳",
+      "Una etiqueta de Oslo"
+     ],
+     "d": [
+      "My suitcase hasn't turned up. They've just told me it's in Oslo.",
+      "I've never even been to Oslo! All I've got is this toothbrush."
+     ],
+     "r": [
+      [
+       "Oh no! Have you filled in a form? They usually send it to your hotel.",
+       "Not yet. Where do I do that? Over there? Great.",
+       "Fill in a form: rellenar un impreso."
+      ],
+      [
+       "You have to go to complain.",
+       "I've been complaining for an hour, believe me.",
+       "Se entiende. Más útil: you need to fill in a form."
+      ],
+      [
+       "Your suitcase is constipated in Oslo.",
+       "It's what? What did they put in it?",
+       "Constipado de frío: it's got a cold. Constipated es otra cosa."
+      ]
+     ],
+     "q": {
+      "q": "Where is the suitcase?",
+      "opts": [
+       "In a different country.",
+       "On the plane.",
+       "At the hotel."
+      ],
+      "why": "Turn up: aparecer."
+     },
+     "talk": {
+      "prompt": "I haven't got any clothes. What should I buy, and where can I get it without spending a fortune?",
+      "q": "Dile qué necesita para un par de días y dónde comprarlo.",
+      "model": "You won't need much. It's hot, so a couple of T-shirts, some shorts and a pair of sandals will do. There's a big shopping centre near the airport, and the shops in the centre aren't too expensive. Keep the receipts, though, because the airline might pay you back."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la maleta.",
+      "model": "I met {a} at the airport whose suitcase had ended up in Oslo! All {he} had was a toothbrush. I told {him} where to buy some clothes and to keep the receipts."
+     }
+    },
+    {
+     "id": "lp-aeropuerto-vuelo",
+     "title": "El vuelo se ha ido sin mí",
+     "gift": [
+      "🎫",
+      "Una tarjeta de embarque triste"
+     ],
+     "d": [
+      "I've missed my flight. I was sitting right next to the gate the whole time!",
+      "I had my headphones on. They called my name three times."
+     ],
+     "r": [
+      [
+       "What a nightmare! Go to the airline desk and ask about the next one.",
+       "The next one. Right. There must be a next one.",
+       "What a nightmare!: ¡qué pesadilla!"
+      ],
+      [
+       "You have lost the flight.",
+       "I haven't lost it. I know exactly where it is. It's up there.",
+       "Perder un vuelo es miss, no lose."
+      ],
+      [
+       "It is your fault for the music.",
+       "Thank you. That's really helpful.",
+       "Aunque lo sea. Mejor empezar por I'm so sorry."
+      ]
+     ],
+     "q": {
+      "q": "Why did this person miss the flight?",
+      "opts": [
+       "They didn't hear the announcement.",
+       "They got to the airport late.",
+       "They went to the wrong gate."
+      ],
+      "why": "Llevaba los cascos puestos."
+     },
+     "talk": {
+      "prompt": "The next flight's tomorrow morning. If you had one night in Malaga, what would you do?",
+      "q": "Proponle un plan para esta noche.",
+      "model": "I'd leave my bags here and take the train to the centre. It only takes about ten minutes. Then I'd walk up to the castle to watch the sunset, and have some fried fish for dinner. Just don't go to bed too late, and this time, set three alarms."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo por qué perdió el vuelo.",
+      "model": "Today I met {a} who missed {his} flight because {he} was wearing headphones! {He} was sitting right next to the gate. {He} ended up having dinner in the centre, so it wasn't all bad."
+     }
+    },
+    {
+     "id": "lp-aeropuerto-centro",
+     "title": "¿Cómo se va al centro?",
+     "gift": [
+      "🚆",
+      "Un billete de Cercanías"
+     ],
+     "d": [
+      "I need to get to the city centre. A taxi driver's just offered to take me for ninety euros!",
+      "That can't be right, can it?"
+     ],
+     "r": [
+      [
+       "That's far too much! Take the train. It's quick and really cheap.",
+       "The train! I didn't even know there was one.",
+       "Far too much: muchísimo más de la cuenta."
+      ],
+      [
+       "No, take the train. Is more cheap.",
+       "Is it? Great, I like cheap.",
+       "Es it's cheaper: con sujeto y sin more."
+      ],
+      [
+       "Yes, it is a good price. He is my cousin.",
+       "Your cousin? How convenient!",
+       "Correcto. Pero vaya cara."
+      ]
+     ],
+     "q": {
+      "q": "What does this person suspect?",
+      "opts": [
+       "That the price is too high.",
+       "That the taxi is too small.",
+       "That the centre is closed."
+      ],
+      "why": "That can't be right: no puede ser."
+     },
+     "talk": {
+      "prompt": "So how do I get to the train, and what do I do when I get to the centre?",
+      "q": "Dale indicaciones para coger el tren y un primer sitio adonde ir.",
+      "model": "Go out of the terminal and follow the signs for the train. The station's just across from the exit. Buy a ticket from the machine and get off at the last stop. From there, it's a short walk to the old town. I'd start with a coffee, but learn the names first, or you'll get a glass of milk."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del taxi de noventa euros.",
+      "model": "A taxi driver tried to charge {a} ninety euros to go to the centre! Luckily, {he} asked me first. I told {him} to take the train, which is much cheaper."
+     }
+    },
+    {
+     "id": "lp-aeropuerto-mano",
+     "title": "Esa maleta no cabe",
+     "gift": [
+      "📏",
+      "Una rueda suelta"
+     ],
+     "d": [
+      "They say my bag's too big for the cabin. It's fitted in every other plane!",
+      "They want sixty euros. The bag only cost me twenty."
+     ],
+     "r": [
+      [
+       "Try taking a few things out and wearing them. I've done it loads of times.",
+       "Wear them? All of them? It's thirty degrees! Let's do it.",
+       "Try + -ing: prueba a hacerlo."
+      ],
+      [
+       "You can put on you all the clothes.",
+       "All of it? Okay, hold my jacket.",
+       "Se entiende. Mejor: you can put all your clothes on."
+      ],
+      [
+       "Your bag is very fat. She needs a diet.",
+       "She? Does my bag have a name, too?",
+       "Las cosas son it, no she. Y una maleta es big o heavy."
+      ]
+     ],
+     "q": {
+      "q": "What does the airline want?",
+      "opts": [
+       "Extra money for the bag.",
+       "To open the bag.",
+       "To throw the bag away."
+      ],
+      "why": "Sesenta euros por una maleta de veinte."
+     },
+     "talk": {
+      "prompt": "Right, I'm wearing three jumpers. What else can I take out? Give me some ideas.",
+      "q": "Dale ideas para que la maleta quepa.",
+      "model": "Put your heaviest shoes on and carry your coat. You could also fill your pockets with chargers and socks. If you've got any food, eat it now. And if it still doesn't fit, ask somebody with a small bag to carry something for you. Not me, though. I'm not flying anywhere."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo la escena de la maleta.",
+      "model": "You should have seen this! {A} didn't want to pay sixty euros for {his} bag, so {he} put on three jumpers and a coat. It was thirty degrees! In the end, the bag fitted."
+     }
+    },
+    {
+     "id": "lp-aeropuerto-cambio",
+     "title": "Esta maleta no es mía",
+     "gift": [
+      "🩲",
+      "Unos calzoncillos ajenos"
+     ],
+     "d": [
+      "I think I've picked up the wrong suitcase. It looks exactly like mine, but it's full of snorkels.",
+      "Somebody out there has got all my underwear!"
+     ],
+     "r": [
+      [
+       "Check if there's a phone number on the label. They're probably looking for you, too.",
+       "There is! Hang on, I'll ring them right now.",
+       "They para alguien que no sabes quién es."
+      ],
+      [
+       "It must have the name of the owner in some part.",
+       "Somewhere? Let me look. Yes, here!",
+       "En alguna parte: somewhere."
+      ],
+      [
+       "Keep it. The snorkels are more useful.",
+       "I can't go to dinner in a snorkel!",
+       "Dicho perfecto. El consejo, regular."
+      ]
+     ],
+     "q": {
+      "q": "How does this person know the suitcase isn't theirs?",
+      "opts": [
+       "Because of what's inside.",
+       "Because it's another colour.",
+       "Because of the name on it."
+      ],
+      "why": "Está llena de tubos de buceo."
+     },
+     "talk": {
+      "prompt": "They're not answering. Can you help me leave a message? What should I say?",
+      "q": "Déjale tú el mensaje al dueño de la maleta: quién eres, qué ha pasado y dónde quedáis.",
+      "model": "Hello, you don't know me, but I think I've got your suitcase. It's black, and it's full of snorkels. We must have picked up each other's bags by mistake. I'm still at the airport, next to the information desk. Could you call me back as soon as you get this? Thanks. Bye."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del cambio de maletas.",
+      "model": "{A} took the wrong suitcase from the airport today. It was full of snorkels! We called the owner and left a message. I hope {he} gets {his} clothes back."
+     }
+    },
+    {
+     "id": "lp-aeropuerto-cartel",
+     "title": "Nadie con mi nombre",
+     "gift": [
+      "🪧",
+      "Un cartel con el nombre mal escrito"
+     ],
+     "d": [
+      "Somebody was supposed to pick me up, with my name on a sign. There's nobody here.",
+      "Well, there's one man, but his sign says Mister Potato."
+     ],
+     "r": [
+      [
+       "Maybe they've spelt it wrong. It's worth asking him, isn't it?",
+       "Mister Potato? Actually, that's happened to me before.",
+       "It's worth + -ing: merece la pena."
+      ],
+      [
+       "Ask to him. Perhaps it is you.",
+       "Do I look like a potato? Don't answer that.",
+       "Ask him, sin to."
+      ],
+      [
+       "You have face of potato, yes.",
+       "I beg your pardon!",
+       "Traducido tal cual. Y mejor no decirlo en ningún idioma."
+      ]
+     ],
+     "q": {
+      "q": "What is this person waiting for?",
+      "opts": [
+       "A driver.",
+       "A friend from school.",
+       "A delivery of potatoes."
+      ],
+      "why": "Pick somebody up: recoger a alguien."
+     },
+     "talk": {
+      "prompt": "I'm too embarrassed. Would you ring the company for me? Tell them who I am and where we are.",
+      "q": "Haz tú la llamada: explica el problema y pide que manden a alguien.",
+      "model": "Good morning. I'm calling on behalf of a customer who's just landed in Malaga. There was supposed to be a driver waiting, but we can't find anyone. We're at arrivals, next to the coffee shop. Could you check whether he's on his way? And could you ask him to write the name correctly this time?"
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del cartel.",
+      "model": "I helped {a} find {his} driver at the airport. The sign said Mister Potato! They'd spelt the name wrong. {He} was so embarrassed that I had to ring the company."
+     }
+    },
+    {
+     "id": "lp-aeropuerto-pasaporte",
+     "title": "El pasaporte no aparece",
+     "gift": [
+      "🛂",
+      "Una foto de carné horrible"
+     ],
+     "d": [
+      "I can't find my passport anywhere. I've emptied my bag twice.",
+      "My flight leaves in two hours. I had it at breakfast, I swear!"
+     ],
+     "r": [
+      [
+       "Okay, take a deep breath. Where exactly did you have breakfast?",
+       "At that café. Oh! I put it under the plate!",
+       "Take a deep breath: respira hondo."
+      ],
+      [
+       "Calm down. Did you look in the pockets?",
+       "Twice. And telling me to calm down never works!",
+       "Calm down a veces pone más nervioso. Mejor: take a deep breath."
+      ],
+      [
+       "Without passport you don't fly. Bad luck.",
+       "You should write greeting cards.",
+       "Falta el artículo, a passport. Y algo de cariño."
+      ]
+     ],
+     "q": {
+      "q": "When did this person last see the passport?",
+      "opts": [
+       "While they were having breakfast.",
+       "When they were on the plane.",
+       "Two hours ago, at the gate."
+      ],
+      "why": "I had it at breakfast."
+     },
+     "talk": {
+      "prompt": "Can you come to the café with me and explain it to the waiter? What are you going to tell him?",
+      "q": "Practica lo que dirías: qué se ha perdido, dónde estaba y qué necesitas.",
+      "model": "Hi there. This person had breakfast here about an hour ago and thinks they left a passport on the table, maybe under a plate. Has anybody handed it in? It's quite urgent, because the flight leaves in two hours. Could you have a quick look in the kitchen, please?"
+     },
+     "write": {
+      "q": "Cuéntale a un amigo dónde estaba el pasaporte.",
+      "model": "I nearly had a heart attack today, and it wasn't even my passport! {A} had left it under a plate at a café. We found it an hour before {his} flight."
+     }
+    },
+    {
+     "id": "lp-aeropuerto-aceite",
+     "title": "El aceite no pasa",
+     "gift": [
+      "🫒",
+      "Un tapón de aceite"
+     ],
+     "d": [
+      "They won't let me through security with this olive oil. Five litres! It was a present for my dad.",
+      "They say I can only take a hundred millilitres. That's one salad!"
+     ],
+     "r": [
+      [
+       "You could go back and check it in. It'd be a shame to throw it away.",
+       "Can I? I'm not leaving without that oil.",
+       "It'd be a shame to: sería una pena."
+      ],
+      [
+       "You must bill the suitcase.",
+       "Send my suitcase a bill? It hasn't got any money.",
+       "Facturar equipaje es check in."
+      ],
+      [
+       "Drink it. It is very healthy.",
+       "Five litres? I'd slide all the way home!",
+       "Inglés correcto. Médico, regular."
+      ]
+     ],
+     "q": {
+      "q": "Why can't this person take the oil?",
+      "opts": [
+       "There's too much of it.",
+       "It's not legal to sell it.",
+       "It's leaking."
+      ],
+      "why": "Más de cien mililitros no pasan en el equipaje de mano."
+     },
+     "talk": {
+      "prompt": "If I can't take it, what other present could I get for my dad? Something typical, but not liquid.",
+      "q": "Recomiéndale dos regalos de aquí y dile por qué.",
+      "model": "You could get him some almonds or a box of raisins. They're from the villages around here, and they won't spill. Or get him a nice ceramic plate, if you wrap it in your clothes. And if he likes sweet things, there are little wine cakes that go really well with coffee."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del aceite.",
+      "model": "{A} tried to get through security with five litres of olive oil! Of course, they wouldn't let {him}. I suggested checking it in. It would've been a crime to throw it away."
+     }
+    }
+   ],
+   "twist": [
+    {
+     "id": "lg-aeropuerto-embarque",
+     "not": [],
+     "d": [
+      "Hang on, was that my flight? I think they've just called it! Be quick!"
+     ],
+     "r": [
+      [
+       "Relax, that was Manchester. You've got plenty of time.",
+       "Oh, thank goodness. My heart!",
+       "Plenty of time: tiempo de sobra."
+      ],
+      [
+       "No, it was other flight.",
+       "Another one? Okay. Okay. I'm calm.",
+       "Another flight: junto y en singular."
+      ],
+      [
+       "Run! Run! I don't know where, but run!",
+       "Which way? Which way? Oh, very funny.",
+       "Bien dicho. Con mala idea."
+      ]
+     ]
+    },
+    {
+     "id": "lg-aeropuerto-bateria",
+     "not": [
+      "lq-aeropuerto-dot",
+      "lq-aeropuerto-trevor"
+     ],
+     "d": [
+      "Sorry, my phone's about to die. Two per cent. Could you write that down for me?"
+     ],
+     "r": [
+      [
+       "Sure. Have you got a pen? Or you can borrow my charger.",
+       "A charger! You're an angel.",
+       "Tú prestas, lend. El otro lo toma prestado, borrow."
+      ],
+      [
+       "Yes, I can lend you my charger if you give back it.",
+       "Of course I'll give it back.",
+       "Con it, en medio: give it back."
+      ],
+      [
+       "Don't worry, I left you my phone.",
+       "You left it? Where?",
+       "Prestar es lend: I'll lend you my phone."
+      ]
+     ]
+    },
+    {
+     "id": "lg-aeropuerto-trabajas",
+     "not": [],
+     "d": [
+      "You do work here, don't you? I only ask because you know absolutely everything."
+     ],
+     "r": [
+      [
+       "No, I'm just waiting for a friend. But I'm happy to help.",
+       "Well, they should give you a uniform.",
+       "I'm happy to help: ayudo encantado, encantada."
+      ],
+      [
+       "No, I don't work.",
+       "Lucky you! I'd love that.",
+       "Has dicho que no trabajas en general. Añade here."
+      ],
+      [
+       "Yes, I am the pilot.",
+       "You're the pilot? Shouldn't you be up there?",
+       "Una mentira muy bien construida."
+      ]
+     ]
+    },
+    {
+     "id": "lg-aeropuerto-espanol",
+     "not": [],
+     "d": [
+      "Wait, let me practise my Spanish. Hola, soy embarazado. That means I'm embarrassed, doesn't it?"
+     ],
+     "r": [
+      [
+       "Not quite! You've just told me you're pregnant.",
+       "I've been saying that all week! To everybody!",
+       "Not quite: no exactamente. Corrige sin hacer sangre."
+      ],
+      [
+       "No. It is wrong.",
+       "Oh. What did I say, then?",
+       "Correcto, pero dale una pista: it means pregnant."
+      ],
+      [
+       "Congratulations! Is it a boy or a girl?",
+       "A what? Oh no. What have I said?",
+       "Muy buena. Esta te la compramos."
+      ]
+     ]
+    },
+    {
+     "id": "lg-aeropuerto-duda",
+     "not": [],
+     "d": [
+      "Hmm. The app on my phone says something completely different. Who should I believe?"
+     ],
+     "r": [
+      [
+       "I'd trust the staff more than the app. Shall we go and ask?",
+       "Good idea. The app thinks we're in Portugal, anyway.",
+       "I'd trust: yo me fiaría."
+      ],
+      [
+       "Believe to me.",
+       "You sound very sure. All right.",
+       "Believe me, sin to."
+      ],
+      [
+       "Throw the phone. It's a rubbish.",
+       "It cost me eight hundred pounds!",
+       "Tirar a la basura: throw it away. Y rubbish, sin a."
+      ]
+     ]
+    }
+   ],
+   "combos": 224
+  },
+  {
+   "id": "piso",
+   "name": "El piso de al lado",
+   "where": "La Victoria",
+   "x": 57,
+   "y": 47,
+   "go": "Paredes finas, vecinos nuevos y un patio donde se oye todo.",
+   "who": [
+    {
+     "id": "lq-piso-carol",
+     "name": "Carol",
+     "sex": "F",
+     "voice": "emma",
+     "face": "mid bob glasses teal",
+     "desc": "Ha alquilado un mes para escribir una novela. Va por el título.",
+     "hello": "Hello, neighbour! I hope I'm not disturbing you. I'm from number three.",
+     "bye": [
+      "You're wonderful. I'm putting you in my novel.",
+      "Thank you! I've written half of it down.",
+      "Fascinating. My next character will talk just like that."
+     ]
+    },
+    {
+     "id": "lq-piso-dave",
+     "name": "Dave",
+     "sex": "M",
+     "voice": "george",
+     "face": "mid bald none navy",
+     "desc": "Se vino por amor. El amor se fue a Cuenca.",
+     "hello": "Evening. Sorry to knock so late. I didn't know who else to ask.",
+     "bye": [
+      "You're a true friend. Do you like cold pizza?",
+      "Thanks, mate. I'll give it a go.",
+      "I miss home. They're rude there, but I understand them."
+     ]
+    },
+    {
+     "id": "lq-piso-poppy",
+     "name": "Poppy",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "young messy none yellow",
+     "desc": "Estudiante de Erasmus. Lleva dos meses sin pisar la facultad.",
+     "hello": "Hiya! It's me again, from upstairs. Have you got a minute?",
+     "bye": [
+      "You're the best neighbour ever! Party at mine on Friday!",
+      "Amazing, thanks! I'll text you if it goes wrong.",
+      "Okay. I'll just call my mum."
+     ]
+    },
+    {
+     "id": "lq-piso-arthur",
+     "name": "Arthur",
+     "sex": "M",
+     "voice": "george",
+     "face": "old grey moustache green",
+     "desc": "Coronel retirado. Sale a por el pan con corbata.",
+     "hello": "Good evening. Forgive the interruption. We have a situation upstairs.",
+     "bye": [
+      "Splendid work. You'd have made a fine officer.",
+      "Very good. We'll proceed with caution.",
+      "Good Lord. Retreat!"
+     ]
+    },
+    {
+     "id": "lq-piso-megan",
+     "name": "Megan",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "young long none pink",
+     "desc": "Trabaja en remoto. Dice que el patio le da paz.",
+     "hello": "Hi, sorry, I'm on a call in five minutes. Can I ask you something?",
+     "bye": [
+      "That's perfect. You've no idea how much you've helped.",
+      "Okay, noted. I'll figure out the rest.",
+      "I'll send you an email about this."
+     ]
+    },
+    {
+     "id": "lq-piso-ollie",
+     "name": "Ollie",
+     "sex": "M",
+     "voice": "fable",
+     "face": "young ginger none orange",
+     "desc": "Ha venido a aprender flamenco. Ensaya de madrugada.",
+     "hello": "Hey, neighbour! Did I wake you up? No? Not yet, then.",
+     "bye": [
+      "Olé! Is that how you say it? Olé!",
+      "Cheers! I'll practise that, as well.",
+      "I'll go and dance about it."
+     ]
+    }
+   ],
+   "what": [
+    {
+     "id": "lp-piso-llaves",
+     "title": "Las llaves están dentro",
+     "gift": [
+      "🔑",
+      "Una llave que no abre nada"
+     ],
+     "d": [
+      "I've locked myself out. I only went out to take the rubbish down, and the door slammed shut.",
+      "My keys are on the kitchen table. I can see them through the window."
+     ],
+     "r": [
+      [
+       "Oh no! Does anyone else have a spare key? The landlady, maybe?",
+       "The landlady! Of course. I'd forgotten about her.",
+       "Spare key: la llave de repuesto."
+      ],
+      [
+       "You have to call to a man of keys.",
+       "A man of keys? Like a wizard?",
+       "Cerrajero es locksmith. Y call, sin to."
+      ],
+      [
+       "I throw the door down. I'm strong.",
+       "Please don't. I'll lose my deposit!",
+       "Ofrecerse: I'll. Tirar la puerta abajo: break the door down."
+      ]
+     ],
+     "q": {
+      "q": "Where are the keys?",
+      "opts": [
+       "Inside the flat.",
+       "In the rubbish.",
+       "In the street."
+      ],
+      "why": "Lock yourself out: quedarte fuera."
+     },
+     "talk": {
+      "prompt": "The landlady only speaks Spanish. Can you ring her for me? What are you going to say?",
+      "q": "Di en inglés lo que le vas a contar a la casera, para que tu vecino lo entienda.",
+      "model": "I'll tell her who I am and that you've locked yourself out. I'll ask her if she's got a spare key and how long it'll take her to get here. If she can't come today, I'll ask whether we can call a locksmith. And in the meantime, you can wait at my place."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de las llaves.",
+      "model": "My neighbour's locked out again! {He} went to take the rubbish down, and the door slammed shut behind {him}. {He}'s sitting in my kitchen now, waiting for the landlady."
+     }
+    },
+    {
+     "id": "lp-piso-fiesta",
+     "title": "La fiesta del tercero",
+     "gift": [
+      "🎉",
+      "Un matasuegras usado"
+     ],
+     "d": [
+      "Can you hear that? They've been playing the same song since midnight.",
+      "I've got to get up at six. I've knocked on the wall, and they knocked back!"
+     ],
+     "r": [
+      [
+       "Let's go up together. If you ask them nicely, they usually turn it down.",
+       "Together? Oh, good. I'll put some shoes on.",
+       "Turn it down: bajar el volumen."
+      ],
+      [
+       "You must say them to low the music.",
+       "Low the music? Oh, turn it down! Yes, I will.",
+       "Say something, pero tell them. Y turn down the music."
+      ],
+      [
+       "If you can't win them, join them. I bring the ice.",
+       "It's two in the morning! Is there cake?",
+       "El dicho es if you can't beat them, join them."
+      ]
+     ],
+     "q": {
+      "q": "What did the neighbours do when this person knocked?",
+      "opts": [
+       "They knocked too.",
+       "They turned the music down.",
+       "They apologised."
+      ],
+      "why": "Knock back: devolvieron los golpes."
+     },
+     "talk": {
+      "prompt": "What should I say to them? I don't want to sound like a boring old neighbour.",
+      "q": "Dile cómo se lo dirías tú, con educación.",
+      "model": "I'd smile and say something like this. Hi, sorry to bother you, I live next door. I can see you're having a great time, but I've got to be up at six tomorrow. Would you mind turning the music down a bit? And if they offer you a drink, don't sit down, or you'll never leave."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo cómo acabó lo de la fiesta.",
+      "model": "I didn't sleep much last night. There was a party upstairs, so my neighbour and I went up to ask them to turn the music down. They were really nice about it. {He} ended up dancing until four!"
+     }
+    },
+    {
+     "id": "lp-piso-fotos",
+     "title": "En las fotos parecía más grande",
+     "gift": [
+      "📸",
+      "Una foto con gran angular"
+     ],
+     "d": [
+      "I've just moved in, and the flat's nothing like the photos. The advert said sea views!",
+      "If I stand on the toilet and lean out of the window, I can see a boat. On a poster."
+     ],
+     "r": [
+      [
+       "That's outrageous! Take photos of everything and write to the agency.",
+       "Good thinking. I'll start with the poster.",
+       "That's outrageous!: ¡qué poca vergüenza!"
+      ],
+      [
+       "They have cheated you. It passes a lot.",
+       "It passes? What passes?",
+       "Pasar, de ocurrir, es happen: it happens a lot."
+      ],
+      [
+       "But the toilet is very comfortable, no?",
+       "I'm not paying nine hundred euros for a toilet!",
+       "No de coletilla, no: isn't it?"
+      ]
+     ],
+     "q": {
+      "q": "What's wrong with the flat?",
+      "opts": [
+       "It doesn't match the advert.",
+       "It's too expensive.",
+       "It hasn't got a toilet."
+      ],
+      "why": "Nothing like: no se parece en nada."
+     },
+     "talk": {
+      "prompt": "I want to complain, but I'm not very good at it. What should I tell the agency?",
+      "q": "Dile qué debe reclamar y cómo.",
+      "model": "Start by saying which flat you're renting and since when. Then explain what the advert promised and what you've actually got. Be polite but firm. Send them the photos, and tell them you want either a different flat or some of your money back. And give them a date to answer by."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo cómo es el piso en realidad.",
+      "model": "My new neighbour's flat was supposed to have sea views. {He} can only see a boat if {he} stands on the toilet, and it's on a poster! I'm helping {him} write to the agency."
+     }
+    },
+    {
+     "id": "lp-piso-gato",
+     "title": "Un gato que no es mío",
+     "gift": [
+      "🐈",
+      "Un cascabel"
+     ],
+     "d": [
+      "There's a cat in my living room. I haven't got a cat!",
+      "It came in through the window, ate my tuna and fell asleep on my laptop."
+     ],
+     "r": [
+      [
+       "Is it orange? That's Pepe. He does the rounds of the whole building.",
+       "Pepe! He didn't introduce himself.",
+       "Do the rounds: hacer la ronda."
+      ],
+      [
+       "It is of the woman of the first floor.",
+       "Of the woman? Oh, it's her cat! Right.",
+       "Mejor: it belongs to the woman on the first floor."
+      ],
+      [
+       "Now it is yours. It's the law.",
+       "Is it? Nobody mentioned that in the contract!",
+       "Inglés perfecto. Derecho, no tanto."
+      ]
+     ],
+     "q": {
+      "q": "What is the cat doing now?",
+      "opts": [
+       "Sleeping.",
+       "Eating.",
+       "Trying to get out."
+      ],
+      "why": "Fall asleep: quedarse dormido."
+     },
+     "talk": {
+      "prompt": "He won't move, and I need my laptop. How do I get a cat to leave without upsetting him?",
+      "q": "Dale un par de trucos para que el gato se vaya.",
+      "model": "Whatever you do, don't push him, because he'll never forgive you. Open a tin of something near the door and make a bit of noise with it. He'll come running. Then put him down outside and close the window, or he'll be back in five minutes. And hide the rest of the tuna."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del gato.",
+      "model": "Pepe the cat has struck again! He got into my neighbour's flat, ate {his} tuna and fell asleep on {his} laptop. We had to open another tin to get him out."
+     }
+    },
+    {
+     "id": "lp-piso-fianza",
+     "title": "La fianza que no vuelve",
+     "gift": [
+      "💶",
+      "Un euro de los novecientos"
+     ],
+     "d": [
+      "I moved out of my last flat two months ago, and I still haven't got my deposit back.",
+      "The owner says I broke a chair. It was broken when I got there!"
+     ],
+     "r": [
+      [
+       "Did you take any photos when you moved in? That would really help.",
+       "I did! I sent them to my sister. I looked so happy.",
+       "Move in, entrar a vivir. Move out, irse."
+      ],
+      [
+       "He must to give you the money.",
+       "That's what I keep telling him!",
+       "Must sin to: he must give."
+      ],
+      [
+       "Break him another chair, so it's true.",
+       "I like the way you think, but no.",
+       "Gramática impecable. Plan, regular."
+      ]
+     ],
+     "q": {
+      "q": "Why won't the owner return the money?",
+      "opts": [
+       "He says something was damaged.",
+       "The rent wasn't paid.",
+       "He can't find the contract."
+      ],
+      "why": "El dueño dice que rompió una silla."
+     },
+     "talk": {
+      "prompt": "I'm going to ring him tonight. Can we practise? You be me. What would you say?",
+      "q": "Haz tú la llamada al antiguo casero, con educación y sin rodeos.",
+      "model": "Good evening. I'm calling about the deposit for the flat. I moved out two months ago, and I still haven't received it. I understand you're worried about a chair, but it was already broken when I arrived, and I've got photos with the date on them. Could you please transfer the money by Friday? Otherwise, I'll have to get some advice."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo por qué no le devuelven la fianza.",
+      "model": "My neighbour's still waiting for {his} deposit. {He} moved out two months ago, and the owner says {he} broke a chair. Luckily, {he}'s got photos. {He}'s going to ring him tonight."
+     }
+    },
+    {
+     "id": "lp-piso-basura",
+     "title": "La nota de la basura",
+     "gift": [
+      "🗑️",
+      "Una nota con mayúsculas"
+     ],
+     "d": [
+      "Somebody's left a note on my door. It's all in capital letters, so I think they're angry.",
+      "I put it through a translator, and it says I'm a pig of the stairs."
+     ],
+     "r": [
+      [
+       "Let me see. Ah, you've been leaving your rubbish on the landing.",
+       "Only for one night! Or two. Oh dear.",
+       "Landing: el rellano."
+      ],
+      [
+       "It says you put the rubbish in bad place.",
+       "The wrong place? Oh. Where's the right one?",
+       "El sitio equivocado: the wrong place."
+      ],
+      [
+       "Yes, pig of the stairs. The translation is good.",
+       "I was hoping it was a compliment.",
+       "Honestidad ante todo."
+      ]
+     ],
+     "q": {
+      "q": "What is the note probably about?",
+      "opts": [
+       "Something the neighbours don't like.",
+       "An invitation to dinner.",
+       "A lost animal."
+      ],
+      "why": "En mayúsculas y con cerdo: contentos no están."
+     },
+     "talk": {
+      "prompt": "How embarrassing! Where should I put it, and at what time? And how do I say sorry to everybody?",
+      "q": "Explícale cómo va la basura y cómo puede quedar bien con los vecinos.",
+      "model": "Take it down to the bins in the street, and do it in the evening, not in the morning, because it smells in the heat. Glass and paper go in different bins. As for the neighbours, just say you're sorry and that you didn't know. If you make a cake and take it round, they'll forget all about it."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la nota.",
+      "model": "Someone left an angry note on my neighbour's door because {he}'d been leaving {his} rubbish on the landing. {He} thought it was an invitation! I explained where the bins are, and {he}'s making a cake to say sorry."
+     }
+    },
+    {
+     "id": "lp-piso-siesta",
+     "title": "Todo cerrado",
+     "gift": [
+      "😴",
+      "Un antifaz de siesta"
+     ],
+     "d": [
+      "Has something terrible happened? I went out to buy some milk at three, and everything's shut.",
+      "There's nobody in the street. I've only seen one dog, and it was asleep."
+     ],
+     "r": [
+      [
+       "Nothing's happened! Small shops close after lunch. They'll open again at five or so.",
+       "So everybody's alive? That's a relief.",
+       "Or so: más o menos."
+      ],
+      [
+       "The shops are closed until the five.",
+       "Until five? What do people do?",
+       "Las horas, sin the: until five."
+      ],
+      [
+       "We are all dead between three and five.",
+       "You look quite well, considering.",
+       "Bueno. Tampoco vas desencaminado."
+      ]
+     ],
+     "q": {
+      "q": "Why was the street empty?",
+      "opts": [
+       "It was siesta time.",
+       "There had been an accident.",
+       "It was a public holiday."
+      ],
+      "why": "A las tres, en agosto, no hay nadie."
+     },
+     "talk": {
+      "prompt": "So what am I supposed to do between three and five? Does everybody really go to sleep?",
+      "q": "Explícale qué hace la gente a esas horas y qué puede hacer.",
+      "model": "Not everybody, but nobody goes out if they can help it, because it's boiling. People have a long lunch, watch a boring film and fall asleep on the sofa by accident. If you need milk, the big supermarkets stay open. But if I were you, I'd close the curtains and give it a try."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo por qué se asustó.",
+      "model": "My neighbour went out to buy milk at three in the afternoon and thought something terrible had happened. Everything was shut! I explained the siesta to {him}. {He} slept until seven."
+     }
+    },
+    {
+     "id": "lp-piso-cena",
+     "title": "Me han invitado a cenar",
+     "gift": [
+      "🍷",
+      "Un corcho"
+     ],
+     "d": [
+      "The family downstairs have invited me to dinner. They said nine, so I went at nine.",
+      "She opened the door in her dressing gown! What did I do wrong?"
+     ],
+     "r": [
+      [
+       "Nothing! It's just that nine means half past nine here.",
+       "Then why don't they say half past nine?",
+       "It's just that: es que..."
+      ],
+      [
+       "You arrived too much punctual.",
+       "Too punctual? I didn't know that was possible.",
+       "Too punctual, sin much."
+      ],
+      [
+       "You had to arrive tomorrow.",
+       "Tomorrow? How late do you people eat?",
+       "Había que: you should have come later."
+      ]
+     ],
+     "q": {
+      "q": "What was the problem?",
+      "opts": [
+       "The guest arrived earlier than people expect.",
+       "The guest was at the wrong flat.",
+       "The dinner was cancelled."
+      ],
+      "why": "A las nueve en punto, aquí, es pronto."
+     },
+     "talk": {
+      "prompt": "I'm going back in half an hour. What should I take? And what if I don't like the food?",
+      "q": "Dile qué puede llevar y cómo salir del paso con la comida.",
+      "model": "Take a bottle of wine or something sweet for dessert. They'll say you shouldn't have, but they'll love it. If you don't like something, try a bit and say you're full. They won't believe you, and they'll give you more, so leave some room. And don't be in a hurry to go. The best part comes after dinner."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la cena.",
+      "model": "My neighbour was invited to dinner at nine, and {he} actually turned up at nine! The poor woman was still in her dressing gown. I told {him} to go back at half past with a bottle of wine."
+     }
+    }
+   ],
+   "twist": [
+    {
+     "id": "lg-piso-susurro",
+     "not": [],
+     "d": [
+      "Quiet! Sorry, could we keep our voices down? The baby next door has just gone to sleep."
+     ],
+     "r": [
+      [
+       "Oh, sorry, I didn't realise. Shall we talk in the kitchen?",
+       "Yes, let's. On tiptoe.",
+       "I didn't realise: no me había dado cuenta."
+      ],
+      [
+       "Ok, I speak more low.",
+       "Thank you. Yes, like that.",
+       "Más bajo: I'll speak more quietly."
+      ],
+      [
+       "WHAT BABY?",
+       "That baby. The one that's crying now.",
+       "Keep your voice down: baja la voz."
+      ]
+     ]
+    },
+    {
+     "id": "lg-piso-duda",
+     "not": [],
+     "d": [
+      "Are you sure? The lady on the second floor told me something very different."
+     ],
+     "r": [
+      [
+       "She means well, but she's lived here for two weeks. Trust me on this one.",
+       "Two weeks? She said she was born here!",
+       "She means well: lo hace con buena intención."
+      ],
+      [
+       "I live here since ten years.",
+       "Ten years? Then you must know.",
+       "Llevar tiempo: I've lived here for ten years."
+      ],
+      [
+       "The lady of the second is crazy like a goat.",
+       "Like a goat? Has she got a goat?",
+       "Traducido no funciona. Mejor: she's a bit eccentric."
+      ]
+     ]
+    },
+    {
+     "id": "lg-piso-morrina",
+     "not": [
+      "lq-piso-arthur"
+     ],
+     "d": [
+      "Sorry. I'm just a bit homesick today. Everything's harder in another language, isn't it?"
+     ],
+     "r": [
+      [
+       "I know the feeling. It gets easier, I promise. Fancy a cup of tea?",
+       "I'd love one. With milk, please. Don't judge me.",
+       "Fancy...?: ¿te apetece...?"
+      ],
+      [
+       "Yes, is difficult. You will accustom.",
+       "I will what? Oh, get used to it! I hope so.",
+       "Acostumbrarse: you'll get used to it."
+      ],
+      [
+       "Then go back to your country.",
+       "Wow. And I thought we were friends.",
+       "Aunque lo digas sin maldad, suena fatal."
+      ]
+     ]
+    },
+    {
+     "id": "lg-piso-cotilleo",
+     "not": [],
+     "d": [
+      "By the way, who's the man on the ground floor? He never says hello. Is he famous?"
+     ],
+     "r": [
+      [
+       "Not that I know of. He's just shy. Say good morning, and you'll see.",
+       "Shy! And I thought he was a film star.",
+       "Not that I know of: que yo sepa, no."
+      ],
+      [
+       "He is very serious man.",
+       "Is he? He was wearing dinosaur slippers.",
+       "Falta a: a very serious man."
+      ],
+      [
+       "I can't tell you. The walls hear.",
+       "Do they? What have they heard about me?",
+       "El dicho es walls have ears."
+      ]
+     ]
+    },
+    {
+     "id": "lg-piso-te",
+     "not": [],
+     "d": [
+      "I've just put the kettle on. Do you want to come up and explain it properly?"
+     ],
+     "r": [
+      [
+       "I'd love to, but I can't stay long. Is ten minutes okay?",
+       "Ten minutes is perfect. Do you take milk?",
+       "I'd love to, but: para decir que sí a medias, o que no."
+      ],
+      [
+       "Yes, but I don't like the tea.",
+       "Not mine, or tea in general?",
+       "En general, sin the: I don't like tea."
+      ],
+      [
+       "What is a kettle? Is it dangerous?",
+       "What do you boil your water in? A paella pan?",
+       "Kettle: el hervidor. Media Inglaterra vive de él."
+      ]
+     ]
+    }
+   ],
+   "combos": 232
+  },
+  {
+   "id": "centro",
+   "name": "El Centro",
+   "where": "Calle Larios",
+   "x": 65,
+   "y": 73,
+   "go": "Se resbala, se tapea y siempre hay alguien perdido.",
+   "who": [
+    {
+     "id": "lq-centro-gordon",
+     "name": "Gordon",
+     "sex": "M",
+     "voice": "george",
+     "face": "old grey cap navy",
+     "desc": "Ha bajado de un crucero. El barco sale a las seis y no piensa en otra cosa.",
+     "hello": "Excuse me! Have you got a minute? I've only got four hours, and I've used up two.",
+     "bye": [
+      "Superb! I'll wave to you from the ship.",
+      "Right, thanks. What time is it? Good Lord, is it?",
+      "Never mind. I'll be in Sardinia by breakfast."
+     ]
+    },
+    {
+     "id": "lq-centro-harriet",
+     "name": "Harriet",
+     "sex": "F",
+     "voice": "emma",
+     "face": "mid curly glasses lilac",
+     "desc": "Lo dibuja todo, hasta las servilletas. Nadie se reconoce.",
+     "hello": "Hello! Don't move, the light on your face is perfect. Actually, do move. I need help.",
+     "bye": [
+      "Marvellous! I've drawn you as a saint. Keep it.",
+      "Thank you. I've drawn you with big ears, but with love.",
+      "Oh dear. I'll have to draw you from behind."
+     ]
+    },
+    {
+     "id": "lq-centro-theo",
+     "name": "Theo",
+     "sex": "M",
+     "voice": "fable",
+     "face": "young messy none green",
+     "desc": "Viaja con tres euros al día. Hoy lleva gastados cinco.",
+     "hello": "Hey, sorry! This won't cost anything, will it? Asking you, I mean.",
+     "bye": [
+      "You're brilliant. I'd buy you a coffee, but, you know. Three euros.",
+      "Cool, thanks. That was worth every cent. It was free, wasn't it?",
+      "Right. You get what you pay for."
+     ]
+    },
+    {
+     "id": "lq-centro-naomi",
+     "name": "Naomi",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "mid bun none red",
+     "desc": "Escribe de comida. Hoy va por el cuarto almuerzo.",
+     "hello": "Hi there! Sorry, let me just swallow this. Okay. I need a local, and you look well fed.",
+     "bye": [
+      "Delicious! You, I mean. The conversation. Five forks out of five.",
+      "Not bad. It needed a bit of salt, but not bad.",
+      "Hmm. That was harder to swallow than the liver."
+     ]
+    },
+    {
+     "id": "lq-centro-desmond",
+     "name": "Desmond",
+     "sex": "M",
+     "voice": "george",
+     "face": "old bald moustache teal",
+     "desc": "Policía jubilado. Ve delitos hasta en las heladerías.",
+     "hello": "Good afternoon. Act normal. I'm a retired detective, and something's not right here.",
+     "bye": [
+      "Case closed. You'd have made an excellent witness.",
+      "Interesting. I'll put that in my notebook, with a question mark.",
+      "That's exactly what a guilty person would say."
+     ]
+    },
+    {
+     "id": "lq-centro-winnie",
+     "name": "Winnie",
+     "sex": "F",
+     "voice": "emma",
+     "face": "old bun hat pink",
+     "desc": "Ha venido con sus amigas de bingo. Cree que todo el mundo le guiña un ojo.",
+     "hello": "Coo-ee! Yes, you, darling. You winked at me, so I thought I'd come over.",
+     "bye": [
+      "You little treasure! If I were fifty years younger, you'd be in trouble.",
+      "Thank you, darling. I got about half of that, and I liked it.",
+      "Well, you're very pretty to look at, darling, but goodness me."
+     ]
+    }
+   ],
+   "what": [
+    {
+     "id": "lp-centro-cafe",
+     "title": "Un café, así de fácil",
+     "gift": [
+      "☕",
+      "Una nube con mucha leche"
+     ],
+     "d": [
+      "I asked for a coffee, and the waiter asked me which one. I said a normal one, and everybody in the bar went quiet.",
+      "So I pointed at the word nube, because it sounded pretty. This is a glass of milk!"
+     ],
+     "r": [
+      [
+       "Oh, a nube's nearly all milk. Ask for a mitad. It's half and half.",
+       "Half and half! Why isn't that called normal?",
+       "Nearly all: casi todo. Half and half: mitad y mitad."
+      ],
+      [
+       "The nube has very milk and few coffee.",
+       "Very milk! That should be its real name.",
+       "Contable o no: a lot of milk and not much coffee."
+      ],
+      [
+       "You have asked a cloud. Now it will rain.",
+       "Is that a joke or a weather forecast?",
+       "Pedir algo es ask for: you asked for a cloud."
+      ]
+     ],
+     "q": {
+      "q": "What went wrong at the bar?",
+      "opts": [
+       "They chose a coffee without knowing what it was.",
+       "They were charged too much.",
+       "The waiter forgot the order."
+      ],
+      "why": "Sounded pretty: sonaba bonito. Y así acabó con una nube."
+     },
+     "talk": {
+      "prompt": "Okay, teach me. How do I get exactly the coffee I want, and what happens if I just say coffee?",
+      "q": "Explícale dos o tres cafés de Málaga y cuál le pega.",
+      "model": "Well, here you have to say how much milk you want. A solo is just coffee, a mitad is half and half, and a sombra is mostly milk with a bit of coffee. If you only say coffee, they'll look at you and wait. I'd start with a mitad. And don't ask for it to take away, or they'll be sad."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo la aventura del café.",
+      "model": "I found {a} staring at a glass of milk in a bar today. {He} had ordered a nube because {he} liked the word! I explained the different coffees to {him}, and now {he} wants to try all of them. {He} won't sleep until Thursday."
+     }
+    },
+    {
+     "id": "lp-centro-estatua",
+     "title": "El perchero era un señor",
+     "gift": [
+      "🗿",
+      "Una moneda plateada"
+     ],
+     "d": [
+      "I was hot, so I hung my jacket on a statue while I looked at the map.",
+      "Then the statue sneezed. It's a man painted silver, and he's still wearing my jacket!"
+     ],
+     "r": [
+      [
+       "Put a coin in his box and he'll move.",
+       "So he works like a parking meter? Wonderful.",
+       "Con una moneda se mueve, y ahí recuperas la chaqueta: you get it back."
+      ],
+      [
+       "You must give him money for that he moves.",
+       "For that he what? Oh, so that he moves! Of course.",
+       "Para que: so that he moves."
+      ],
+      [
+       "Take off his clothes quickly, while the people are not looking.",
+       "In the middle of the street? I'll be arrested!",
+       "Quitarle la ropa suena fatal. Era: take your jacket back."
+      ]
+     ],
+     "q": {
+      "q": "Why did this person get a shock?",
+      "opts": [
+       "The statue turned out to be alive.",
+       "The statue fell over.",
+       "Somebody had stolen the jacket."
+      ],
+      "why": "Sneeze: estornudar. Las de bronce no lo hacen."
+     },
+     "talk": {
+      "prompt": "I feel awful. I even left my chewing gum on his arm. What should I say to him?",
+      "q": "Ayúdale a pedir perdón: qué le dirías tú a la estatua.",
+      "model": "I'd wait until he has a break, because he can't answer while he's working. Then I'd say something like this. I'm terribly sorry, I honestly thought you were made of metal. You're far too good at your job. I'd also clean his arm, and leave a bit more than one coin. If he laughs, ask him for a photo."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la estatua.",
+      "model": "You'll never guess what happened today. {A} hung {his} jacket on a statue, and the statue sneezed! It was a street artist. {He} had to put a coin in the box to get {his} jacket back. {He}'d left chewing gum on it, too!"
+     }
+    },
+    {
+     "id": "lp-centro-biznaga",
+     "title": "La flor que no crece",
+     "gift": [
+      "🌼",
+      "Una biznaga un poco mustia"
+     ],
+     "d": [
+      "I bought this lovely white flower from a man with a tray. It smells like heaven.",
+      "I've planted it in a pot, and I've been watering it all day. It's going brown. What am I doing wrong?"
+     ],
+     "r": [
+      [
+       "I hate to tell you this, but it isn't a plant.",
+       "It isn't? But I've been singing to it!",
+       "I hate to tell you this: siento decírtelo, pero..."
+      ],
+      [
+       "It is not a plant. It is done to hand with jasmines.",
+       "Done to hand? You mean somebody made it? How clever!",
+       "Hecho a mano: made by hand."
+      ],
+      [
+       "Your flower is a dead, and in my opinion you are the killer.",
+       "I beg your pardon! I gave it mineral water!",
+       "Está muerta: it's dead, sin a. Y con más tacto."
+      ]
+     ],
+     "q": {
+      "q": "What does this person think about the flower?",
+      "opts": [
+       "That it's a plant and it should grow.",
+       "That it was too expensive.",
+       "That it's made of plastic."
+      ],
+      "why": "Go brown: ponerse marrón. No es culpa del riego."
+     },
+     "talk": {
+      "prompt": "So nobody told me the truth about this flower! What is it, exactly, and what do I do with it now?",
+      "q": "Cuéntale qué es una biznaga y qué se hace con ella.",
+      "model": "It's called a biznaga, and it's a symbol of Malaga. They pick the jasmine before it opens and put the flowers, one by one, on a dry stem. At night they all open, and that's when it smells best. People wear them or keep them by the bed, and they say it keeps mosquitoes away. It only lasts a day or two, so just enjoy it and then buy another one."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la biznaga.",
+      "model": "I met {a} who'd planted a biznaga in a pot! {He} had been watering it all day, and {he} was worried because it was going brown. I had to explain that it's made by hand. {He} admitted that {he}'d been singing to it."
+     }
+    },
+    {
+     "id": "lp-centro-naranja",
+     "title": "La naranja del árbol",
+     "gift": [
+      "🍊",
+      "Una naranja con un mordisco"
+     ],
+     "d": [
+      "Your streets are full of orange trees, and nobody picks the oranges! I thought you were all just lazy.",
+      "So I took one and had a big bite. I can't feel my tongue."
+     ],
+     "r": [
+      [
+       "Oh no, those are bitter! Here, have some water.",
+       "Bitter? I think my teeth are trying to leave.",
+       "Bitter: amargo. En Inglaterra se comen, pero en mermelada."
+      ],
+      [
+       "These oranges are of decoration. They are not for eat.",
+       "Not for eating? Now you tell me!",
+       "Tras for, verbo en -ing: they're not for eating."
+      ],
+      [
+       "You have a face of lemon, but of a very big lemon.",
+       "I feel like a lemon, thank you very much.",
+       "No se dice así. Pero to feel like a lemon sí existe: sentirse tonto."
+      ]
+     ],
+     "q": {
+      "q": "Why does nobody pick the oranges?",
+      "opts": [
+       "They taste horrible.",
+       "They belong to the mayor.",
+       "The trees are too tall."
+      ],
+      "why": "Las de la calle son amargas. Lo ha descubierto a mordiscos."
+     },
+     "talk": {
+      "prompt": "I need to get rid of this taste, quickly. Where would you take me, and what should I have?",
+      "q": "Llévalo a quitarse el mal sabor de boca. ¿Dónde y con qué?",
+      "model": "Come with me. There's an ice cream shop round the corner that's been open for ever. Have something sweet and creamy, like nougat or almond, because fruit is the last thing you need. If the taste doesn't go away, we'll move on to churros and thick chocolate. And from now on, if it's free and nobody's eating it, ask first."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la naranja.",
+      "model": "{A} picked an orange from a tree in the street and took a huge bite. You should have seen {his} face! {He} didn't know they were bitter. I took {him} for an ice cream, and after two scoops {he} could talk again."
+     }
+    },
+    {
+     "id": "lp-centro-picasso",
+     "title": "Un Picasso por treinta euros",
+     "gift": [
+      "🖼️",
+      "Un Picaso con una sola ese"
+     ],
+     "d": [
+      "Can you keep a secret? I've just bought a real Picasso. Thirty euros, from a man on a corner!",
+      "He said it was his grandmother's. The only strange thing is that the paint's still wet."
+     ],
+     "r": [
+      [
+       "I'm afraid you've been had. Look at the signature.",
+       "Picaso, with one s. Oh, for goodness' sake.",
+       "You've been had: te la han dado con queso."
+      ],
+      [
+       "They have cheated you. It is false.",
+       "False? You mean it's a fake? But he had such an honest beard!",
+       "Un cuadro falso es a fake."
+      ],
+      [
+       "Picasso is my neighbour of the third floor. Wait here, I ask him.",
+       "Your neighbour? He must be a hundred and forty!",
+       "Ofrecerse: I'll ask him. Y ya de paso, resucitarlo."
+      ]
+     ],
+     "q": {
+      "q": "Why might the painting be a fake?",
+      "opts": [
+       "It's only just been painted.",
+       "It's too big for a museum.",
+       "It's got no signature."
+      ],
+      "why": "Still wet: aún está fresca. Picasso lleva mucho sin pintar."
+     },
+     "talk": {
+      "prompt": "I've already told my whole family it's real. They want to sell the house and share the money! What do I tell them?",
+      "q": "Ayúdale a salir del lío: qué le dirías tú a la familia.",
+      "model": "Tell them the truth, but make it funny. Say you've got good news and bad news. The good news is that you've bought an original painting. The bad news is that it's an original by a man called Paco, and it was finished this morning. Then hang it in the bathroom. In a few years it'll be the best story in the family, and nobody has to sell anything."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del Picasso.",
+      "model": "I've just seen the worst Picasso in the world. {A} had paid thirty euros for it in the street. The paint was wet, and the name was spelt wrong! I had to tell {him}. {He}'s going to hang it in the bathroom."
+     }
+    },
+    {
+     "id": "lp-centro-tiza",
+     "title": "La cuenta en la barra",
+     "gift": [
+      "🍷",
+      "Una tiza de bodega"
+     ],
+     "d": [
+      "I was having sweet wine in one of those old bars with barrels. The waiter wrote something on the counter in chalk.",
+      "It looked dirty, so I wiped it clean with my sleeve. Now he's holding his head in his hands."
+     ],
+     "r": [
+      [
+       "That was your bill! Just tell him what you had. He'll see the funny side.",
+       "My bill? I've destroyed the evidence!",
+       "See the funny side: verle la gracia."
+      ],
+      [
+       "You have cleaned the count. Now he doesn't know how much you must.",
+       "How much I must what? Oh, how much I owe!",
+       "La cuenta es the bill. Deber dinero, owe."
+      ],
+      [
+       "Now the waiter is going to sing you the forty.",
+       "Forty songs? I only had four glasses!",
+       "Cantarle las cuarenta a alguien: tell somebody off."
+      ]
+     ],
+     "q": {
+      "q": "What did this person rub out?",
+      "opts": [
+       "The bill.",
+       "The menu.",
+       "The waiter's phone number."
+      ],
+      "why": "Rub out: borrar. Ahí apuntan con tiza lo que debes."
+     },
+     "talk": {
+      "prompt": "I honestly can't remember how many I had. The barrels have started smiling at me. How do I sort this out?",
+      "q": "Dile cómo arreglarlo con el camarero y qué debería tomar ahora.",
+      "model": "Go back in, say sorry and offer to pay for what he thinks is fair. He's been doing this for years, so he probably remembers better than you do. Leave him a decent tip and clean the rest of the counter while you're there. Then have something to eat, because that wine is sweet, but it isn't juice. And no more barrels today."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la tiza.",
+      "model": "{A} was in an old wine bar and thought the counter was dirty, so {he} cleaned it. It was {his} bill! They write it on the wood in chalk. Luckily, the waiter remembered everything, including the two glasses {he}'d forgotten."
+     }
+    },
+    {
+     "id": "lp-centro-boda",
+     "title": "En la boda de no sé quién",
+     "gift": [
+      "💐",
+      "Un puñado de arroz"
+     ],
+     "d": [
+      "I stopped outside a church to look at the door, and suddenly everyone was throwing rice at me.",
+      "I'm in all the photos. The bride's uncle has kissed me twice, and now they want me on the bus to the restaurant!"
+     ],
+     "r": [
+      [
+       "Just congratulate them and slip away. Or stay. There'll be ham.",
+       "Ham? Well, it would be rude to leave.",
+       "Slip away: escabullirse sin que se note."
+      ],
+      [
+       "Say congratulations and go you without they see you.",
+       "Without they see me? Like a spy? I like it.",
+       "Sin que te vean: without them seeing you."
+      ],
+      [
+       "Marry you too. The priest is there.",
+       "Marry me? We've only just met!",
+       "Cásate: get married. Marry you es que os casáis los dos."
+      ]
+     ],
+     "q": {
+      "q": "How does this person know the bride?",
+      "opts": [
+       "They don't know her at all.",
+       "They went to school with her.",
+       "They're her uncle's friend."
+      ],
+      "why": "Pasaba por allí, y ya es de la familia."
+     },
+     "talk": {
+      "prompt": "Oh, I'm going. I'm on the bus already, in my head. How do I survive a wedding here when I don't know a soul?",
+      "q": "Dale trucos para sobrevivir a una boda de aquí.",
+      "model": "Eat slowly, because what looks like dinner is only the beginning. If somebody asks who you are, say you're with the other family. That works on both sides. When they shout that they want a kiss, they don't mean you. Dance when an aunt tells you to, because you can't say no to an aunt. And leave some money in an envelope. You've had the ham, after all."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la boda.",
+      "model": "{A} was just walking past a church when a wedding came out, and now {he}'s in all the photos! The family thought {he} was a cousin from abroad. The last time I saw {him}, {he} was on the bus with rice in {his} hair, singing."
+     }
+    },
+    {
+     "id": "lp-centro-paraguas",
+     "title": "El grupo equivocado",
+     "gift": [
+      "☂️",
+      "Un paraguas amarillo"
+     ],
+     "d": [
+      "I've been following a guide with a yellow umbrella since ten o'clock. She talks a lot, but I haven't understood a thing.",
+      "I thought it was my ears. Then somebody told me the tour's in Finnish!"
+     ],
+     "r": [
+      [
+       "Oh no! What colour was your guide's umbrella?",
+       "Yellow. They were all yellow! Whose idea was that?",
+       "El paraguas de tu guía: your guide's umbrella."
+      ],
+      [
+       "You have confused of group. It passes a lot.",
+       "It passes? Like a kidney stone?",
+       "Te has equivocado de grupo: you've got the wrong group. Y pasa mucho: it happens a lot."
+      ],
+      [
+       "You have stayed at two candles.",
+       "Two candles? I didn't see any candles. Was that the cathedral?",
+       "Quedarse a dos velas: no enterarse de nada. Di: you didn't understand a word."
+      ]
+     ],
+     "q": {
+      "q": "What mistake did this person make?",
+      "opts": [
+       "They joined the wrong tour.",
+       "They arrived at the wrong time.",
+       "They forgot their umbrella."
+      ],
+      "why": "Una mañana de visita guiada en finés. Mérito tiene."
+     },
+     "talk": {
+      "prompt": "I've missed everything, haven't I? Give me the tour yourself. Ten minutes, just the good bits!",
+      "q": "Hazle de guía exprés por el centro. Lo mejor en diez minutos.",
+      "model": "All right, follow me, no umbrella. That's the cathedral. It's only got one tower, so we call it the one-armed lady. Down there you've got a Roman theatre, and right above it a Moorish castle, so that's a thousand years in one photo. Picasso was born in that square, and the bench with his statue is always busy. And here's the most important place of all, the bar with the best shade."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del grupo.",
+      "model": "I met {a} who'd spent two hours on a tour in Finnish! {He} had followed the wrong yellow umbrella. The Finns didn't mind, and they'd even given {him} a biscuit. I showed {him} the best bits myself in ten minutes."
+     }
+    }
+   ],
+   "twist": [
+    {
+     "id": "lg-centro-campanas",
+     "not": [],
+     "d": [
+      "Sorry, what? The bells! I can't hear a thing! Did you say something about a duck?"
+     ],
+     "r": [
+      [
+       "No, no duck! It's the cathedral. This could take a while.",
+       "Right. I'll sit down, then.",
+       "Take a while: tardar un rato."
+      ],
+      [
+       "I don't say nothing of a duck.",
+       "So you did say something?",
+       "Doble negación, no: I didn't say anything about a duck."
+      ],
+      [
+       "Yes, a duck. The duck is ready and it is waiting for you with potatoes.",
+       "What duck? Who ordered a duck?",
+       "Buenísima. Ahora explícaselo tú."
+      ]
+     ]
+    },
+    {
+     "id": "lg-centro-paloma",
+     "not": [],
+     "d": [
+      "Don't move. Don't even breathe. There's a pigeon on your head."
+     ],
+     "r": [
+      [
+       "Is it still there? Tell me when it's gone.",
+       "Not yet. Not yet. Okay, it's gone. It left you a present.",
+       "When it's gone: cuando se haya ido, en presente."
+      ],
+      [
+       "Quit it to me, please!",
+       "Quit what? Your job? Is this about the pigeon?",
+       "Quitar algo de encima: get it off me!"
+      ],
+      [
+       "It is not a pigeon. It is my hat.",
+       "Your hat's looking at me.",
+       "Perfecto. Y con mucha dignidad."
+      ]
+     ]
+    },
+    {
+     "id": "lg-centro-barbilla",
+     "not": [],
+     "d": [
+      "One last thing, and be honest. Have I got something on my face? People keep smiling at me."
+     ],
+     "r": [
+      [
+       "Just a bit of chocolate, on your chin. There. You've got it.",
+       "I've been like this since breakfast! Thank you.",
+       "Just a bit of quita hierro. Y you've got it: ya está."
+      ],
+      [
+       "Yes, you have the mouth dirty.",
+       "How dirty? Is it a little dirty or a lot dirty?",
+       "Correcto casi: your mouth's dirty. Y suena a madre."
+      ],
+      [
+       "Yes. A nose.",
+       "Very good. Did you bring that from home?",
+       "La frase, impecable. El amigo, regular."
+      ]
+     ]
+    },
+    {
+     "id": "lg-centro-propina",
+     "not": [],
+     "d": [
+      "You've been so kind. How much do I owe you? Is five euros normal?"
+     ],
+     "r": [
+      [
+       "Don't be silly! It was a pleasure. Enjoy the rest of your day.",
+       "No charge? I'm going to tell everyone at home.",
+       "Don't be silly: anda ya, no seas tonto."
+      ],
+      [
+       "Nothing. It is of free.",
+       "Of free! Even better than free.",
+       "Gratis: it's free, sin of."
+      ],
+      [
+       "Five for the English, ten for the smile.",
+       "I'll take the English, then. Keep the smile.",
+       "Bien dicho. Y con una cara muy dura."
+      ]
+     ]
+    },
+    {
+     "id": "lg-centro-resbalon",
+     "not": [],
+     "d": [
+      "Whoa! Sorry, I nearly went over there. Why's the floor so shiny? It's like walking on soap!"
+     ],
+     "r": [
+      [
+       "Careful! It's marble, and those shoes don't help. Hold on to my arm.",
+       "Thank you. Don't let go. Seriously, don't let go.",
+       "Hold on to: agárrate a. Let go: soltar."
+      ],
+      [
+       "Attention! The floor resbales.",
+       "It what? I'm sure it does, whatever it is.",
+       "Resbala: the floor's slippery. ¡Cuidado!: careful!"
+      ],
+      [
+       "We put soap for the tourists. It is a tradition.",
+       "I knew it! Every single morning, I bet!",
+       "Muy bien contado. Se lo ha creído."
+      ]
+     ]
+    }
+   ],
+   "combos": 240
+  },
+  {
+   "id": "rosaleda",
+   "name": "La Rosaleda",
+   "where": "Junto al Guadalmedina",
+   "x": 79,
+   "y": 33,
+   "go": "Aquí se sufre, se canta y se comen pipas.",
+   "who": [
+    {
+     "id": "lq-rosaleda-clive",
+     "name": "Clive",
+     "sex": "M",
+     "voice": "george",
+     "face": "mid bald glasses green",
+     "desc": "Puntúa bocadillos en una libreta. Este año lleva ciento doce.",
+     "hello": "Afternoon! I was about to bite into sandwich number one hundred and thirteen, but something's come up.",
+     "bye": [
+      "Top marks! You're going in my notebook, between the tuna and the cheese.",
+      "Not bad. A bit dry in the middle, but not bad.",
+      "Oh well. At least I've still got the sandwich."
+     ]
+    },
+    {
+     "id": "lq-rosaleda-bronwyn",
+     "name": "Bronwyn",
+     "sex": "F",
+     "voice": "emma",
+     "face": "mid curly none red",
+     "desc": "Galesa. Canta en un coro, y cuando habla también.",
+     "hello": "Hello, lovely! I followed the singing, and it's led me straight to you. Can you help me?",
+     "bye": [
+      "Oh, you're lovely! I'll sing you something in Welsh. Not now, but one day.",
+      "Thanks, lovely. I missed some of the words, but I liked the tune.",
+      "Never mind, lovely. I'll just sing until somebody understands me."
+     ]
+    },
+    {
+     "id": "lq-rosaleda-toby",
+     "name": "Toby",
+     "sex": "M",
+     "voice": "fable",
+     "face": "young messy cap orange",
+     "desc": "Se ha pintado la cara de azul. No sabe por qué.",
+     "hello": "Hey, how's it going? Is my face still blue? Good. Can I ask you something really quick?",
+     "bye": [
+      "Awesome! You're my favourite person in this whole city.",
+      "Okay, cool. I got, like, sixty per cent of that.",
+      "Mate, I should've gone to the beach."
+     ]
+    },
+    {
+     "id": "lq-rosaleda-aisha",
+     "name": "Aisha",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "young bun none yellow",
+     "desc": "Da clases de natación a niños. No sabe hablar sin dar órdenes.",
+     "hello": "Hi! You! Good position, well done. I need some help, and I need it fast.",
+     "bye": [
+      "Excellent work! Gold medal for you!",
+      "Good effort! Keep your head up and try again!",
+      "Okay, ten lengths of the pool. Off you go."
+     ]
+    },
+    {
+     "id": "lq-rosaleda-mortimer",
+     "name": "Mortimer",
+     "sex": "M",
+     "voice": "george",
+     "face": "mid grey moustache navy",
+     "desc": "Mago de bodas y comuniones. Todavía busca a la paloma.",
+     "hello": "Good evening, my friend. Is this your card? No? Never mind. I need help with something else.",
+     "bye": [
+      "Magic! And I should know.",
+      "Good, good. I caught half of that. The other half has disappeared.",
+      "Ah, well. That trick never works."
+     ]
+    },
+    {
+     "id": "lq-rosaleda-mabel",
+     "name": "Mabel",
+     "sex": "F",
+     "voice": "emma",
+     "face": "mid bun glasses lilac",
+     "desc": "Teje a todas horas. Va por la segunda manga.",
+     "hello": "Hello, dear. Would you hold this wool for a second? Lovely. Now that you can't escape, I've got a question.",
+     "bye": [
+      "You're a sweetheart. This jumper was for my nephew, but he can wait.",
+      "Thank you, dear. I dropped a few words, but I'll pick them up later.",
+      "Oh dear. I've lost the thread completely."
+     ]
+    }
+   ],
+   "what": [
+    {
+     "id": "lp-rosaleda-rosas",
+     "title": "¿Y las rosas?",
+     "gift": [
+      "🌹",
+      "Una rosa de plástico"
+     ],
+     "d": [
+      "I looked up La Rosaleda, and it said rose garden. So I've brought a picnic and my gardening gloves.",
+      "There isn't a single rose! Just thousands of people with drums. What kind of garden is this?"
+     ],
+     "r": [
+      [
+       "That's just its name! There's a match on today.",
+       "A match? So it's a football stadium! That explains the drums.",
+       "There's a match on: hay partido."
+      ],
+      [
+       "It calls La Rosaleda, but it is a field of football.",
+       "It calls? Who does it call?",
+       "Se llama: it's called. Campo de fútbol: football ground."
+      ],
+      [
+       "You have fallen from the nest.",
+       "Which nest? I came by bus.",
+       "Caerse del nido: ser un ingenuo. Di: you've got the wrong idea."
+      ]
+     ],
+     "q": {
+      "q": "What did this person expect to find?",
+      "opts": [
+       "Lots of flowers.",
+       "A drum concert.",
+       "A cheap restaurant."
+      ],
+      "why": "Rose garden: rosaleda. Bien traducido, pero no era eso."
+     },
+     "talk": {
+      "prompt": "I'm here now, with twelve cucumber sandwiches. Should I go in? I've never seen a match in my life!",
+      "q": "Convéncele de que entre y dile qué se va a encontrar.",
+      "model": "You've got to go in! It doesn't matter if you don't understand the game. Come for the noise, the singing and the people hugging strangers. Buy a ticket for a seat in the shade, and put the gloves away. Your sandwiches will be a big success at half-time, because everybody shares. And if you still want flowers, there's a wonderful botanical garden just outside the city. Go there tomorrow."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de las rosas.",
+      "model": "{A} turned up at the stadium with gardening gloves because {he} thought it was a rose garden! {He} had looked up the name. I persuaded {him} to go in, and by half-time {he} was singing and giving out cucumber sandwiches."
+     }
+    },
+    {
+     "id": "lp-rosaleda-bufanda",
+     "title": "La bufanda del otro equipo",
+     "gift": [
+      "🧣",
+      "Una bufanda del revés"
+     ],
+     "d": [
+      "I bought this scarf outside because the colour suits me. Since I sat down, nobody's spoken to me.",
+      "An old lady looked at it, looked at me, and moved her handbag. What have I done?"
+     ],
+     "r": [
+      [
+       "That's the other team's scarf! Quick, put it in your bag. You can borrow mine.",
+       "The other team? Oh no. And I waved at everybody with it!",
+       "Tú se la prestas, lend. Quien la recibe la toma prestada, borrow."
+      ],
+      [
+       "You carry the scarf of the contrary.",
+       "The contrary of what? Oh, the opposition!",
+       "Llevar puesto es wear. El equipo contrario, the other team."
+      ],
+      [
+       "Now you are going to pay the duck.",
+       "What duck? I only bought a scarf!",
+       "Pagar el pato: take the blame. Aquí: now you're in trouble."
+      ]
+     ],
+     "q": {
+      "q": "What's wrong with the scarf?",
+      "opts": [
+       "It belongs to the other team.",
+       "It was stolen from the old lady.",
+       "It's too warm for this weather."
+      ],
+      "why": "Le queda bien, sí. Pero es la del rival."
+     },
+     "talk": {
+      "prompt": "Everybody's still staring. How do I get them to like me again before half-time?",
+      "q": "Dale un plan para ganarse a la grada.",
+      "model": "First of all, turn round and say sorry with a big smile. Tell them you bought it for the colour, because that's so silly that they'll have to believe you. Then learn one song, just the chorus, and sing it louder than anyone. If we score, hug the old lady. And offer people some of your crisps. Nobody stays angry with a person who shares their crisps."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la bufanda.",
+      "model": "You won't believe what {a} was wearing in our stand today. The other team's scarf! {He} had bought it because it matched {his} eyes. I lent {him} mine, and we taught {him} a song. By the end, an old lady was feeding {him} omelette."
+     }
+    },
+    {
+     "id": "lp-rosaleda-pipas",
+     "title": "Las pipas, con todo",
+     "gift": [
+      "🌻",
+      "Una montaña de cáscaras"
+     ],
+     "d": [
+      "Everyone here is eating these little seeds, so I bought a bag. They're very dry, aren't they?",
+      "I've eaten about sixty, and my mouth feels like the inside of a hoover."
+     ],
+     "r": [
+      [
+       "You're not supposed to eat the shell! Crack it with your teeth and just eat the inside.",
+       "There's an inside? There's something nice in there?",
+       "You're not supposed to: eso no se hace así."
+      ],
+      [
+       "You have to take out the skin before of eating.",
+       "The skin? They've got skin? Now I feel terrible.",
+       "Cáscara: shell. Y before eating, sin of."
+      ],
+      [
+       "Very good. Now you are a hamster.",
+       "I feel like one. My cheeks are full.",
+       "Gramática perfecta, tacto cero."
+      ]
+     ],
+     "q": {
+      "q": "What is this person doing wrong?",
+      "opts": [
+       "Eating the shells as well.",
+       "Eating them too fast.",
+       "Eating them without salt."
+      ],
+      "why": "Shell: la cáscara. Se las está comiendo enteras."
+     },
+     "talk": {
+      "prompt": "Show me how it's done, slowly. That little boy over there can do it without using his hands!",
+      "q": "Explícale paso a paso cómo se comen las pipas.",
+      "model": "All right, watch me. Hold the seed upright between your front teeth and bite gently until it cracks. Don't bite too hard, or you'll end up with a mouth full of bits. Then push the shell open with your tongue, eat the seed and get rid of the rest. In the bag, please, not on the lady in front. It's slow at first. That boy's been training since he was three."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de las pipas.",
+      "model": "I sat next to {a} who was eating sunflower seeds with the shells on! {He} had already got through sixty. I showed {him} how to open them, and {he} missed the whole second half because {he} was concentrating so hard."
+     }
+    },
+    {
+     "id": "lp-rosaleda-fuera",
+     "title": "El fuera de juego",
+     "gift": [
+      "🚩",
+      "Un banderín de línea"
+     ],
+     "d": [
+      "My new neighbour thinks I'm a football expert. I may have told a small lie in the lift.",
+      "He's gone to get drinks, and he wants to discuss the offside when he gets back! What on earth is offside?"
+     ],
+     "r": [
+      [
+       "Don't panic. Whatever he says, just say it was very close.",
+       "Very close. Very close. I'm good at this!",
+       "Whatever he says: diga lo que diga. Vale para todo."
+      ],
+      [
+       "The offside is when you are more forward that the defences.",
+       "More forward that the fences? What fences?",
+       "Los defensas son defenders. Y comparando, than."
+      ],
+      [
+       "Throw him face.",
+       "Throw what at his face? He's my neighbour!",
+       "Echarle cara: just bluff."
+      ]
+     ],
+     "q": {
+      "q": "Why is this person nervous?",
+      "opts": [
+       "They've pretended to know about football.",
+       "They've lost their neighbour.",
+       "They've had an argument with the referee."
+      ],
+      "why": "Contó una mentirijilla en el ascensor, y el vecino vuelve ya."
+     },
+     "talk": {
+      "prompt": "He's in the queue. I've got two minutes. Explain it to me with something simple, like people waiting for a bus!",
+      "q": "Explícale el fuera de juego como se lo dirías a un marciano.",
+      "model": "Okay, imagine a bus stop. The bus is the goal. You can't stand right next to the door and shout to a friend to throw you a ticket. That's cheating! When your friend throws it, there have to be two people between you and the bus. In football, one of them is usually the goalkeeper. If your neighbour asks anything else, say you need the toilet."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del vecino.",
+      "model": "{A} had told {his} new neighbour that {he} knew everything about football. {He} didn't know what offside was! I explained it with a bus queue in two minutes. When the neighbour came back, {he} just said it was very close, and it worked."
+     }
+    },
+    {
+     "id": "lp-rosaleda-pantalla",
+     "title": "En la pantalla gigante",
+     "gift": [
+      "📺",
+      "Un parte médico falso"
+     ],
+     "d": [
+      "I rang my boss this morning and said I was ill in bed. I even coughed.",
+      "I've just been on the big screen, dancing, with an ice cream in each hand. The match is on television!"
+     ],
+     "r": [
+      [
+       "Has he said anything yet? If he hasn't, he probably didn't see it.",
+       "My phone's just buzzed. I'm too scared to look. You look.",
+       "Has he said anything yet?: ¿ha dicho algo ya? En preguntas, yet va al final."
+      ],
+      [
+       "Say him that you were better in the afternoon.",
+       "Say him? Tell him! Yes, a very quick recovery!",
+       "Decirle a alguien: tell him, sin to."
+      ],
+      [
+       "They have caught you with the hands in the dough.",
+       "What dough? It was ice cream!",
+       "Con las manos en la masa: they've caught you red-handed."
+      ]
+     ],
+     "q": {
+      "q": "Why is this person in trouble?",
+      "opts": [
+       "Their boss might have seen them.",
+       "They've got a bad cough.",
+       "They dropped their ice cream."
+      ],
+      "why": "Estaba malo en la cama. Bailando."
+     },
+     "talk": {
+      "prompt": "It's him. He's written, nice ice creams. That's all! What do I do? Do I tell the truth or make something up?",
+      "q": "Aconséjale: la verdad o una excusa. Y qué le escribirías al jefe.",
+      "model": "I'd tell him the truth, because there are twenty-five thousand witnesses. Write something short, like this. You've caught me, I'm very sorry, and I'll work on Saturday to make up for it. Don't mention the cough. Then add a little joke, for example, that the second ice cream was for him. If he writes back with a smile, you're safe. And next time, just ask for the day off."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la pantalla.",
+      "model": "{A} had told {his} boss {he} was ill, and then {he} was on the big screen, dancing with two ice creams! The boss texted {him} straight away. I told {him} to admit it. {He}'s working on Saturday, but {he}'s still got a job."
+     }
+    },
+    {
+     "id": "lp-rosaleda-balon",
+     "title": "El balón en el bolso",
+     "gift": [
+      "⚽",
+      "Un balón que nadie reclama"
+     ],
+     "d": [
+      "Something hit me on the head, and when I looked down, there was a ball in my bag.",
+      "Everybody clapped, so I closed the bag and said thank you. Now a man in a yellow jacket's walking this way."
+     ],
+     "r": [
+      [
+       "I think he wants it back! Throw it to him, and everyone will cheer.",
+       "Back? But it chose me!",
+       "Want something back: querer que te lo devuelvan."
+      ],
+      [
+       "You must to devolve the ball.",
+       "Devolve? Is it going to turn into a monkey?",
+       "Devolver: give back. Y must, sin to."
+      ],
+      [
+       "Sit on it. If he asks, it is an egg.",
+       "An egg? What kind of bird do I look like?",
+       "Frase redonda, como el huevo."
+      ]
+     ],
+     "q": {
+      "q": "What does this person think the ball is?",
+      "opts": [
+       "A present.",
+       "A bomb.",
+       "Their own ball."
+      ],
+      "why": "La gente aplaudió, y dio las gracias. Lógico."
+     },
+     "talk": {
+      "prompt": "All right, I'll give it back. But I've never thrown a ball in my life, and they're all watching! Help me do it with style.",
+      "q": "Dale instrucciones para devolver el balón a lo grande.",
+      "model": "Stand up and take your time, because this is your moment. Lift the ball over your head, so that everyone can see it. Now put one foot in front of the other, lean back a little and look at the man. When you throw it, let go early, or it'll land on the lady with the hat. Then wave to the crowd. If you miss, wave anyway."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del balón.",
+      "model": "The ball landed in {a}'s bag today, and {he} thought it was a present! {He} closed the bag and thanked everybody. {He} gave it back in the end, but {he} threw it so badly that it came straight back to {him}."
+     }
+    },
+    {
+     "id": "lp-rosaleda-hermano",
+     "title": "Uno de rayas azules",
+     "gift": [
+      "🔎",
+      "Un calcetín a rayas"
+     ],
+     "d": [
+      "I've lost my brother. He went to buy a sandwich twenty minutes ago, and he hasn't come back.",
+      "He's easy to spot. He's wearing a blue and white striped shirt."
+     ],
+     "r": [
+      [
+       "Have a look around you. What else can you tell me about him?",
+       "Oh. Oh, I see. He's got a very small nose.",
+       "What else: qué más. Pregunta útil donde las haya."
+      ],
+      [
+       "Here all are of blue and white. How is he?",
+       "He's fine, I hope! I just don't know where he is.",
+       "How is he? es qué tal está. Cómo es: what does he look like?"
+      ],
+      [
+       "Take another brother. There are twenty-five thousand, and some are very handsome.",
+       "Can I? That one looks tidier than mine.",
+       "Bien dicho. Y tentador."
+      ]
+     ],
+     "q": {
+      "q": "Why will it be hard to find the brother?",
+      "opts": [
+       "Everyone's dressed like him.",
+       "He's very short.",
+       "He's left the city."
+      ],
+      "why": "Easy to spot: fácil de ver. Menos hoy, aquí."
+     },
+     "talk": {
+      "prompt": "He isn't answering his phone. Where should we look, and how can we make him notice us among all these people?",
+      "q": "Propón un plan para encontrarlo entre veinticinco mil.",
+      "model": "Let's think like him. He was hungry, so we'll start with the longest queue for sandwiches. If he isn't there, we'll go back to your seats, because he might have got the wrong stand. We can also ask the staff to call his name over the loudspeaker. And if nothing works, wait for half-time and sing something embarrassing from when he was little. He'll come running to stop you."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del hermano.",
+      "model": "I spent half the match helping {a} look for {his} brother. The only thing {he} could tell me was that he was wearing a blue and white shirt! We found him two rows behind us. He'd sat with another family, and nobody had noticed."
+     }
+    },
+    {
+     "id": "lp-rosaleda-gafe",
+     "title": "No me dejan volver a mi sitio",
+     "gift": [
+      "🍀",
+      "Un trébol prestado"
+     ],
+     "d": [
+      "I went to the toilet, and our team scored. I came back, and the other team scored.",
+      "I went out again, and we scored again! Now the whole row says I'm not allowed to sit down."
+     ],
+     "r": [
+      [
+       "You can't argue with that, I'm afraid. We take luck very seriously here.",
+       "But I don't even need the toilet any more!",
+       "You can't argue with that: contra eso no hay nada que decir."
+      ],
+      [
+       "They think that you give bad luck.",
+       "I'd give them anything to sit down again!",
+       "Dar mala suerte: bring bad luck."
+      ],
+      [
+       "They think that you have bad leg.",
+       "My leg's fine! It's my heart that hurts.",
+       "Tener mala pata: be bad luck. La pierna no pinta nada."
+      ]
+     ],
+     "q": {
+      "q": "Why won't they let this person back in?",
+      "opts": [
+       "They think the team only scores without them.",
+       "They've sold the seat.",
+       "They say the ticket's not valid."
+      ],
+      "why": "Pura ciencia: va al baño, y gol."
+     },
+     "talk": {
+      "prompt": "There are still thirty minutes left! What can I do out here by the toilets, and how will I know what's happening?",
+      "q": "Dale ideas para pasar esa media hora sin gafar a nadie.",
+      "model": "Look on the bright side. You're the most important person in the stadium. Get yourself a drink and listen to the crowd. If you hear a long groan, we've missed, and if the walls shake, we've scored. When it's over, go back to your row. If we've won, they'll carry you out on their shoulders and buy you a ticket for the next match. For the toilets."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del gafe.",
+      "model": "Every time {a} went to the toilet, we scored! So the people in {his} row wouldn't let {him} sit down again. {He} spent the last half hour outside with a security guard. We won, and they've invited {him} to the next match, on one condition."
+     }
+    }
+   ],
+   "twist": [
+    {
+     "id": "lg-rosaleda-gol",
+     "not": [],
+     "d": [
+      "What was that noise? The ground shook! What happened? I was looking at you!"
+     ],
+     "r": [
+      [
+       "We've just scored! Quick, jump up and down like everybody else!",
+       "Goal! I missed it, but goal!",
+       "Marcar: score. Y con just, acaba de pasar."
+      ],
+      [
+       "We have put a goal!",
+       "Put it where? In the net? Oh, brilliant!",
+       "Meter un gol: score a goal."
+      ],
+      [
+       "Nothing. It is my stomach.",
+       "Your stomach? Have you eaten today?",
+       "Vaya mentira más bien construida."
+      ]
+     ]
+    },
+    {
+     "id": "lg-rosaleda-bocadillo",
+     "not": [],
+     "d": [
+      "A man I've never met has just given me half his sandwich. It's wrapped in foil. What do I do?"
+     ],
+     "r": [
+      [
+       "Say thank you and eat it. Then offer him something of yours.",
+       "I've got a mint. One mint. Is that enough?",
+       "Offer him something, sin to."
+      ],
+      [
+       "Eat it. If not, he gets angry you.",
+       "He gets me? Who's angry?",
+       "Enfadarse contigo: get angry with you."
+      ],
+      [
+       "Be careful. In this stadium, that means that now you are married.",
+       "Married? He hasn't even told me his name!",
+       "Gramática perfecta. Costumbre inventada."
+      ]
+     ]
+    },
+    {
+     "id": "lg-rosaleda-arbitro",
+     "not": [],
+     "d": [
+      "Listen to that! What are they all shouting at the referee? It sounds like something about his mother."
+     ],
+     "r": [
+      [
+       "You don't want to know. Let's say they disagree with him.",
+       "All of them? At the same time? Goodness.",
+       "You don't want to know: mejor que no lo sepas."
+      ],
+      [
+       "They are saying him ugly things.",
+       "Ugly things? About his shorts?",
+       "Decirle algo a alguien: they're saying nasty things to him."
+      ],
+      [
+       "They ask for his mother. She is a friend.",
+       "How sweet! Is she here tonight?",
+       "Preguntar por: ask after, o ask about. Y qué fino te ha quedado."
+      ]
+     ]
+    },
+    {
+     "id": "lg-rosaleda-lluvia",
+     "not": [],
+     "d": [
+      "Was that a drop of water? They told me it never rained in Malaga!"
+     ],
+     "r": [
+      [
+       "It's just somebody's drink. Well, let's hope it's a drink.",
+       "I'm going to believe you. I need to believe you.",
+       "Let's hope: esperemos."
+      ],
+      [
+       "It rains little, but when it rains, it rains of truth.",
+       "Of truth! I'm going to write that down.",
+       "Llover de verdad: it really rains, o it pours."
+      ],
+      [
+       "Relax, it is only a kiss from a pigeon that loves you very much.",
+       "A kiss? Is that good luck?",
+       "Inglés correcto. Finísimo, además."
+      ]
+     ]
+    },
+    {
+     "id": "lg-rosaleda-pronostico",
+     "not": [],
+     "d": [
+      "Quickly, before you go. What's the final score going to be? I've got a bet with my cousin."
+     ],
+     "r": [
+      [
+       "I reckon it'll be two one. But don't bet the car.",
+       "Two one. Done. It's only a bicycle, anyway.",
+       "I reckon: yo calculo que, me da a mí que."
+      ],
+      [
+       "I think that we go to win two to one.",
+       "You're going to win? I love the confidence!",
+       "We're going to win. Y el resultado, two one."
+      ],
+      [
+       "Football is football.",
+       "That's the wisest thing I've heard all day.",
+       "Cierto en todos los idiomas. No le sirve de nada."
+      ]
+     ]
+    }
+   ],
+   "combos": 240
+  },
+  {
+   "id": "feria",
+   "name": "La Feria",
+   "where": "El Real y el Centro",
+   "x": 17,
+   "y": 43,
+   "go": "Se sale a tomar una y se vuelve con churros.",
+   "who": [
+    {
+     "id": "lq-feria-brenda",
+     "name": "Brenda",
+     "sex": "F",
+     "voice": "emma",
+     "face": "old bun hat red",
+     "desc": "De Blackpool. Dice que de ferias entiende un rato.",
+     "hello": "Coo-ee! Over here, love! You look like somebody who knows how all this works.",
+     "bye": [
+      "Oh, you're a treasure. I'd adopt you if I had the space.",
+      "Thank you, love. I'll work the rest out with a cold drink.",
+      "Never mind, love. I'll follow the noise."
+     ]
+    },
+    {
+     "id": "lq-feria-gareth",
+     "name": "Gareth",
+     "sex": "M",
+     "voice": "george",
+     "face": "mid ginger none green",
+     "desc": "Narra carreras de caballos en la radio. Y todo lo demás, también.",
+     "hello": "And here comes a friendly face, moving up on the left! Hello there. Have you got a second?",
+     "bye": [
+      "And it's a win! What a finish! Thank you, my friend.",
+      "A close race, but we crossed the line. Thanks.",
+      "Oh, and we've fallen at the last fence."
+     ]
+    },
+    {
+     "id": "lq-feria-tash",
+     "name": "Tash",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "young curly none orange",
+     "desc": "Especialista de cine. Se cae por las escaleras por trabajo y por afición.",
+     "hello": "Hey! Don't worry, I'm fine, I always walk like this. Can I ask you something?",
+     "bye": [
+      "You're a legend. I'd jump off a roof for you. I've done it for less.",
+      "Cool. I think I landed most of that.",
+      "Ouch. I've fallen off buildings that made more sense."
+     ]
+    },
+    {
+     "id": "lq-feria-cedric",
+     "name": "Cedric",
+     "sex": "M",
+     "voice": "george",
+     "face": "old grey hat purple",
+     "desc": "Profesor de bailes de salón, jubilado. Los pies no se han enterado.",
+     "hello": "Good evening, my friend. Would you spare a minute for an old dancer?",
+     "bye": [
+      "Marvellous. You've got good rhythm, and a good heart.",
+      "Thank you. A little wobbly, but we got to the end.",
+      "Oh dear. I think we were dancing to different songs."
+     ]
+    },
+    {
+     "id": "lq-feria-pippa",
+     "name": "Pippa",
+     "sex": "F",
+     "voice": "emma",
+     "face": "mid long glasses teal",
+     "desc": "Ha traído un horario. La feria no lo ha leído.",
+     "hello": "Hi, excuse me. This wasn't on my schedule, so I need to be quick.",
+     "bye": [
+      "Brilliant. We've finished four minutes early. Let's do nothing!",
+      "Right. That's half a tick on my list.",
+      "Okay. I'm moving you to tomorrow."
+     ]
+    },
+    {
+     "id": "lq-feria-freddie",
+     "name": "Freddie",
+     "sex": "M",
+     "voice": "fable",
+     "face": "young messy cap yellow",
+     "desc": "Vino a un congreso de contables. Era la semana pasada.",
+     "hello": "Hi there. This is a bit awkward, but could I borrow your brain for a second?",
+     "bye": [
+      "Amazing. Best conference I've ever missed.",
+      "Nice one. It nearly adds up.",
+      "Hmm. My calculator's confused, and so am I."
+     ]
+    }
+   ],
+   "what": [
+    {
+     "id": "lp-feria-vino",
+     "title": "No era zumo",
+     "gift": [
+      "🍷",
+      "Un vasito de vino dulce"
+     ],
+     "d": [
+      "Someone gave me a little cup of cold juice. It was delicious, so I had five.",
+      "Now I love everybody, and that lamp post is dancing."
+     ],
+     "r": [
+      [
+       "That wasn't juice, I'm afraid. It's sweet wine. Let's find you some water.",
+       "Wine? But it tasted like raisins and happiness!",
+       "I'm afraid, para dar la mala noticia con tacto."
+      ],
+      [
+       "It was wine. You must to drink water.",
+       "Must I? The lamp post says I'm fine.",
+       "Must va sin to: you must drink."
+      ],
+      [
+       "You have taken a good drunk.",
+       "A good drunk? Where? Is he with us?",
+       "Coger una borrachera es get drunk. A drunk es un borracho."
+      ]
+     ],
+     "q": {
+      "q": "What has this person probably been drinking?",
+      "opts": [
+       "Something alcoholic.",
+       "Something too cold.",
+       "Something past its best."
+      ],
+      "why": "Si la farola baila, zumo no era."
+     },
+     "talk": {
+      "prompt": "I feel a bit silly. How do people here drink all day and still stand up at night?",
+      "q": "Dale tus trucos para aguantar un día de feria.",
+      "model": "The secret is to go slowly. Have a glass of water after every glass of wine, and never drink on an empty stomach. Stay in the shade, and sit down whenever you see a free chair, because you won't see another one. And remember, just because the cup is tiny, that doesn't mean the wine is weak."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del zumo.",
+      "model": "I met {a} at the fair who'd had five cups of sweet wine because {he} thought it was juice. {He} was talking to a lamp post! I got {him} some water and found {him} a chair."
+     }
+    },
+    {
+     "id": "lp-feria-panda",
+     "title": "Me han fichado en la banda",
+     "gift": [
+      "🎀",
+      "Un sombrero con cintas y espejitos"
+     ],
+     "d": [
+      "I stopped to listen to some musicians, and they put this hat on me. It's got ribbons, flowers and tiny mirrors.",
+      "Then they gave me some little cymbals. That was two hours ago, and I'm still playing!"
+     ],
+     "r": [
+      [
+       "Those are verdiales! It's really old music from the hills around here. You should feel honoured.",
+       "I do! But my arms are killing me.",
+       "My arms are killing me: me duelen a rabiar."
+      ],
+      [
+       "It's a music very old of the mountains.",
+       "Very old? It feels like we're still on the first song.",
+       "Orden: very old music from the mountains. Music, sin a."
+      ],
+      [
+       "You touch the music very well.",
+       "I didn't touch anything! They put it in my hands!",
+       "Tocar un instrumento es play. Touch es con el dedo."
+      ]
+     ],
+     "q": {
+      "q": "Why is this person still playing?",
+      "opts": [
+       "They've been pulled into the group.",
+       "They're being paid for it.",
+       "They've lost their own hat."
+      ],
+      "why": "Se paró a mirar y ya es parte de la panda."
+     },
+     "talk": {
+      "prompt": "They want me to go to the next village with them. How do I leave without hurting anybody's feelings?",
+      "q": "Dile cómo despedirse de los músicos con cariño.",
+      "model": "Wait until the end of a song. It might take a while. Then take off the hat, hold it out with both hands and tell them it's been an honour. Say your friends are waiting for you, and clap as you walk away. Whatever you do, don't say you'll stay for just one more, because there's no such thing."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo cómo acabó tocando con el grupo.",
+      "model": "You know those musicians with the ribbons on their hats? They gave {a} some cymbals, and {he} played with them for two hours! {He} didn't know how to leave. In the end {he} gave the hat back, but {he} was nearly crying."
+     }
+    },
+    {
+     "id": "lp-feria-vacio",
+     "title": "¿Dónde está la feria?",
+     "gift": [
+      "🏮",
+      "Un farolillo"
+     ],
+     "d": [
+      "I had a nap, a shower and a nice long dinner. I've come back to the main street, and the fair's gone!",
+      "There were thousands of people here at lunchtime. Now there's one man with a broom."
+     ],
+     "r": [
+      [
+       "It hasn't gone, it's moved! At night everybody goes to the fairground outside the centre.",
+       "You mean there are two fairs? And I ironed my shirt for the wrong one?",
+       "It's moved: se ha trasladado."
+      ],
+      [
+       "In the night the fair is in other place.",
+       "Another place? How many places have you got?",
+       "At night, y another place, junto."
+      ],
+      [
+       "The fair is in the Royal.",
+       "With the royal family? I'm not dressed for that!",
+       "El Real no se traduce. Di the fairground."
+      ]
+     ],
+     "q": {
+      "q": "What has happened to the fair?",
+      "opts": [
+       "It has moved to another place.",
+       "It has been cancelled.",
+       "It was only for children."
+      ],
+      "why": "De día, en el centro; de noche, en el Real."
+     },
+     "talk": {
+      "prompt": "Right, I'm wide awake now. How do I get there, and what's the first thing I should do?",
+      "q": "Dile cómo llegar al recinto y por dónde empezar.",
+      "model": "Don't drive, because you'll spend the night looking for a parking space. Take one of the special buses from the centre. They run all night. When you get there, walk around once just to see the lights. Then choose the tent with the best music and get something to eat. And don't worry about the time. It doesn't really get going until midnight."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo que buscaba la feria donde no era.",
+      "model": "I found {a} standing alone in the city centre at ten at night, looking for the fair! Nobody had told {him} that it moves to the fairground in the evening. I put {him} on the bus. I bet {he}'s still there."
+     }
+    },
+    {
+     "id": "lp-feria-zapato",
+     "title": "Un zapato caído del cielo",
+     "gift": [
+      "👠",
+      "Un zapato sin pareja"
+     ],
+     "d": [
+      "A shoe has just landed in my chips. It came from up there, from the big wheel!",
+      "It's a very nice shoe, actually. Somebody up there must be hopping."
+     ],
+     "r": [
+      [
+       "Let's wait by the exit. Whoever comes out with one shoe is our man. Or woman.",
+       "Like Cinderella, but with mayonnaise. I love it.",
+       "Whoever: quien sea que..."
+      ],
+      [
+       "We wait here until somebody goes out without shoe.",
+       "Without a shoe? Yes, that would be a clue!",
+       "Without a shoe, con a. Y mejor: let's wait."
+      ],
+      [
+       "It has fallen you a shoe.",
+       "I haven't fallen! The shoe fell. I was just sitting here.",
+       "Se me ha caído encima: a shoe fell on me."
+      ]
+     ],
+     "q": {
+      "q": "Where did the shoe come from?",
+      "opts": [
+       "It fell off somebody on a ride.",
+       "It was thrown out of a window.",
+       "It was in the bag of chips."
+      ],
+      "why": "The big wheel: la noria. Must be: seguro que..."
+     },
+     "talk": {
+      "prompt": "Someone's coming, and they're limping! You do the talking. What are you going to say to them?",
+      "q": "Habla tú con quien viene cojeando: pregúntale, explica dónde cayó y pide unas patatas nuevas.",
+      "model": "Excuse me, this might sound strange, but have you lost a shoe? We think we've found it. It fell off the wheel and landed in my friend's dinner. Don't worry, nobody was hurt, although it does smell of vinegar now. We're not angry at all, but perhaps you could buy us another bag of chips. We think that's fair."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del zapato.",
+      "model": "I was at the fair when a shoe fell off the big wheel and landed in {a}'s chips! We waited at the exit until the owner came out, hopping, and bought {him} a new bag. Now they're best friends."
+     }
+    },
+    {
+     "id": "lp-feria-oso",
+     "title": "El oso de la tómbola",
+     "gift": [
+      "🧸",
+      "La oreja de un oso"
+     ],
+     "d": [
+      "I've won a teddy bear. It's two metres tall! I've never won anything in my life.",
+      "The bus driver won't let us on. He says the bear takes up three seats."
+     ],
+     "r": [
+      [
+       "Congratulations! Why don't you give it to one of those kids? You'd make their night.",
+       "I would, but we've been through a lot together.",
+       "Make somebody's night: alegrarle la noche."
+      ],
+      [
+       "You can to give it to a child.",
+       "I can, but will the child fit on the bus?",
+       "Can va sin to: you can give it."
+      ],
+      [
+       "Leave the bear in the street. He knows the way.",
+       "He's from a raffle! He doesn't know anybody here!",
+       "Dicho perfecto. Pero qué corazón más frío."
+      ]
+     ],
+     "q": {
+      "q": "Why can't this person get on the bus?",
+      "opts": [
+       "The prize is too big.",
+       "The bus is going the wrong way.",
+       "The driver doesn't take cards."
+      ],
+      "why": "Take up: ocupar sitio."
+     },
+     "talk": {
+      "prompt": "I can't take it home, but I can't just leave it. Who could I give it to, and what would I say?",
+      "q": "Dale ideas para encontrarle casa al oso.",
+      "model": "I'd look for a family with a big car and a small child. Ask the parents first, very quietly, because once the child sees it, it's too late. You could also offer it to one of the tents. They could put it by the door with a flower on its head. Take a photo together before you say goodbye. You'll miss him."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del oso.",
+      "model": "Last night I saw {a} arguing with a bus driver because {he} wanted to get on with a two-metre teddy bear. {He}'d won it in a raffle! In the end we gave it to a little girl. Her dad wasn't so happy."
+     }
+    },
+    {
+     "id": "lp-feria-sevillanas",
+     "title": "Sevillanas en cinco minutos",
+     "gift": [
+      "💃",
+      "Una flor para el pelo"
+     ],
+     "d": [
+      "Somebody's asked me to dance, and I said yes. I thought they were asking if I was thirsty!",
+      "It's called a sevillana, it starts in five minutes, and my legs have gone on strike."
+     ],
+     "r": [
+      [
+       "Just copy the person in front of you, keep your chin up and look a bit offended.",
+       "Offended? I'm British. I can do that.",
+       "Keep your chin up: la barbilla alta. Y también ¡ánimo!"
+      ],
+      [
+       "Don't worry, is very easy.",
+       "Is it? That lady's been practising since she was three.",
+       "Falta el sujeto: it's very easy."
+      ],
+      [
+       "Move the skeleton!",
+       "What skeleton? Nobody mentioned a skeleton!",
+       "Mover el esqueleto no se traduce. Di shake a leg."
+      ]
+     ],
+     "q": {
+      "q": "Why did this person agree to dance?",
+      "opts": [
+       "They misunderstood the question.",
+       "They're an expert.",
+       "They'd been taking lessons."
+      ],
+      "why": "Dijo que sí sin entender. Nos ha pasado a todos."
+     },
+     "talk": {
+      "prompt": "Quick, I've got four minutes left. What do I do with my arms? Explain it as if I were five.",
+      "q": "Explícale el truco de la manzana y qué hacer con los pies.",
+      "model": "Imagine there's an apple tree above your head. Reach up and pick an apple, take a bite, and throw it away. That's your arms. Now do the same with the other hand. For your feet, take small steps, forward and back. When everyone else turns, you turn. And when the music stops, stop, with one arm in the air. That's the important bit."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo cómo le fue el baile.",
+      "model": "I taught {a} to dance sevillanas in five minutes! I told {him} to imagine {he} was picking apples. {He} turned the wrong way every single time, but {he} finished with one arm in the air, and everybody clapped."
+     }
+    },
+    {
+     "id": "lp-feria-churros",
+     "title": "Vuelvo a las once",
+     "gift": [
+      "☕",
+      "Un churro de las seis"
+     ],
+     "d": [
+      "I told everyone at the hotel I'd be back by eleven. I've just looked at my watch, and it's ten to six.",
+      "In the morning! I only noticed because people are ordering breakfast."
+     ],
+     "r": [
+      [
+       "Send them a message now, before they call the police. Then get some churros to take back.",
+       "Good idea. Nobody can shout with their mouth full.",
+       "To take back, para llevarles. Un soborno en toda regla."
+      ],
+      [
+       "Don't worry, is early yet.",
+       "It's early, all right. That's exactly the problem!",
+       "Aún es temprano: it's still early. Con sujeto."
+      ],
+      [
+       "You have lost the night.",
+       "Lost it? No, I remember most of it.",
+       "Pasar la noche en vela: stay up all night."
+      ]
+     ],
+     "q": {
+      "q": "What's the problem?",
+      "opts": [
+       "It's much later than this person thought.",
+       "Breakfast isn't included.",
+       "Their watch has stopped."
+      ],
+      "why": "Ten to six: las seis menos diez. De la mañana."
+     },
+     "talk": {
+      "prompt": "They've sent me eleven messages. What on earth am I going to tell them? Help me sound sorry.",
+      "q": "Ayúdale con la disculpa: que explique qué pasó y cómo lo va a arreglar.",
+      "model": "Start with the truth, because you smell of churros anyway. Say you're really sorry and that you completely lost track of time. Explain that every time you tried to leave, somebody put a plate in front of you. Tell them you should have called. Then promise to make it up to them. Take them breakfast, and go to bed before anyone asks for details."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo por qué volvió tan tarde.",
+      "model": "I bumped into {a} at the fair at ten to six in the morning. {He}'d told everyone {he}'d be back by eleven! We bought churros for the whole hotel, and {he} practised saying sorry all the way to the taxi."
+     }
+    },
+    {
+     "id": "lp-feria-abanico",
+     "title": "El abanico habla solo",
+     "gift": [
+      "🌬️",
+      "Un abanico chivato"
+     ],
+     "d": [
+      "I was just trying to cool down, so I slid my fan across my cheek. Somebody opposite went bright red.",
+      "Now they've blown me a kiss and sent over a plate of ham! What did I say?"
+     ],
+     "r": [
+      [
+       "There's an old language of fans. I'm afraid you've just said I love you.",
+       "I love you? I only meant I was hot!",
+       "You've just said: acabas de decir."
+      ],
+      [
+       "In the old times the fans were speaking.",
+       "Speaking? What, out loud?",
+       "En otros tiempos: in the old days. Y costumbre pasada, used to: people used to talk with fans."
+      ],
+      [
+       "Now they are dropping the drool for you.",
+       "Drool? On the ham?",
+       "Caérsele la baba: be smitten. Di: they're smitten with you."
+      ]
+     ],
+     "q": {
+      "q": "What probably happened?",
+      "opts": [
+       "The fan sent a message by accident.",
+       "The ham was for another table.",
+       "Somebody got sunburnt."
+      ],
+      "why": "Se abanicó sin más, y alguien entendió otra cosa."
+     },
+     "talk": {
+      "prompt": "They're coming over! I don't want to break anybody's heart. What do I say, and what do I do with the fan?",
+      "q": "Ayúdale a aclarar el malentendido con gracia.",
+      "model": "Put the fan down on the table, slowly, and don't touch your face again. Smile and say there's been a little misunderstanding. Explain that you're new here and you were just feeling the heat. Say thank you for the ham, because it was a lovely idea, and offer to share it. You might not find love, but you could make a friend. And next time, buy a hat."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del abanico.",
+      "model": "I met {a} who told a complete stranger 'I love you' with a fan! {He} was only trying to cool down. {He} explained everything in the end, and the three of us shared a plate of ham."
+     }
+    },
+    {
+     "id": "lp-feria-coche",
+     "title": "Esto no era un taxi",
+     "gift": [
+      "🐴",
+      "Una herradura"
+     ],
+     "d": [
+      "I was tired, so I got into a horse-drawn carriage and gave the man the name of my hotel. I thought it was a taxi!",
+      "It belongs to a family. We've been round the fair three times, I've held the baby, and now they're waiting for me to get back in."
+     ],
+     "r": [
+      [
+       "Then get back in! When will you ever get another chance like that?",
+       "You're right. And the baby's just got used to me.",
+       "Get in, para un coche. Get on, para un autobús."
+      ],
+      [
+       "It is not a taxi. It is a car of horses.",
+       "A car? It's a bit slow for a car.",
+       "Coche de caballos: a horse-drawn carriage."
+      ],
+      [
+       "You have a lot of face.",
+       "Have I? Is it sunburnt?",
+       "Tener mucha cara: you've got a cheek!"
+      ]
+     ],
+     "q": {
+      "q": "Who does the carriage belong to?",
+      "opts": [
+       "A family enjoying the fair.",
+       "A taxi company.",
+       "The hotel."
+      ],
+      "why": "Belong to: ser de alguien. Taxi no era, pero le han dejado al niño."
+     },
+     "talk": {
+      "prompt": "They've been so kind! What can I say to them when I get back in, and how do I thank them?",
+      "q": "Dile cómo aclarar el malentendido y cómo dar las gracias.",
+      "model": "Tell them the truth, because they'll love it. Say you were looking for a taxi, you saw a free seat, and then you were too embarrassed to say anything. Thank them for the best ride of your life. Buy everyone a cold drink, and get something small for the baby. And don't ask them to take you to your hotel. Well, you can ask. They might say yes."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del coche de caballos.",
+      "model": "{A} got into a horse-drawn carriage at the fair and asked for {his} hotel. It wasn't a taxi! It belonged to a family, and they took {him} round three times. {He} even held the baby. They've invited {him} back tomorrow."
+     }
+    }
+   ],
+   "twist": [
+    {
+     "id": "lg-feria-cancion",
+     "not": [],
+     "d": [
+      "This song again! It's the ninth time today, and everyone knows the words. What's it about?"
+     ],
+     "r": [
+      [
+       "Love. Or Malaga. They're all about love or Malaga.",
+       "That's so sweet. Mine at home are all about rain.",
+       "They're all about: todas van de."
+      ],
+      [
+       "It treats of a man who is sad.",
+       "He's hiding it well. He sounds delighted!",
+       "Tratar de, una canción: it's about. Treat es otra cosa."
+      ],
+      [
+       "It's very sticky, this song.",
+       "Sticky? Has someone spilt something on it?",
+       "Una canción pegadiza es catchy."
+      ]
+     ]
+    },
+    {
+     "id": "lg-feria-caseta",
+     "not": [],
+     "d": [
+      "Can I ask you something else? The big tents at the fairground. Do I need an invitation to go in?"
+     ],
+     "r": [
+      [
+       "Not here. Most of them are open to everyone. Just walk in and say hello.",
+       "Just walk in? And nobody throws you out? I love this place.",
+       "Open to everyone: abiertas a todo el mundo."
+      ],
+      [
+       "No, you can enter without to pay.",
+       "Without paying? Then what are we waiting for?",
+       "Without + -ing: without paying."
+      ],
+      [
+       "No, the door is open of pair in pair.",
+       "In pairs? But I'm on my own!",
+       "De par en par: wide open."
+      ]
+     ]
+    },
+    {
+     "id": "lg-feria-saluda",
+     "not": [],
+     "d": [
+      "Don't look now, but there's a lady over there waving at us. Do we know her?"
+     ],
+     "r": [
+      [
+       "I've never seen her before, but wave back. That's how you get a free dinner.",
+       "Hello! Hello, darling! She's coming over with a plate!",
+       "Wave back: devolver el saludo."
+      ],
+      [
+       "I don't know her of nothing.",
+       "Of nothing? Well, she seems to know you.",
+       "De nada: I don't know her at all."
+      ],
+      [
+       "It's my mother. Hide.",
+       "Your mother? Then you wave first!",
+       "Inglés impecable. Ya le explicarás a ella."
+      ]
+     ]
+    },
+    {
+     "id": "lg-feria-fritura",
+     "not": [],
+     "d": [
+      "Would you like some of this? I just pointed at something, and it came fried. I've no idea what it is."
+     ],
+     "r": [
+      [
+       "Go on, then. Just a little. Mmm, that's aubergine!",
+       "A vegetable? Don't tell my doctor I enjoyed it.",
+       "Go on, then: venga, vale. Muy británico."
+      ],
+      [
+       "No, thanks. I'm already eaten.",
+       "You're eaten? By whom?",
+       "Ya he comido: I've already eaten."
+      ],
+      [
+       "No, I'm full until the flag.",
+       "Which flag? Is that a type of fish?",
+       "Hasta la bandera: I'm completely full."
+      ]
+     ]
+    },
+    {
+     "id": "lg-feria-foto",
+     "not": [],
+     "d": [
+      "Before I forget, could you take a photo of me here? Nobody at home is going to believe this."
+     ],
+     "r": [
+      [
+       "Of course! Move a bit to the left. A bit more. Perfect, smile!",
+       "Did I blink? I always blink. Take another one!",
+       "A bit to the left: un poco a la izquierda."
+      ],
+      [
+       "Yes. Put you there and say potato.",
+       "Potato? Why? Are you hungry?",
+       "Ponte ahí: stand there. Y aquí se dice cheese."
+      ],
+      [
+       "Smile! You have a face of few friends.",
+       "I've got plenty of friends! They're just not here.",
+       "Cara de pocos amigos: you look a bit grumpy."
+      ]
+     ]
+    }
+   ],
+   "combos": 270
+  },
+  {
+   "id": "este",
+   "name": "Málaga Este",
+   "where": "Pedregalejo",
+   "x": 84,
+   "y": 58,
+   "go": "Barcas con ojos, playas gemelas y un viento que derrite tartas.",
+   "who": [
+    {
+     "id": "lq-este-gwen",
+     "name": "Gwen",
+     "sex": "F",
+     "voice": "emma",
+     "face": "old bun none navy",
+     "desc": "Galesa. En su pueblo se baña en el mar todos los días, también en Navidad.",
+     "hello": "Hello, my lovely! You look like someone who knows these parts. Have you got a minute?",
+     "bye": [
+      "You're a treasure. I'll wave to you from the water.",
+      "Right you are. I'll have a swim and think it over.",
+      "Well, I'm none the wiser, my lovely. I'm going back in the sea."
+     ]
+    },
+    {
+     "id": "lq-este-winston",
+     "name": "Winston",
+     "sex": "M",
+     "voice": "george",
+     "face": "mid bald shades orange",
+     "desc": "Fue DJ treinta años. Ahora busca silencio y no lo encuentra.",
+     "hello": "Hey there. Sorry to break the silence. Well, there isn't any.",
+     "bye": [
+      "Beautiful. That was music to my ears.",
+      "Okay, I got the chorus. I'll work out the rest.",
+      "I was a DJ for thirty years, and that's the strangest mix I've ever heard."
+     ]
+    },
+    {
+     "id": "lq-este-tess",
+     "name": "Tess",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "young curly none green",
+     "desc": "Veterinaria australiana. Habla con todos los animales, y dice que le contestan.",
+     "hello": "Oh, hi! I was just having a chat with a pigeon, but you look more helpful.",
+     "bye": [
+      "You're a legend! If your dog ever gets sick, call me.",
+      "No worries. I got most of that, I reckon.",
+      "I understood the pigeon better, to be honest."
+     ]
+    },
+    {
+     "id": "lq-este-rupert",
+     "name": "Rupert",
+     "sex": "M",
+     "voice": "fable",
+     "face": "mid messy glasses purple",
+     "desc": "Escribe una guía de heladerías. Hoy va por el noveno helado.",
+     "hello": "Hello! Please excuse the sticky hands. It's a long story, and so is this one.",
+     "bye": [
+      "Marvellous! Three scoops and a cherry for you.",
+      "Good. A bit melted in the middle, but good.",
+      "Hmm. That left me rather cold."
+     ]
+    },
+    {
+     "id": "lq-este-agnes",
+     "name": "Agnes",
+     "sex": "F",
+     "voice": "emma",
+     "face": "old curly glasses lilac",
+     "desc": "Lee tres novelas de crímenes a la semana. Sospecha de todo el mundo.",
+     "hello": "Don't look round. Act normal. You seem trustworthy, so I'll tell you everything.",
+     "bye": [
+      "Case closed. You'd make an excellent detective.",
+      "Interesting. Some of the pieces still don't fit.",
+      "Just as I thought. You know more than you're saying."
+     ]
+    },
+    {
+     "id": "lq-este-kit",
+     "name": "Kit",
+     "sex": "M",
+     "voice": "fable",
+     "face": "young ginger cap teal",
+     "desc": "Da la vuelta al mundo en bici. Lleva dos años y va por El Palo.",
+     "hello": "Hiya! Any chance you could help me? I've cycled here all the way from Norway, and my brain's stopped working.",
+     "bye": [
+      "Brilliant! I'm naming my bike after you.",
+      "Grand. I'll think about it on the next hill.",
+      "Right. I'll just keep cycling till somebody makes sense."
+     ]
+    }
+   ],
+   "what": [
+    {
+     "id": "lp-este-jabega",
+     "title": "Un crucero con remos",
+     "gift": [
+      "🚣",
+      "Un remo astillado"
+     ],
+     "d": [
+      "I booked a relaxing boat trip along the coast. I thought there'd be music and a buffet.",
+      "They've just handed me an oar. It's a race, and it starts in ten minutes!"
+     ],
+     "r": [
+      [
+       "You'll be fine! Just keep in time with the person in front.",
+       "Keep in time. Like dancing, but wet. Okay!",
+       "Keep in time: llevar el ritmo."
+      ],
+      [
+       "You must row at the same time that the others.",
+       "At the same time as the others? I'll do my best.",
+       "The same va con as: at the same time as the others."
+      ],
+      [
+       "Remember, if the boat sinks, the captain goes the last.",
+       "Sinks? Nobody said anything about sinking!",
+       "Ir el último es go last, sin the. Y como ánimo, justito."
+      ]
+     ],
+     "q": {
+      "q": "What has this person signed up for by mistake?",
+      "opts": [
+       "A rowing race.",
+       "A fishing trip.",
+       "A swimming lesson."
+      ],
+      "why": "Un oar es un remo. Ni crucero ni bufé: una regata de jábegas."
+     },
+     "talk": {
+      "prompt": "What are these boats, anyway? And why has mine got eyes painted on the front?",
+      "q": "Cuéntale qué es una jábega y por qué lleva ojos.",
+      "model": "They're traditional fishing boats, and they've been around here for centuries. People used to go fishing in them, but now they're mostly for racing. There are lots of stories about the eyes. My favourite is that they help the boat find its way. So relax. Even if you can't see where you're going, the boat can."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo cómo acabó en la regata.",
+      "model": "I met {a} who'd booked a boat trip and ended up in a rowing race! {He} was expecting a buffet. {His} boat came last, but {he}'s already signed up for the next one."
+     }
+    },
+    {
+     "id": "lp-este-casa",
+     "title": "El mejor restaurante del paseo",
+     "gift": [
+      "🍲",
+      "Un plato de puchero"
+     ],
+     "d": [
+      "I've just had the best lunch of my life in a little place by the sea. Stew, bread, everything.",
+      "Then I asked for the bill, and they all burst out laughing. It isn't a restaurant. It's their house!"
+     ],
+     "r": [
+      [
+       "They'll tell that story for years. Did they let you pay?",
+       "No! They gave me a second plate instead.",
+       "Let va sin to: let you pay."
+      ],
+      [
+       "How you could not notice it?",
+       "Well, there was a table, and there was a menu. Or was it a shopping list?",
+       "En la pregunta, could va delante: how could you not notice?"
+      ],
+      [
+       "How lucky! I also want to eat by the face. Which house is?",
+       "By the face? No, I used a spoon.",
+       "Comer por la cara es eat for free. Y falta it: which house is it?"
+      ]
+     ],
+     "q": {
+      "q": "Why did the people laugh?",
+      "opts": [
+       "Their guest thought they ran a restaurant.",
+       "The bill was wrong.",
+       "The guest spilt the stew."
+      ],
+      "why": "Las casitas de pescadores dan al paseo. Con la puerta abierta, engañan."
+     },
+     "talk": {
+      "prompt": "I feel awful. How can I thank them? I'd like to do something nice.",
+      "q": "Dile cómo puede agradecérselo a la familia.",
+      "model": "Go back tomorrow with a cake or some flowers, and knock this time, even if the door's open. Tell them it was the best stew you've ever had, because that's all a cook wants to hear. You could also invite them for a drink one evening. But be careful. If you turn up at lunchtime, they'll sit you down again."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo dónde ha comido.",
+      "model": "You'll never guess what happened. {A} walked into somebody's house on the seafront, sat down and asked for lunch! {He} thought it was a restaurant. The family fed {him} anyway and wouldn't take any money."
+     }
+    },
+    {
+     "id": "lp-este-terral",
+     "title": "El día del terral",
+     "gift": [
+      "🕯️",
+      "Una vela derretida"
+     ],
+     "d": [
+      "I opened the window for some fresh air. It was like standing in front of a giant hairdryer!",
+      "My candles have melted, and so has my birthday cake. And it was only nine in the morning!"
+     ],
+     "r": [
+      [
+       "Close everything and pull the blinds down. It'll blow over in a day or two.",
+       "A day or two? I'll be living in the fridge.",
+       "Blow over: pasar, sea un viento o un disgusto."
+      ],
+      [
+       "It makes a lot of heat today.",
+       "What does? Who's making it?",
+       "El tiempo va con it's: it's really hot today."
+      ],
+      [
+       "Congratulations! How many years do you complete?",
+       "I complete what? I just want some ice!",
+       "Cumplir años es turn: I'm turning forty. Para preguntar: how old are you?"
+      ]
+     ],
+     "q": {
+      "q": "What was the air outside like?",
+      "opts": [
+       "Extremely hot.",
+       "Cool and fresh.",
+       "Full of smoke."
+      ],
+      "why": "Hairdryer es secador. Eso es el terral."
+     },
+     "talk": {
+      "prompt": "So this happens every summer? How do you all survive?",
+      "q": "Dale trucos para aguantar el terral.",
+      "model": "The wind comes from inland, so it's hot and very dry. The trick is to keep everything shut during the day and wait for the wind to change. Drink lots of water, have cold soup for lunch, and don't even think about turning the oven on. And when you can't take any more, go for a swim. You'll feel much better."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la tarta.",
+      "model": "It was so hot today that {a} I know lost {his} birthday cake. It melted on the table! I told {him} to close all the windows, and we sang \"Happy Birthday\" in front of the fridge."
+     }
+    },
+    {
+     "id": "lp-este-tumba",
+     "title": "Flores para otro",
+     "gift": [
+      "💐",
+      "Una flor con disculpa"
+     ],
+     "d": [
+      "I went to the English Cemetery to find my great-great-grandfather. I took flowers and everything.",
+      "I spent twenty minutes telling a gravestone all about my family. Then I saw the name. It was the wrong one!"
+     ],
+     "r": [
+      [
+       "He enjoyed the company, I'm sure. What was the name?",
+       "That's very sweet. It's Smith. There are rather a lot of them.",
+       "I'm sure, al final, consuela mucho."
+      ],
+      [
+       "The man of the door can help. He knows all the dead persons.",
+       "Does he? How old is he?",
+       "El de la puerta: the man at the door. Y mejor dead people."
+      ],
+      [
+       "Don't worry, the other dead is not going to get angry.",
+       "I hope not! Do they usually?",
+       "Un muerto es a dead man. Dead, solo, no vale para uno."
+      ]
+     ],
+     "q": {
+      "q": "What mistake did this person make?",
+      "opts": [
+       "They talked to a stranger's grave.",
+       "They went to the wrong cemetery.",
+       "They forgot to take flowers."
+      ],
+      "why": "Grave es tumba, y gravestone, la lápida. Era de otro."
+     },
+     "talk": {
+      "prompt": "Before we go back and look, tell me about someone in your family. Who's got the best story?",
+      "q": "Háblale de alguien de tu familia: quién es o quién era y qué hizo. O invéntatelo.",
+      "model": "That would be my great-aunt. She sold fish on the beach for forty years, and she could shout louder than anyone in the neighbourhood. When she was seventy, she decided to learn to swim, and after that she went in every morning, even in January. She used to say that the sea was cheaper than the doctor."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del cementerio.",
+      "model": "I've been to the English Cemetery with {a} I met today. {He}'d spent twenty minutes talking to the wrong grave! We finally found {his} great-great-grandfather, and {he} had to start all over again."
+     }
+    },
+    {
+     "id": "lp-este-jua",
+     "title": "Mi chaqueta va a arder",
+     "gift": [
+      "🔥",
+      "Un botón chamuscado"
+     ],
+     "d": [
+      "Some kids asked me for an old jacket this morning, so I gave them mine. I thought it was for charity.",
+      "Now it's on a giant doll on the beach, and they're going to burn it at midnight! My hotel key's in the pocket."
+     ],
+     "r": [
+      [
+       "It's a tradition! Quick, let's get your key back before they light the fire.",
+       "A tradition? Right. You distract them, and I'll climb.",
+       "Before y presente, aunque hables de luego: before they light it."
+      ],
+      [
+       "They will burn it when it will be midnight.",
+       "I know! And that's when I'll need my key!",
+       "Detrás de when, presente: when it's midnight."
+      ],
+      [
+       "Then you will sleep in the beach, like everybody.",
+       "Like everybody? Is the hotel empty, then?",
+       "Se dice on the beach. Y esa noche, casi es verdad."
+      ]
+     ],
+     "q": {
+      "q": "Why does this person need the jacket back?",
+      "opts": [
+       "There's something important in it.",
+       "It was a present.",
+       "They're feeling cold."
+      ],
+      "why": "La llave del hotel está en el bolsillo."
+     },
+     "talk": {
+      "prompt": "Why does everyone here light fires on the beach? What happens at midnight?",
+      "q": "Explícale la noche de San Juan y qué se hace a las doce.",
+      "model": "It's one of the shortest nights of the year, and we celebrate it with bonfires. People make big dolls out of old clothes and burn them to get rid of everything bad. At midnight, you wash your face in the sea or jump right in, and you make a wish. Some people jump over the fire, too, but I'd leave that to them."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo el rescate de la llave.",
+      "model": "I've just helped {a} rescue a hotel key from a giant doll! Some kids had put {his} jacket on it, and they were about to burn it. {He} got the key back, but the jacket didn't make it."
+     }
+    },
+    {
+     "id": "lp-este-playa",
+     "title": "He salido por otra playa",
+     "gift": [
+      "🩴",
+      "Una chancla viuda"
+     ],
+     "d": [
+      "I went in for a quick swim, and when I came out, my things had gone. My clothes, my shoes, everything.",
+      "Then I realised it was a different beach. They all look alike! I've been walking around in wet swimming things for an hour."
+     ],
+     "r": [
+      [
+       "Is there anything near your towel? A bar? A boat?",
+       "There's a palm tree! Oh. They've all got palm trees.",
+       "Near va sin of: near your towel."
+      ],
+      [
+       "How was your beach?",
+       "Very nice, thank you. Oh, you mean, what did it look like?",
+       "Para que te la describan: what did it look like?"
+      ],
+      [
+       "You have lost the clothes and also the north, my friend.",
+       "The north? No, just my clothes.",
+       "Perder el norte no se traduce así. Mejor: you've lost the plot."
+      ]
+     ],
+     "q": {
+      "q": "Where are the clothes?",
+      "opts": [
+       "On another beach.",
+       "In the sea.",
+       "At the police station."
+      ],
+      "why": "Look alike: parecerse. Entre espigón y espigón, las playitas de Pedregalejo son casi iguales."
+     },
+     "talk": {
+      "prompt": "Could you ask those people over there for me? I can't go up to them dressed like this.",
+      "q": "Pregúntales tú: explica qué ha pasado, qué buscáis y pide ayuda.",
+      "model": "Excuse me, sorry to bother you. My friend went for a swim and came out on the wrong beach. We're looking for a blue towel with some clothes and a pair of sandals on it. Have you seen anything like that on your way here? No? Well, if you do, could you keep an eye on it? We'll be walking up and down until it gets dark."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo dónde estaba la ropa.",
+      "model": "I've walked along every beach in Pedregalejo with {a} in wet swimming things. {He}'d left {his} clothes on one beach and swum to another! We found them on the last one, of course."
+     }
+    },
+    {
+     "id": "lp-este-cana",
+     "title": "Vigila la caña un momentito",
+     "gift": [
+      "🎣",
+      "Un anzuelo sin pez"
+     ],
+     "d": [
+      "An old man asked me to keep an eye on his fishing rod for a minute. That was two hours ago!",
+      "And now something's pulling on it. Something big! What do I do?"
+     ],
+     "r": [
+      [
+       "Hold on tight and reel it in slowly. I'll find him.",
+       "Slowly, right. But you hurry up!",
+       "Reel in: recoger el hilo."
+      ],
+      [
+       "Pull of it with force!",
+       "I'm pulling! It's pulling harder than I am!",
+       "Pull va sin of: pull hard, o pull on it hard."
+      ],
+      [
+       "The minutes of here are very long. Take a chair and wait.",
+       "I can't sit down! I'm fighting a sea monster!",
+       "Los minutos de aquí: minutes here. Y siéntate es take a seat."
+      ]
+     ],
+     "q": {
+      "q": "Why is this person nervous?",
+      "opts": [
+       "There may be a fish on the line.",
+       "The rod has just broken.",
+       "The old man is angry."
+      ],
+      "why": "Something's pulling on it: algo tira. Keep an eye on: vigilar."
+     },
+     "talk": {
+      "prompt": "He's still not back, and I've got to go. What should I say in a note for him?",
+      "q": "Díctale la nota: qué ha pasado, dónde está el pez y por qué se va.",
+      "model": "Dear Sir, you said one minute, but I waited for two hours. While you were away, I caught a fish. It's in the blue bucket, and it isn't very happy. I have to go because my friends are waiting for me, so I've left your rod with the lady who sells ice cream. It's been a pleasure fishing for you. By the way, a minute has sixty seconds."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la caña.",
+      "model": "An old man left {a} in charge of his fishing rod for two hours! {He}'d never been fishing before, and {he} caught an enormous fish. Then the old man came back, said thank you and took it home."
+     }
+    },
+    {
+     "id": "lp-este-barca",
+     "title": "El cuadro de la barca azul",
+     "gift": [
+      "🎨",
+      "Un tubo de azul"
+     ],
+     "d": [
+      "I've been painting a picture of that little blue boat since Monday. I only needed one more day.",
+      "This morning, the owner came along with a bucket and a brush. The boat's red now!"
+     ],
+     "r": [
+      [
+       "Did you take a photo of it? You could finish the picture from that.",
+       "A photo! I've got about two hundred.",
+       "From that: a partir de la foto."
+      ],
+      [
+       "Why don't you paint it another time in blue?",
+       "The boat or the picture? I don't think he'd like that.",
+       "Otra vez es again. Another time es en otra ocasión."
+      ],
+      [
+       "Put it in red and nobody gives account.",
+       "An account of what?",
+       "Darse cuenta es notice: nobody will notice."
+      ]
+     ],
+     "q": {
+      "q": "What's the problem with the picture?",
+      "opts": [
+       "The boat's a different colour now.",
+       "The paint is still wet.",
+       "The owner wants to buy it."
+      ],
+      "why": "El dueño ha pintado la barca. Para la barca, estupendo."
+     },
+     "talk": {
+      "prompt": "I need something new to paint, and the owner feels so guilty that he'll take me anywhere in his boat. Where should I go?",
+      "q": "Recomiéndale un rincón de la zona para pintar y dile a qué hora ir.",
+      "model": "Ask him to take you to the old seaside baths just before sunset. They're right by the water, with tall trees all around, and the light's gorgeous at that time. Sit on the rocks and start with the sky, because it changes every minute. And don't worry, nobody's going to paint the sky red. Well, actually, the sun might."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la barca.",
+      "model": "{A} spent days painting a picture of a blue boat, and then the owner painted it red! {He} was so upset that the man took {him} out to sea to make up for it. Now {he}'s painting the sunset instead."
+     }
+    }
+   ],
+   "twist": [
+    {
+     "id": "lg-este-helado",
+     "not": [],
+     "d": [
+      "Could you hold this for a second? My ice cream's melting faster than I can eat it."
+     ],
+     "r": [
+      [
+       "Sure, but hurry up, or there'll be none left!",
+       "Too late. Would you like a wet cone?",
+       "Or, aquí, es si no: date prisa, que si no..."
+      ],
+      [
+       "Yes, but I don't promise nothing.",
+       "So you do promise something?",
+       "Con una negación basta: I don't promise anything."
+      ],
+      [
+       "Thank you! It was very rich. Where did you buy it?",
+       "Was? Did you just eat it?",
+       "Rico es delicious. Rich, de comida, es que empacha."
+      ]
+     ]
+    },
+    {
+     "id": "lg-este-vecina",
+     "not": [],
+     "d": [
+      "That lady over there keeps staring at me. She's just shouted something. What did she say?"
+     ],
+     "r": [
+      [
+       "She says you look hungry, and she won't take no for an answer.",
+       "Do I? Well, it'd be rude to refuse.",
+       "Not take no for an answer: no aceptar un no."
+      ],
+      [
+       "She says if you have eaten.",
+       "If I've eaten, what? What happens?",
+       "Cuando es una pregunta: she's asking if you've eaten."
+      ],
+      [
+       "Nothing. She is putting you green.",
+       "Green? I feel fine!",
+       "Poner verde a alguien: she's criticising you. Y hay verdades que no hace falta traducir."
+      ]
+     ]
+    },
+    {
+     "id": "lg-este-perro",
+     "not": [],
+     "d": [
+      "Don't move. There's a dog sitting on my foot. Is it yours?"
+     ],
+     "r": [
+      [
+       "Everybody's. Scratch his ears, and he'll love you.",
+       "Oh, he likes that. I can't feel my toes, but he likes that.",
+       "Everybody's: de todos. A un perro con cariño, he o she."
+      ],
+      [
+       "Stay quiet, he doesn't bite.",
+       "I didn't say anything! Oh, you mean stay still.",
+       "Quieto es still. Quiet es callado."
+      ],
+      [
+       "Careful. That dog has very bad milk.",
+       "Bad milk? Then why did he drink it?",
+       "Tener mala leche es be bad-tempered: that dog's very bad-tempered."
+      ]
+     ]
+    },
+    {
+     "id": "lg-este-acento",
+     "not": [],
+     "d": [
+      "Wait, I love your accent. Don't tell me, let me guess. Are you Swedish?"
+     ],
+     "r": [
+      [
+       "Not even close! But I'll take that as a compliment.",
+       "Norwegian, then? No? I'm usually so good at this.",
+       "Take it as a compliment: tomárselo como un piropo."
+      ],
+      [
+       "No, I am of here of all the life.",
+       "All the life? Whose life?",
+       "De toda la vida: I've lived here all my life."
+      ],
+      [
+       "No. You don't give one.",
+       "One what? Did you promise me something?",
+       "No dar ni una: you're way off."
+      ]
+     ]
+    },
+    {
+     "id": "lg-este-foto",
+     "not": [
+      "lq-este-gwen",
+      "lq-este-agnes"
+     ],
+     "d": [
+      "Sorry, could you take a photo of us on your phone first? My mum thinks I don't talk to anybody here."
+     ],
+     "r": [
+      [
+       "Of course! Come a bit closer. Ready? Say cheese!",
+       "Cheese! Oh, my mum's going to cry.",
+       "Say cheese: di patata."
+      ],
+      [
+       "Yes, I make us a photo.",
+       "You'll make one? Can't you just take it?",
+       "Las fotos se hacen con take: take a photo."
+      ],
+      [
+       "You have gone out very bad. Wait, one more time.",
+       "Gone out where? I'm right here!",
+       "Salir mal en una foto: you haven't come out very well."
+      ]
+     ]
+    }
+   ],
+   "combos": 224
+  },
+  {
+   "id": "venta",
+   "name": "La venta",
+   "where": "Carretera de los Montes",
+   "x": 83,
+   "y": 14,
+   "go": "Se llega mareado y se sale rodando.",
+   "who": [
+    {
+     "id": "lq-venta-hector",
+     "name": "Hector",
+     "sex": "M",
+     "voice": "george",
+     "face": "old grey moustache purple",
+     "desc": "Observador de pájaros. Hoy ha observado una gallina.",
+     "hello": "Quiet! Don't move. No, it's all right, it was only a leaf. Hello.",
+     "bye": [
+      "Wonderful. You're a rare bird, you know. I'm writing you down.",
+      "Much obliged. I think I spotted most of that.",
+      "Ah. It's flown away. I had it for a second."
+     ]
+    },
+    {
+     "id": "lq-venta-jean",
+     "name": "Jean",
+     "sex": "F",
+     "voice": "emma",
+     "face": "mid bob none orange",
+     "desc": "Conduce un autobús escolar. No la asusta ni una curva ni un niño.",
+     "hello": "Hello, my darling. Sit yourself down, I don't bite. I need a bit of local help.",
+     "bye": [
+      "Good as gold, you are. You can sit at the front of my bus.",
+      "Right you are. We took the long way round, but we got there.",
+      "Ooh, I think we've missed our stop, darling."
+     ]
+    },
+    {
+     "id": "lq-venta-zara",
+     "name": "Zara",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "young long shades pink",
+     "desc": "Estudia las estrellas. De día anda un poco perdida.",
+     "hello": "Hi! Sorry if I look tired. I was up late last night looking at Jupiter.",
+     "bye": [
+      "You're out of this world. I'm naming a star after you.",
+      "Thanks! It's still a bit cloudy, but I can see something.",
+      "Okay. Space is easier to understand."
+     ]
+    },
+    {
+     "id": "lq-venta-bernard",
+     "name": "Bernard",
+     "sex": "M",
+     "voice": "george",
+     "face": "old bald cap green",
+     "desc": "Probaba colchones. Se duerme en cuanto se sienta.",
+     "hello": "Ah, good afternoon. Do stay and talk to me, or I'll fall asleep again.",
+     "bye": [
+      "Splendid. I shall sleep like a baby tonight. And this afternoon.",
+      "Thank you. I may have nodded off in the middle, but I got the end.",
+      "I do beg your pardon. Was I dreaming?"
+     ]
+    },
+    {
+     "id": "lq-venta-lorna",
+     "name": "Lorna",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "mid curly glasses navy",
+     "desc": "Traductora de ruso. Aquí no se lo ha pedido nadie.",
+     "hello": "Hello! Do you speak English? Or Russian? I'm fine with Russian.",
+     "bye": [
+      "Perfect. I couldn't have translated it better myself.",
+      "Thank you. A few words got lost on the way, but I followed.",
+      "I'm going to need a dictionary. A big one."
+     ]
+    },
+    {
+     "id": "lq-venta-finn",
+     "name": "Finn",
+     "sex": "M",
+     "voice": "fable",
+     "face": "young messy none yellow",
+     "desc": "Irlandés. Ha venido a olvidar a alguien y se lo cuenta a todo el mundo.",
+     "hello": "How are you? I came up here to be alone. It's awful. Can I talk to you?",
+     "bye": [
+      "Ah, you're a gem. I haven't thought about my ex for five whole minutes.",
+      "Thanks a million. That helped, more or less.",
+      "Not to worry. Nobody understands me. That's what the song's about."
+     ]
+    }
+   ],
+   "what": [
+    {
+     "id": "lp-venta-plato",
+     "title": "Algo ligerito",
+     "gift": [
+      "🍳",
+      "Media morcilla en una servilleta"
+     ],
+     "d": [
+      "I asked for something light. They've brought me pork, sausage, peppers, chips and a fried egg on top!",
+      "I've been eating for forty minutes. The plate looks exactly the same."
+     ],
+     "r": [
+      [
+       "Take your time, and mop up the egg with some bread. Nobody's going to rush you.",
+       "More bread? Right. I'll undo a button.",
+       "Mop up: rebañar."
+      ],
+      [
+       "This is the light plate. The big has two eggs.",
+       "Two? Do people come here before a long winter?",
+       "Un plato de comida es a dish, y the big one, con one."
+      ],
+      [
+       "You have to eat until you burst like a toad.",
+       "Do toads do that? I've suddenly lost my appetite.",
+       "Reventar de comer: eat until you're full to bursting. Sin sapo."
+      ]
+     ],
+     "q": {
+      "q": "What's the problem?",
+      "opts": [
+       "There's far too much food.",
+       "The food's gone cold.",
+       "The egg's missing."
+      ],
+      "why": "Pidió algo ligero. En una venta."
+     },
+     "talk": {
+      "prompt": "The lady's coming, and I've only eaten half. She looks proud of that egg. What do I tell her?",
+      "q": "Dile cómo quedar bien con la cocinera y qué hacer con lo que sobra.",
+      "model": "Tell her it's the best egg you've had in years, because it probably is. Then put your hands up and say you're beaten. She'll laugh, and she'll ask if you're feeling all right. Ask her to put the rest in a box, so you can have it for dinner. And don't even think about driving yet. Go for a little walk among the trees first."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del plato ligero.",
+      "model": "I met {a} at a country inn who'd asked for something light. They brought {him} pork, sausage, chips and an egg! {He} ate for an hour and still took half of it home in a box. {He} won't be hungry until Sunday."
+     }
+    },
+    {
+     "id": "lp-venta-cabra",
+     "title": "Una cabra en el capó",
+     "gift": [
+      "🐐",
+      "Un contrato mordido"
+     ],
+     "d": [
+      "I only stopped to take a photo of some goats. One of them's climbed onto my car.",
+      "She's eaten the rental papers, and now she's looking at the wipers."
+     ],
+     "r": [
+      [
+       "Don't shout at her. Get a bit of bread, and she'll follow you anywhere.",
+       "Bread! Why didn't I bring bread? Who goes out without bread?",
+       "Follow you anywhere: seguirte adonde sea."
+      ],
+      [
+       "You must to do noise with the hands.",
+       "I clapped. I think she took it as applause.",
+       "Must va sin to, y hacer ruido es make a noise."
+      ],
+      [
+       "This goat always pulls to the mountain.",
+       "She isn't pulling anything! She's sitting on it!",
+       "La cabra tira al monte no se traduce. Di: old habits die hard."
+      ]
+     ],
+     "q": {
+      "q": "Where's the goat now?",
+      "opts": [
+       "On top of the car.",
+       "Under the car.",
+       "Inside the car."
+      ],
+      "why": "Climb onto: subirse a."
+     },
+     "talk": {
+      "prompt": "I've got to take the car back tonight. How am I going to explain this to the rental company?",
+      "q": "Ayúdale a contar en la empresa de alquiler lo que ha pasado sin que se rían.",
+      "model": "Just tell them what happened, and show them the photo, because nobody would believe it without one. Say you'd stopped safely at the side of the road, and that a goat climbed up before you could do anything. Apologise for the papers and ask for a copy. Point out any scratches yourself. If they laugh, that's a good sign. And give the car a wash first. It smells of goat."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la cabra.",
+      "model": "You won't believe what happened to {a} up in the hills. A goat climbed onto {his} car and ate the rental papers! We got her down with some bread. {He}'s sent the photo to everybody {he} knows."
+     }
+    },
+    {
+     "id": "lp-venta-bici",
+     "title": "Un paseíto en bici",
+     "gift": [
+      "🚲",
+      "Un timbre de bicicleta"
+     ],
+     "d": [
+      "The man at the bike shop said it was a nice little ride with a few hills. A few hills!",
+      "I've been going up since nine. Three gentlemen of about eighty have just overtaken me, and one was eating a sandwich."
+     ],
+     "r": [
+      [
+       "You've done the hard part. It's downhill all the way back to the sea.",
+       "Downhill? Say that again. Slowly.",
+       "It's downhill: es cuesta abajo. All the way: todo el camino."
+      ],
+      [
+       "Now it's all down. You don't have to pedal nothing.",
+       "Nothing at all? That's the nicest thing anyone's said today.",
+       "Sin doble negación: you don't have to pedal at all."
+      ],
+      [
+       "You are made dust.",
+       "Dust? Well, I am a bit dirty.",
+       "Estar hecho polvo: be exhausted o be worn out."
+      ]
+     ],
+     "q": {
+      "q": "How does this person feel about the ride?",
+      "opts": [
+       "It was much harder than they expected.",
+       "It was over too soon.",
+       "It was a bit boring."
+      ],
+      "why": "Hasta los de ochenta le han adelantado. Con bocadillo."
+     },
+     "talk": {
+      "prompt": "My legs have stopped listening to me. How do I get ready for the way down? Any advice?",
+      "q": "Dale consejos para recuperarse y bajar sin sustos.",
+      "model": "First, get off the bike and have a proper rest. Drink some water, and eat something with salt in it. Put a jacket on before you start, because it gets cold when you go fast. Check your brakes, stay on the right and slow down before every bend, not in the middle of it. There are a lot of bends. And if you see those three gentlemen again, just wave."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo cómo le fue en bici.",
+      "model": "Today I met {a} who thought {he} was going for a gentle bike ride. It was uphill for hours! Three men in their eighties overtook {him}, and one was eating a sandwich. {He} had a long rest and then flew back down."
+     }
+    },
+    {
+     "id": "lp-venta-frio",
+     "title": "Del bañador al jersey",
+     "gift": [
+      "🧦",
+      "Unos calcetines de lana prestados"
+     ],
+     "d": [
+      "I was on the beach this morning, and somebody said it was cooler up here. Cooler! I'm in shorts and flip-flops.",
+      "I can't feel my toes. A lady's put a blanket on me, and now I look like her aunt."
+     ],
+     "r": [
+      [
+       "Come and sit by the fire. I'll ask them for some soup.",
+       "Soup! This morning I was putting ice in my drink.",
+       "By the fire: al lado de la chimenea."
+      ],
+      [
+       "Here makes more cold than in the beach.",
+       "Yes, I've made the same discovery.",
+       "El tiempo, con it: it's colder here than at the beach."
+      ],
+      [
+       "You are going to stay like a little bird.",
+       "A bird? Can I fly somewhere warmer?",
+       "Quedarse pajarito: di you'll freeze to death."
+      ]
+     ],
+     "q": {
+      "q": "Why is this person cold?",
+      "opts": [
+       "They're dressed for the beach.",
+       "They've been swimming in a river.",
+       "They've lost their blanket."
+      ],
+      "why": "En la costa, playa; aquí arriba, manta."
+     },
+     "talk": {
+      "prompt": "I'm never trusting a sunny morning again. What should I bring next time I come up here, and why?",
+      "q": "Dile qué meter en la mochila para subir a los Montes.",
+      "model": "Bring a jumper, even if you're boiling when you leave. It's much higher up here, so it's always cooler, and when the sun goes behind the hills, you really notice it. Wear proper shoes, because the paths are full of stones. Bring some water and a hat for the middle of the day. And leave some space in the bag. People always go home with a loaf of bread."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo cómo iba vestido.",
+      "model": "I found {a} shivering next to the fire in shorts and flip-flops. {He}'d come straight from the beach! A lady lent {him} a blanket and some wool socks. {He} looked ridiculous, but {he} was very happy with {his} soup."
+     }
+    },
+    {
+     "id": "lp-venta-domino",
+     "title": "Faltaba uno",
+     "gift": [
+      "🎲",
+      "La ficha del seis doble"
+     ],
+     "d": [
+      "Those men needed a fourth player for dominoes, and I said I knew how to play. I meant with my nephew!",
+      "I put down one piece, and my partner hit the table and looked up at the ceiling. He hasn't spoken since."
+     ],
+     "r": [
+      [
+       "Don't take it personally. They shout at each other like that every Sunday.",
+       "Every Sunday? And they're still friends?",
+       "Don't take it personally: no te lo tomes a mal."
+      ],
+      [
+       "He is angry because you closed him the game.",
+       "I closed it? I didn't know it was open!",
+       "Cerrar la partida: you blocked the game. Y sin him."
+      ],
+      [
+       "You have shown the feather.",
+       "What feather? I'm not hiding any feathers!",
+       "Se te ha visto el plumero: you've given yourself away."
+      ]
+     ],
+     "q": {
+      "q": "Why is the partner upset?",
+      "opts": [
+       "He thinks it was a bad move.",
+       "He's lost a piece.",
+       "He wanted to play cards."
+      ],
+      "why": "Aquí el dominó se juega muy en serio."
+     },
+     "talk": {
+      "prompt": "He wants to play another game, and he's just moved his chair closer. How do I survive this? Give me a plan.",
+      "q": "Dale un plan para la siguiente partida, aunque te lo inventes.",
+      "model": "Look at your pieces for a long time, even if you've only got one. It looks professional. Watch what your partner plays, and try to put down the same number. Never play fast, and never say oops. If you win, don't celebrate, just nod. If you lose, shake your head and blame the cards. No, wait, there aren't any cards. Blame the weather, then, and buy the coffees."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo la partida.",
+      "model": "{A} told some men {he} could play dominoes, but {he}'d only ever played with {his} nephew. {His} partner didn't speak to {him} for an hour! Then they won the last game by accident, and they carried {him} round the room."
+     }
+    },
+    {
+     "id": "lp-venta-invita",
+     "title": "La pelea por la cuenta",
+     "gift": [
+      "🧾",
+      "Una cuenta partida en dos"
+     ],
+     "d": [
+      "I asked for the bill, and two men I'd only just met jumped up. Now they're both pulling on it!",
+      "One says I'm his guest. The other says over my dead body. Should I call someone?"
+     ],
+     "r": [
+      [
+       "They're not really fighting. It's good manners. Let them pay, and get the coffees.",
+       "So this is them being polite? I'd hate to see them angry.",
+       "Get the coffees: pagar tú los cafés."
+      ],
+      [
+       "They want to invite you. It's normal.",
+       "Invite me? Where? I'm already here!",
+       "Invitar pagando: they want to treat you, o buy you lunch."
+      ],
+      [
+       "They're throwing the house out of the window.",
+       "The whole house? Over a bill?",
+       "Tirar la casa por la ventana: spare no expense."
+      ]
+     ],
+     "q": {
+      "q": "What are the two men fighting about?",
+      "opts": [
+       "Who gets to pay.",
+       "Who arrived first.",
+       "Who ordered the wine."
+      ],
+      "why": "Get to pay: tener el gusto de pagar. Así somos."
+     },
+     "talk": {
+      "prompt": "I really want to pay for something. What's the secret? How do you ever win one of these fights?",
+      "q": "Cuéntale tus trucos para pagar tú alguna vez.",
+      "model": "You have to be quick and a little bit sneaky. Halfway through lunch, say you're going to the toilet. Go straight to the bar and give them your card before anyone notices. When they ask for the bill, just say it's all sorted and look out of the window. They'll be furious, and they'll love you for it. But be careful. Now they have to invite you back, and that never ends."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo la pelea por la cuenta.",
+      "model": "There was a fight at lunch today! Two men wanted to pay for {a} they'd only just met. {He} nearly called the police. I explained that it's just good manners, so {he} let them pay and bought everybody coffee."
+     }
+    },
+    {
+     "id": "lp-venta-gps",
+     "title": "Ha llegado a su destino",
+     "gift": [
+      "🥚",
+      "Un huevo recién puesto"
+     ],
+     "d": [
+      "My phone says I've arrived at my hotel. It's supposed to have a pool and a view of the harbour.",
+      "I'm standing in front of a henhouse. The hens seem as surprised as I am."
+     ],
+     "r": [
+      [
+       "There's more than one place with that name. Yours must be down by the sea.",
+       "The sea? That tiny blue line over there? Oh dear.",
+       "Must be: seguro que está."
+      ],
+      [
+       "You have taken bad the road.",
+       "The road was fine. It's the hens I wasn't expecting.",
+       "Coger mal la carretera: take the wrong road."
+      ],
+      [
+       "You are in the fifth pine.",
+       "The fifth? I've only counted three!",
+       "En el quinto pino: in the middle of nowhere."
+      ]
+     ],
+     "q": {
+      "q": "What has gone wrong?",
+      "opts": [
+       "The directions were wrong.",
+       "The hotel has closed down.",
+       "The pool is being cleaned."
+      ],
+      "why": "Buscaba un hotel en el puerto y ha acabado con las gallinas."
+     },
+     "talk": {
+      "prompt": "My battery's dead now, so it's just you and me. Can you tell me the way down to the harbour?",
+      "q": "Dale indicaciones sencillas para bajar en coche hasta el puerto.",
+      "model": "It's easy, because there's really only one road. Turn left out of here and keep going down. You'll go round about a hundred bends, so take it slowly. After a while you'll see the whole city below you. Carry on until you reach the first traffic lights, and then follow the signs for the centre. When you can smell the sea, park and ask somebody. Don't ask your phone."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo adónde le llevó el móvil.",
+      "model": "{A} was looking for {his} hotel by the harbour, and {his} phone sent {him} to a henhouse in the hills! I gave {him} directions, and somebody gave {him} six eggs. {He} got to reception at midnight with the eggs in {his} hat."
+     }
+    },
+    {
+     "id": "lp-venta-eco",
+     "title": "El eco contesta",
+     "gift": [
+      "🏔️",
+      "Un «¿qué?» muy lejano"
+     ],
+     "d": [
+      "I went to the edge and shouted hello, to hear the echo. It said hello back. Lovely!",
+      "Then I shouted, how are you? And it said, not bad, my knee hurts a bit. Echoes don't do that, do they?"
+     ],
+     "r": [
+      [
+       "That'll be Antonio, the shepherd. He's always down there, and he loves a chat.",
+       "A shepherd! And I told him all my secrets!",
+       "That'll be: ese será. Suposición muy natural."
+      ],
+      [
+       "It isn't the echo, it's a man that has sheeps.",
+       "Sheeps? How many sheeps?",
+       "Sheep no cambia en plural: one sheep, two sheep."
+      ],
+      [
+       "The mountain has ears and knees.",
+       "Knees? I'm not going near the edge again.",
+       "Gramática perfecta. Geología, floja."
+      ]
+     ],
+     "q": {
+      "q": "What has probably happened?",
+      "opts": [
+       "Somebody down there is answering.",
+       "The echo is unusually strong.",
+       "Somebody left a radio on."
+      ],
+      "why": "A un eco no le duele la rodilla."
+     },
+     "talk": {
+      "prompt": "He's just asked me what I'm doing up here. I can't think of anything to shout! What would you tell him?",
+      "q": "Contesta tú al pastor: quién eres, qué hacéis aquí arriba y una pregunta para él.",
+      "model": "Hello down there! We're having lunch at the inn, and we came out for some fresh air. My friend thought you were an echo. Sorry about that! It's beautiful up here. You can see all the way to the sea. How's your knee? Have you been walking all day? Come up and have a coffee with us when you've finished. We'll save you a chair and a piece of cake!"
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del eco.",
+      "model": "Up in the hills, {a} shouted hello, and the echo said its knee hurt! It was a shepherd, of course. {He} was so embarrassed that {he} invited him to coffee. They talked about knees for an hour."
+     }
+    }
+   ],
+   "twist": [
+    {
+     "id": "lg-venta-gallo",
+     "not": [],
+     "d": [
+      "Is that a cockerel? They're supposed to do that in the morning, aren't they? Is it broken?"
+     ],
+     "r": [
+      [
+       "He does it all day long. I think he just likes the sound of his own voice.",
+       "I've got an uncle like that.",
+       "Like the sound of your own voice: encantarle oírse."
+      ],
+      [
+       "He sings when it gives him the win.",
+       "The win? Has he won something?",
+       "Cuando le da la gana: whenever he feels like it."
+      ],
+      [
+       "It's a rooster of the afternoon. They exist.",
+       "Do they? You learn something every day.",
+       "Un trolero, pero se entiende. Mejor: an afternoon cockerel."
+      ]
+     ]
+    },
+    {
+     "id": "lg-venta-curvas",
+     "not": [
+      "lq-venta-jean"
+     ],
+     "d": [
+      "Sorry, give me a second. All those bends on the way up! My stomach's still on the road."
+     ],
+     "r": [
+      [
+       "Look at something far away and breathe slowly. It'll pass in a minute.",
+       "Far away. That tree. Hello, tree. Yes, that's better.",
+       "It'll pass: se te pasará."
+      ],
+      [
+       "Are you dizzy? Me too, I get dizzy always.",
+       "Oh, good. I mean, not good. But thank you.",
+       "Always va antes del verbo: I always get dizzy."
+      ],
+      [
+       "If you're going to return, do it there.",
+       "Return? I've only just got here!",
+       "Devolver, de vomitar, es be sick. Return es volver."
+      ]
+     ]
+    },
+    {
+     "id": "lg-venta-dormido",
+     "not": [],
+     "d": [
+      "Can I just check something? That man under the tree hasn't moved since I got here. Is he all right?"
+     ],
+     "r": [
+      [
+       "He's fine. He's having a nap. He'll wake up when the coffee comes.",
+       "Oh, he's smiling. I want to be him.",
+       "Have a nap: echarse una siesta."
+      ],
+      [
+       "Yes, he sleeps the siesta.",
+       "He's very good at it. Is he a professional?",
+       "Dormir la siesta: he's having a nap."
+      ],
+      [
+       "He's sleeping the monkey.",
+       "There's a monkey? Where?",
+       "Dormir la mona: sleep it off."
+      ]
+     ]
+    },
+    {
+     "id": "lg-venta-lejos",
+     "not": [],
+     "d": [
+      "Oh, look at that view! What's that thing on the horizon? Is it a cloud, or is it another country?"
+     ],
+     "r": [
+      [
+       "It's hard to say. They say you can see Africa on a very clear day.",
+       "Africa! From here! I'm going to wave, just in case.",
+       "They say: dicen que. It's hard to say: no sabría decirte."
+      ],
+      [
+       "I think is a cloud.",
+       "Is it? I was hoping for a country.",
+       "Falta it: I think it's a cloud."
+      ],
+      [
+       "That is my town. I know it by the chimney.",
+       "You can see a chimney? What do you eat for breakfast?",
+       "Trola muy bien construida. Buena vista."
+      ]
+     ]
+    },
+    {
+     "id": "lg-venta-sobremesa",
+     "not": [],
+     "d": [
+      "Another question. Everybody finished eating ages ago, but nobody's leaving. What are they waiting for?"
+     ],
+     "r": [
+      [
+       "Nothing! We just like sitting and talking after lunch. It can last longer than the meal.",
+       "You don't leave when the food's gone? That changes everything.",
+       "Last longer than: durar más que."
+      ],
+      [
+       "They do the over-table.",
+       "Under the table? At their age?",
+       "Sobremesa no tiene palabra en inglés. Di: they're chatting after lunch."
+      ],
+      [
+       "They're waiting for you to go, to talk about you.",
+       "Then I'm definitely staying.",
+       "Inglés de diez. Y verdad, seguramente."
+      ]
+     ]
+    }
+   ],
+   "combos": 232
+  }
+ ]
+}

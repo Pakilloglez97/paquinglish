@@ -1,0 +1,421 @@
+{
+ "id": "b2-quantifiers",
+ "level": "B2",
+ "title": "Both, either, neither, each, none",
+ "intro": "Para hablar de los dos, de ninguno, de cada uno y de todos.",
+ "theory": [
+  {
+   "title": "Cuando son dos",
+   "use": "Both: los dos. Either: uno u otro. Neither: ninguno de los dos.",
+   "form": "both + plural / either, neither + singular",
+   "more": [
+    "Both answers are right.",
+    "Neither answer is right."
+   ]
+  },
+  {
+   "title": "Más de dos",
+   "use": "All: todos. Any: cualquiera. None: ninguno.",
+   "form": "all / any / none of + the, my, them",
+   "more": [
+    "None of my friends smoke.",
+    "All of them came."
+   ]
+  },
+  {
+   "title": "Each y every",
+   "use": "Every ve el grupo entero. Each, uno a uno. Los dos llevan el verbo en singular.",
+   "form": "each / every + singular",
+   "more": [
+    "Every seat was taken.",
+    "Each child has a different job."
+   ]
+  },
+  {
+   "title": "En parejas",
+   "use": "Both… and, either… or, neither… nor.",
+   "form": "both A and B / either A or B / neither A nor B",
+   "more": [
+    "She speaks both French and Greek.",
+    "You can pay either by card or in cash."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "Both of them doesn't like it.",
+   "good": "Neither of them likes it.",
+   "why": "Ninguno de los dos: neither, sin otra negación."
+  },
+  {
+   "bad": "Every students have a book.",
+   "good": "Every student has a book.",
+   "why": "Every va con singular."
+  },
+  {
+   "bad": "None of us didn't know.",
+   "good": "None of us knew.",
+   "why": "None ya niega: verbo en afirmativa."
+  }
+ ],
+ "fixed": [
+  "b2-quantifiers-8",
+  "b2-quantifiers-9",
+  "b2-quantifiers-10",
+  "b2-quantifiers-11",
+  "b2-quantifiers-12",
+  "b2-quantifiers-13",
+  "b2-quantifiers-14",
+  "b2-quantifiers-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-quantifiers-8",
+   "type": "choice",
+   "q": "I have two brothers. ___ of them live in Seville.",
+   "opts": [
+    "Both",
+    "All",
+    "Every",
+    "Either"
+   ],
+   "a": 0,
+   "why": "Son dos: both."
+  },
+  {
+   "id": "b2-quantifiers-9",
+   "type": "choice",
+   "q": "I tried two keys, but ___ of them worked.",
+   "opts": [
+    "neither",
+    "every",
+    "either",
+    "any"
+   ],
+   "a": 0,
+   "why": "Ninguno de los dos: neither."
+  },
+  {
+   "id": "b2-quantifiers-10",
+   "type": "gap",
+   "q": "___ (each / every) of the six rooms has its own bathroom.",
+   "a": [
+    "Each"
+   ],
+   "why": "Con of, solo each. Every of no existe."
+  },
+  {
+   "id": "b2-quantifiers-11",
+   "type": "gap",
+   "q": "He speaks neither English ___ French.",
+   "a": [
+    "nor"
+   ],
+   "why": "Neither… nor."
+  },
+  {
+   "id": "b2-quantifiers-12",
+   "type": "fix",
+   "q": "Every houses in the street are white.",
+   "a": [
+    "Every house in the street is white.",
+    "All the houses in the street are white.",
+    "All of the houses in the street are white.",
+    "All houses in the street are white.",
+    "Each house in the street is white."
+   ],
+   "why": "Every va con singular."
+  },
+  {
+   "id": "b2-quantifiers-13",
+   "type": "choice",
+   "q": "'Tea or coffee?' '___. I don't mind.'",
+   "opts": [
+    "Either",
+    "Neither",
+    "Both of",
+    "None"
+   ],
+   "a": 0,
+   "why": "Cualquiera de los dos: either."
+  },
+  {
+   "id": "b2-quantifiers-14",
+   "type": "fix",
+   "q": "None of my friends didn't come.",
+   "a": [
+    "None of my friends came.",
+    "Not one of my friends came.",
+    "My friends did not come."
+   ],
+   "why": "None ya niega."
+  },
+  {
+   "id": "b2-quantifiers-15",
+   "type": "transform",
+   "q": "Ana isn't Italian and Marta isn't Italian.",
+   "stem": "Neither",
+   "a": [
+    "Neither Ana nor Marta is Italian.",
+    "Neither Ana nor Marta are Italian.",
+    "Neither of them {is|are} Italian.",
+    "Neither Marta nor Ana {is|are} Italian.",
+    "Neither {one |}is Italian.",
+    "Neither of the two is Italian."
+   ],
+   "why": "Neither… nor."
+  },
+  {
+   "id": "b2-quantifiers-16",
+   "type": "choice",
+   "q": "There were five films on, but ___ of them looked interesting.",
+   "opts": [
+    "none",
+    "neither",
+    "either",
+    "every"
+   ],
+   "a": 0,
+   "why": "Son más de dos: none."
+  },
+  {
+   "id": "b2-quantifiers-17",
+   "type": "choice",
+   "q": "The bus leaves ___ twenty minutes.",
+   "opts": [
+    "every",
+    "each of",
+    "all",
+    "both"
+   ],
+   "a": 0,
+   "why": "Cada cierto tiempo: every."
+  },
+  {
+   "id": "b2-quantifiers-18",
+   "type": "choice",
+   "q": "There are trees on ___ side of the river.",
+   "opts": [
+    "either",
+    "both",
+    "all",
+    "two"
+   ],
+   "a": 0,
+   "why": "Either side: a los dos lados. Both pediría sides."
+  },
+  {
+   "id": "b2-quantifiers-19",
+   "type": "choice",
+   "q": "You can come on ___ day you like. I'm free all week.",
+   "opts": [
+    "any",
+    "either",
+    "none",
+    "both"
+   ],
+   "a": 0,
+   "why": "Cualquiera de muchos: any."
+  },
+  {
+   "id": "b2-quantifiers-20",
+   "type": "gap",
+   "q": "You can have ___ the soup or the salad, but not both.",
+   "a": [
+    "either"
+   ],
+   "why": "Either… or."
+  },
+  {
+   "id": "b2-quantifiers-21",
+   "type": "gap",
+   "q": "The film was ___ funny and sad.",
+   "a": [
+    "both"
+   ],
+   "why": "Both… and."
+  },
+  {
+   "id": "b2-quantifiers-22",
+   "type": "gap",
+   "q": "My parents are vegetarian, so ___ of them eats meat.",
+   "a": [
+    "neither"
+   ],
+   "why": "Son dos y la frase es negativa: neither."
+  },
+  {
+   "id": "b2-quantifiers-23",
+   "type": "fix",
+   "q": "Both of my parents works at home.",
+   "a": [
+    "Both of my parents work at home.",
+    "Both my parents work at home.",
+    "My parents both work at home."
+   ],
+   "why": "Both va con plural."
+  },
+  {
+   "id": "b2-quantifiers-24",
+   "type": "fix",
+   "q": "I don't like neither of them.",
+   "a": [
+    "I don't like either of them.",
+    "I like neither of them."
+   ],
+   "why": "Con not, either."
+  },
+  {
+   "id": "b2-quantifiers-25",
+   "type": "fix",
+   "q": "All the people was tired.",
+   "a": [
+    "All the people were tired.",
+    "Everybody was tired.",
+    "Everyone was tired.",
+    "All of the people were tired."
+   ],
+   "why": "People es plural."
+  },
+  {
+   "id": "b2-quantifiers-26",
+   "type": "transform",
+   "q": "She plays the piano and she also plays the violin. (both)",
+   "stem": "She plays",
+   "a": [
+    "She plays both the piano and the violin.",
+    "She plays both piano and violin.",
+    "She plays both {the |}violin and {the |}piano."
+   ],
+   "why": "Both… and."
+  },
+  {
+   "id": "b2-quantifiers-27",
+   "type": "transform",
+   "q": "We didn't have any money, not one of us.",
+   "stem": "None of us",
+   "a": [
+    "None of us had {any |}money."
+   ],
+   "why": "None of us, y verbo en afirmativa."
+  },
+  {
+   "id": "b2-quantifiers-28",
+   "type": "translate",
+   "q": "Ninguno de los dos vino.",
+   "a": [
+    "Neither of them came.",
+    "Neither came.",
+    "Neither of the two came.",
+    "Neither one came."
+   ],
+   "why": "Son dos: neither."
+  },
+  {
+   "id": "b2-quantifiers-29",
+   "type": "translate",
+   "q": "Me gustan los dos.",
+   "a": [
+    "I like both{| of them}.",
+    "I like them both.",
+    "I like both of {these|those}."
+   ],
+   "why": "Los dos: both."
+  },
+  {
+   "id": "b2-quantifiers-30",
+   "type": "translate",
+   "q": "Todos los días son diferentes.",
+   "a": [
+    "Every day is different.",
+    "Each day is different.",
+    "All days are different."
+   ],
+   "why": "Every va con singular."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-quantifiers-31",
+   "words": [
+    "neither",
+    "of",
+    "us",
+    "can",
+    "swim"
+   ],
+   "a": [
+    "Neither of us can swim."
+   ],
+   "why": "Neither of us: ninguno de los dos."
+  },
+  {
+   "id": "b2-quantifiers-32",
+   "words": [
+    "each",
+    "of",
+    "them",
+    "has",
+    "a",
+    "different",
+    "opinion"
+   ],
+   "a": [
+    "Each of them has a different opinion."
+   ],
+   "why": "Each of + verbo en singular."
+  },
+  {
+   "id": "b2-quantifiers-33",
+   "words": [
+    "both",
+    "of",
+    "these",
+    "jackets",
+    "are",
+    "too",
+    "big"
+   ],
+   "a": [
+    "Both of these jackets are too big."
+   ],
+   "why": "Both va con plural."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-quantifiers-34",
+   "text": "Neither of the restaurants was open."
+  },
+  {
+   "id": "b2-quantifiers-35",
+   "text": "Every time I call, nobody answers."
+  },
+  {
+   "id": "b2-quantifiers-36",
+   "text": "Both my sister and I have green eyes."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-quantifiers-37",
+   "text": "Both of them are coming.",
+   "tip": "Both of se une: «bóuzov»."
+  },
+  {
+   "id": "b2-quantifiers-38",
+   "text": "I don't like either of them.",
+   "tip": "Either se dice «áider» o «íder»."
+  },
+  {
+   "id": "b2-quantifiers-39",
+   "text": "None of us knew the answer.",
+   "tip": "None suena como nun: «nan»."
+  },
+  {
+   "id": "b2-quantifiers-40",
+   "text": "Each one is different.",
+   "tip": "Each one se une: «íchuan»."
+  }
+ ]
+}

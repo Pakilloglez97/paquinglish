@@ -1,0 +1,386 @@
+{
+ "id": "b2-wish",
+ "level": "B2",
+ "title": "Wish and if only",
+ "intro": "Para desear que algo fuera distinto, arrepentirte o quejarte.",
+ "theory": [
+  {
+   "title": "Deseos sobre ahora",
+   "use": "Quieres que la situación actual sea otra. El verbo da un paso atrás, al pasado.",
+   "form": "wish + pasado simple",
+   "more": [
+    "I wish I had more free time.",
+    "She wishes she lived near the sea.",
+    "If only it weren't so hot!"
+   ]
+  },
+  {
+   "title": "Arrepentirse del pasado",
+   "use": "Ya pasó y no se puede cambiar.",
+   "form": "wish + had + participio",
+   "more": [
+    "I wish I had studied more.",
+    "He wishes he hadn't sold his car.",
+    "If only we had left earlier!"
+   ]
+  },
+  {
+   "title": "Quejas y cambios que no dependen de ti",
+   "use": "Te molesta lo que hace otra persona, o quieres que algo cambie. No se usa para hablar de ti: nunca «I wish I would».",
+   "form": "wish + otra persona o cosa + would + infinitivo",
+   "more": [
+    "I wish you would listen to me.",
+    "I wish it would stop raining."
+   ]
+  },
+  {
+   "title": "Wish o hope",
+   "use": "Hope es para lo que todavía puede pasar. Wish, para lo que no es así o ya no tiene arreglo.",
+   "form": "hope + presente o futuro",
+   "more": [
+    "I hope you have a good trip.",
+    "I hope it doesn't rain tomorrow."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I wish I would have more time.",
+   "good": "I wish I had more time.",
+   "why": "Con I wish I no va would. Para ahora, pasado simple."
+  },
+  {
+   "bad": "I wish you have a good day.",
+   "good": "I hope you have a good day.",
+   "why": "Si puede cumplirse, es hope. Wish solo vale sin verbo: I wish you a good day."
+  },
+  {
+   "bad": "I wish I didn't say that yesterday.",
+   "good": "I wish I hadn't said that yesterday.",
+   "why": "Si ya pasó, hace falta had + participio."
+  }
+ ],
+ "fixed": [
+  "b2-wish-8",
+  "b2-wish-9",
+  "b2-wish-10",
+  "b2-wish-11",
+  "b2-wish-12",
+  "b2-wish-13",
+  "b2-wish-14",
+  "b2-wish-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-wish-8",
+   "type": "choice",
+   "q": "I wish I ___ play the guitar. It looks fun.",
+   "opts": [
+    "could",
+    "can",
+    "will",
+    "would"
+   ],
+   "a": 0,
+   "why": "Can da un paso atrás y pasa a could. Con I wish I no va would."
+  },
+  {
+   "id": "b2-wish-9",
+   "type": "gap",
+   "q": "I wish I ___ (have) a bigger kitchen. This one is tiny.",
+   "a": [
+    "had"
+   ],
+   "why": "Deseo sobre ahora: pasado simple."
+  },
+  {
+   "id": "b2-wish-10",
+   "type": "choice",
+   "q": "I wish I ___ that second coffee. Now I can't sleep.",
+   "opts": [
+    "hadn't drunk",
+    "didn't drink",
+    "wouldn't drink",
+    "haven't drunk"
+   ],
+   "a": 0,
+   "why": "El café ya está bebido: had + participio."
+  },
+  {
+   "id": "b2-wish-11",
+   "type": "gap",
+   "q": "He wishes he ___ (not / buy) that old car last year.",
+   "a": [
+    "had not bought"
+   ],
+   "why": "Last year: arrepentimiento del pasado, hadn't bought."
+  },
+  {
+   "id": "b2-wish-12",
+   "type": "fix",
+   "q": "I wish I would be taller.",
+   "a": [
+    "I wish I {were|was} taller."
+   ],
+   "why": "Con I wish I no va would. Were es lo más cuidado y was se usa mucho al hablar."
+  },
+  {
+   "id": "b2-wish-13",
+   "type": "choice",
+   "q": "I wish the neighbours ___ so much noise at night.",
+   "opts": [
+    "wouldn't make",
+    "don't make",
+    "won't make",
+    "haven't made"
+   ],
+   "a": 0,
+   "why": "Queja por lo que hacen otros: wish + would."
+  },
+  {
+   "id": "b2-wish-14",
+   "type": "choice",
+   "q": "I ___ you feel better soon.",
+   "opts": [
+    "hope",
+    "wish",
+    "want",
+    "would like"
+   ],
+   "a": 0,
+   "why": "Todavía puede pasar: hope."
+  },
+  {
+   "id": "b2-wish-15",
+   "type": "transform",
+   "q": "I'm sorry I didn't go to the concert.",
+   "stem": "I wish",
+   "a": [
+    "I wish I had gone to the concert."
+   ],
+   "why": "El concierto ya pasó: had gone."
+  },
+  {
+   "id": "b2-wish-16",
+   "type": "choice",
+   "q": "If only I ___ her number! I could call her now.",
+   "opts": [
+    "had",
+    "have",
+    "have had",
+    "would have"
+   ],
+   "a": 0,
+   "why": "If only funciona igual que wish: pasado para hablar de ahora."
+  },
+  {
+   "id": "b2-wish-17",
+   "type": "choice",
+   "q": "It's a pity we don't live closer. Which sentence means the same?",
+   "opts": [
+    "I wish we lived closer.",
+    "I wish we had lived closer.",
+    "I hope we live closer.",
+    "I wish we would have lived closer."
+   ],
+   "a": 0,
+   "why": "Es una situación de ahora: wish + pasado simple."
+  },
+  {
+   "id": "b2-wish-18",
+   "type": "choice",
+   "q": "She wishes she ___ to her parents' advice when she was young.",
+   "opts": [
+    "had listened",
+    "listened",
+    "would listen",
+    "has listened"
+   ],
+   "a": 0,
+   "why": "When she was young: es pasado, had + participio."
+  },
+  {
+   "id": "b2-wish-19",
+   "type": "gap",
+   "q": "I wish you ___ (tell) me about the strike yesterday.",
+   "a": [
+    "had told"
+   ],
+   "why": "Yesterday: had + participio."
+  },
+  {
+   "id": "b2-wish-20",
+   "type": "gap",
+   "q": "I wish it ___ (stop) raining. I want to go out.",
+   "a": [
+    "would stop"
+   ],
+   "why": "Quieres que algo cambie y no depende de ti: would."
+  },
+  {
+   "id": "b2-wish-21",
+   "type": "gap",
+   "q": "She wishes she ___ (can / speak) Japanese.",
+   "a": [
+    "could speak"
+   ],
+   "why": "Can pasa a could."
+  },
+  {
+   "id": "b2-wish-22",
+   "type": "fix",
+   "q": "I wish I didn't say that last night.",
+   "a": [
+    "I wish I had not said that last night."
+   ],
+   "why": "Last night: hadn't said."
+  },
+  {
+   "id": "b2-wish-23",
+   "type": "fix",
+   "q": "I wish you have a good holiday.",
+   "a": [
+    "I hope you have a good holiday.",
+    "I wish you a good holiday."
+   ],
+   "why": "Con un verbo detrás y algo posible, hope."
+  },
+  {
+   "id": "b2-wish-24",
+   "type": "transform",
+   "q": "I don't have a car, and I'd like one.",
+   "stem": "I wish",
+   "a": [
+    "I wish I had a car."
+   ],
+   "why": "Situación de ahora: pasado simple."
+  },
+  {
+   "id": "b2-wish-25",
+   "type": "transform",
+   "q": "We didn't book a table, and I regret it.",
+   "stem": "I wish",
+   "a": [
+    "I wish we had booked a table."
+   ],
+   "why": "Ya pasó: had booked."
+  },
+  {
+   "id": "b2-wish-26",
+   "type": "translate",
+   "q": "Ojalá supiera cocinar.",
+   "a": [
+    "I wish I {knew how to|could} cook.",
+    "If only I {knew how to|could} cook."
+   ],
+   "why": "Saber hacer algo es know how to o can, un paso atrás."
+  },
+  {
+   "id": "b2-wish-27",
+   "type": "translate",
+   "q": "Ojalá no lo hubiera dicho.",
+   "a": [
+    "I wish I had not said {it|that}.",
+    "If only I had not said {it|that}."
+   ],
+   "why": "Hubiera dicho: had said."
+  },
+  {
+   "id": "b2-wish-28",
+   "type": "translate",
+   "q": "Espero que apruebes el examen.",
+   "a": [
+    "I hope {that |}you {will |}pass {the|your} exam."
+   ],
+   "why": "Es posible: hope + presente, o con will."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-wish-29",
+   "words": [
+    "I",
+    "wish",
+    "you",
+    "wouldn't",
+    "leave",
+    "the",
+    "door",
+    "open"
+   ],
+   "a": [
+    "I wish you wouldn't leave the door open."
+   ],
+   "why": "Queja: wish + you + wouldn't."
+  },
+  {
+   "id": "b2-wish-30",
+   "words": [
+    "she",
+    "wishes",
+    "she",
+    "had",
+    "learnt",
+    "to",
+    "drive"
+   ],
+   "a": [
+    "She wishes she had learnt to drive."
+   ],
+   "why": "Arrepentimiento: had learnt."
+  },
+  {
+   "id": "b2-wish-31",
+   "words": [
+    "if",
+    "only",
+    "we",
+    "had",
+    "known",
+    "about",
+    "it",
+    "before"
+   ],
+   "a": [
+    "If only we had known about it before."
+   ],
+   "why": "If only + had + participio."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-wish-32",
+   "text": "I wish I had brought my umbrella."
+  },
+  {
+   "id": "b2-wish-33",
+   "text": "I wish you wouldn't shout at me."
+  },
+  {
+   "id": "b2-wish-34",
+   "text": "She wishes she didn't have to work on Saturdays."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-wish-35",
+   "text": "I wish I'd known about it before.",
+   "tip": "I'd known es had known. La d casi no se oye."
+  },
+  {
+   "id": "b2-wish-36",
+   "text": "If only I could remember her name!",
+   "tip": "Could suena «cud». La l es muda."
+  },
+  {
+   "id": "b2-wish-37",
+   "text": "I wish you wouldn't leave your shoes here.",
+   "tip": "Wouldn't leave: la t desaparece."
+  },
+  {
+   "id": "b2-wish-38",
+   "text": "I wish we'd bought the bigger one.",
+   "tip": "We'd bought: une la d con la b."
+  }
+ ]
+}

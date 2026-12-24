@@ -1,0 +1,381 @@
+{
+ "id": "c1-nominalisation",
+ "level": "C1",
+ "title": "Nominalisation and register",
+ "intro": "Para pasar de un tono hablado a uno formal, en informes y correos.",
+ "theory": [
+  {
+   "title": "De verbo a nombre",
+   "use": "En lo formal pesa más el nombre que el verbo.",
+   "form": "decide > decision / fail > failure / grow > growth",
+   "more": [
+    "The decision to close was a mistake.",
+    "The failure of the engine caused the delay."
+   ]
+  },
+  {
+   "title": "Nombre con su verbo",
+   "use": "Los nombres piden verbos fijos.",
+   "form": "make a decision, carry out a survey, reach an agreement",
+   "more": [
+    "We carried out a survey.",
+    "They reached an agreement last night."
+   ]
+  },
+  {
+   "title": "Palabras formales y corrientes",
+   "use": "Muchos phrasal verbs tienen una versión formal de una sola palabra.",
+   "form": "get > obtain / ask for > request / put off > postpone / find out > discover",
+   "more": [
+    "The meeting has been postponed.",
+    "We request further information."
+   ]
+  },
+  {
+   "title": "Tono",
+   "use": "En lo formal, sin contracciones, menos I y we, y más pasiva. Pero no te pases: en un correo normal suena frío.",
+   "form": "formal: it was decided that / normal: we decided to",
+   "more": [
+    "It was decided that work would stop.",
+    "We decided to stop."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "We made a survey to the students.",
+   "good": "We carried out a survey of the students.",
+   "why": "Carry out, y of detrás del nombre."
+  },
+  {
+   "bad": "They took the decision of closing.",
+   "good": "They made the decision to close.",
+   "why": "Decision to + infinitivo. Take a decision también vale en británico."
+  },
+  {
+   "bad": "The grow of the city was fast.",
+   "good": "The growth of the city was rapid.",
+   "why": "El nombre de grow es growth."
+  }
+ ],
+ "fixed": [
+  "c1-nominalisation-8",
+  "c1-nominalisation-9",
+  "c1-nominalisation-10",
+  "c1-nominalisation-11",
+  "c1-nominalisation-12",
+  "c1-nominalisation-13",
+  "c1-nominalisation-14",
+  "c1-nominalisation-15"
+ ],
+ "grammar": [
+  {
+   "id": "c1-nominalisation-8",
+   "type": "gap",
+   "q": "The ___ (grow) of online shopping has changed the high street.",
+   "a": [
+    "growth"
+   ],
+   "why": "Grow pasa a growth."
+  },
+  {
+   "id": "c1-nominalisation-9",
+   "type": "choice",
+   "q": "The researchers ___ a survey of two thousand teenagers.",
+   "opts": [
+    "carried out",
+    "did up",
+    "put up",
+    "took out"
+   ],
+   "a": 0,
+   "why": "Carry out a survey."
+  },
+  {
+   "id": "c1-nominalisation-10",
+   "type": "choice",
+   "q": "Which is the most formal?",
+   "opts": [
+    "We regret to inform you that the event has been cancelled.",
+    "Sorry, but the event's off.",
+    "We're sorry, they've called off the event.",
+    "Bad news: no event."
+   ],
+   "a": 0,
+   "why": "Regret to inform y cancelled son formales."
+  },
+  {
+   "id": "c1-nominalisation-11",
+   "type": "gap",
+   "q": "His ___ (arrive) surprised everyone.",
+   "a": [
+    "arrival"
+   ],
+   "why": "Arrive pasa a arrival."
+  },
+  {
+   "id": "c1-nominalisation-12",
+   "type": "choice",
+   "q": "Formal: The meeting has been ___ until Monday.",
+   "opts": [
+    "postponed",
+    "put off it",
+    "put away",
+    "moved off"
+   ],
+   "a": 0,
+   "why": "Put off, en formal: postpone."
+  },
+  {
+   "id": "c1-nominalisation-13",
+   "type": "fix",
+   "q": "They took the decision of selling the company.",
+   "a": [
+    "They {made|took} the decision to sell the company.",
+    "They decided to sell the company."
+   ],
+   "why": "Decision to + infinitivo."
+  },
+  {
+   "id": "c1-nominalisation-14",
+   "type": "gap",
+   "q": "There has been a significant ___ (reduce) in costs.",
+   "a": [
+    "reduction"
+   ],
+   "why": "Reduce pasa a reduction."
+  },
+  {
+   "id": "c1-nominalisation-15",
+   "type": "transform",
+   "q": "They decided to close the factory, and this shocked the town.",
+   "stem": "The decision",
+   "a": [
+    "The decision to close the factory shocked the town."
+   ],
+   "why": "Decide to pasa a the decision to."
+  },
+  {
+   "id": "c1-nominalisation-16",
+   "type": "choice",
+   "q": "The two sides have ___ an agreement.",
+   "opts": [
+    "reached",
+    "arrived to",
+    "done",
+    "made up"
+   ],
+   "a": 0,
+   "why": "Reach an agreement."
+  },
+  {
+   "id": "c1-nominalisation-17",
+   "type": "choice",
+   "q": "Formal: We would like to ___ further information.",
+   "opts": [
+    "request",
+    "ask",
+    "want",
+    "get to know"
+   ],
+   "a": 0,
+   "why": "Ask for, en formal: request."
+  },
+  {
+   "id": "c1-nominalisation-18",
+   "type": "choice",
+   "q": "The report provides an ___ of the results.",
+   "opts": [
+    "analysis",
+    "analyse",
+    "analytic",
+    "analysing"
+   ],
+   "a": 0,
+   "why": "El nombre es analysis."
+  },
+  {
+   "id": "c1-nominalisation-19",
+   "type": "gap",
+   "q": "The ___ (fail) of the system cost thousands of euros.",
+   "a": [
+    "failure"
+   ],
+   "why": "Fail pasa a failure."
+  },
+  {
+   "id": "c1-nominalisation-20",
+   "type": "gap",
+   "q": "We apologise for the ___ (delay) in replying.",
+   "a": [
+    "delay"
+   ],
+   "why": "Delay sirve de verbo y de nombre."
+  },
+  {
+   "id": "c1-nominalisation-21",
+   "type": "gap",
+   "q": "After careful ___ (consider), we have chosen another candidate.",
+   "a": [
+    "consideration"
+   ],
+   "why": "After careful consideration: fórmula muy usada."
+  },
+  {
+   "id": "c1-nominalisation-22",
+   "type": "fix",
+   "q": "The grow of the company was very fast.",
+   "a": [
+    "The growth of the company was very fast.",
+    "The company grew very fast.",
+    "The company's growth was very fast."
+   ],
+   "why": "Nombre: growth."
+  },
+  {
+   "id": "c1-nominalisation-23",
+   "type": "fix",
+   "q": "We made an investigation about the causes.",
+   "a": [
+    "We carried out an investigation into the causes.",
+    "We investigated the causes.",
+    "We conducted an investigation into the causes."
+   ],
+   "why": "Carry out an investigation into."
+  },
+  {
+   "id": "c1-nominalisation-24",
+   "type": "transform",
+   "q": "The engine failed and this delayed the race.",
+   "stem": "The failure",
+   "a": [
+    "The failure of the engine delayed the race."
+   ],
+   "why": "Failed pasa a the failure of."
+  },
+  {
+   "id": "c1-nominalisation-25",
+   "type": "transform",
+   "q": "We inspected the kitchen on Monday. (formal)",
+   "stem": "An inspection",
+   "a": [
+    "An inspection of the kitchen was {carried out|conducted|made|performed} on Monday.",
+    "An inspection of the kitchen took place on Monday."
+   ],
+   "why": "Nombre + of, y pasiva."
+  },
+  {
+   "id": "c1-nominalisation-26",
+   "type": "translate",
+   "q": "Tomaron la decisión de esperar.",
+   "a": [
+    "They {made|took} {the|a} decision to wait.",
+    "They decided to wait."
+   ],
+   "why": "Decision to + infinitivo."
+  },
+  {
+   "id": "c1-nominalisation-27",
+   "type": "translate",
+   "q": "Llegaron a un acuerdo.",
+   "a": [
+    "They {reached|came to|arrived at} an agreement."
+   ],
+   "why": "Reach an agreement."
+  },
+  {
+   "id": "c1-nominalisation-28",
+   "type": "translate",
+   "q": "La reunión ha sido aplazada.",
+   "a": [
+    "The meeting has been {postponed|put off|put back|pushed back|deferred}."
+   ],
+   "why": "Formal: postponed."
+  }
+ ],
+ "order": [
+  {
+   "id": "c1-nominalisation-29",
+   "words": [
+    "there",
+    "was",
+    "a",
+    "sharp",
+    "increase",
+    "in",
+    "prices"
+   ],
+   "a": [
+    "There was a sharp increase in prices."
+   ],
+   "why": "Increase in + aquello que sube."
+  },
+  {
+   "id": "c1-nominalisation-30",
+   "words": [
+    "the",
+    "arrival",
+    "of",
+    "the",
+    "train",
+    "was",
+    "delayed"
+   ],
+   "a": [
+    "The arrival of the train was delayed."
+   ],
+   "why": "The arrival of."
+  },
+  {
+   "id": "c1-nominalisation-31",
+   "words": [
+    "we",
+    "look",
+    "forward",
+    "to",
+    "your",
+    "reply"
+   ],
+   "a": [
+    "We look forward to your reply."
+   ],
+   "why": "Reply, aquí, es un nombre."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "c1-nominalisation-32",
+   "text": "The proposal requires further discussion."
+  },
+  {
+   "id": "c1-nominalisation-33",
+   "text": "There has been a sharp rise in costs."
+  },
+  {
+   "id": "c1-nominalisation-34",
+   "text": "We carried out a survey of the area."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "c1-nominalisation-35",
+   "text": "There's been a slight improvement.",
+   "tip": "Improvement: la fuerza va en -PROVE-."
+  },
+  {
+   "id": "c1-nominalisation-36",
+   "text": "We've reached an agreement.",
+   "tip": "Reached an: «ríchtən»."
+  },
+  {
+   "id": "c1-nominalisation-37",
+   "text": "I'd like to make a suggestion.",
+   "tip": "Suggestion: «sədyéschən»."
+  },
+  {
+   "id": "c1-nominalisation-38",
+   "text": "Thank you for your cooperation.",
+   "tip": "Cooperation: la fuerza va en -RA-."
+  }
+ ]
+}

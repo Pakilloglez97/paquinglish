@@ -1,0 +1,384 @@
+{
+ "id": "b2-perfect-continuous",
+ "level": "B2",
+ "title": "Present perfect continuous",
+ "intro": "Para lo que empezó antes y sigue, o acaba de terminar y se nota.",
+ "theory": [
+  {
+   "title": "Lleva un tiempo pasando",
+   "use": "Empezó en el pasado y sigue. Es nuestro «llevo dos horas esperando».",
+   "form": "have / has been + -ing",
+   "more": [
+    "I've been waiting for two hours.",
+    "She's been living here since 2019."
+   ]
+  },
+  {
+   "title": "Se nota el resultado",
+   "use": "Acaba de terminar, o casi, y hay señales.",
+   "form": "have / has been + -ing",
+   "more": [
+    "You're wet. Have you been running?",
+    "My hands are dirty because I've been painting."
+   ]
+  },
+  {
+   "title": "Simple o continuo",
+   "use": "El continuo mira la actividad y cuánto dura. El simple mira el resultado: cuántos, cuánto, o si está terminado.",
+   "form": "have done + cantidad / have been doing + duración",
+   "more": [
+    "I've been writing emails all morning.",
+    "I've written ten emails."
+   ]
+  },
+  {
+   "title": "Verbos que no van en continuo",
+   "use": "Know, like, be, have (tener), believe o understand van en simple aunque sigan siendo verdad.",
+   "form": "have + participio",
+   "more": [
+    "I've known her for years.",
+    "We've had this car since 2015."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I am waiting for two hours.",
+   "good": "I have been waiting for two hours.",
+   "why": "Si dices cuánto tiempo llevas, no vale el presente."
+  },
+  {
+   "bad": "I have been knowing him since 2010.",
+   "good": "I have known him since 2010.",
+   "why": "Know no se usa en continuo."
+  },
+  {
+   "bad": "She has been living here since three years.",
+   "good": "She has been living here for three years.",
+   "why": "For con la duración. Since con el momento de inicio."
+  }
+ ],
+ "fixed": [
+  "b2-perfect-continuous-8",
+  "b2-perfect-continuous-9",
+  "b2-perfect-continuous-10",
+  "b2-perfect-continuous-11",
+  "b2-perfect-continuous-12",
+  "b2-perfect-continuous-13",
+  "b2-perfect-continuous-14",
+  "b2-perfect-continuous-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-perfect-continuous-8",
+   "type": "choice",
+   "q": "I ___ for you for an hour! Where were you?",
+   "opts": [
+    "have been waiting",
+    "am waiting",
+    "wait",
+    "was wait"
+   ],
+   "a": 0,
+   "why": "Una hora hasta ahora: have been waiting."
+  },
+  {
+   "id": "b2-perfect-continuous-9",
+   "type": "gap",
+   "q": "She ___ (learn) English for five years.",
+   "a": [
+    "has been learning",
+    "has learnt"
+   ],
+   "why": "Empezó y sigue: has been learning."
+  },
+  {
+   "id": "b2-perfect-continuous-10",
+   "type": "choice",
+   "q": "They've been living here ___ 2018.",
+   "opts": [
+    "since",
+    "for",
+    "from",
+    "during"
+   ],
+   "a": 0,
+   "why": "Momento de inicio: since."
+  },
+  {
+   "id": "b2-perfect-continuous-11",
+   "type": "choice",
+   "q": "I ___ her for ten years.",
+   "opts": [
+    "have known",
+    "have been knowing",
+    "know",
+    "am knowing"
+   ],
+   "a": 0,
+   "why": "Know va en simple."
+  },
+  {
+   "id": "b2-perfect-continuous-12",
+   "type": "fix",
+   "q": "I am working here since January.",
+   "a": [
+    "I have been working here since January.",
+    "I have worked here since January."
+   ],
+   "why": "Desde enero hasta ahora: have been working."
+  },
+  {
+   "id": "b2-perfect-continuous-13",
+   "type": "choice",
+   "q": "How many emails ___ today?",
+   "opts": [
+    "have you written",
+    "have you been writing",
+    "are you writing",
+    "do you write"
+   ],
+   "a": 0,
+   "why": "Cuántos: importa el resultado, forma simple."
+  },
+  {
+   "id": "b2-perfect-continuous-14",
+   "type": "gap",
+   "q": "Your eyes are red. ___ (you / cry)?",
+   "a": [
+    "have you been crying"
+   ],
+   "why": "Se nota el resultado: have you been crying."
+  },
+  {
+   "id": "b2-perfect-continuous-15",
+   "type": "transform",
+   "q": "I started working here in 2020.",
+   "stem": "I have",
+   "a": [
+    "I have {been working|worked} here since 2020."
+   ],
+   "why": "Desde 2020 hasta ahora: since."
+  },
+  {
+   "id": "b2-perfect-continuous-16",
+   "type": "choice",
+   "q": "He's tired because he ___ all day.",
+   "opts": [
+    "has been driving",
+    "is driving",
+    "has drive",
+    "had drive"
+   ],
+   "a": 0,
+   "why": "Actividad larga que acaba de terminar."
+  },
+  {
+   "id": "b2-perfect-continuous-17",
+   "type": "choice",
+   "q": "We ___ three houses so far this week.",
+   "opts": [
+    "have seen",
+    "have been seeing",
+    "are seeing",
+    "see"
+   ],
+   "a": 0,
+   "why": "Tres casas: cantidad, forma simple."
+  },
+  {
+   "id": "b2-perfect-continuous-18",
+   "type": "choice",
+   "q": "How long ___ the guitar?",
+   "opts": [
+    "have you been playing",
+    "are you playing",
+    "do you playing",
+    "you have played"
+   ],
+   "a": 0,
+   "why": "How long y sigue: have you been playing."
+  },
+  {
+   "id": "b2-perfect-continuous-19",
+   "type": "gap",
+   "q": "It ___ (snow) since this morning, and it isn't going to stop.",
+   "a": [
+    "has been snowing",
+    "has snowed"
+   ],
+   "why": "Sigue nevando: has been snowing."
+  },
+  {
+   "id": "b2-perfect-continuous-20",
+   "type": "gap",
+   "q": "I ___ (have) this phone since 2021.",
+   "a": [
+    "have had"
+   ],
+   "why": "Have como tener no va en continuo: have had."
+  },
+  {
+   "id": "b2-perfect-continuous-21",
+   "type": "gap",
+   "q": "We ___ (not / sleep) well lately.",
+   "a": [
+    "have not been sleeping",
+    "have not slept"
+   ],
+   "why": "Lately: últimamente, y sigue pasando."
+  },
+  {
+   "id": "b2-perfect-continuous-22",
+   "type": "fix",
+   "q": "She has been living here since three years.",
+   "a": [
+    "She has been living here for three years."
+   ],
+   "why": "Tres años es duración: for."
+  },
+  {
+   "id": "b2-perfect-continuous-23",
+   "type": "fix",
+   "q": "I have been reading three books this month.",
+   "a": [
+    "I have read three books this month."
+   ],
+   "why": "Con cantidad, forma simple."
+  },
+  {
+   "id": "b2-perfect-continuous-24",
+   "type": "transform",
+   "q": "It started raining two hours ago, and it's still raining.",
+   "stem": "It has",
+   "a": [
+    "It has been raining for {two|2} hours."
+   ],
+   "why": "Duración: for two hours."
+  },
+  {
+   "id": "b2-perfect-continuous-25",
+   "type": "transform",
+   "q": "I met Paul when we were children.",
+   "stem": "I have known",
+   "a": [
+    "I have known Paul since we were children."
+   ],
+   "why": "Know en simple, y since con el inicio."
+  },
+  {
+   "id": "b2-perfect-continuous-26",
+   "type": "translate",
+   "q": "Llevo dos horas estudiando.",
+   "a": [
+    "I have been studying for {two|2} hours."
+   ],
+   "why": "Llevar + gerundio: have been + -ing."
+  },
+  {
+   "id": "b2-perfect-continuous-27",
+   "type": "translate",
+   "q": "¿Cuánto tiempo llevas viviendo aquí?",
+   "a": [
+    "How long have you {been living|lived} here?"
+   ],
+   "why": "How long + have you been + -ing."
+  },
+  {
+   "id": "b2-perfect-continuous-28",
+   "type": "translate",
+   "q": "La conozco desde hace años.",
+   "a": [
+    "I have known her for {years|many years|ages|a long time}."
+   ],
+   "why": "Know en simple, con have."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-perfect-continuous-29",
+   "words": [
+    "how",
+    "long",
+    "have",
+    "you",
+    "been",
+    "waiting",
+    "here"
+   ],
+   "a": [
+    "How long have you been waiting here?"
+   ],
+   "why": "How long + have you been + -ing."
+  },
+  {
+   "id": "b2-perfect-continuous-30",
+   "words": [
+    "she",
+    "has",
+    "been",
+    "studying",
+    "since",
+    "nine",
+    "o'clock"
+   ],
+   "a": [
+    "She has been studying since nine o'clock."
+   ],
+   "why": "Since + hora de inicio."
+  },
+  {
+   "id": "b2-perfect-continuous-31",
+   "words": [
+    "it",
+    "has",
+    "not",
+    "been",
+    "working",
+    "properly",
+    "lately"
+   ],
+   "a": [
+    "It has not been working properly lately.",
+    "Lately it has not been working properly."
+   ],
+   "why": "Not va entre has y been."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-perfect-continuous-32",
+   "text": "I've been looking for my glasses all morning."
+  },
+  {
+   "id": "b2-perfect-continuous-33",
+   "text": "She hasn't been feeling well this week."
+  },
+  {
+   "id": "b2-perfect-continuous-34",
+   "text": "How long have you been learning English?"
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-perfect-continuous-35",
+   "text": "I've been thinking about your offer.",
+   "tip": "Been es corto y débil: «bin»."
+  },
+  {
+   "id": "b2-perfect-continuous-36",
+   "text": "What have you been doing all day?",
+   "tip": "What have you: «wótəvyə»."
+  },
+  {
+   "id": "b2-perfect-continuous-37",
+   "text": "It's been raining since Monday.",
+   "tip": "It's aquí es it has."
+  },
+  {
+   "id": "b2-perfect-continuous-38",
+   "text": "We've been trying to call you.",
+   "tip": "Trying to: la to queda en «tə»."
+  }
+ ]
+}

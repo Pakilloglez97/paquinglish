@@ -1,0 +1,9 @@
+/* Preparar la clase. Usa las variables y clases de style.css y progreso.css */
+.bajo{display:flex;flex-wrap:wrap;gap:0 22px;justify-self:start}
+.elige{display:grid;background:var(--bg);border-radius:18px;padding:4px 16px}.elige .switch{padding:12px 0;border-bottom:1px solid var(--line)}.elige .switch:last-child{border:0}.elige .switch>span>*{display:block}.elige .switch:has(:disabled){opacity:.6}
+.switch input{flex:none;width:24px;height:24px}.switch>span{min-width:0;overflow-wrap:anywhere}
+a.btn{display:block;text-align:center;text-decoration:none}
+.par{display:grid;gap:12px}.par p{margin:2px 0 0;line-height:1.55;overflow-wrap:anywhere}.par s{color:var(--no)}.par ins{color:var(--ok);font-weight:700;text-decoration:underline;text-underline-offset:3px}.par u{text-decoration-style:dotted;text-underline-offset:3px}
+@media(min-width:700px){.par{grid-template-columns:1fr 1fr;gap:22px}}
+.igual{margin:0;padding:0 16px;color:var(--soft)}
+.usa{list-style:none;margin:0;padding:0;display:grid;gap:4px}.card.one h3{line-height:1.3}

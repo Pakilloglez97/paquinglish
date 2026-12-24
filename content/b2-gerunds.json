@@ -1,0 +1,388 @@
+{
+ "id": "b2-gerunds",
+ "level": "B2",
+ "title": "Gerunds and infinitives",
+ "intro": "Cuándo va -ing, cuándo to y cuándo cambia el significado.",
+ "theory": [
+  {
+   "title": "Verbos con -ing",
+   "use": "Enjoy, avoid, finish, mind, suggest, keep, give up, practise, can't stand, look forward to.",
+   "form": "verbo + -ing",
+   "more": [
+    "I enjoy cooking for friends.",
+    "Would you mind waiting a minute?",
+    "She suggested taking a taxi."
+   ]
+  },
+  {
+   "title": "Verbos con to",
+   "use": "Want, decide, hope, plan, offer, refuse, promise, manage, afford, learn.",
+   "form": "verbo + to + infinitivo",
+   "more": [
+    "We decided to stay at home.",
+    "I can't afford to buy a flat.",
+    "He managed to open the door."
+   ]
+  },
+  {
+   "title": "Después de preposición y como sujeto",
+   "use": "Siempre -ing, también tras to cuando es preposición.",
+   "form": "preposición + -ing",
+   "more": [
+    "She left without saying goodbye.",
+    "Swimming is good for your back.",
+    "I'm looking forward to seeing you."
+   ]
+  },
+  {
+   "title": "Verbos que cambian de significado",
+   "use": "Con to miras hacia delante. Con -ing, hacia atrás.",
+   "form": "remember, forget, stop, try",
+   "more": [
+    "Remember to lock the door.",
+    "I remember locking the door.",
+    "He stopped to have a coffee.",
+    "He stopped drinking coffee."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I want that you come.",
+   "good": "I want you to come.",
+   "why": "Want + persona + to. Nunca want that."
+  },
+  {
+   "bad": "I look forward to see you.",
+   "good": "I look forward to seeing you.",
+   "why": "Ese to es una preposición: lleva -ing."
+  },
+  {
+   "bad": "She suggested to go by train.",
+   "good": "She suggested going by train.",
+   "why": "Suggest lleva -ing."
+  }
+ ],
+ "fixed": [
+  "b2-gerunds-8",
+  "b2-gerunds-9",
+  "b2-gerunds-10",
+  "b2-gerunds-11",
+  "b2-gerunds-12",
+  "b2-gerunds-13",
+  "b2-gerunds-14",
+  "b2-gerunds-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-gerunds-8",
+   "type": "choice",
+   "q": "I enjoy ___ to the radio in the morning.",
+   "opts": [
+    "listening",
+    "to listen",
+    "listen",
+    "to listening"
+   ],
+   "a": 0,
+   "why": "Enjoy + -ing."
+  },
+  {
+   "id": "b2-gerunds-9",
+   "type": "choice",
+   "q": "We decided ___ a taxi.",
+   "opts": [
+    "to take",
+    "taking",
+    "take",
+    "to taking"
+   ],
+   "a": 0,
+   "why": "Decide + to."
+  },
+  {
+   "id": "b2-gerunds-10",
+   "type": "gap",
+   "q": "She left without ___ (say) goodbye.",
+   "a": [
+    "saying"
+   ],
+   "why": "Detrás de preposición, -ing."
+  },
+  {
+   "id": "b2-gerunds-11",
+   "type": "gap",
+   "q": "I can't afford ___ (buy) a new car.",
+   "a": [
+    "to buy"
+   ],
+   "why": "Afford + to."
+  },
+  {
+   "id": "b2-gerunds-12",
+   "type": "fix",
+   "q": "I look forward to hear from you.",
+   "a": [
+    "I look forward to hearing from you."
+   ],
+   "why": "Look forward to + -ing."
+  },
+  {
+   "id": "b2-gerunds-13",
+   "type": "choice",
+   "q": "Please remember ___ the lights before you leave.",
+   "opts": [
+    "to turn off",
+    "turning off",
+    "turn off",
+    "to turning off"
+   ],
+   "a": 0,
+   "why": "Es algo por hacer: remember to."
+  },
+  {
+   "id": "b2-gerunds-14",
+   "type": "choice",
+   "q": "He stopped ___ years ago, and he feels much better.",
+   "opts": [
+    "smoking",
+    "to smoke",
+    "smoke",
+    "to smoking"
+   ],
+   "a": 0,
+   "why": "Dejó el hábito: stop + -ing. Stop to smoke sería parar para fumar."
+  },
+  {
+   "id": "b2-gerunds-15",
+   "type": "transform",
+   "q": "'Let's go to the beach,' said Eva.",
+   "stem": "Eva suggested",
+   "a": [
+    "Eva suggested {going|we go|that we go|that we should go|we should go|they go|that they go|that they should go} to the beach."
+   ],
+   "why": "Suggest + -ing."
+  },
+  {
+   "id": "b2-gerunds-16",
+   "type": "choice",
+   "q": "Would you mind ___ the window?",
+   "opts": [
+    "closing",
+    "to close",
+    "close",
+    "to closing"
+   ],
+   "a": 0,
+   "why": "Mind + -ing."
+  },
+  {
+   "id": "b2-gerunds-17",
+   "type": "choice",
+   "q": "They refused ___ for the damage.",
+   "opts": [
+    "to pay",
+    "paying",
+    "pay",
+    "to paying"
+   ],
+   "a": 0,
+   "why": "Refuse + to."
+  },
+  {
+   "id": "b2-gerunds-18",
+   "type": "choice",
+   "q": "I remember ___ this film when I was a child.",
+   "opts": [
+    "seeing",
+    "to see",
+    "see",
+    "to seeing"
+   ],
+   "a": 0,
+   "why": "Recuerdo de algo que ya pasó: remember + -ing."
+  },
+  {
+   "id": "b2-gerunds-19",
+   "type": "gap",
+   "q": "___ (learn) a language takes time.",
+   "a": [
+    "learning",
+    "to learn"
+   ],
+   "why": "Como sujeto, lo normal es -ing."
+  },
+  {
+   "id": "b2-gerunds-20",
+   "type": "gap",
+   "q": "He promised ___ (not / tell) anyone.",
+   "a": [
+    "not to tell"
+   ],
+   "why": "Promise + to. El not va delante."
+  },
+  {
+   "id": "b2-gerunds-21",
+   "type": "gap",
+   "q": "You should avoid ___ (drive) in the centre.",
+   "a": [
+    "driving"
+   ],
+   "why": "Avoid + -ing."
+  },
+  {
+   "id": "b2-gerunds-22",
+   "type": "fix",
+   "q": "My boss wants that I work on Saturday.",
+   "a": [
+    "My boss wants me to work on Saturday."
+   ],
+   "why": "Want + persona + to."
+  },
+  {
+   "id": "b2-gerunds-23",
+   "type": "fix",
+   "q": "We finished to paint the room.",
+   "a": [
+    "We finished painting the room."
+   ],
+   "why": "Finish + -ing."
+  },
+  {
+   "id": "b2-gerunds-24",
+   "type": "transform",
+   "q": "It was difficult, but I opened the door in the end.",
+   "stem": "I managed",
+   "a": [
+    "I managed to open the door {in the end|}."
+   ],
+   "why": "Manage to: conseguir hacer algo."
+  },
+  {
+   "id": "b2-gerunds-25",
+   "type": "transform",
+   "q": "I don't smoke any more.",
+   "stem": "I have given up",
+   "a": [
+    "I have given up smoking."
+   ],
+   "why": "Give up + -ing."
+  },
+  {
+   "id": "b2-gerunds-26",
+   "type": "translate",
+   "q": "Quiero que me ayudes.",
+   "a": [
+    "I want you to help me."
+   ],
+   "why": "Want + you + to help."
+  },
+  {
+   "id": "b2-gerunds-27",
+   "type": "translate",
+   "q": "Tengo ganas de verte.",
+   "a": [
+    "I am {really |}looking forward to seeing you.",
+    "I look forward to seeing you.",
+    "I feel like seeing you.",
+    "I can't wait to see you."
+   ],
+   "why": "Look forward to + -ing."
+  },
+  {
+   "id": "b2-gerunds-28",
+   "type": "translate",
+   "q": "Se me olvidó cerrar la puerta.",
+   "a": [
+    "I forgot to {close|shut|lock} the door."
+   ],
+   "why": "No lo hice: forget to."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-gerunds-29",
+   "words": [
+    "she",
+    "is",
+    "thinking",
+    "of",
+    "changing",
+    "her",
+    "job"
+   ],
+   "a": [
+    "She is thinking of changing her job."
+   ],
+   "why": "Think of + -ing."
+  },
+  {
+   "id": "b2-gerunds-30",
+   "words": [
+    "he",
+    "offered",
+    "to",
+    "carry",
+    "my",
+    "bags"
+   ],
+   "a": [
+    "He offered to carry my bags."
+   ],
+   "why": "Offer + to."
+  },
+  {
+   "id": "b2-gerunds-31",
+   "words": [
+    "I'm",
+    "not",
+    "used",
+    "to",
+    "getting",
+    "up",
+    "so",
+    "early"
+   ],
+   "a": [
+    "I'm not used to getting up so early."
+   ],
+   "why": "Be used to + -ing: estar acostumbrado a."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-gerunds-32",
+   "text": "I forgot to buy some milk."
+  },
+  {
+   "id": "b2-gerunds-33",
+   "text": "She enjoys working with children."
+  },
+  {
+   "id": "b2-gerunds-34",
+   "text": "They decided not to sell the house."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-gerunds-35",
+   "text": "I'm looking forward to meeting them.",
+   "tip": "Forward to: la d se une con la t."
+  },
+  {
+   "id": "b2-gerunds-36",
+   "text": "Do you want me to help you?",
+   "tip": "Want me to: «wónmitə»."
+  },
+  {
+   "id": "b2-gerunds-37",
+   "text": "Try not to be late again.",
+   "tip": "Not to: una sola t."
+  },
+  {
+   "id": "b2-gerunds-38",
+   "text": "He keeps asking the same question.",
+   "tip": "Keeps asking se une: «kípsásking»."
+  }
+ ]
+}

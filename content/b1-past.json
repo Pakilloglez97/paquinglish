@@ -1,0 +1,378 @@
+{
+ "id": "b1-past",
+ "level": "B1",
+ "title": "Past simple and continuous",
+ "intro": "Para contar qué pasó y qué estaba pasando.",
+ "theory": [
+  {
+   "title": "Pasado simple",
+   "use": "Hechos terminados. Los regulares acaban en -ed y los irregulares se aprenden.",
+   "form": "verbo + -ed / forma irregular",
+   "more": [
+    "We visited Rome last year.",
+    "I went to bed late."
+   ]
+  },
+  {
+   "title": "Preguntas y negativas",
+   "use": "Con did. El verbo vuelve a su forma normal.",
+   "form": "did + sujeto + verbo / didn't + verbo",
+   "more": [
+    "Did you see the match?",
+    "She didn't call me."
+   ]
+  },
+  {
+   "title": "Pasado continuo",
+   "use": "Una acción que estaba en marcha en ese momento.",
+   "form": "was / were + -ing",
+   "more": [
+    "At nine, I was having dinner.",
+    "They were waiting outside."
+   ]
+  },
+  {
+   "title": "Los dos juntos",
+   "use": "Lo largo va en continuo y lo que interrumpe, en simple.",
+   "form": "while + continuo / when + simple",
+   "more": [
+    "I was cooking when you called.",
+    "He fell while he was running."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "Did you went to the party?",
+   "good": "Did you go to the party?",
+   "why": "Did ya marca el pasado."
+  },
+  {
+   "bad": "I didn't saw it.",
+   "good": "I didn't see it.",
+   "why": "Con didn't, el verbo en su forma normal."
+  },
+  {
+   "bad": "When you called, I had a shower.",
+   "good": "When you called, I was having a shower.",
+   "why": "Si ya estabas en la ducha, was having."
+  }
+ ],
+ "fixed": [
+  "b1-past-8",
+  "b1-past-9",
+  "b1-past-10",
+  "b1-past-11",
+  "b1-past-12",
+  "b1-past-13",
+  "b1-past-14",
+  "b1-past-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-past-8",
+   "type": "gap",
+   "q": "We ___ (go) to the beach yesterday.",
+   "a": [
+    "went"
+   ],
+   "why": "Go, went."
+  },
+  {
+   "id": "b1-past-9",
+   "type": "choice",
+   "q": "___ you see the news last night?",
+   "opts": [
+    "Did",
+    "Do",
+    "Were",
+    "Have"
+   ],
+   "a": 0,
+   "why": "Last night: did."
+  },
+  {
+   "id": "b1-past-10",
+   "type": "fix",
+   "q": "Did you went to work on Monday?",
+   "a": [
+    "Did you go to work on Monday?"
+   ],
+   "why": "Con did, el verbo no cambia: go."
+  },
+  {
+   "id": "b1-past-11",
+   "type": "choice",
+   "q": "I ___ TV when the lights went out.",
+   "opts": [
+    "was watching",
+    "watched to",
+    "am watching",
+    "were watching"
+   ],
+   "a": 0,
+   "why": "Estaba en marcha: was watching."
+  },
+  {
+   "id": "b1-past-12",
+   "type": "gap",
+   "q": "She ___ (not / come) to class last week.",
+   "a": [
+    "did not come"
+   ],
+   "why": "Did not + verbo."
+  },
+  {
+   "id": "b1-past-13",
+   "type": "choice",
+   "q": "While we ___ football, it started to rain.",
+   "opts": [
+    "were playing",
+    "played to",
+    "was playing",
+    "are playing"
+   ],
+   "a": 0,
+   "why": "We were + -ing."
+  },
+  {
+   "id": "b1-past-14",
+   "type": "gap",
+   "q": "He ___ (break) his arm while he was skiing.",
+   "a": [
+    "broke"
+   ],
+   "why": "Break, broke: lo que interrumpe."
+  },
+  {
+   "id": "b1-past-15",
+   "type": "transform",
+   "q": "She bought it in London. (where?)",
+   "stem": "Where did",
+   "a": [
+    "Where did she buy it?"
+   ],
+   "why": "Did + sujeto + buy."
+  },
+  {
+   "id": "b1-past-16",
+   "type": "choice",
+   "q": "What ___ at ten o'clock last night?",
+   "opts": [
+    "were you doing",
+    "did you doing",
+    "was you doing",
+    "are you doing"
+   ],
+   "a": 0,
+   "why": "Acción en marcha a esa hora."
+  },
+  {
+   "id": "b1-past-17",
+   "type": "choice",
+   "q": "I ___ my keys this morning, but I found them later.",
+   "opts": [
+    "lost",
+    "lose",
+    "was losing",
+    "did lost"
+   ],
+   "a": 0,
+   "why": "Lose, lost."
+  },
+  {
+   "id": "b1-past-18",
+   "type": "choice",
+   "q": "They ___ at home when I called.",
+   "opts": [
+    "weren't",
+    "didn't be",
+    "wasn't",
+    "didn't were"
+   ],
+   "a": 0,
+   "why": "Be no usa did: weren't."
+  },
+  {
+   "id": "b1-past-19",
+   "type": "gap",
+   "q": "The film ___ (begin) at eight and finished at ten.",
+   "a": [
+    "began"
+   ],
+   "why": "Begin, began."
+  },
+  {
+   "id": "b1-past-20",
+   "type": "gap",
+   "q": "I ___ (drive) home when I saw the accident.",
+   "a": [
+    "was driving"
+   ],
+   "why": "Lo que estaba en marcha: was driving."
+  },
+  {
+   "id": "b1-past-21",
+   "type": "gap",
+   "q": "Who ___ (write) that book?",
+   "a": [
+    "wrote"
+   ],
+   "why": "Who es el sujeto: no hace falta did."
+  },
+  {
+   "id": "b1-past-22",
+   "type": "fix",
+   "q": "I didn't saw anybody.",
+   "a": [
+    "I didn't see anybody."
+   ],
+   "why": "Didn't + see."
+  },
+  {
+   "id": "b1-past-23",
+   "type": "fix",
+   "q": "We was very tired after the trip.",
+   "a": [
+    "We were very tired after the trip."
+   ],
+   "why": "We were."
+  },
+  {
+   "id": "b1-past-24",
+   "type": "transform",
+   "q": "They paid fifty euros. (how much?)",
+   "stem": "How much did",
+   "a": [
+    "How much did they pay?"
+   ],
+   "why": "Did + sujeto + pay."
+  },
+  {
+   "id": "b1-past-25",
+   "type": "transform",
+   "q": "I had a shower. The phone rang in the middle.",
+   "stem": "I was",
+   "a": [
+    "I was {having a|in the} shower when the phone rang."
+   ],
+   "why": "Lo largo en continuo y lo que interrumpe en simple."
+  },
+  {
+   "id": "b1-past-26",
+   "type": "translate",
+   "q": "¿Qué hiciste ayer?",
+   "a": [
+    "What did you do yesterday?"
+   ],
+   "why": "Did + you + do."
+  },
+  {
+   "id": "b1-past-27",
+   "type": "translate",
+   "q": "Estaba durmiendo cuando llamaste.",
+   "a": [
+    "{I|He|She} was {sleeping|asleep} when you {called|phoned|rang}.",
+    "When you {called|phoned|rang}, {I|he|she} was {sleeping|asleep}."
+   ],
+   "why": "Was sleeping + when + simple."
+  },
+  {
+   "id": "b1-past-28",
+   "type": "translate",
+   "q": "No compré nada.",
+   "a": [
+    "I did not buy anything.",
+    "I bought nothing."
+   ],
+   "why": "Didn't buy, y anything en negativa."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-past-29",
+   "words": [
+    "what",
+    "were",
+    "you",
+    "doing",
+    "at",
+    "six",
+    "o'clock"
+   ],
+   "a": [
+    "What were you doing at six o'clock?"
+   ],
+   "why": "Were + sujeto + -ing."
+  },
+  {
+   "id": "b1-past-30",
+   "words": [
+    "she",
+    "didn't",
+    "tell",
+    "me",
+    "about",
+    "the",
+    "party"
+   ],
+   "a": [
+    "She didn't tell me about the party."
+   ],
+   "why": "Didn't + verbo."
+  },
+  {
+   "id": "b1-past-31",
+   "words": [
+    "I",
+    "met",
+    "him",
+    "while",
+    "I",
+    "was",
+    "travelling"
+   ],
+   "a": [
+    "I met him while I was travelling.",
+    "While I was travelling I met him."
+   ],
+   "why": "While + continuo."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-past-32",
+   "text": "We left the hotel at half past ten."
+  },
+  {
+   "id": "b1-past-33",
+   "text": "I was reading when she came in."
+  },
+  {
+   "id": "b1-past-34",
+   "text": "Did you have a good weekend?"
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-past-35",
+   "text": "I worked late yesterday.",
+   "tip": "Worked es una sola sílaba: «wərkt»."
+  },
+  {
+   "id": "b1-past-36",
+   "text": "We wanted to stay longer.",
+   "tip": "Wanted tiene dos sílabas, porque acaba en t + ed."
+  },
+  {
+   "id": "b1-past-37",
+   "text": "What did you do last night?",
+   "tip": "Did you suena «díyu» o «díchu»."
+  },
+  {
+   "id": "b1-past-38",
+   "text": "I was waiting for the bus.",
+   "tip": "Was es débil: «wəz»."
+  }
+ ]
+}

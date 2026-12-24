@@ -1,0 +1,420 @@
+{
+ "id": "b1-adjectives",
+ "level": "B1",
+ "title": "Adjectives and adverbs",
+ "intro": "Para decir cómo es algo, cómo te deja y cómo se hace.",
+ "theory": [
+  {
+   "title": "Bored o boring",
+   "use": "Con -ed, cómo te sientes. Con -ing, cómo es lo que te hace sentir así.",
+   "form": "persona + -ed / cosa + -ing",
+   "more": [
+    "I'm bored.",
+    "This programme is boring."
+   ]
+  },
+  {
+   "title": "Adjetivo o adverbio",
+   "use": "El adjetivo dice cómo es algo. El adverbio, cómo se hace, y suele acabar en -ly.",
+   "form": "adjetivo + nombre / verbo + adverbio",
+   "more": [
+    "She's a careful driver.",
+    "She drives carefully."
+   ]
+  },
+  {
+   "title": "Los que no siguen la regla",
+   "use": "Good pasa a well. Fast, hard y late no cambian. Hardly es otra palabra: apenas.",
+   "form": "good > well / fast > fast / hard > hard",
+   "more": [
+    "He plays the guitar well.",
+    "They work really hard."
+   ]
+  },
+  {
+   "title": "Look, feel, sound, taste",
+   "use": "Detrás de estos verbos va un adjetivo, no un adverbio.",
+   "form": "look / feel / smell + adjetivo",
+   "more": [
+    "You look tired.",
+    "This soup smells wonderful."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I am very interesting in history.",
+   "good": "I am very interested in history.",
+   "why": "Lo que sientes tú va con -ed."
+  },
+  {
+   "bad": "She speaks English very good.",
+   "good": "She speaks English very well.",
+   "why": "Speak es un verbo: pide adverbio."
+  },
+  {
+   "bad": "He works hardly every day.",
+   "good": "He works hard every day.",
+   "why": "Hardly significa apenas."
+  }
+ ],
+ "fixed": [
+  "b1-adjectives-8",
+  "b1-adjectives-9",
+  "b1-adjectives-10",
+  "b1-adjectives-11",
+  "b1-adjectives-12",
+  "b1-adjectives-13",
+  "b1-adjectives-14",
+  "b1-adjectives-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-adjectives-8",
+   "type": "choice",
+   "q": "The lesson was so ___ that half the class fell asleep.",
+   "opts": [
+    "boring",
+    "bored",
+    "bore",
+    "boringly"
+   ],
+   "a": 0,
+   "why": "Cómo es la clase: -ing."
+  },
+  {
+   "id": "b1-adjectives-9",
+   "type": "choice",
+   "q": "I was really ___ when I heard the news.",
+   "opts": [
+    "surprised",
+    "surprising",
+    "surprise",
+    "surprisingly"
+   ],
+   "a": 0,
+   "why": "Cómo te sientes: -ed."
+  },
+  {
+   "id": "b1-adjectives-10",
+   "type": "gap",
+   "q": "Please drive ___ (careful). The road is wet.",
+   "a": [
+    "carefully"
+   ],
+   "why": "Drive es un verbo: adverbio."
+  },
+  {
+   "id": "b1-adjectives-11",
+   "type": "gap",
+   "q": "My brother cooks very ___ (good).",
+   "a": [
+    "well"
+   ],
+   "why": "El adverbio de good es well."
+  },
+  {
+   "id": "b1-adjectives-12",
+   "type": "choice",
+   "q": "This cake tastes ___.",
+   "opts": [
+    "delicious",
+    "deliciously",
+    "well",
+    "badly"
+   ],
+   "a": 0,
+   "why": "Detrás de taste, adjetivo."
+  },
+  {
+   "id": "b1-adjectives-13",
+   "type": "fix",
+   "q": "You look beautifully in that dress.",
+   "a": [
+    "You look beautiful in that dress."
+   ],
+   "why": "Detrás de look, adjetivo."
+  },
+  {
+   "id": "b1-adjectives-14",
+   "type": "choice",
+   "q": "I'm so tired that I can ___ keep my eyes open.",
+   "opts": [
+    "hardly",
+    "hard",
+    "harder",
+    "hardy"
+   ],
+   "a": 0,
+   "why": "Apenas: hardly."
+  },
+  {
+   "id": "b1-adjectives-15",
+   "type": "transform",
+   "q": "She's a quick reader.",
+   "stem": "She reads",
+   "a": [
+    "She reads {|very }{quickly|fast}."
+   ],
+   "why": "Con el verbo, adverbio en -ly."
+  },
+  {
+   "id": "b1-adjectives-16",
+   "type": "choice",
+   "q": "The instructions were very ___. Nobody understood them.",
+   "opts": [
+    "confusing",
+    "confused",
+    "confuse",
+    "confusedly"
+   ],
+   "a": 0,
+   "why": "Cómo son las instrucciones: -ing."
+  },
+  {
+   "id": "b1-adjectives-17",
+   "type": "choice",
+   "q": "Are you ___ in photography?",
+   "opts": [
+    "interested",
+    "interesting",
+    "interest",
+    "interestingly"
+   ],
+   "a": 0,
+   "why": "Cómo te sientes: interested in."
+  },
+  {
+   "id": "b1-adjectives-18",
+   "type": "choice",
+   "q": "He speaks so ___ that I can't follow him.",
+   "opts": [
+    "fast",
+    "fastly",
+    "fastness",
+    "rapid"
+   ],
+   "a": 0,
+   "why": "Fast no cambia. Fastly no existe."
+  },
+  {
+   "id": "b1-adjectives-19",
+   "type": "choice",
+   "q": "The children are playing very ___ today.",
+   "opts": [
+    "quietly",
+    "quiet",
+    "quite",
+    "quietness"
+   ],
+   "a": 0,
+   "why": "Play es un verbo: adverbio."
+  },
+  {
+   "id": "b1-adjectives-20",
+   "type": "gap",
+   "q": "It was a ___ (tire) journey. We slept all afternoon.",
+   "a": [
+    "tiring"
+   ],
+   "why": "Cómo es el viaje: -ing."
+  },
+  {
+   "id": "b1-adjectives-21",
+   "type": "gap",
+   "q": "I'm ___ (excite) about the concert on Friday.",
+   "a": [
+    "excited"
+   ],
+   "why": "Cómo te sientes: -ed."
+  },
+  {
+   "id": "b1-adjectives-22",
+   "type": "gap",
+   "q": "The team played ___ (bad) and lost four nil.",
+   "a": [
+    "badly"
+   ],
+   "why": "Play es un verbo: adverbio."
+  },
+  {
+   "id": "b1-adjectives-23",
+   "type": "gap",
+   "q": "He opened the door ___ (slow) and looked inside.",
+   "a": [
+    "slowly"
+   ],
+   "why": "Open es un verbo: adverbio."
+  },
+  {
+   "id": "b1-adjectives-24",
+   "type": "fix",
+   "q": "I feel badly today. I think I've got a cold.",
+   "a": [
+    "I feel bad today. I think I've got a cold.",
+    "I feel ill today. I think I've got a cold.",
+    "I feel unwell today. I think I've got a cold.",
+    "I feel sick today. I think I've got a cold.",
+    "I do not feel {well|good} today. I think I've got a cold."
+   ],
+   "why": "Detrás de feel, adjetivo."
+  },
+  {
+   "id": "b1-adjectives-25",
+   "type": "fix",
+   "q": "She sings very good.",
+   "a": [
+    "She sings very {well|nicely|beautifully}.",
+    "She sings really well.",
+    "She is a very good singer."
+   ],
+   "why": "Sing es un verbo: pide adverbio."
+  },
+  {
+   "id": "b1-adjectives-26",
+   "type": "fix",
+   "q": "The match was very excited.",
+   "a": [
+    "The match was very exciting."
+   ],
+   "why": "Cómo es el partido: -ing."
+  },
+  {
+   "id": "b1-adjectives-27",
+   "type": "transform",
+   "q": "The book bored me.",
+   "stem": "The book",
+   "a": [
+    "The book was {really |very |}boring."
+   ],
+   "why": "Cómo es el libro: -ing."
+  },
+  {
+   "id": "b1-adjectives-28",
+   "type": "transform",
+   "q": "He is a bad singer.",
+   "stem": "He sings",
+   "a": [
+    "He sings {very |really |}{badly|poorly}."
+   ],
+   "why": "Con el verbo, adverbio."
+  },
+  {
+   "id": "b1-adjectives-29",
+   "type": "translate",
+   "q": "Hablas muy bien inglés.",
+   "a": [
+    "You speak English very well.",
+    "You speak {very |}good English.",
+    "You speak English really well.",
+    "You speak really good English.",
+    "Your English is very good."
+   ],
+   "why": "El adverbio va al final: speak English very well."
+  },
+  {
+   "id": "b1-adjectives-30",
+   "type": "translate",
+   "q": "Estoy aburrido.",
+   "a": [
+    "I am {bored|bored now}.",
+    "I feel bored."
+   ],
+   "why": "Cómo te sientes: -ed."
+  },
+  {
+   "id": "b1-adjectives-31",
+   "type": "translate",
+   "q": "Parece fácil.",
+   "a": [
+    "It {looks|seems|sounds|appears} easy.",
+    "That {looks|seems|sounds} easy.",
+    "It seems to be easy."
+   ],
+   "why": "Detrás de look, adjetivo."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-adjectives-32",
+   "words": [
+    "she",
+    "plays",
+    "the",
+    "piano",
+    "really",
+    "well"
+   ],
+   "a": [
+    "She plays the piano really well."
+   ],
+   "why": "El adverbio, al final."
+  },
+  {
+   "id": "b1-adjectives-33",
+   "words": [
+    "this",
+    "milk",
+    "smells",
+    "a",
+    "bit",
+    "strange"
+   ],
+   "a": [
+    "This milk smells a bit strange."
+   ],
+   "why": "Smell con adjetivo."
+  },
+  {
+   "id": "b1-adjectives-34",
+   "words": [
+    "we",
+    "were",
+    "disappointed",
+    "with",
+    "the",
+    "hotel"
+   ],
+   "a": [
+    "We were disappointed with the hotel."
+   ],
+   "why": "Cómo te sientes: -ed."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-adjectives-35",
+   "text": "The trip was tiring but really interesting."
+  },
+  {
+   "id": "b1-adjectives-36",
+   "text": "He speaks slowly, so I understand him well."
+  },
+  {
+   "id": "b1-adjectives-37",
+   "text": "You look worried. What's wrong?"
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-adjectives-38",
+   "text": "I'm a bit confused.",
+   "tip": "Confused acaba en /zd/, sin sílaba de más."
+  },
+  {
+   "id": "b1-adjectives-39",
+   "text": "It was an amazing concert.",
+   "tip": "Was an amazing va todo unido."
+  },
+  {
+   "id": "b1-adjectives-40",
+   "text": "You speak English really well.",
+   "tip": "La fuerza cae en well."
+  },
+  {
+   "id": "b1-adjectives-41",
+   "text": "That sounds great.",
+   "tip": "Sounds acaba en /ndz/."
+  }
+ ]
+}

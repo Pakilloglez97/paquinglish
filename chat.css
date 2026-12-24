@@ -1,0 +1,15 @@
+/* El chat de Nigel y Loli. Usa .chat, .msg y .bubble de style.css */
+[data-sec=chat]{--blue:#0f6b5c}
+.chrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:64px;margin-top:12px;padding:8px 16px 8px 10px;border:0;border-radius:18px;background:var(--bg);text-align:left}
+.chrow .rk{width:44px}.chrow b,.chrow small{display:block;line-height:1.3}.chrow b{font-size:18px}.chrow small{font-size:15px;color:var(--soft)}
+.chrow i{min-width:26px;height:26px;border-radius:13px;background:#0f6b5c;color:#fff;font:700 15px/26px Overpass,sans-serif;text-align:center}
+.chatday{padding-top:20px}.chatday .msg .bubble{justify-self:stretch}.chatday .msg.you .bubble{justify-self:end}
+.chatday .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.chatday .line p{overflow-wrap:anywhere}
+.chatday .spk{width:44px;height:44px}.chatday .line b{color:var(--ok)}.chatday .line s{color:var(--no)}
+.chatday .seg.three{margin-top:30px}
+.mk{cursor:pointer;padding:3px 0;font-weight:700;text-decoration:underline 3px var(--yellow);text-underline-offset:4px}.mk[aria-expanded=true]{background:var(--yellow);color:#10202f;border-radius:6px}
+.mean{margin:-4px 0 0 60px;padding:10px 14px;border-radius:14px;background:var(--yellow);color:#10202f;line-height:1.35}.mean b{display:block}
+.chatday mark{background:none;color:inherit;text-decoration:underline wavy var(--no) 2px;text-underline-offset:4px}.chatday mark.cur{background:var(--nobg);border-radius:6px;padding:2px 4px}
+.wrongbit{font-size:22px;font-weight:700}.chatday .rule .link{margin-top:4px}.chatday .aside{margin-left:60px}
+.chatday input[type=text]{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 14px;font-size:18px}
+@media (prefers-reduced-motion:no-preference){.msg.new{animation:llega .35s ease-out both;animation-delay:calc(var(--n)*.55s)}@keyframes llega{from{opacity:0;transform:translateY(12px)}}}

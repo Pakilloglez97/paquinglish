@@ -1,0 +1,398 @@
+{
+ "id": "c1-subjunctive",
+ "level": "C1",
+ "title": "The subjunctive",
+ "intro": "Para exigir, recomendar o proponer algo en registro formal.",
+ "theory": [
+  {
+   "title": "Verbos que lo piden",
+   "use": "Demand, insist, recommend, suggest, propose, request.",
+   "form": "verbo + that + sujeto + infinitivo sin to",
+   "more": [
+    "They demanded that he leave.",
+    "I suggest that she see a lawyer."
+   ]
+  },
+  {
+   "title": "Adjetivos que lo piden",
+   "use": "Essential, vital, important, crucial.",
+   "form": "it is + adjetivo + that + sujeto + infinitivo",
+   "more": [
+    "It is essential that every guest be informed.",
+    "It's vital that he take the medicine."
+   ]
+  },
+  {
+   "title": "Negativa y pasado",
+   "use": "El not va solo, sin do. La forma no cambia aunque la frase esté en pasado.",
+   "form": "not + infinitivo",
+   "more": [
+    "They asked that we not take photos.",
+    "She insisted that he pay."
+   ]
+  },
+  {
+   "title": "Con should, y frases hechas",
+   "use": "En inglés británico es muy normal usar should. Además hay fórmulas fijas.",
+   "form": "that + sujeto + should + infinitivo",
+   "more": [
+    "I recommend that he should rest.",
+    "If need be, we'll wait.",
+    "Be that as it may, I disagree."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I suggest that he goes to see her. (formal)",
+   "good": "I suggest that he go to see her.",
+   "why": "En registro formal, sin -s. Al hablar, los británicos sí dicen goes."
+  },
+  {
+   "bad": "It is vital that she doesn't be late.",
+   "good": "It is vital that she not be late.",
+   "why": "Negativa: not + infinitivo."
+  },
+  {
+   "bad": "I recommend you to go.",
+   "good": "I recommend that you go.",
+   "why": "Recommend lleva that + sujeto, o -ing."
+  }
+ ],
+ "fixed": [
+  "c1-subjunctive-8",
+  "c1-subjunctive-9",
+  "c1-subjunctive-10",
+  "c1-subjunctive-11",
+  "c1-subjunctive-12",
+  "c1-subjunctive-13",
+  "c1-subjunctive-14",
+  "c1-subjunctive-15"
+ ],
+ "grammar": [
+  {
+   "id": "c1-subjunctive-8",
+   "type": "choice",
+   "q": "The judge ordered that he ___ released.",
+   "opts": [
+    "be",
+    "was to",
+    "being",
+    "to be"
+   ],
+   "a": 0,
+   "why": "Order that + sujeto + infinitivo: be."
+  },
+  {
+   "id": "c1-subjunctive-9",
+   "type": "choice",
+   "q": "It is essential that every student ___ on time.",
+   "opts": [
+    "arrive",
+    "arriving",
+    "to arrive",
+    "is arrive"
+   ],
+   "a": 0,
+   "why": "Essential that: sin -s."
+  },
+  {
+   "id": "c1-subjunctive-10",
+   "type": "gap",
+   "q": "Formal: The doctor recommended that she ___ (stay) in bed.",
+   "a": [
+    "stay",
+    "should stay"
+   ],
+   "why": "Sin -s y sin pasado. En inglés británico también should stay."
+  },
+  {
+   "id": "c1-subjunctive-11",
+   "type": "fix",
+   "q": "They insisted that he must to pay.",
+   "a": [
+    "They insisted that he {pay|should pay|must pay|had to pay|paid}.",
+    "They insisted on him paying."
+   ],
+   "why": "Insist that + sujeto + infinitivo, o should."
+  },
+  {
+   "id": "c1-subjunctive-12",
+   "type": "choice",
+   "q": "They asked that we ___ photos.",
+   "opts": [
+    "not take",
+    "don't to take",
+    "not to take",
+    "not taking"
+   ],
+   "a": 0,
+   "why": "Negativa: not + infinitivo."
+  },
+  {
+   "id": "c1-subjunctive-13",
+   "type": "gap",
+   "q": "Formal: It is important that nobody ___ (be) told yet.",
+   "a": [
+    "be",
+    "should be"
+   ],
+   "why": "Be no cambia en subjuntivo."
+  },
+  {
+   "id": "c1-subjunctive-14",
+   "type": "choice",
+   "q": "I suggest ___ earlier next time.",
+   "opts": [
+    "that he come",
+    "him to come",
+    "to him come",
+    "him that comes"
+   ],
+   "a": 0,
+   "why": "Suggest that + sujeto + infinitivo."
+  },
+  {
+   "id": "c1-subjunctive-15",
+   "type": "transform",
+   "q": "She must see a specialist. It's vital.",
+   "stem": "It is vital that",
+   "a": [
+    "It is vital that she {see|should see|sees} a specialist."
+   ],
+   "why": "Vital that + sujeto + infinitivo. Sees es correcto al hablar, menos formal."
+  },
+  {
+   "id": "c1-subjunctive-16",
+   "type": "choice",
+   "q": "___ as it may, we still have to pay.",
+   "opts": [
+    "Be that",
+    "That be",
+    "Is that",
+    "Being that"
+   ],
+   "a": 0,
+   "why": "Frase hecha: sea como sea."
+  },
+  {
+   "id": "c1-subjunctive-17",
+   "type": "choice",
+   "q": "We can stay another night, if ___.",
+   "opts": [
+    "need be",
+    "need is",
+    "needs to",
+    "be need"
+   ],
+   "a": 0,
+   "why": "Frase hecha: si hace falta."
+  },
+  {
+   "id": "c1-subjunctive-18",
+   "type": "choice",
+   "q": "The board proposed that the plan ___.",
+   "opts": [
+    "be changed",
+    "to be changed",
+    "changing",
+    "be change"
+   ],
+   "a": 0,
+   "why": "Subjuntivo en pasiva: be + participio."
+  },
+  {
+   "id": "c1-subjunctive-19",
+   "type": "gap",
+   "q": "Formal: He demanded that the money ___ (return) immediately.",
+   "a": [
+    "be returned",
+    "should be returned"
+   ],
+   "why": "Pasiva: be returned."
+  },
+  {
+   "id": "c1-subjunctive-20",
+   "type": "gap",
+   "q": "Formal: I'd recommend that he ___ (not / drive) tonight.",
+   "a": [
+    "not drive",
+    "should not drive"
+   ],
+   "why": "Not + infinitivo, sin do."
+  },
+  {
+   "id": "c1-subjunctive-21",
+   "type": "gap",
+   "q": "Formal: They requested that the meeting ___ (move) to Friday.",
+   "a": [
+    "be moved",
+    "should be moved"
+   ],
+   "why": "Pasiva: be moved."
+  },
+  {
+   "id": "c1-subjunctive-22",
+   "type": "fix",
+   "q": "I recommend you to try the fish.",
+   "a": [
+    "I recommend {that |}you {|should }try the fish.",
+    "I recommend trying the fish."
+   ],
+   "why": "Recommend + that, o + -ing."
+  },
+  {
+   "id": "c1-subjunctive-23",
+   "type": "fix",
+   "q": "She suggested him to apply for the job.",
+   "a": [
+    "She suggested {that |}he {|should }apply for the job.",
+    "She suggested {that |}he applied for the job."
+   ],
+   "why": "Suggest nunca lleva persona + to."
+  },
+  {
+   "id": "c1-subjunctive-24",
+   "type": "transform",
+   "q": "'You should wait,' I told him. (suggest)",
+   "stem": "I suggested that",
+   "a": [
+    "I suggested that he {|should }wait.",
+    "I suggested that he waited."
+   ],
+   "why": "Suggest that + he + wait."
+  },
+  {
+   "id": "c1-subjunctive-25",
+   "type": "transform",
+   "q": "They want everyone to wear a badge. (formal)",
+   "stem": "They require that",
+   "a": [
+    "They require that everyone {wear|should wear|wears} a badge."
+   ],
+   "why": "Require that + sujeto + infinitivo."
+  },
+  {
+   "id": "c1-subjunctive-26",
+   "type": "translate",
+   "q": "Es esencial que él esté presente.",
+   "a": [
+    "It is {essential|vital|crucial|fundamental} {that |}he {be|is|should be} present.",
+    "It is {essential|vital|crucial|fundamental} for him to be present."
+   ],
+   "why": "Formal: that he be."
+  },
+  {
+   "id": "c1-subjunctive-27",
+   "type": "translate",
+   "q": "Sugiero que esperemos.",
+   "a": [
+    "I suggest {that |}we {|should }wait.",
+    "I suggest waiting."
+   ],
+   "why": "Suggest that o suggest + -ing."
+  },
+  {
+   "id": "c1-subjunctive-28",
+   "type": "translate",
+   "q": "Insistieron en que me quedara.",
+   "a": [
+    "They insisted {that |}I {|should }stay.",
+    "They insisted {that |}I stayed.",
+    "They insisted on {me|my} staying."
+   ],
+   "why": "Insist that + sujeto, o insist on + -ing."
+  }
+ ],
+ "order": [
+  {
+   "id": "c1-subjunctive-29",
+   "words": [
+    "it",
+    "is",
+    "crucial",
+    "that",
+    "nobody",
+    "be",
+    "left",
+    "behind"
+   ],
+   "a": [
+    "It is crucial that nobody be left behind."
+   ],
+   "why": "Crucial that + be."
+  },
+  {
+   "id": "c1-subjunctive-30",
+   "words": [
+    "they",
+    "requested",
+    "that",
+    "he",
+    "not",
+    "speak",
+    "to",
+    "the",
+    "press"
+   ],
+   "a": [
+    "They requested that he not speak to the press.",
+    "He requested that they not speak to the press."
+   ],
+   "why": "Not + infinitivo."
+  },
+  {
+   "id": "c1-subjunctive-31",
+   "words": [
+    "she",
+    "insisted",
+    "that",
+    "everything",
+    "be",
+    "ready",
+    "by",
+    "noon"
+   ],
+   "a": [
+    "She insisted that everything be ready by noon."
+   ],
+   "why": "Be, aunque sea pasado."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "c1-subjunctive-32",
+   "text": "It is vital that you be honest with me."
+  },
+  {
+   "id": "c1-subjunctive-33",
+   "text": "I propose that we take a short break."
+  },
+  {
+   "id": "c1-subjunctive-34",
+   "text": "They demanded that he resign."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "c1-subjunctive-35",
+   "text": "I suggest he see a doctor.",
+   "tip": "He see, sin -s. No es un error."
+  },
+  {
+   "id": "c1-subjunctive-36",
+   "text": "It's essential that they be told.",
+   "tip": "Be told: la fuerza va en told."
+  },
+  {
+   "id": "c1-subjunctive-37",
+   "text": "If need be, I'll come back.",
+   "tip": "Need be: las dos con fuerza."
+  },
+  {
+   "id": "c1-subjunctive-38",
+   "text": "I'd recommend that you not reply.",
+   "tip": "Pausa mínima antes de not."
+  }
+ ]
+}

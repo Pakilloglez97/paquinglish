@@ -1,0 +1,5215 @@
+{
+ "groups": [
+  {
+   "id": "sumar",
+   "title": "Añadir ideas",
+   "desc": "Para sumar algo a lo que ya has dicho.",
+   "topics": []
+  },
+  {
+   "id": "contraste",
+   "title": "Contraste",
+   "desc": "Para decir aunque, pero, sin embargo o a pesar de.",
+   "topics": [
+    "b2-linkers"
+   ]
+  },
+  {
+   "id": "causa",
+   "title": "Causa",
+   "desc": "Para decir por qué pasa algo.",
+   "topics": [
+    "b2-linkers"
+   ]
+  },
+  {
+   "id": "resultado",
+   "title": "Resultado",
+   "desc": "Para decir qué pasa después, como consecuencia.",
+   "topics": [
+    "b2-linkers"
+   ]
+  },
+  {
+   "id": "finalidad",
+   "title": "Finalidad",
+   "desc": "Para decir para qué haces algo.",
+   "topics": [
+    "b2-linkers",
+    "b2-until-by"
+   ]
+  },
+  {
+   "id": "condicion",
+   "title": "Condición",
+   "desc": "Para poner condiciones: a menos que, con tal de que, si no.",
+   "topics": [
+    "b1-conditionals",
+    "c1-conditionals"
+   ]
+  },
+  {
+   "id": "tiempo",
+   "title": "Tiempo y orden",
+   "desc": "Para ordenar lo que cuentas: primero, luego, mientras, en cuanto.",
+   "topics": [
+    "b2-until-by"
+   ]
+  },
+  {
+   "id": "ejemplos",
+   "title": "Ejemplos y excepciones",
+   "desc": "Para poner ejemplos, destacar algo o dejarlo fuera.",
+   "topics": []
+  },
+  {
+   "id": "aclarar",
+   "title": "Aclarar y matizar",
+   "desc": "Para explicarte mejor o corregirte.",
+   "topics": [
+    "c1-hedging"
+   ]
+  },
+  {
+   "id": "resumir",
+   "title": "Resumir y concluir",
+   "desc": "Para cerrar lo que cuentas o escribes.",
+   "topics": []
+  },
+  {
+   "id": "conversar",
+   "title": "Llevar la conversación",
+   "desc": "Para cambiar de tema, volver a él o decir de qué hablas.",
+   "topics": []
+  }
+ ],
+ "themes": [
+  {
+   "id": "co-b1-01",
+   "level": "B1",
+   "title": "Conectores",
+   "desc": "",
+   "pv": true,
+   "items": [
+    {
+     "id": "co-also",
+     "term": "also",
+     "level": "B1",
+     "group": "sumar",
+     "es": "también",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "verbo",
+     "pos": "Delante del verbo, pero detrás de be, can o have: she also sings, she's also funny.",
+     "why": "Lo normal es en medio, no al final como too. Nada de I like also tea.",
+     "s": "He plays the guitar, and he also sings.",
+     "q": "He plays the guitar, and he ___ sings.",
+     "a": [
+      "also"
+     ],
+     "opts": [
+      "also",
+      "as well",
+      "to",
+      "either"
+     ],
+     "again": {
+      "s": "She speaks French, and she can also read Chinese.",
+      "q": "She speaks French, and she can ___ read Chinese.",
+      "a": [
+       "also"
+      ]
+     }
+    },
+    {
+     "id": "co-too",
+     "term": "too",
+     "level": "B1",
+     "group": "sumar",
+     "es": "también",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nada, cierra la frase",
+     "pos": "Al final de la frase. La coma delante es opcional.",
+     "why": "En negativo no vale: I don't like it either, nunca I don't like it too.",
+     "s": "I love this song. My sister loves it too.",
+     "q": "I love this song. My sister loves it ___.",
+     "a": [
+      "too"
+     ],
+     "opts": [
+      "too",
+      "neither",
+      "either",
+      "and"
+     ],
+     "again": {
+      "s": "You're from Málaga? I'm from Málaga too!",
+      "q": "You're from Málaga? I'm from Málaga ___!",
+      "a": [
+       "too",
+       "as well"
+      ]
+     }
+    },
+    {
+     "id": "co-as-well",
+     "term": "as well",
+     "level": "B1",
+     "group": "sumar",
+     "es": "también",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "nada, cierra la frase",
+     "pos": "Al final de la frase, sin coma.",
+     "why": "Es como too. No lo pongas en medio: she as well sings no existe.",
+     "s": "We visited the castle, and we saw the beach as well.",
+     "q": "We visited the castle, and we saw the beach ___.",
+     "a": [
+      "as well"
+     ],
+     "opts": [
+      "as well",
+      "neither",
+      "either",
+      "as good"
+     ],
+     "again": {
+      "s": "Can I have some chips as well, please?",
+      "q": "Can I have some chips ___, please?",
+      "a": [
+       "as well",
+       "too"
+      ]
+     }
+    },
+    {
+     "id": "co-although",
+     "term": "although",
+     "level": "B1",
+     "group": "contraste",
+     "es": "aunque",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Al principio o en medio. Si empieza la frase, coma entre las dos partes.",
+     "why": "No añadas but: Although it rained, we went out. Uno de los dos sobra.",
+     "s": "Although the sofa's old, it's very comfortable.",
+     "q": "___ the sofa's old, it's very comfortable.",
+     "a": [
+      "Although"
+     ],
+     "opts": [
+      "Although",
+      "However",
+      "But",
+      "Despite"
+     ],
+     "again": {
+      "s": "Although I was hungry, I didn't eat the last sandwich.",
+      "q": "___ I was hungry, I didn't eat the last sandwich.",
+      "a": [
+       "Although",
+       "Though",
+       "Even though"
+      ]
+     },
+     "join": {
+      "id": "co-although-u",
+      "type": "transform",
+      "q": "The film was long. I enjoyed it.",
+      "stem": "Although",
+      "a": [
+       "Although the film was long, I enjoyed it.",
+       "Although it was long, I enjoyed {the film|it}.",
+       "Although the film was long, I enjoyed {it|the film}."
+      ],
+      "s": "Although the film was long, I enjoyed it.",
+      "why": "Al principio o en medio. Si empieza la frase, coma entre las dos partes."
+     }
+    },
+    {
+     "id": "co-however",
+     "term": "however",
+     "level": "B1",
+     "group": "contraste",
+     "es": "sin embargo",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase completa",
+     "pos": "Tras un punto o punto y coma, y con coma detrás.",
+     "why": "Con una coma sola no une dos frases: It was cheap. However, it broke. Hablando, but.",
+     "s": "The room was small. However, the view was amazing.",
+     "q": "The room was small. ___, the view was amazing.",
+     "a": [
+      "However"
+     ],
+     "opts": [
+      "However",
+      "Although",
+      "Because",
+      "Despite"
+     ],
+     "again": {
+      "s": "Most people liked the show. However, a few left early.",
+      "q": "Most people liked the show. ___, a few left early.",
+      "a": [
+       "However",
+       "Nevertheless",
+       "Nonetheless",
+       "Still"
+      ]
+     },
+     "formal": {
+      "id": "co-however-f",
+      "q": "I'd love to help you, but I have no time.",
+      "word": "but",
+      "gap": "I'd love to help you___ I have no time.",
+      "opts": [
+       "; however,",
+       "; for example,",
+       "; also,",
+       "; first of all,"
+      ],
+      "a": [
+       "; however,"
+      ],
+      "s": "I'd love to help you; however, I have no time.",
+      "why": "However es el but de los textos formales. Va tras punto o punto y coma, y con coma detrás."
+     }
+    },
+    {
+     "id": "co-though",
+     "term": "though",
+     "level": "B1",
+     "group": "contraste",
+     "es": "aunque, eso sí",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "nada, si cierra la frase",
+     "pos": "Muy típico al final, tras una coma: It's nice, though. También como although.",
+     "why": "Al final de la frase, although no vale. Though, sí.",
+     "s": "The hotel was expensive. The breakfast was great, though.",
+     "q": "The hotel was expensive. The breakfast was great, ___.",
+     "a": [
+      "though"
+     ],
+     "opts": [
+      "though",
+      "although",
+      "but",
+      "despite"
+     ],
+     "again": {
+      "s": "I don't eat meat. I love fish, though.",
+      "q": "I don't eat meat. I love fish, ___.",
+      "a": [
+       "though",
+       "however"
+      ]
+     }
+    },
+    {
+     "id": "co-because",
+     "term": "because",
+     "level": "B1",
+     "group": "causa",
+     "es": "porque",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "En medio, sin coma.",
+     "why": "Para preguntar es why. Con un nombre detrás, because of.",
+     "s": "I'm tired because I went to bed at three.",
+     "q": "I'm tired ___ I went to bed at three.",
+     "a": [
+      "because"
+     ],
+     "opts": [
+      "because",
+      "because of",
+      "due to",
+      "why"
+     ],
+     "again": {
+      "s": "We took a taxi because it was raining.",
+      "q": "We took a taxi ___ it was raining.",
+      "a": [
+       "because",
+       "as",
+       "since"
+      ]
+     },
+     "join": {
+      "id": "co-because-u",
+      "type": "transform",
+      "q": "I didn't call you. My phone was dead.",
+      "stem": "I didn't call you because",
+      "a": [
+       "I didn't call you because my phone was dead."
+      ],
+      "s": "I didn't call you because my phone was dead.",
+      "why": "En medio, sin coma."
+     }
+    },
+    {
+     "id": "co-because-of",
+     "term": "because of",
+     "level": "B1",
+     "group": "causa",
+     "es": "por, a causa de",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre",
+     "pos": "En medio o al principio.",
+     "why": "Sin verbo detrás: because of the rain, pero because it was raining.",
+     "s": "The match was cancelled because of the snow.",
+     "q": "The match was cancelled ___ the snow.",
+     "a": [
+      "because of"
+     ],
+     "opts": [
+      "because of",
+      "because",
+      "so",
+      "that's why"
+     ],
+     "again": {
+      "s": "I couldn't sleep because of my neighbour's dog.",
+      "q": "I couldn't sleep ___ my neighbour's dog.",
+      "a": [
+       "because of",
+       "due to",
+       "on account of",
+       "owing to"
+      ]
+     },
+     "join": {
+      "id": "co-because-of-u",
+      "type": "transform",
+      "q": "It was cold. We stayed at home.",
+      "stem": "We stayed at home because of",
+      "a": [
+       "We stayed at home because of the cold.",
+       "We stayed at home because of the cold weather."
+      ],
+      "s": "We stayed at home because of the cold.",
+      "why": "En medio o al principio."
+     }
+    },
+    {
+     "id": "co-since",
+     "term": "since",
+     "level": "B1",
+     "group": "causa",
+     "es": "ya que, como",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Casi siempre al principio, con coma entre las dos partes.",
+     "why": "También es desde. Aquí da una razón que el otro ya sabe.",
+     "s": "Since it's your birthday, I'll pay for dinner.",
+     "q": "___ it's your birthday, I'll pay for dinner.",
+     "a": [
+      "Since"
+     ],
+     "opts": [
+      "Since",
+      "Because of",
+      "Due to",
+      "Despite"
+     ],
+     "again": {
+      "s": "Since you're already up, can you make me a coffee?",
+      "q": "___ you're already up, can you make me a coffee?",
+      "a": [
+       "Since",
+       "As",
+       "Seeing as",
+       "Because"
+      ]
+     },
+     "join": {
+      "id": "co-since-u",
+      "type": "transform",
+      "q": "You know the way. You can drive.",
+      "stem": "Since",
+      "a": [
+       "Since you know the way, you can drive."
+      ],
+      "s": "Since you know the way, you can drive.",
+      "why": "Casi siempre al principio, con coma entre las dos partes."
+     }
+    },
+    {
+     "id": "co-as",
+     "term": "as",
+     "level": "B1",
+     "group": "causa",
+     "es": "como, ya que",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Al principio, con coma entre las dos partes.",
+     "why": "Para decir como con sentido de causa, as. Nunca like: Like it was late está mal.",
+     "s": "As we had no milk, we drank our coffee black.",
+     "q": "___ we had no milk, we drank our coffee black.",
+     "a": [
+      "As"
+     ],
+     "opts": [
+      "As",
+      "Like",
+      "Because of",
+      "Due to"
+     ],
+     "again": {
+      "s": "As nobody was hungry, we didn't cook.",
+      "q": "___ nobody was hungry, we didn't cook.",
+      "a": [
+       "As",
+       "Since",
+       "Because"
+      ]
+     },
+     "join": {
+      "id": "co-as-u",
+      "type": "transform",
+      "q": "I had no umbrella. I got wet.",
+      "stem": "As",
+      "a": [
+       "As I had no umbrella, I got wet.",
+       "As I {didn't have|hadn't got} an umbrella, I got wet."
+      ],
+      "s": "As I had no umbrella, I got wet.",
+      "why": "Al principio, con coma entre las dos partes."
+     }
+    },
+    {
+     "id": "co-so",
+     "term": "so",
+     "level": "B1",
+     "group": "resultado",
+     "es": "así que",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "sujeto y verbo",
+     "pos": "En medio, con coma delante.",
+     "why": "Because mira a la causa; so, al resultado. No los juntes en la misma frase.",
+     "s": "The lift was broken, so we used the stairs.",
+     "q": "The lift was broken, ___ we used the stairs.",
+     "a": [
+      "so"
+     ],
+     "opts": [
+      "so",
+      "that's",
+      "because of",
+      "due to"
+     ],
+     "again": {
+      "s": "I forgot my wallet, so my friend paid.",
+      "q": "I forgot my wallet, ___ my friend paid.",
+      "a": [
+       "so"
+      ]
+     },
+     "formal": {
+      "id": "co-so-f",
+      "q": "The museum was closed. So we went for a walk.",
+      "word": "So",
+      "gap": "The museum was closed. ___ we went for a walk.",
+      "opts": [
+       "As a result,",
+       "For example,",
+       "In other words,",
+       "First of all,"
+      ],
+      "a": [
+       "As a result,"
+      ],
+      "s": "The museum was closed. As a result, we went for a walk.",
+      "why": "As a result dice lo mismo que so, pero más formal y con coma."
+     },
+     "join": {
+      "id": "co-so-u",
+      "type": "transform",
+      "q": "I lost my keys. I couldn't get in.",
+      "stem": "I lost my keys, so",
+      "a": [
+       "I lost my keys, so I couldn't get in.",
+       "I lost my keys, so I couldn't {get|go} in."
+      ],
+      "s": "I lost my keys, so I couldn't get in.",
+      "why": "En medio, con coma delante."
+     }
+    },
+    {
+     "id": "co-thats-why",
+     "term": "that's why",
+     "level": "B1",
+     "group": "resultado",
+     "es": "por eso",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "sujeto y verbo",
+     "pos": "Empieza una frase nueva.",
+     "why": "No es for that. Detrás va el resultado; con la causa se usa because.",
+     "s": "My dad's a cook. That's why I love food.",
+     "q": "My dad's a cook. ___ I love food.",
+     "a": [
+      "That's why"
+     ],
+     "opts": [
+      "That's why",
+      "For that",
+      "For this",
+      "That's reason"
+     ],
+     "again": {
+      "s": "He never says thank you. That's why nobody helps him.",
+      "q": "He never says thank you. ___ nobody helps him.",
+      "a": [
+       "That's why",
+       "That is why",
+       "This is why"
+      ]
+     }
+    }
+   ],
+   "texts": [
+    {
+     "id": "co-b1-01-x1",
+     "title": "Un sábado de playa",
+     "text": "Last Saturday I wanted to go to the beach, [[1]] I got up early. [[2]] it was sunny, the water was freezing. I didn't swim [[3]] the cold, but my dog did. He loves the sea. My brother's dog loves it [[4]]. The bus home was full. [[5]] a kind man gave me his seat.",
+     "gaps": [
+      {
+       "opts": [
+        "so",
+        "because of",
+        "despite"
+       ],
+       "a": [
+        "so"
+       ],
+       "why": "Lo que sigue es el resultado: so."
+      },
+      {
+       "opts": [
+        "Although",
+        "However",
+        "Because of"
+       ],
+       "a": [
+        "Although"
+       ],
+       "why": "Con sujeto y verbo detrás, although."
+      },
+      {
+       "opts": [
+        "because of",
+        "because",
+        "so"
+       ],
+       "a": [
+        "because of"
+       ],
+       "why": "Detrás solo hay un nombre: because of."
+      },
+      {
+       "opts": [
+        "too",
+        "neither",
+        "either"
+       ],
+       "a": [
+        "too"
+       ],
+       "why": "Cierra la frase: too. Also iría en medio."
+      },
+      {
+       "opts": [
+        "However,",
+        "Although",
+        "Despite"
+       ],
+       "a": [
+        "However,"
+       ],
+       "why": "Empieza frase nueva y lleva coma: however."
+      }
+     ],
+     "s": "Last Saturday I wanted to go to the beach, so I got up early. Although it was sunny, the water was freezing. I didn't swim because of the cold, but my dog did. He loves the sea. My brother's dog loves it too. The bus home was full. However, a kind man gave me his seat."
+    },
+    {
+     "id": "co-b1-01-x2",
+     "title": "Un piso con un pero",
+     "text": "[[1]] I work in the centre, I wanted a flat near my office. The one I found is small. It's really bright, [[2]]. It has a balcony, and it [[3]] has a tiny garden. My neighbour plays the drums. [[4]] the rent is so low!",
+     "gaps": [
+      {
+       "opts": [
+        "As",
+        "Like",
+        "Because of"
+       ],
+       "a": [
+        "As"
+       ],
+       "why": "Como, con sentido de causa: as, nunca like."
+      },
+      {
+       "opts": [
+        "though",
+        "although",
+        "despite"
+       ],
+       "a": [
+        "though"
+       ],
+       "why": "Al final de la frase solo vale though."
+      },
+      {
+       "opts": [
+        "also",
+        "as well",
+        "either"
+       ],
+       "a": [
+        "also"
+       ],
+       "why": "Delante del verbo: also."
+      },
+      {
+       "opts": [
+        "That's why",
+        "That's reason",
+        "For that"
+       ],
+       "a": [
+        "That's why"
+       ],
+       "why": "Por eso: that's why."
+      }
+     ],
+     "s": "As I work in the centre, I wanted a flat near my office. The one I found is small. It's really bright, though. It has a balcony, and it also has a tiny garden. My neighbour plays the drums. That's why the rent is so low!"
+    }
+   ]
+  },
+  {
+   "id": "co-b1-02",
+   "level": "B1",
+   "title": "Conectores",
+   "desc": "",
+   "pv": true,
+   "items": [
+    {
+     "id": "co-so-that",
+     "term": "so that",
+     "level": "B1",
+     "group": "finalidad",
+     "es": "para que",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y can, could, will o would",
+     "pos": "En medio, sin coma.",
+     "why": "Para que no lleva subjuntivo en inglés: so that you can see, no so that you see it can.",
+     "s": "Turn on the light so that I can read.",
+     "q": "Turn on the light ___ I can read.",
+     "a": [
+      "so that"
+     ],
+     "opts": [
+      "so that",
+      "for",
+      "in order",
+      "for that"
+     ],
+     "again": {
+      "s": "I left the door open so that the cat could come in.",
+      "q": "I left the door open ___ the cat could come in.",
+      "a": [
+       "so that",
+       "so"
+      ]
+     },
+     "join": {
+      "id": "co-so-that-u",
+      "type": "transform",
+      "q": "I wrote it down. I didn't want to forget it.",
+      "stem": "I wrote it down so that",
+      "a": [
+       "I wrote it down so that I wouldn't forget it.",
+       "I wrote it down so that I {wouldn't|didn't|won't|couldn't} forget {it|}."
+      ],
+      "s": "I wrote it down so that I wouldn't forget it.",
+      "why": "En medio, sin coma."
+     }
+    },
+    {
+     "id": "co-unless",
+     "term": "unless",
+     "level": "B1",
+     "group": "condicion",
+     "es": "a menos que, si no",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo en afirmativo",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Ya es negativo: unless you hurry, nunca unless you don't hurry.",
+     "s": "You can't come in unless you have a ticket.",
+     "q": "You can't come in ___ you have a ticket.",
+     "a": [
+      "unless"
+     ],
+     "opts": [
+      "unless",
+      "without",
+      "except",
+      "if not"
+     ],
+     "again": {
+      "s": "I never drink coffee at night unless I have to work.",
+      "q": "I never drink coffee at night ___ I have to work.",
+      "a": [
+       "unless"
+      ]
+     },
+     "join": {
+      "id": "co-unless-u",
+      "type": "transform",
+      "q": "If you don't hurry, you'll miss the bus.",
+      "stem": "You'll miss the bus unless",
+      "a": [
+       "You'll miss the bus unless you hurry.",
+       "You'll miss the bus unless you hurry up."
+      ],
+      "s": "You'll miss the bus unless you hurry.",
+      "why": "En medio, o al principio con coma."
+     }
+    },
+    {
+     "id": "co-or-else",
+     "term": "or else",
+     "level": "B1",
+     "group": "condicion",
+     "es": "o si no",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "sujeto y verbo",
+     "pos": "En medio, muchas veces con coma delante.",
+     "why": "Una orden o un consejo delante, y detrás lo malo que pasará.",
+     "s": "Put your coat on, or else you'll be cold.",
+     "q": "Put your coat on, ___ you'll be cold.",
+     "a": [
+      "or else"
+     ],
+     "opts": [
+      "or else",
+      "if not that",
+      "unless",
+      "otherwise that"
+     ],
+     "again": {
+      "s": "We should leave now, or else we'll miss the start.",
+      "q": "We should leave now, ___ we'll miss the start.",
+      "a": [
+       "or else",
+       "or",
+       "otherwise",
+       "if not"
+      ]
+     },
+     "join": {
+      "id": "co-or-else-u",
+      "type": "transform",
+      "q": "Wear a hat. If you don't, you'll get burnt.",
+      "stem": "Wear a hat, or else",
+      "a": [
+       "Wear a hat, or else you'll get burnt.",
+       "Wear a hat, or else you'll get {burnt|burned|sunburnt}."
+      ],
+      "s": "Wear a hat, or else you'll get burnt.",
+      "why": "En medio, muchas veces con coma delante."
+     }
+    },
+    {
+     "id": "co-first-of-all",
+     "term": "first of all",
+     "level": "B1",
+     "group": "tiempo",
+     "es": "primero, antes de nada",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "At first es otra cosa: al principio, pero luego cambió.",
+     "s": "It's an easy recipe. First of all, wash the potatoes.",
+     "q": "It's an easy recipe. ___, wash the potatoes.",
+     "a": [
+      "First of all"
+     ],
+     "opts": [
+      "First of all",
+      "At first",
+      "At the first",
+      "First of everything"
+     ],
+     "again": {
+      "s": "I've got three questions. First of all, how much is it?",
+      "q": "I've got three questions. ___, how much is it?",
+      "a": [
+       "First of all",
+       "First",
+       "Firstly",
+       "To start with",
+       "To begin with"
+      ]
+     }
+    },
+    {
+     "id": "co-then",
+     "term": "then",
+     "level": "B1",
+     "group": "tiempo",
+     "es": "luego, entonces",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Al principio o tras and. Sin coma casi siempre.",
+     "why": "No lo confundas con than, que es para comparar.",
+     "s": "We had dinner, and then we went for a walk.",
+     "q": "We had dinner, and ___ we went for a walk.",
+     "a": [
+      "then"
+     ],
+     "opts": [
+      "then",
+      "than",
+      "that",
+      "later that"
+     ],
+     "again": {
+      "s": "Turn left at the bank, and then go straight on.",
+      "q": "Turn left at the bank, and ___ go straight on.",
+      "a": [
+       "then",
+       "after that"
+      ]
+     }
+    },
+    {
+     "id": "co-after-that",
+     "term": "after that",
+     "level": "B1",
+     "group": "tiempo",
+     "es": "después de eso",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio de una frase nueva.",
+     "why": "After, solo, no empieza así: nada de After, we went home.",
+     "s": "We visited the market. After that, we had lunch by the sea.",
+     "q": "We visited the market. ___, we had lunch by the sea.",
+     "a": [
+      "After that"
+     ],
+     "opts": [
+      "After that",
+      "After of that",
+      "As soon as",
+      "Until"
+     ],
+     "again": {
+      "s": "I'll finish this email. After that, I'm all yours.",
+      "q": "I'll finish this email. ___, I'm all yours.",
+      "a": [
+       "After that",
+       "Then",
+       "Afterwards"
+      ]
+     }
+    },
+    {
+     "id": "co-finally",
+     "term": "finally",
+     "level": "B1",
+     "group": "tiempo",
+     "es": "por último, por fin",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio con coma, o delante del verbo.",
+     "why": "En una lista de pasos es por último. At last es por fin, con alivio.",
+     "s": "Cut the bread, add the tomato and, finally, put some salt on it.",
+     "q": "Cut the bread, add the tomato and, ___, put some salt on it.",
+     "a": [
+      "finally"
+     ],
+     "opts": [
+      "finally",
+      "at the end of",
+      "at finals",
+      "until"
+     ],
+     "again": {
+      "s": "Finally, I'd like to thank my mum.",
+      "q": "___, I'd like to thank my mum.",
+      "a": [
+       "Finally",
+       "Lastly"
+      ]
+     }
+    },
+    {
+     "id": "co-while",
+     "term": "while",
+     "level": "B1",
+     "group": "tiempo",
+     "es": "mientras",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Con un nombre es during: during the film, while I was watching it.",
+     "s": "My phone rang while I was having a shower.",
+     "q": "My phone rang ___ I was having a shower.",
+     "a": [
+      "while"
+     ],
+     "opts": [
+      "while",
+      "during",
+      "until",
+      "in the while"
+     ],
+     "again": {
+      "s": "Can you watch my bag while I get the tickets?",
+      "q": "Can you watch my bag ___ I get the tickets?",
+      "a": [
+       "while"
+      ]
+     },
+     "join": {
+      "id": "co-while-u",
+      "type": "transform",
+      "q": "I was cooking. The phone rang.",
+      "stem": "While",
+      "a": [
+       "While I was cooking, the phone rang."
+      ],
+      "s": "While I was cooking, the phone rang.",
+      "why": "En medio, o al principio con coma."
+     }
+    },
+    {
+     "id": "co-until",
+     "term": "until",
+     "level": "B1",
+     "group": "tiempo",
+     "es": "hasta que",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo, o un momento",
+     "pos": "En medio, sin coma.",
+     "why": "Tras until va presente, no will: until she comes. Nada de until that.",
+     "s": "We can't start until everyone's here.",
+     "q": "We can't start ___ everyone's here.",
+     "a": [
+      "until"
+     ],
+     "opts": [
+      "until",
+      "until that",
+      "by",
+      "as far as"
+     ],
+     "again": {
+      "s": "I'll wait here until you come back.",
+      "q": "I'll wait here ___ you come back.",
+      "a": [
+       "until",
+       "till"
+      ]
+     }
+    },
+    {
+     "id": "co-as-soon-as",
+     "term": "as soon as",
+     "level": "B1",
+     "group": "tiempo",
+     "es": "en cuanto",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Con futuro, detrás va presente: as soon as I get home, no I will get.",
+     "s": "I'll text you as soon as I get home.",
+     "q": "I'll text you ___ I get home.",
+     "a": [
+      "as soon as"
+     ],
+     "opts": [
+      "as soon as",
+      "so soon as",
+      "as soon",
+      "as fast than"
+     ],
+     "again": {
+      "s": "As soon as the doors opened, everybody ran in.",
+      "q": "___ the doors opened, everybody ran in.",
+      "a": [
+       "As soon as",
+       "The moment",
+       "Once"
+      ]
+     },
+     "join": {
+      "id": "co-as-soon-as-u",
+      "type": "transform",
+      "q": "I'll finish work. Then I'll call you immediately.",
+      "stem": "I'll call you as soon as",
+      "a": [
+       "I'll call you as soon as I finish work.",
+       "I'll call you as soon as I {finish|have finished|leave} {work|}."
+      ],
+      "s": "I'll call you as soon as I finish work.",
+      "why": "En medio, o al principio con coma."
+     }
+    },
+    {
+     "id": "co-before",
+     "term": "before",
+     "level": "B1",
+     "group": "tiempo",
+     "es": "antes de (que)",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo, o -ing",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Con verbo, en -ing: before going out. Nada de before to go.",
+     "s": "Brush your teeth before going to bed.",
+     "q": "Brush your teeth ___ going to bed.",
+     "a": [
+      "before"
+     ],
+     "opts": [
+      "before",
+      "before to",
+      "before of",
+      "until"
+     ],
+     "again": {
+      "s": "Turn off the lights before you leave.",
+      "q": "Turn off the lights ___ you leave.",
+      "a": [
+       "before"
+      ]
+     },
+     "join": {
+      "id": "co-before-u",
+      "type": "transform",
+      "q": "I locked the door. Then I went out.",
+      "stem": "Before",
+      "a": [
+       "Before going out, I locked the door.",
+       "Before I went out, I locked the door.",
+       "Before leaving, I locked the door.",
+       "Before I left, I locked the door."
+      ],
+      "s": "Before going out, I locked the door.",
+      "why": "En medio, o al principio con coma."
+     }
+    },
+    {
+     "id": "co-after",
+     "term": "after",
+     "level": "B1",
+     "group": "tiempo",
+     "es": "después de (que)",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo, o -ing",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Con verbo, en -ing: after eating. Nada de after to eat.",
+     "s": "I always feel sleepy after eating pasta.",
+     "q": "I always feel sleepy ___ eating pasta.",
+     "a": [
+      "after"
+     ],
+     "opts": [
+      "after",
+      "after to",
+      "after of",
+      "later"
+     ],
+     "again": {
+      "s": "After we had dinner, we played cards until midnight.",
+      "q": "___ we had dinner, we played cards until midnight.",
+      "a": [
+       "After"
+      ]
+     }
+    },
+    {
+     "id": "co-for-example",
+     "term": "for example",
+     "level": "B1",
+     "group": "ejemplos",
+     "es": "por ejemplo",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, en medio o al final, siempre entre comas.",
+     "why": "Es for, no by: by example está mal. Escrito y corto, e.g.",
+     "s": "There are lots of free things to do. For example, you can visit the park.",
+     "q": "There are lots of free things to do. ___, you can visit the park.",
+     "a": [
+      "For example"
+     ],
+     "opts": [
+      "For example",
+      "By example",
+      "Such as",
+      "Like"
+     ],
+     "again": {
+      "s": "Some animals sleep all winter. Bears, for example.",
+      "q": "Some animals sleep all winter. Bears, ___.",
+      "a": [
+       "for example",
+       "for instance"
+      ]
+     }
+    },
+    {
+     "id": "co-such-as",
+     "term": "such as",
+     "level": "B1",
+     "group": "ejemplos",
+     "es": "como, tal como",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombres",
+     "pos": "En medio, muchas veces con coma delante.",
+     "why": "Va pegado a los ejemplos, sin coma detrás: such as apples and pears.",
+     "s": "I like sports with a ball, such as tennis and basketball.",
+     "q": "I like sports with a ball, ___ tennis and basketball.",
+     "a": [
+      "such as"
+     ],
+     "opts": [
+      "such as",
+      "as",
+      "for example of",
+      "so as"
+     ],
+     "again": {
+      "s": "You need warm clothes, such as a hat and gloves.",
+      "q": "You need warm clothes, ___ a hat and gloves.",
+      "a": [
+       "such as",
+       "like"
+      ]
+     }
+    },
+    {
+     "id": "co-like",
+     "term": "like",
+     "level": "B1",
+     "group": "ejemplos",
+     "es": "como (por ejemplo)",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "nombres",
+     "pos": "En medio.",
+     "why": "Para comparar o dar ejemplos, like y no as. As a teacher es otra cosa: de profesor.",
+     "s": "I love big cities like London and Tokyo.",
+     "q": "I love big cities ___ London and Tokyo.",
+     "a": [
+      "like"
+     ],
+     "opts": [
+      "like",
+      "as",
+      "how",
+      "for example of"
+     ],
+     "again": {
+      "s": "He plays strange instruments like the ukulele.",
+      "q": "He plays strange instruments ___ the ukulele.",
+      "a": [
+       "like",
+       "such as"
+      ]
+     },
+     "formal": {
+      "id": "co-like-f",
+      "q": "We need simple things like bread and cheese.",
+      "word": "like",
+      "gap": "We need simple things ___ bread and cheese.",
+      "opts": [
+       "such as",
+       "in fact",
+       "according to",
+       "because of"
+      ],
+      "a": [
+       "such as"
+      ],
+      "s": "We need simple things such as bread and cheese.",
+      "why": "Such as es el like de los textos cuidados. Sin coma detrás."
+     }
+    },
+    {
+     "id": "co-except",
+     "term": "except",
+     "level": "B1",
+     "group": "ejemplos",
+     "es": "excepto, menos",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre",
+     "pos": "En medio.",
+     "why": "También except for. Al principio de la frase, solo except for.",
+     "s": "The shop's open every day except Sunday.",
+     "q": "The shop's open every day ___ Sunday.",
+     "a": [
+      "except"
+     ],
+     "opts": [
+      "except",
+      "unless",
+      "instead",
+      "without of"
+     ],
+     "again": {
+      "s": "Everybody laughed except the teacher.",
+      "q": "Everybody laughed ___ the teacher.",
+      "a": [
+       "except",
+       "apart from",
+       "except for",
+       "but"
+      ]
+     }
+    },
+    {
+     "id": "co-instead-of",
+     "term": "instead of",
+     "level": "B1",
+     "group": "contraste",
+     "es": "en vez de",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre o -ing",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Con verbo, en -ing: instead of going. Instead, a secas, cierra la frase.",
+     "s": "Let's walk instead of taking the bus.",
+     "q": "Let's walk ___ taking the bus.",
+     "a": [
+      "instead of"
+     ],
+     "opts": [
+      "instead of",
+      "instead",
+      "in place",
+      "although"
+     ],
+     "again": {
+      "s": "I'll have tea instead of coffee today.",
+      "q": "I'll have tea ___ coffee today.",
+      "a": [
+       "instead of",
+       "rather than"
+      ]
+     },
+     "join": {
+      "id": "co-instead-of-u",
+      "type": "transform",
+      "q": "I didn't cook. I ordered a pizza.",
+      "stem": "Instead of",
+      "a": [
+       "Instead of cooking, I ordered a pizza."
+      ],
+      "s": "Instead of cooking, I ordered a pizza.",
+      "why": "En medio, o al principio con coma."
+     }
+    },
+    {
+     "id": "co-in-fact",
+     "term": "in fact",
+     "level": "B1",
+     "group": "aclarar",
+     "es": "de hecho, en realidad",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Refuerza lo anterior o lo corrige con un dato. Nada de of fact.",
+     "s": "He isn't my brother. In fact, we've only just met.",
+     "q": "He isn't my brother. ___, we've only just met.",
+     "a": [
+      "In fact"
+     ],
+     "opts": [
+      "In fact",
+      "Of fact",
+      "By fact",
+      "In the fact"
+     ],
+     "again": {
+      "s": "It was cold. In fact, it was the coldest day of the year.",
+      "q": "It was cold. ___, it was the coldest day of the year.",
+      "a": [
+       "In fact",
+       "Actually",
+       "As a matter of fact"
+      ]
+     }
+    },
+    {
+     "id": "co-i-mean",
+     "term": "I mean",
+     "level": "B1",
+     "group": "aclarar",
+     "es": "quiero decir, o sea",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "frase",
+     "pos": "Al principio o en medio, entre comas.",
+     "why": "Solo hablando o en mensajes. En una redacción, in other words.",
+     "s": "He's nice. I mean, he's a bit strange, but he's nice.",
+     "q": "He's nice. ___, he's a bit strange, but he's nice.",
+     "a": [
+      "I mean"
+     ],
+     "opts": [
+      "I mean",
+      "I want to say",
+      "It means",
+      "I say me"
+     ],
+     "again": {
+      "s": "It's on Tuesday. No, sorry, I mean Thursday.",
+      "q": "It's on Tuesday. No, sorry, ___ Thursday.",
+      "a": [
+       "I mean"
+      ]
+     }
+    },
+    {
+     "id": "co-anyway",
+     "term": "anyway",
+     "level": "B1",
+     "group": "conversar",
+     "es": "bueno, en fin",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Sirve para volver al tema o para despedirte. No es anyways ni any way.",
+     "s": "That's enough about me. Anyway, how are you?",
+     "q": "That's enough about me. ___, how are you?",
+     "a": [
+      "Anyway"
+     ],
+     "opts": [
+      "Anyway",
+      "Any way",
+      "By any way",
+      "In all way"
+     ],
+     "again": {
+      "s": "Anyway, I have to go. My bus is here. Bye!",
+      "q": "___, I have to go. My bus is here. Bye!",
+      "a": [
+       "Anyway",
+       "Well",
+       "Right"
+      ]
+     }
+    },
+    {
+     "id": "co-to-sum-up",
+     "term": "to sum up",
+     "level": "B1",
+     "group": "resumir",
+     "es": "para resumir",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio del último párrafo, con coma.",
+     "why": "Es to sum up, no for sum up ni resuming.",
+     "s": "To sum up, the trip was cheap, easy and great fun.",
+     "q": "___, the trip was cheap, easy and great fun.",
+     "a": [
+      "To sum up"
+     ],
+     "opts": [
+      "To sum up",
+      "Resuming",
+      "For sum up",
+      "To resume"
+     ],
+     "again": {
+      "s": "To sum up, I think everyone should learn to swim.",
+      "q": "___, I think everyone should learn to swim.",
+      "a": [
+       "To sum up",
+       "In short",
+       "In conclusion",
+       "In summary",
+       "To summarise"
+      ]
+     }
+    }
+   ],
+   "texts": [
+    {
+     "id": "co-b1-02-x1",
+     "title": "Tortilla para principiantes",
+     "text": "[[1]] cut the potatoes. [[2]] fry them slowly in lots of oil. [[3]] they're cooking, beat the eggs. Mix everything and cook it [[4]] it's golden. You can add other things, [[5]] onion. Some people never add it, but they're wrong.",
+     "gaps": [
+      {
+       "opts": [
+        "First of all,",
+        "At first,",
+        "At the first,"
+       ],
+       "a": [
+        "First of all,"
+       ],
+       "why": "Primer paso de una lista: first of all."
+      },
+      {
+       "opts": [
+        "Then",
+        "Than",
+        "Until"
+       ],
+       "a": [
+        "Then"
+       ],
+       "why": "Luego: then. Than compara."
+      },
+      {
+       "opts": [
+        "While",
+        "During",
+        "Meanwhile"
+       ],
+       "a": [
+        "While"
+       ],
+       "why": "Con sujeto y verbo: while."
+      },
+      {
+       "opts": [
+        "until",
+        "by",
+        "until that"
+       ],
+       "a": [
+        "until"
+       ],
+       "why": "Hasta que: until."
+      },
+      {
+       "opts": [
+        "such as",
+        "so as",
+        "as"
+       ],
+       "a": [
+        "such as"
+       ],
+       "why": "Pone un ejemplo: such as."
+      }
+     ],
+     "s": "First of all, cut the potatoes. Then fry them slowly in lots of oil. While they're cooking, beat the eggs. Mix everything and cook it until it's golden. You can add other things, such as onion. Some people never add it, but they're wrong."
+    },
+    {
+     "id": "co-b1-02-x2",
+     "title": "Un mensaje para el compañero de piso",
+     "text": "I'm going away for the weekend, so please water the plants [[1]] you go out. Leave the window open [[2]] the cat can get in. Don't open the door at night [[3]] it's my brother. Call me [[4]] the parcel arrives. And please do the washing-up [[5]] hiding the plates!",
+     "gaps": [
+      {
+       "opts": [
+        "before",
+        "before to",
+        "after to"
+       ],
+       "a": [
+        "before"
+       ],
+       "why": "Con sujeto y verbo: before."
+      },
+      {
+       "opts": [
+        "so that",
+        "so as",
+        "for"
+       ],
+       "a": [
+        "so that"
+       ],
+       "why": "Para que: so that."
+      },
+      {
+       "opts": [
+        "unless",
+        "except",
+        "without"
+       ],
+       "a": [
+        "unless"
+       ],
+       "why": "A menos que: unless."
+      },
+      {
+       "opts": [
+        "as soon as",
+        "until",
+        "as fast than"
+       ],
+       "a": [
+        "as soon as"
+       ],
+       "why": "En cuanto: as soon as."
+      },
+      {
+       "opts": [
+        "instead of",
+        "instead",
+        "unless"
+       ],
+       "a": [
+        "instead of"
+       ],
+       "why": "Con -ing detrás: instead of."
+      }
+     ],
+     "s": "I'm going away for the weekend, so please water the plants before you go out. Leave the window open so that the cat can get in. Don't open the door at night unless it's my brother. Call me as soon as the parcel arrives. And please do the washing-up instead of hiding the plates!"
+    }
+   ]
+  },
+  {
+   "id": "co-b2-01",
+   "level": "B2",
+   "title": "Conectores",
+   "desc": "",
+   "pv": true,
+   "items": [
+    {
+     "id": "co-besides",
+     "term": "besides",
+     "level": "B2",
+     "group": "sumar",
+     "es": "además",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "coma y frase, o nombre",
+     "pos": "Al principio, con coma.",
+     "why": "Beside, sin s, es al lado de. Con -ing o nombre es además de.",
+     "s": "I don't want to go out. Besides, it's raining.",
+     "q": "I don't want to go out. ___, it's raining.",
+     "a": [
+      "Besides"
+     ],
+     "opts": [
+      "Besides",
+      "Beside",
+      "Despite",
+      "As well as"
+     ],
+     "again": {
+      "s": "It's too late to phone. Besides, I haven't got her number.",
+      "q": "It's too late to phone. ___, I haven't got her number.",
+      "a": [
+       "Besides",
+       "What's more",
+       "Also"
+      ]
+     }
+    },
+    {
+     "id": "co-whats-more",
+     "term": "what's more",
+     "level": "B2",
+     "group": "sumar",
+     "es": "y además, es más",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Lo segundo pesa más que lo primero. What is more, al escribir.",
+     "s": "The food's delicious. What's more, it's cheap.",
+     "q": "The food's delicious. ___, it's cheap.",
+     "a": [
+      "What's more"
+     ],
+     "opts": [
+      "What's more",
+      "What more",
+      "That's more",
+      "More that"
+     ],
+     "again": {
+      "s": "He forgot my birthday. What's more, he laughed about it.",
+      "q": "He forgot my birthday. ___, he laughed about it.",
+      "a": [
+       "What's more",
+       "What is more",
+       "On top of that",
+       "Besides",
+       "Also"
+      ]
+     }
+    },
+    {
+     "id": "co-in-addition",
+     "term": "in addition",
+     "level": "B2",
+     "group": "sumar",
+     "es": "además",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma. Con un nombre, in addition to.",
+     "why": "In addition to lleva -ing o nombre: in addition to working, no to work.",
+     "s": "The course is free. In addition, students get a book.",
+     "q": "The course is free. ___, students get a book.",
+     "a": [
+      "In addition"
+     ],
+     "opts": [
+      "In addition",
+      "In adding",
+      "By addition",
+      "As well as"
+     ],
+     "again": {
+      "s": "The hotel has a pool. In addition, there is a gym.",
+      "q": "The hotel has a pool. ___, there is a gym.",
+      "a": [
+       "In addition",
+       "Moreover",
+       "Furthermore",
+       "What's more",
+       "Besides",
+       "Also",
+       "Additionally"
+      ]
+     },
+     "formal": {
+      "id": "co-in-addition-f",
+      "q": "The flat is close to the station. And it has two bathrooms.",
+      "word": "And",
+      "gap": "The flat is close to the station. ___ it has two bathrooms.",
+      "opts": [
+       "In addition,",
+       "However,",
+       "As a result,",
+       "For instance,"
+      ],
+      "a": [
+       "In addition,"
+      ],
+      "s": "The flat is close to the station. In addition, it has two bathrooms.",
+      "why": "Empezar frase con and suena informal. In addition es la versión escrita."
+     }
+    },
+    {
+     "id": "co-as-well-as",
+     "term": "as well as",
+     "level": "B2",
+     "group": "sumar",
+     "es": "además de, así como",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre o -ing",
+     "pos": "En medio, sin coma casi siempre.",
+     "why": "Con verbo, casi siempre en -ing: as well as cooking.",
+     "s": "She runs a café as well as teaching yoga.",
+     "q": "She runs a café ___ teaching yoga.",
+     "a": [
+      "as well as"
+     ],
+     "opts": [
+      "as well as",
+      "as well",
+      "also",
+      "in addition"
+     ],
+     "again": {
+      "s": "We grow tomatoes as well as potatoes.",
+      "q": "We grow tomatoes ___ potatoes.",
+      "a": [
+       "as well as",
+       "in addition to"
+      ]
+     },
+     "join": {
+      "id": "co-as-well-as-u",
+      "type": "transform",
+      "q": "He sings. He writes the songs.",
+      "stem": "As well as",
+      "a": [
+       "As well as singing, he writes the songs.",
+       "As well as writing the songs, he sings."
+      ],
+      "s": "As well as singing, he writes the songs.",
+      "why": "En medio, sin coma casi siempre."
+     }
+    },
+    {
+     "id": "co-not-only-but-also",
+     "term": "not only... but also",
+     "level": "B2",
+     "group": "sumar",
+     "es": "no solo... sino también",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "la misma estructura en los dos lados",
+     "pos": "Not only delante de la primera parte; but also, de la segunda.",
+     "why": "Sino no se traduce por si no. La pareja de not only es but, con also.",
+     "s": "The show was not only funny but also very clever.",
+     "q": "The show was not only funny ___ very clever.",
+     "a": [
+      "but also"
+     ],
+     "opts": [
+      "but also",
+      "if not also",
+      "and also",
+      "however too"
+     ],
+     "again": {
+      "s": "She's not only my boss but also my best friend.",
+      "q": "She's not only my boss ___ my best friend.",
+      "a": [
+       "but also",
+       "but"
+      ]
+     }
+    },
+    {
+     "id": "co-even-though",
+     "term": "even though",
+     "level": "B2",
+     "group": "contraste",
+     "es": "aunque (con más fuerza)",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Even if es aunque en hipótesis. Even though, algo que es verdad.",
+     "s": "She went to work even though she had a fever.",
+     "q": "She went to work ___ she had a fever.",
+     "a": [
+      "even though"
+     ],
+     "opts": [
+      "even though",
+      "even",
+      "despite",
+      "in spite"
+     ],
+     "again": {
+      "s": "Even though we ran all the way, we missed the train.",
+      "q": "___ we ran all the way, we missed the train.",
+      "a": [
+       "Even though",
+       "Although",
+       "Though"
+      ]
+     },
+     "join": {
+      "id": "co-even-though-u",
+      "type": "transform",
+      "q": "It was raining. They played outside.",
+      "stem": "Even though",
+      "a": [
+       "Even though it was raining, they played outside."
+      ],
+      "s": "Even though it was raining, they played outside.",
+      "why": "Al principio con coma, o en medio."
+     }
+    },
+    {
+     "id": "co-despite",
+     "term": "despite",
+     "level": "B2",
+     "group": "contraste",
+     "es": "a pesar de",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre o -ing",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Sin of: despite of no existe. Con sujeto y verbo, although.",
+     "s": "We had a great time despite the terrible weather.",
+     "q": "We had a great time ___ the terrible weather.",
+     "a": [
+      "despite"
+     ],
+     "opts": [
+      "despite",
+      "despite of",
+      "although",
+      "in spite"
+     ],
+     "again": {
+      "s": "Despite having no money, they travelled for a year.",
+      "q": "___ having no money, they travelled for a year.",
+      "a": [
+       "Despite",
+       "In spite of"
+      ]
+     },
+     "join": {
+      "id": "co-despite-u",
+      "type": "transform",
+      "q": "She was ill. She won the race.",
+      "stem": "Despite",
+      "a": [
+       "Despite being ill, she won the race.",
+       "Despite her illness, she won the race.",
+       "Despite {being|feeling} ill, she won the race."
+      ],
+      "s": "Despite being ill, she won the race.",
+      "why": "Al principio con coma, o en medio."
+     }
+    },
+    {
+     "id": "co-in-spite-of",
+     "term": "in spite of",
+     "level": "B2",
+     "group": "contraste",
+     "es": "a pesar de",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre o -ing",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Tres palabras y con of. Es igual que despite, que va sin of.",
+     "s": "He got the job in spite of his age.",
+     "q": "He got the job ___ his age.",
+     "a": [
+      "in spite of"
+     ],
+     "opts": [
+      "in spite of",
+      "in spite",
+      "despite of",
+      "although"
+     ],
+     "again": {
+      "s": "In spite of the noise, the baby didn't wake up.",
+      "q": "___ the noise, the baby didn't wake up.",
+      "a": [
+       "In spite of",
+       "Despite"
+      ]
+     },
+     "join": {
+      "id": "co-in-spite-of-u",
+      "type": "transform",
+      "q": "He was tired. He kept running.",
+      "stem": "In spite of",
+      "a": [
+       "In spite of being tired, he kept running.",
+       "In spite of {feeling|his being} tired, he kept running.",
+       "In spite of his tiredness, he kept running."
+      ],
+      "s": "In spite of being tired, he kept running.",
+      "why": "Al principio con coma, o en medio."
+     }
+    },
+    {
+     "id": "co-whereas",
+     "term": "whereas",
+     "level": "B2",
+     "group": "contraste",
+     "es": "mientras que",
+     "type": "linker",
+     "reg": "formal",
+     "after": "sujeto y verbo",
+     "pos": "En medio, con coma delante.",
+     "why": "Compara dos cosas distintas. No habla de tiempo, como while.",
+     "s": "My brother's very tidy, whereas I lose everything.",
+     "q": "My brother's very tidy, ___ I lose everything.",
+     "a": [
+      "whereas"
+     ],
+     "opts": [
+      "whereas",
+      "despite",
+      "instead of",
+      "in contrast"
+     ],
+     "again": {
+      "s": "I love the heat, whereas my wife can't stand it.",
+      "q": "I love the heat, ___ my wife can't stand it.",
+      "a": [
+       "whereas",
+       "while"
+      ]
+     },
+     "join": {
+      "id": "co-whereas-u",
+      "type": "transform",
+      "q": "I like tea. My husband prefers coffee.",
+      "stem": "I like tea, whereas",
+      "a": [
+       "I like tea, whereas my husband prefers coffee."
+      ],
+      "s": "I like tea, whereas my husband prefers coffee.",
+      "why": "En medio, con coma delante."
+     },
+     "formal": {
+      "id": "co-whereas-f",
+      "q": "Cats like being alone, but dogs need company.",
+      "word": "but",
+      "gap": "Cats like being alone___ dogs need company.",
+      "opts": [
+       ", whereas",
+       ", unless",
+       ", as long as",
+       ", so that"
+      ],
+      "a": [
+       ", whereas"
+      ],
+      "s": "Cats like being alone, whereas dogs need company.",
+      "why": "Whereas compara dos cosas distintas. Suena más formal que but."
+     }
+    },
+    {
+     "id": "co-yet",
+     "term": "yet",
+     "level": "B2",
+     "group": "contraste",
+     "es": "y sin embargo",
+     "type": "linker",
+     "reg": "formal",
+     "after": "sujeto y verbo",
+     "pos": "En medio, tras una coma, o al principio.",
+     "why": "No es el yet de todavía no. Aquí equivale a but, más escrito.",
+     "s": "The plan was simple, yet nobody understood it.",
+     "q": "The plan was simple, ___ nobody understood it.",
+     "a": [
+      "yet"
+     ],
+     "opts": [
+      "yet",
+      "despite",
+      "because of",
+      "however that"
+     ],
+     "again": {
+      "s": "It was only a toy, yet it changed his life.",
+      "q": "It was only a toy, ___ it changed his life.",
+      "a": [
+       "yet",
+       "but",
+       "and yet"
+      ]
+     }
+    },
+    {
+     "id": "co-still",
+     "term": "still",
+     "level": "B2",
+     "group": "contraste",
+     "es": "aun así",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "También es todavía. Con coma y al principio, aun así.",
+     "s": "The flat's tiny. Still, it's better than living with my parents.",
+     "q": "The flat's tiny. ___, it's better than living with my parents.",
+     "a": [
+      "Still"
+     ],
+     "opts": [
+      "Still",
+      "Although",
+      "Yet that",
+      "Despite"
+     ],
+     "again": {
+      "s": "We lost again. Still, it was a good match.",
+      "q": "We lost again. ___, it was a good match.",
+      "a": [
+       "Still",
+       "Even so",
+       "Nevertheless",
+       "Nonetheless",
+       "All the same"
+      ]
+     }
+    },
+    {
+     "id": "co-unlike",
+     "term": "unlike",
+     "level": "B2",
+     "group": "contraste",
+     "es": "a diferencia de",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre o pronombre",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Es una preposición: unlike me, no unlike I. Dislike es no gustar.",
+     "s": "Unlike his sister, he hates parties.",
+     "q": "___ his sister, he hates parties.",
+     "a": [
+      "Unlike"
+     ],
+     "opts": [
+      "Unlike",
+      "Dislike",
+      "Different of",
+      "Whereas"
+     ],
+     "again": {
+      "s": "Unlike most cats, ours loves water.",
+      "q": "___ most cats, ours loves water.",
+      "a": [
+       "Unlike"
+      ]
+     },
+     "join": {
+      "id": "co-unlike-u",
+      "type": "transform",
+      "q": "My brother can swim. I can't.",
+      "stem": "Unlike",
+      "a": [
+       "Unlike my brother, I can't swim.",
+       "Unlike my brother, I can't."
+      ],
+      "s": "Unlike my brother, I can't swim.",
+      "why": "Al principio con coma, o en medio."
+     }
+    },
+    {
+     "id": "co-otherwise",
+     "term": "otherwise",
+     "level": "B2",
+     "group": "condicion",
+     "es": "si no, de lo contrario",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Tras un punto o una coma.",
+     "why": "No es otherways. Va delante de la consecuencia, no de la condición.",
+     "s": "Write it down. Otherwise, you'll forget it.",
+     "q": "Write it down. ___, you'll forget it.",
+     "a": [
+      "Otherwise"
+     ],
+     "opts": [
+      "Otherwise",
+      "Unless",
+      "In other way",
+      "If not that"
+     ],
+     "again": {
+      "s": "I set two alarms. Otherwise, I'd never wake up.",
+      "q": "I set two alarms. ___, I'd never wake up.",
+      "a": [
+       "Otherwise",
+       "Or else",
+       "If not"
+      ]
+     },
+     "formal": {
+      "id": "co-otherwise-f",
+      "q": "Leave now, or you'll be late.",
+      "word": "or",
+      "gap": "Leave now___ you'll be late.",
+      "opts": [
+       "; otherwise,",
+       "; however,",
+       "; in addition,",
+       "; for instance,"
+      ],
+      "a": [
+       "; otherwise,"
+      ],
+      "s": "Leave now; otherwise, you'll be late.",
+      "why": "Otherwise es el or de o si no, más cuidado."
+     }
+    },
+    {
+     "id": "co-as-long-as",
+     "term": "as long as",
+     "level": "B2",
+     "group": "condicion",
+     "es": "siempre que, con tal de que",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo en presente",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Nunca lleva will: as long as you promise, no as long as you will promise.",
+     "s": "You can borrow my bike as long as you bring it back.",
+     "q": "You can borrow my bike ___ you bring it back.",
+     "a": [
+      "as long as"
+     ],
+     "opts": [
+      "as long as",
+      "as far",
+      "so long that",
+      "with that"
+     ],
+     "again": {
+      "s": "I don't mind the noise, as long as it stops at midnight.",
+      "q": "I don't mind the noise, ___ it stops at midnight.",
+      "a": [
+       "as long as",
+       "so long as",
+       "provided",
+       "provided that",
+       "providing",
+       "providing that"
+      ]
+     }
+    },
+    {
+     "id": "co-even-if",
+     "term": "even if",
+     "level": "B2",
+     "group": "condicion",
+     "es": "aunque, incluso si",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Even though es para hechos. Even if, para lo que quizá pase.",
+     "s": "I wouldn't eat that even if you paid me.",
+     "q": "I wouldn't eat that ___ you paid me.",
+     "a": [
+      "even if"
+     ],
+     "opts": [
+      "even if",
+      "even",
+      "if even",
+      "despite"
+     ],
+     "again": {
+      "s": "We're going to the beach tomorrow even if it rains.",
+      "q": "We're going to the beach tomorrow ___ it rains.",
+      "a": [
+       "even if"
+      ]
+     }
+    },
+    {
+     "id": "co-whether-or-not",
+     "term": "whether or not",
+     "level": "B2",
+     "group": "condicion",
+     "es": "tanto si... como si no",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "En medio, o al principio con coma.",
+     "why": "If or not no existe: con or not pegado, siempre whether.",
+     "s": "I'm going to the party whether or not you come with me.",
+     "q": "I'm going to the party ___ you come with me.",
+     "a": [
+      "whether or not"
+     ],
+     "opts": [
+      "whether or not",
+      "if or not",
+      "even or not",
+      "unless or not"
+     ],
+     "again": {
+      "s": "Whether or not they win tonight, we're proud of them.",
+      "q": "___ they win tonight, we're proud of them.",
+      "a": [
+       "Whether or not"
+      ]
+     }
+    },
+    {
+     "id": "co-provided-that",
+     "term": "provided that",
+     "level": "B2",
+     "group": "condicion",
+     "es": "siempre que, a condición de que",
+     "type": "linker",
+     "reg": "formal",
+     "after": "sujeto y verbo en presente",
+     "pos": "En medio, o al principio con coma.",
+     "why": "El that se puede quitar. Hablando, mejor as long as.",
+     "s": "You may keep the room provided that you pay on time.",
+     "q": "You may keep the room ___ you pay on time.",
+     "a": [
+      "provided that"
+     ],
+     "opts": [
+      "provided that",
+      "provide that",
+      "proved that",
+      "with that"
+     ],
+     "again": {
+      "s": "Dogs are welcome, provided that they stay on a lead.",
+      "q": "Dogs are welcome, ___ they stay on a lead.",
+      "a": [
+       "provided that",
+       "provided",
+       "providing",
+       "as long as",
+       "providing that"
+      ]
+     },
+     "join": {
+      "id": "co-provided-that-u",
+      "type": "transform",
+      "q": "You can go out. But you must be back by ten.",
+      "stem": "You can go out provided that",
+      "a": [
+       "You can go out provided that you're back by ten.",
+       "You can go out provided that you {come|get} back by ten.",
+       "You can go out provided that you return by ten."
+      ],
+      "s": "You can go out provided that you're back by ten.",
+      "why": "En medio, o al principio con coma."
+     },
+     "formal": {
+      "id": "co-provided-that-f",
+      "q": "You can take photos as long as you don't use a flash.",
+      "word": "as long as",
+      "gap": "You can take photos ___ you don't use a flash.",
+      "opts": [
+       "provided that",
+       "so that",
+       "even though",
+       "in case"
+      ],
+      "a": [
+       "provided that"
+      ],
+      "s": "You can take photos provided that you don't use a flash.",
+      "why": "Provided that es la versión de las normas y los contratos."
+     }
+    }
+   ],
+   "texts": [
+    {
+     "id": "co-b2-01-x1",
+     "title": "Un vuelo barato",
+     "text": "The flight was very cheap. [[1]] it left at a good time. [[2]] the low price, the seats were comfortable. My suitcase was under ten kilos, [[3]] my friend's was enormous. You can take a bag for free [[4]] it fits under the seat. [[5]] you pay forty euros!",
+     "gaps": [
+      {
+       "opts": [
+        "In addition,",
+        "In adding,",
+        "As well as"
+       ],
+       "a": [
+        "In addition,"
+       ],
+       "why": "Suma y lleva coma: in addition."
+      },
+      {
+       "opts": [
+        "Despite",
+        "Although",
+        "Despite of"
+       ],
+       "a": [
+        "Despite"
+       ],
+       "why": "Con un nombre, y sin of: despite."
+      },
+      {
+       "opts": [
+        "whereas",
+        "despite",
+        "in contrast"
+       ],
+       "a": [
+        "whereas"
+       ],
+       "why": "Compara a dos personas: whereas."
+      },
+      {
+       "opts": [
+        "as long as",
+        "as far",
+        "so long that"
+       ],
+       "a": [
+        "as long as"
+       ],
+       "why": "Con tal de que: as long as."
+      },
+      {
+       "opts": [
+        "Otherwise,",
+        "Unless",
+        "In other way,"
+       ],
+       "a": [
+        "Otherwise,"
+       ],
+       "why": "Si no, de lo contrario: otherwise."
+      }
+     ],
+     "s": "The flight was very cheap. In addition, it left at a good time. Despite the low price, the seats were comfortable. My suitcase was under ten kilos, whereas my friend's was enormous. You can take a bag for free as long as it fits under the seat. Otherwise, you pay forty euros!"
+    },
+    {
+     "id": "co-b2-01-x2",
+     "title": "Mi hermana la valiente",
+     "text": "[[1]] me, my sister isn't afraid of anything. She climbs mountains [[2]] running marathons. She's not only strong [[3]] very patient. Last year she finished a race [[4]] she had a broken toe. I wouldn't do that [[5]] they gave me a car.",
+     "gaps": [
+      {
+       "opts": [
+        "Unlike",
+        "Dislike",
+        "Whereas"
+       ],
+       "a": [
+        "Unlike"
+       ],
+       "why": "A diferencia de: unlike."
+      },
+      {
+       "opts": [
+        "as well as",
+        "as well",
+        "also"
+       ],
+       "a": [
+        "as well as"
+       ],
+       "why": "Con -ing detrás: as well as."
+      },
+      {
+       "opts": [
+        "but also",
+        "and also",
+        "if not"
+       ],
+       "a": [
+        "but also"
+       ],
+       "why": "La pareja de not only: but also."
+      },
+      {
+       "opts": [
+        "even though",
+        "even",
+        "despite"
+       ],
+       "a": [
+        "even though"
+       ],
+       "why": "Un hecho, con sujeto y verbo: even though."
+      },
+      {
+       "opts": [
+        "even if",
+        "if even",
+        "despite"
+       ],
+       "a": [
+        "even if"
+       ],
+       "why": "Una hipótesis: even if."
+      }
+     ],
+     "s": "Unlike me, my sister isn't afraid of anything. She climbs mountains as well as running marathons. She's not only strong but also very patient. Last year she finished a race even though she had a broken toe. I wouldn't do that even if they gave me a car."
+    }
+   ]
+  },
+  {
+   "id": "co-b2-02",
+   "level": "B2",
+   "title": "Conectores",
+   "desc": "",
+   "pv": true,
+   "items": [
+    {
+     "id": "co-due-to",
+     "term": "due to",
+     "level": "B2",
+     "group": "causa",
+     "es": "debido a",
+     "type": "linker",
+     "reg": "formal",
+     "after": "nombre",
+     "pos": "En medio o al principio.",
+     "why": "Con sujeto y verbo no vale: due to the snow, pero because it snowed.",
+     "s": "The delay was due to a problem with the doors.",
+     "q": "The delay was ___ a problem with the doors.",
+     "a": [
+      "due to"
+     ],
+     "opts": [
+      "due to",
+      "because",
+      "since",
+      "due of"
+     ],
+     "again": {
+      "s": "The concert was cancelled due to bad weather.",
+      "q": "The concert was cancelled ___ bad weather.",
+      "a": [
+       "due to",
+       "because of",
+       "owing to",
+       "on account of"
+      ]
+     },
+     "formal": {
+      "id": "co-due-to-f",
+      "q": "The school closed because of the heavy snow.",
+      "word": "because of",
+      "gap": "The school closed ___ the heavy snow.",
+      "opts": [
+       "due to",
+       "in spite of",
+       "instead of",
+       "apart from"
+      ],
+      "a": [
+       "due to"
+      ],
+      "s": "The school closed due to the heavy snow.",
+      "why": "Due to lleva un nombre, como because of, y es más formal."
+     }
+    },
+    {
+     "id": "co-thanks-to",
+     "term": "thanks to",
+     "level": "B2",
+     "group": "causa",
+     "es": "gracias a",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Lleva to, y la causa suele ser buena. Sin verbo conjugado detrás.",
+     "s": "Thanks to your map, we found the place easily.",
+     "q": "___ your map, we found the place easily.",
+     "a": [
+      "Thanks to"
+     ],
+     "opts": [
+      "Thanks to",
+      "Thanks for",
+      "Thank you",
+      "Because"
+     ],
+     "again": {
+      "s": "We arrived on time thanks to a very kind taxi driver.",
+      "q": "We arrived on time ___ a very kind taxi driver.",
+      "a": [
+       "thanks to"
+      ]
+     },
+     "join": {
+      "id": "co-thanks-to-u",
+      "type": "transform",
+      "q": "You helped me. I passed the exam.",
+      "stem": "Thanks to",
+      "a": [
+       "Thanks to your help, I passed the exam.",
+       "Thanks to you, I passed the exam."
+      ],
+      "s": "Thanks to your help, I passed the exam.",
+      "why": "Al principio con coma, o en medio."
+     }
+    },
+    {
+     "id": "co-now-that",
+     "term": "now that",
+     "level": "B2",
+     "group": "causa",
+     "es": "ahora que",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Es una situación nueva que explica lo demás.",
+     "s": "Now that the kids are at school, the house is quiet.",
+     "q": "___ the kids are at school, the house is quiet.",
+     "a": [
+      "Now that"
+     ],
+     "opts": [
+      "Now that",
+      "At now",
+      "Already that",
+      "Nowadays"
+     ],
+     "again": {
+      "s": "I sleep much better now that I've stopped drinking coffee.",
+      "q": "I sleep much better ___ I've stopped drinking coffee.",
+      "a": [
+       "now that"
+      ]
+     },
+     "join": {
+      "id": "co-now-that-u",
+      "type": "transform",
+      "q": "I've got a car. I never take the bus.",
+      "stem": "Now that",
+      "a": [
+       "Now that I've got a car, I never take the bus.",
+       "Now that I have a car, I never take the bus."
+      ],
+      "s": "Now that I've got a car, I never take the bus.",
+      "why": "Al principio con coma, o en medio."
+     }
+    },
+    {
+     "id": "co-therefore",
+     "term": "therefore",
+     "level": "B2",
+     "group": "resultado",
+     "es": "por lo tanto",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio con coma, o delante del verbo.",
+     "why": "Con una coma sola no une frases. Hablando, so.",
+     "s": "The road was closed. Therefore, we had to go back.",
+     "q": "The road was closed. ___, we had to go back.",
+     "a": [
+      "Therefore"
+     ],
+     "opts": [
+      "Therefore",
+      "Although",
+      "Because",
+      "So that"
+     ],
+     "again": {
+      "s": "She had no ticket and therefore couldn't get in.",
+      "q": "She had no ticket and ___ couldn't get in.",
+      "a": [
+       "therefore",
+       "so",
+       "consequently",
+       "thus"
+      ]
+     },
+     "formal": {
+      "id": "co-therefore-f",
+      "q": "He was ill, so he missed the exam.",
+      "word": "so",
+      "gap": "He was ill___ he missed the exam.",
+      "opts": [
+       "; therefore,",
+       "; however,",
+       "; for example,",
+       "; in addition,"
+      ],
+      "a": [
+       "; therefore,"
+      ],
+      "s": "He was ill; therefore, he missed the exam.",
+      "why": "Therefore es el so de los textos formales. Necesita punto o punto y coma delante."
+     }
+    },
+    {
+     "id": "co-as-a-result",
+     "term": "as a result",
+     "level": "B2",
+     "group": "resultado",
+     "es": "como consecuencia",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma. Con nombre, as a result of.",
+     "why": "Es as a result, no as result ni in result.",
+     "s": "It didn't rain for months. As a result, the river dried up.",
+     "q": "It didn't rain for months. ___, the river dried up.",
+     "a": [
+      "As a result"
+     ],
+     "opts": [
+      "As a result",
+      "As result",
+      "In spite of",
+      "In result"
+     ],
+     "again": {
+      "s": "He ate twelve prawns. As a result, he spent the night in the bathroom.",
+      "q": "He ate twelve prawns. ___, he spent the night in the bathroom.",
+      "a": [
+       "As a result",
+       "Consequently",
+       "Therefore",
+       "As a consequence"
+      ]
+     }
+    },
+    {
+     "id": "co-in-order-to",
+     "term": "in order to",
+     "level": "B2",
+     "group": "finalidad",
+     "es": "para",
+     "type": "linker",
+     "reg": "formal",
+     "after": "infinitivo",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Detrás, infinitivo, no -ing: in order to save, no in order to saving.",
+     "s": "You must sign here in order to receive the parcel.",
+     "q": "You must sign here ___ receive the parcel.",
+     "a": [
+      "in order to"
+     ],
+     "opts": [
+      "in order to",
+      "for",
+      "in order",
+      "for to"
+     ],
+     "again": {
+      "s": "They left at dawn in order to avoid the heat.",
+      "q": "They left at dawn ___ avoid the heat.",
+      "a": [
+       "in order to",
+       "to",
+       "so as to"
+      ]
+     },
+     "join": {
+      "id": "co-in-order-to-u",
+      "type": "transform",
+      "q": "She moved to Leeds. She wanted to study music.",
+      "stem": "She moved to Leeds in order to",
+      "a": [
+       "She moved to Leeds in order to study music."
+      ],
+      "s": "She moved to Leeds in order to study music.",
+      "why": "En medio, o al principio con coma."
+     },
+     "formal": {
+      "id": "co-in-order-to-f",
+      "q": "Speak slowly to make sure everyone understands.",
+      "word": "to",
+      "gap": "Speak slowly ___ make sure everyone understands.",
+      "opts": [
+       "in order to",
+       "instead of",
+       "due to",
+       "in spite of"
+      ],
+      "a": [
+       "in order to"
+      ],
+      "s": "Speak slowly in order to make sure everyone understands.",
+      "why": "In order to dice lo mismo que to, con más formalidad."
+     }
+    },
+    {
+     "id": "co-so-as-not-to",
+     "term": "so as not to",
+     "level": "B2",
+     "group": "finalidad",
+     "es": "para no",
+     "type": "linker",
+     "reg": "formal",
+     "after": "infinitivo",
+     "pos": "En medio.",
+     "why": "Para no + verbo: so as not to wake him. Ni for not ni not to a secas.",
+     "s": "He closed the door slowly so as not to wake the baby.",
+     "q": "He closed the door slowly ___ wake the baby.",
+     "a": [
+      "so as not to"
+     ],
+     "opts": [
+      "so as not to",
+      "for not",
+      "so not that",
+      "in order no"
+     ],
+     "again": {
+      "s": "I wrote it on my hand so as not to forget it.",
+      "q": "I wrote it on my hand ___ forget it.",
+      "a": [
+       "so as not to",
+       "in order not to"
+      ]
+     },
+     "join": {
+      "id": "co-so-as-not-to-u",
+      "type": "transform",
+      "q": "I took my shoes off. I didn't want to make noise.",
+      "stem": "I took my shoes off so as not to",
+      "a": [
+       "I took my shoes off so as not to make noise.",
+       "I took my shoes off so as not to make {a|any} noise."
+      ],
+      "s": "I took my shoes off so as not to make noise.",
+      "why": "En medio."
+     }
+    },
+    {
+     "id": "co-in-case",
+     "term": "in case",
+     "level": "B2",
+     "group": "finalidad",
+     "es": "por si",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo en presente o pasado",
+     "pos": "En medio, sin coma.",
+     "why": "No es if: I'll take it in case it rains es que me lo llevo ya. Detrás no va will.",
+     "s": "Take a jumper in case it gets cold.",
+     "q": "Take a jumper ___ it gets cold.",
+     "a": [
+      "in case"
+     ],
+     "opts": [
+      "in case",
+      "for if",
+      "in the case",
+      "if case"
+     ],
+     "again": {
+      "s": "I left a key with my neighbour in case I lost mine.",
+      "q": "I left a key with my neighbour ___ I lost mine.",
+      "a": [
+       "in case",
+       "just in case"
+      ]
+     },
+     "join": {
+      "id": "co-in-case-u",
+      "type": "transform",
+      "q": "I'll take a jacket. It might rain.",
+      "stem": "I'll take a jacket in case",
+      "a": [
+       "I'll take a jacket in case it rains.",
+       "I'll take a jacket in case it {might|should} rain.",
+       "I'll take a jacket in case of rain."
+      ],
+      "s": "I'll take a jacket in case it rains.",
+      "why": "En medio, sin coma."
+     }
+    },
+    {
+     "id": "co-once",
+     "term": "once",
+     "level": "B2",
+     "group": "tiempo",
+     "es": "una vez que, en cuanto",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Una vez que es once, sin that. Con futuro, detrás va presente.",
+     "s": "Once you learn to swim, you never forget.",
+     "q": "___ you learn to swim, you never forget.",
+     "a": [
+      "Once"
+     ],
+     "opts": [
+      "Once",
+      "Once that",
+      "One time that",
+      "Since that"
+     ],
+     "again": {
+      "s": "Once the guests had left, we fell asleep on the sofa.",
+      "q": "___ the guests had left, we fell asleep on the sofa.",
+      "a": [
+       "Once",
+       "As soon as"
+      ]
+     },
+     "join": {
+      "id": "co-once-u",
+      "type": "transform",
+      "q": "Finish your soup. Then you can have some cake.",
+      "stem": "Once",
+      "a": [
+       "Once you've finished your soup, you can have some cake.",
+       "Once you finish your soup, you can have some cake.",
+       "Once you've eaten your soup, you can have some cake."
+      ],
+      "s": "Once you've finished your soup, you can have some cake.",
+      "why": "Al principio con coma, o en medio."
+     }
+    },
+    {
+     "id": "co-at-first",
+     "term": "at first",
+     "level": "B2",
+     "group": "tiempo",
+     "es": "al principio (luego cambió)",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, casi siempre con coma.",
+     "why": "Primero, en una lista de pasos, es first. At first anuncia un cambio.",
+     "s": "At first, I hated olives. Now I eat them every day.",
+     "q": "___, I hated olives. Now I eat them every day.",
+     "a": [
+      "At first"
+     ],
+     "opts": [
+      "At first",
+      "At the first",
+      "In first",
+      "At beginning"
+     ],
+     "again": {
+      "s": "The job seemed boring at first, but then I loved it.",
+      "q": "The job seemed boring ___, but then I loved it.",
+      "a": [
+       "at first",
+       "initially",
+       "at the beginning",
+       "in the beginning",
+       "to begin with",
+       "to start with"
+      ]
+     }
+    },
+    {
+     "id": "co-ever-since",
+     "term": "ever since",
+     "level": "B2",
+     "group": "tiempo",
+     "es": "desde entonces, desde que",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo, o nada",
+     "pos": "En medio, o al final de la frase.",
+     "why": "Suele pedir present perfect: we've been friends ever since.",
+     "s": "We met at school and have been friends ever since.",
+     "q": "We met at school and have been friends ___.",
+     "a": [
+      "ever since"
+     ],
+     "opts": [
+      "ever since",
+      "since ever",
+      "for ever since that",
+      "since then on that"
+     ],
+     "again": {
+      "s": "He's been scared of dogs ever since one bit him.",
+      "q": "He's been scared of dogs ___ one bit him.",
+      "a": [
+       "ever since",
+       "since"
+      ]
+     }
+    },
+    {
+     "id": "co-whenever",
+     "term": "whenever",
+     "level": "B2",
+     "group": "tiempo",
+     "es": "cada vez que",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Una sola palabra. Every time vale igual, pero sin that ni when.",
+     "s": "Whenever I wash the car, it rains.",
+     "q": "___ I wash the car, it rains.",
+     "a": [
+      "Whenever"
+     ],
+     "opts": [
+      "Whenever",
+      "All times that",
+      "Each time when that",
+      "Ever"
+     ],
+     "again": {
+      "s": "She calls her mum whenever she feels sad.",
+      "q": "She calls her mum ___ she feels sad.",
+      "a": [
+       "whenever",
+       "every time",
+       "each time"
+      ]
+     }
+    },
+    {
+     "id": "co-afterwards",
+     "term": "afterwards",
+     "level": "B2",
+     "group": "tiempo",
+     "es": "después, luego",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nada, o coma y frase",
+     "pos": "Al final de la frase, o al principio con coma.",
+     "why": "After suele necesitar algo detrás, aunque hablando se oye solo.",
+     "s": "We saw a film and had dinner afterwards.",
+     "q": "We saw a film and had dinner ___.",
+     "a": [
+      "afterwards"
+     ],
+     "opts": [
+      "afterwards",
+      "after of",
+      "as soon as",
+      "until"
+     ],
+     "again": {
+      "s": "Eat first. We can talk afterwards.",
+      "q": "Eat first. We can talk ___.",
+      "a": [
+       "afterwards",
+       "after that",
+       "later"
+      ]
+     }
+    },
+    {
+     "id": "co-for-instance",
+     "term": "for instance",
+     "level": "B2",
+     "group": "ejemplos",
+     "es": "por ejemplo",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, en medio o al final, entre comas.",
+     "why": "Igual que for example. Con nombres sueltos detrás, mejor such as.",
+     "s": "Some jobs are dangerous. For instance, my aunt trains lions.",
+     "q": "Some jobs are dangerous. ___, my aunt trains lions.",
+     "a": [
+      "For instance"
+     ],
+     "opts": [
+      "For instance",
+      "For instant",
+      "By instance",
+      "Such as"
+     ],
+     "again": {
+      "s": "You could learn an instrument, for instance.",
+      "q": "You could learn an instrument, ___.",
+      "a": [
+       "for instance",
+       "for example"
+      ]
+     }
+    },
+    {
+     "id": "co-especially",
+     "term": "especially",
+     "level": "B2",
+     "group": "ejemplos",
+     "es": "sobre todo",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre, o una frase con when o if",
+     "pos": "Delante de lo que quieres destacar.",
+     "why": "No empieces una frase con ella. Specially es expresamente, para algo concreto.",
+     "s": "I love fruit, especially mangoes.",
+     "q": "I love fruit, ___ mangoes.",
+     "a": [
+      "especially"
+     ],
+     "opts": [
+      "especially",
+      "overall",
+      "above of all",
+      "in special"
+     ],
+     "again": {
+      "s": "The city's beautiful, especially at night.",
+      "q": "The city's beautiful, ___ at night.",
+      "a": [
+       "especially",
+       "particularly",
+       "above all"
+      ]
+     }
+    },
+    {
+     "id": "co-apart-from",
+     "term": "apart from",
+     "level": "B2",
+     "group": "ejemplos",
+     "es": "aparte de, salvo",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre o -ing",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Lleva from, no of. En Estados Unidos, aside from.",
+     "s": "Apart from the soup, everything was delicious.",
+     "q": "___ the soup, everything was delicious.",
+     "a": [
+      "Apart from"
+     ],
+     "opts": [
+      "Apart from",
+      "Apart of",
+      "Aside of",
+      "Unless"
+     ],
+     "again": {
+      "s": "I don't know anybody here apart from you.",
+      "q": "I don't know anybody here ___ you.",
+      "a": [
+       "apart from",
+       "except",
+       "except for",
+       "but",
+       "besides",
+       "other than"
+      ]
+     }
+    },
+    {
+     "id": "co-in-other-words",
+     "term": "in other words",
+     "level": "B2",
+     "group": "aclarar",
+     "es": "en otras palabras, o sea",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Es in, no with other words.",
+     "s": "The shop has no customers. In other words, it's going to close.",
+     "q": "The shop has no customers. ___, it's going to close.",
+     "a": [
+      "In other words"
+     ],
+     "opts": [
+      "In other words",
+      "With other words",
+      "By other words",
+      "In others words"
+     ],
+     "again": {
+      "s": "He's between jobs. In other words, he's unemployed.",
+      "q": "He's between jobs. ___, he's unemployed.",
+      "a": [
+       "In other words",
+       "That is",
+       "That is to say"
+      ]
+     }
+    },
+    {
+     "id": "co-in-short",
+     "term": "in short",
+     "level": "B2",
+     "group": "resumir",
+     "es": "en resumen, en pocas palabras",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Va antes de la idea resumida en una frase. Shortly es dentro de poco.",
+     "s": "The food was cold and the waiter was rude. In short, don't go.",
+     "q": "The food was cold and the waiter was rude. ___, don't go.",
+     "a": [
+      "In short"
+     ],
+     "opts": [
+      "In short",
+      "In shortly",
+      "At short",
+      "In brief words of"
+     ],
+     "again": {
+      "s": "Late, tired and wet. In short, a perfect Monday.",
+      "q": "Late, tired and wet. ___, a perfect Monday.",
+      "a": [
+       "In short",
+       "In a nutshell",
+       "To sum up"
+      ]
+     }
+    },
+    {
+     "id": "co-all-in-all",
+     "term": "all in all",
+     "level": "B2",
+     "group": "resumir",
+     "es": "en conjunto, sumándolo todo",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Da tu opinión final tras sumar lo bueno y lo malo.",
+     "s": "It rained twice, but all in all it was a great holiday.",
+     "q": "It rained twice, but ___ it was a great holiday.",
+     "a": [
+      "all in all"
+     ],
+     "opts": [
+      "all in all",
+      "at all",
+      "all and all of",
+      "in all of it"
+     ],
+     "again": {
+      "s": "All in all, I'm happy with my new school.",
+      "q": "___, I'm happy with my new school.",
+      "a": [
+       "All in all",
+       "Overall",
+       "On the whole"
+      ]
+     }
+    },
+    {
+     "id": "co-in-conclusion",
+     "term": "in conclusion",
+     "level": "B2",
+     "group": "resumir",
+     "es": "en conclusión",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio del último párrafo, con coma.",
+     "why": "Solo para escribir o dar una charla. Hablando con amigos, anyway o all in all.",
+     "s": "In conclusion, I believe that schools should teach cooking.",
+     "q": "___, I believe that schools should teach cooking.",
+     "a": [
+      "In conclusion"
+     ],
+     "opts": [
+      "In conclusion",
+      "As conclusion",
+      "For conclusion",
+      "At conclusion"
+     ],
+     "again": {
+      "s": "In conclusion, both ideas have advantages, but the first is cheaper.",
+      "q": "___, both ideas have advantages, but the first is cheaper.",
+      "a": [
+       "In conclusion",
+       "To conclude",
+       "To sum up",
+       "In summary"
+      ]
+     }
+    },
+    {
+     "id": "co-as-for",
+     "term": "as for",
+     "level": "B2",
+     "group": "conversar",
+     "es": "en cuanto a",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "nombre o pronombre, coma y frase",
+     "pos": "Al principio.",
+     "why": "Lleva for y nada más: as for me, no as for to me.",
+     "s": "Ana wants fish. As for me, I'll have the chicken.",
+     "q": "Ana wants fish. ___ me, I'll have the chicken.",
+     "a": [
+      "As for"
+     ],
+     "opts": [
+      "As for",
+      "As from",
+      "In case of",
+      "About of"
+     ],
+     "again": {
+      "s": "The kids are fine. As for the dog, he's eaten my shoes.",
+      "q": "The kids are fine. ___ the dog, he's eaten my shoes.",
+      "a": [
+       "As for",
+       "As regards"
+      ]
+     }
+    },
+    {
+     "id": "co-after-all",
+     "term": "after all",
+     "level": "B2",
+     "group": "conversar",
+     "es": "al fin y al cabo, después de todo",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "frase",
+     "pos": "Al principio con coma, o al final.",
+     "why": "Al final es pues al final sí o no: we didn't go after all.",
+     "s": "Buy yourself something nice. After all, it's your birthday.",
+     "q": "Buy yourself something nice. ___, it's your birthday.",
+     "a": [
+      "After all"
+     ],
+     "opts": [
+      "After all",
+      "At the final",
+      "After of all",
+      "Although"
+     ],
+     "again": {
+      "s": "I thought I'd lost it, but it was in my bag after all.",
+      "q": "I thought I'd lost it, but it was in my bag ___.",
+      "a": [
+       "after all"
+      ]
+     }
+    },
+    {
+     "id": "co-mind-you",
+     "term": "mind you",
+     "level": "B2",
+     "group": "conversar",
+     "es": "eso sí, aunque claro",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "coma y frase",
+     "pos": "Al principio o al final, con coma.",
+     "why": "Muy británico y solo hablado. No significa te importa.",
+     "s": "He's always late. Mind you, so am I.",
+     "q": "He's always late. ___, so am I.",
+     "a": [
+      "Mind you"
+     ],
+     "opts": [
+      "Mind you",
+      "You mind",
+      "Mind of you",
+      "Do you mind"
+     ],
+     "again": {
+      "s": "The tickets were expensive. It was a brilliant concert, mind you.",
+      "q": "The tickets were expensive. It was a brilliant concert, ___.",
+      "a": [
+       "mind you",
+       "though"
+      ]
+     }
+    },
+    {
+     "id": "co-according-to",
+     "term": "according to",
+     "level": "B2",
+     "group": "conversar",
+     "es": "según",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "una persona o una fuente",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Nunca con uno mismo: in my opinion, no according to me.",
+     "s": "According to the forecast, it'll snow tonight.",
+     "q": "___ the forecast, it'll snow tonight.",
+     "a": [
+      "According to"
+     ],
+     "opts": [
+      "According to",
+      "According with",
+      "Depending",
+      "Second"
+     ],
+     "again": {
+      "s": "According to my gran, cold feet make you ill.",
+      "q": "___ my gran, cold feet make you ill.",
+      "a": [
+       "According to"
+      ]
+     }
+    }
+   ],
+   "texts": [
+    {
+     "id": "co-b2-02-x1",
+     "title": "Un correo de queja muy educado",
+     "text": "I am writing [[1]] a problem with my order. The box arrived two weeks late. [[2]] I had no present for my son. [[3]] your website, delivery takes two days. I would like my money back [[4]] buy the toy somewhere else. I am sending the receipt [[5]] you need it.",
+     "gaps": [
+      {
+       "opts": [
+        "because of",
+        "because",
+        "due"
+       ],
+       "a": [
+        "because of"
+       ],
+       "why": "Con un nombre: because of."
+      },
+      {
+       "opts": [
+        "As a result,",
+        "As result,",
+        "In result,"
+       ],
+       "a": [
+        "As a result,"
+       ],
+       "why": "La consecuencia: as a result."
+      },
+      {
+       "opts": [
+        "According to",
+        "According with",
+        "Second"
+       ],
+       "a": [
+        "According to"
+       ],
+       "why": "Según: according to."
+      },
+      {
+       "opts": [
+        "in order to",
+        "for",
+        "in order"
+       ],
+       "a": [
+        "in order to"
+       ],
+       "why": "Finalidad con infinitivo: in order to."
+      },
+      {
+       "opts": [
+        "in case",
+        "for if",
+        "in the case"
+       ],
+       "a": [
+        "in case"
+       ],
+       "why": "Por si: in case."
+      }
+     ],
+     "s": "I am writing because of a problem with my order. The box arrived two weeks late. As a result, I had no present for my son. According to your website, delivery takes two days. I would like my money back in order to buy the toy somewhere else. I am sending the receipt in case you need it."
+    },
+    {
+     "id": "co-b2-02-x2",
+     "title": "Aprender a bailar de mayor",
+     "text": "[[1]] I felt ridiculous, but I soon got better. [[2]] I know the basic steps, I practise [[3]] I can, usually in the kitchen. I love all kinds of music, [[4]] salsa. [[5]] my husband, he still prefers the sofa.",
+     "gaps": [
+      {
+       "opts": [
+        "At first,",
+        "At beginning,",
+        "At the first,"
+       ],
+       "a": [
+        "At first,"
+       ],
+       "why": "Al principio, y luego cambió: at first."
+      },
+      {
+       "opts": [
+        "Now that",
+        "Already that",
+        "Nowadays"
+       ],
+       "a": [
+        "Now that"
+       ],
+       "why": "Ahora que: now that."
+      },
+      {
+       "opts": [
+        "whenever",
+        "ever",
+        "all times that"
+       ],
+       "a": [
+        "whenever"
+       ],
+       "why": "Cada vez que: whenever."
+      },
+      {
+       "opts": [
+        "especially",
+        "overall",
+        "in special"
+       ],
+       "a": [
+        "especially"
+       ],
+       "why": "Sobre todo: especially."
+      },
+      {
+       "opts": [
+        "As for",
+        "As from",
+        "About of"
+       ],
+       "a": [
+        "As for"
+       ],
+       "why": "En cuanto a: as for."
+      }
+     ],
+     "s": "At first, I felt ridiculous, but I soon got better. Now that I know the basic steps, I practise whenever I can, usually in the kitchen. I love all kinds of music, especially salsa. As for my husband, he still prefers the sofa."
+    }
+   ]
+  },
+  {
+   "id": "co-c1-01",
+   "level": "C1",
+   "title": "Conectores",
+   "desc": "",
+   "pv": true,
+   "items": [
+    {
+     "id": "co-furthermore",
+     "term": "furthermore",
+     "level": "C1",
+     "group": "sumar",
+     "es": "además, asimismo",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Solo para textos formales. En un mensaje suena a abogado.",
+     "s": "The scheme is expensive. Furthermore, there is no evidence that it works.",
+     "q": "The scheme is expensive. ___, there is no evidence that it works.",
+     "a": [
+      "Furthermore"
+     ],
+     "opts": [
+      "Furthermore",
+      "Furtherly",
+      "As well as",
+      "By addition"
+     ],
+     "again": {
+      "s": "The witness was drunk. Furthermore, he had lost his glasses.",
+      "q": "The witness was drunk. ___, he had lost his glasses.",
+      "a": [
+       "Furthermore",
+       "Moreover",
+       "In addition",
+       "What is more",
+       "Additionally"
+      ]
+     },
+     "formal": {
+      "id": "co-furthermore-f",
+      "q": "Cycling is cheap. And it's good for your health.",
+      "word": "And",
+      "gap": "Cycling is cheap. ___ it's good for your health.",
+      "opts": [
+       "Furthermore,",
+       "In other words,",
+       "Consequently,",
+       "On the contrary,"
+      ],
+      "a": [
+       "Furthermore,"
+      ],
+      "s": "Cycling is cheap. Furthermore, it's good for your health.",
+      "why": "Furthermore suma un argumento más en un texto formal."
+     }
+    },
+    {
+     "id": "co-moreover",
+     "term": "moreover",
+     "level": "C1",
+     "group": "sumar",
+     "es": "además, es más",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Añade un argumento en la misma dirección, no uno en contra.",
+     "s": "The report is too long. Moreover, it contains several mistakes.",
+     "q": "The report is too long. ___, it contains several mistakes.",
+     "a": [
+      "Moreover"
+     ],
+     "opts": [
+      "Moreover",
+      "More over",
+      "However much",
+      "In more"
+     ],
+     "again": {
+      "s": "Trams are quiet. Moreover, they produce very little pollution.",
+      "q": "Trams are quiet. ___, they produce very little pollution.",
+      "a": [
+       "Moreover",
+       "Furthermore",
+       "In addition",
+       "What is more",
+       "Additionally"
+      ]
+     }
+    },
+    {
+     "id": "co-on-top-of-that",
+     "term": "on top of that",
+     "level": "C1",
+     "group": "sumar",
+     "es": "encima, para rematar",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Casi siempre para quejas que se amontonan. En un texto formal, moreover.",
+     "s": "I missed my train, and on top of that, I lost my wallet.",
+     "q": "I missed my train, and ___, I lost my wallet.",
+     "a": [
+      "on top of that"
+     ],
+     "opts": [
+      "on top of that",
+      "over of that",
+      "on the top that",
+      "above it all of"
+     ],
+     "again": {
+      "s": "The room was freezing. On top of that, the window wouldn't close.",
+      "q": "The room was freezing. ___, the window wouldn't close.",
+      "a": [
+       "On top of that",
+       "What's more",
+       "To make matters worse",
+       "Besides"
+      ]
+     }
+    },
+    {
+     "id": "co-let-alone",
+     "term": "let alone",
+     "level": "C1",
+     "group": "sumar",
+     "es": "y mucho menos, ni hablar de",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "la misma forma que lo anterior",
+     "pos": "En medio, tras una frase negativa, con coma.",
+     "why": "Casi siempre necesita algo negativo antes. Primero lo fácil y luego lo difícil.",
+     "s": "I can't boil an egg, let alone cook for twenty people.",
+     "q": "I can't boil an egg, ___ cook for twenty people.",
+     "a": [
+      "let alone"
+     ],
+     "opts": [
+      "let alone",
+      "leave alone",
+      "much minus",
+      "not least of"
+     ],
+     "again": {
+      "s": "He won't lend you his pen, let alone his car.",
+      "q": "He won't lend you his pen, ___ his car.",
+      "a": [
+       "let alone",
+       "never mind",
+       "much less",
+       "still less"
+      ]
+     },
+     "join": {
+      "id": "co-let-alone-u",
+      "type": "transform",
+      "q": "He can't swim. He certainly can't dive.",
+      "stem": "He can't swim, let alone",
+      "a": [
+       "He can't swim, let alone dive."
+      ],
+      "s": "He can't swim, let alone dive.",
+      "why": "En medio, tras una frase negativa, con coma."
+     }
+    },
+    {
+     "id": "co-nevertheless",
+     "term": "nevertheless",
+     "level": "C1",
+     "group": "contraste",
+     "es": "no obstante",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio con coma, o al final.",
+     "why": "Une dos frases separadas por punto o punto y coma, no por coma.",
+     "s": "The climb was exhausting. Nevertheless, we reached the top.",
+     "q": "The climb was exhausting. ___, we reached the top.",
+     "a": [
+      "Nevertheless"
+     ],
+     "opts": [
+      "Nevertheless",
+      "Never the less that",
+      "Although",
+      "Despite"
+     ],
+     "again": {
+      "s": "There was little hope of success. They tried nevertheless.",
+      "q": "There was little hope of success. They tried ___.",
+      "a": [
+       "nevertheless",
+       "nonetheless",
+       "anyway",
+       "all the same",
+       "even so",
+       "regardless"
+      ]
+     },
+     "formal": {
+      "id": "co-nevertheless-f",
+      "q": "The book has its faults. But it's worth reading.",
+      "word": "But",
+      "gap": "The book has its faults. ___ it's worth reading.",
+      "opts": [
+       "Nevertheless,",
+       "Consequently,",
+       "Moreover,",
+       "For instance,"
+      ],
+      "a": [
+       "Nevertheless,"
+      ],
+      "s": "The book has its faults. Nevertheless, it's worth reading.",
+      "why": "Nevertheless es un but formal, con coma detrás."
+     }
+    },
+    {
+     "id": "co-nonetheless",
+     "term": "nonetheless",
+     "level": "C1",
+     "group": "contraste",
+     "es": "aun así, no obstante",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio con coma, o en medio, delante del adjetivo.",
+     "why": "Una sola palabra. Significa lo mismo que nevertheless.",
+     "s": "It was a small mistake but nonetheless an expensive one.",
+     "q": "It was a small mistake but ___ an expensive one.",
+     "a": [
+      "nonetheless"
+     ],
+     "opts": [
+      "nonetheless",
+      "none the least",
+      "no less of",
+      "whereas"
+     ],
+     "again": {
+      "s": "The evidence was weak. Nonetheless, the jury found him guilty.",
+      "q": "The evidence was weak. ___, the jury found him guilty.",
+      "a": [
+       "Nonetheless",
+       "Nevertheless",
+       "However",
+       "Even so",
+       "Still"
+      ]
+     }
+    },
+    {
+     "id": "co-albeit",
+     "term": "albeit",
+     "level": "C1",
+     "group": "contraste",
+     "es": "aunque, si bien",
+     "type": "linker",
+     "reg": "formal",
+     "after": "adjetivo, adverbio o grupo de palabras",
+     "pos": "En medio, casi siempre entre comas.",
+     "why": "No lleva sujeto y verbo detrás. Suena ol-bí-it.",
+     "s": "He finally apologised, albeit reluctantly.",
+     "q": "He finally apologised, ___ reluctantly.",
+     "a": [
+      "albeit"
+     ],
+     "opts": [
+      "albeit",
+      "despite",
+      "whereas",
+      "however that"
+     ],
+     "again": {
+      "s": "It was a victory, albeit a small one.",
+      "q": "It was a victory, ___ a small one.",
+      "a": [
+       "albeit",
+       "although",
+       "though"
+      ]
+     }
+    },
+    {
+     "id": "co-much-as",
+     "term": "much as",
+     "level": "C1",
+     "group": "contraste",
+     "es": "por mucho que",
+     "type": "linker",
+     "reg": "formal",
+     "after": "sujeto y verbo",
+     "pos": "Al principio, con coma entre las dos partes.",
+     "why": "Con verbos de sentimiento: like, love, admire, hate. Sin that.",
+     "s": "Much as I love my family, two weeks with them is enough.",
+     "q": "___ I love my family, two weeks with them is enough.",
+     "a": [
+      "Much as"
+     ],
+     "opts": [
+      "Much as",
+      "As many",
+      "For much that",
+      "However"
+     ],
+     "again": {
+      "s": "Much as I admire her work, I found this novel dull.",
+      "q": "___ I admire her work, I found this novel dull.",
+      "a": [
+       "Much as",
+       "As much as",
+       "However much",
+       "No matter how much"
+      ]
+     },
+     "join": {
+      "id": "co-much-as-u",
+      "type": "transform",
+      "q": "I like him. I couldn't live with him.",
+      "stem": "Much as",
+      "a": [
+       "Much as I like him, I couldn't live with him."
+      ],
+      "s": "Much as I like him, I couldn't live with him.",
+      "why": "Al principio, con coma entre las dos partes."
+     }
+    },
+    {
+     "id": "co-having-said-that",
+     "term": "having said that",
+     "level": "C1",
+     "group": "contraste",
+     "es": "dicho esto, ahora bien",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Matiza lo que tú mismo acabas de decir. No es said that.",
+     "s": "It's a noisy city. Having said that, I'd never live anywhere else.",
+     "q": "It's a noisy city. ___, I'd never live anywhere else.",
+     "a": [
+      "Having said that"
+     ],
+     "opts": [
+      "Having said that",
+      "Having told that",
+      "Said this that",
+      "Being saying that"
+     ],
+     "again": {
+      "s": "She's not easy to work with. Having said that, she's usually right.",
+      "q": "She's not easy to work with. ___, she's usually right.",
+      "a": [
+       "Having said that",
+       "That said",
+       "That being said"
+      ]
+     }
+    },
+    {
+     "id": "co-by-contrast",
+     "term": "by contrast",
+     "level": "C1",
+     "group": "contraste",
+     "es": "en cambio",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "On the contrary niega lo anterior. By contrast compara dos cosas distintas.",
+     "s": "The north is green and wet. By contrast, the south is almost a desert.",
+     "q": "The north is green and wet. ___, the south is almost a desert.",
+     "a": [
+      "By contrast"
+     ],
+     "opts": [
+      "By contrast",
+      "On the contrary",
+      "For contrast",
+      "At contrary"
+     ],
+     "again": {
+      "s": "Owls hunt at night. Eagles, by contrast, hunt during the day.",
+      "q": "Owls hunt at night. Eagles, ___, hunt during the day.",
+      "a": [
+       "by contrast",
+       "in contrast",
+       "however",
+       "on the other hand"
+      ]
+     }
+    },
+    {
+     "id": "co-on-the-contrary",
+     "term": "on the contrary",
+     "level": "C1",
+     "group": "contraste",
+     "es": "al contrario",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Solo para negar lo anterior. Para comparar, by contrast.",
+     "s": "I'm not angry with you. On the contrary, I'm very grateful.",
+     "q": "I'm not angry with you. ___, I'm very grateful.",
+     "a": [
+      "On the contrary"
+     ],
+     "opts": [
+      "On the contrary",
+      "By contrary",
+      "In contrary",
+      "On another hand that"
+     ],
+     "again": {
+      "s": "The play wasn't boring. On the contrary, we laughed from start to finish.",
+      "q": "The play wasn't boring. ___, we laughed from start to finish.",
+      "a": [
+       "On the contrary",
+       "Quite the contrary",
+       "Quite the opposite",
+       "Far from it"
+      ]
+     }
+    },
+    {
+     "id": "co-regardless-of",
+     "term": "regardless of",
+     "level": "C1",
+     "group": "contraste",
+     "es": "sin importar, independientemente de",
+     "type": "linker",
+     "reg": "formal",
+     "after": "nombre, o whether y frase",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Lleva of. Sin nada detrás: they carried on regardless.",
+     "s": "Everyone is welcome, regardless of age or experience.",
+     "q": "Everyone is welcome, ___ age or experience.",
+     "a": [
+      "regardless of"
+     ],
+     "opts": [
+      "regardless of",
+      "regardless",
+      "without mattering",
+      "careless of"
+     ],
+     "again": {
+      "s": "We'll be there at nine, regardless of the weather.",
+      "q": "We'll be there at nine, ___ the weather.",
+      "a": [
+       "regardless of",
+       "no matter",
+       "whatever",
+       "irrespective of"
+      ]
+     },
+     "join": {
+      "id": "co-regardless-of-u",
+      "type": "transform",
+      "q": "It may be cold. We'll swim anyway.",
+      "stem": "We'll swim regardless of",
+      "a": [
+       "We'll swim regardless of the cold.",
+       "We'll swim regardless of {the weather|the temperature|how cold it is|how cold it gets}.",
+       "We'll swim regardless of whether it's cold{| or not}."
+      ],
+      "s": "We'll swim regardless of the cold.",
+      "why": "En medio, o al principio con coma."
+     }
+    },
+    {
+     "id": "co-owing-to",
+     "term": "owing to",
+     "level": "C1",
+     "group": "causa",
+     "es": "debido a",
+     "type": "linker",
+     "reg": "formal",
+     "after": "nombre",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Con sujeto y verbo, owing to the fact that.",
+     "s": "Owing to illness, tonight's singer will be replaced.",
+     "q": "___ illness, tonight's singer will be replaced.",
+     "a": [
+      "Owing to"
+     ],
+     "opts": [
+      "Owing to",
+      "Owning to",
+      "Because",
+      "Owed to"
+     ],
+     "again": {
+      "s": "The museum is closed owing to a lack of staff.",
+      "q": "The museum is closed ___ a lack of staff.",
+      "a": [
+       "owing to",
+       "due to",
+       "because of",
+       "on account of"
+      ]
+     },
+     "join": {
+      "id": "co-owing-to-u",
+      "type": "transform",
+      "q": "It was foggy. The flight was late.",
+      "stem": "Owing to",
+      "a": [
+       "Owing to the fog, the flight was late.",
+       "Owing to fog, the flight was late."
+      ],
+      "s": "Owing to the fog, the flight was late.",
+      "why": "Al principio con coma, o en medio."
+     },
+     "formal": {
+      "id": "co-owing-to-f",
+      "q": "Because of the strong wind, the boat trip has been cancelled.",
+      "word": "Because of",
+      "gap": "___ the strong wind, the boat trip has been cancelled.",
+      "opts": [
+       "Owing to",
+       "In spite of",
+       "Regardless of",
+       "Instead of"
+      ],
+      "a": [
+       "Owing to"
+      ],
+      "s": "Owing to the strong wind, the boat trip has been cancelled.",
+      "why": "Owing to es de avisos oficiales. Lleva un nombre, igual que because of."
+     }
+    },
+    {
+     "id": "co-given-that",
+     "term": "given that",
+     "level": "C1",
+     "group": "causa",
+     "es": "dado que",
+     "type": "linker",
+     "reg": "formal",
+     "after": "sujeto y verbo",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Con un nombre, given a secas: given his age.",
+     "s": "Given that nobody has complained, we can assume they're happy.",
+     "q": "___ nobody has complained, we can assume they're happy.",
+     "a": [
+      "Given that"
+     ],
+     "opts": [
+      "Given that",
+      "Given to",
+      "Dated that",
+      "Despite that of"
+     ],
+     "again": {
+      "s": "It's a brilliant result, given that they only started in May.",
+      "q": "It's a brilliant result, ___ they only started in May.",
+      "a": [
+       "given that",
+       "considering",
+       "considering that",
+       "seeing that"
+      ]
+     },
+     "join": {
+      "id": "co-given-that-u",
+      "type": "transform",
+      "q": "You're tired. You should rest.",
+      "stem": "Given that",
+      "a": [
+       "Given that you're tired, you should rest."
+      ],
+      "s": "Given that you're tired, you should rest.",
+      "why": "Al principio con coma, o en medio."
+     }
+    },
+    {
+     "id": "co-in-view-of",
+     "term": "in view of",
+     "level": "C1",
+     "group": "causa",
+     "es": "en vista de",
+     "type": "linker",
+     "reg": "formal",
+     "after": "nombre",
+     "pos": "Al principio, con coma.",
+     "why": "Con sujeto y verbo, in view of the fact that. Nada de in view that.",
+     "s": "In view of the cost, the council has dropped the idea.",
+     "q": "___ the cost, the council has dropped the idea.",
+     "a": [
+      "In view of"
+     ],
+     "opts": [
+      "In view of",
+      "In view that",
+      "At view of",
+      "In sight of"
+     ],
+     "again": {
+      "s": "In view of the storm, all ferries will stay in port.",
+      "q": "___ the storm, all ferries will stay in port.",
+      "a": [
+       "In view of",
+       "Given",
+       "Considering",
+       "In light of",
+       "In the light of"
+      ]
+     }
+    },
+    {
+     "id": "co-consequently",
+     "term": "consequently",
+     "level": "C1",
+     "group": "resultado",
+     "es": "por consiguiente",
+     "type": "linker",
+     "reg": "formal",
+     "after": "coma y frase",
+     "pos": "Al principio con coma, o delante del verbo.",
+     "why": "No es consecuentemente en plan coherente. Es el so de los informes.",
+     "s": "Nobody followed the instructions. Consequently, the machine broke within a week.",
+     "q": "Nobody followed the instructions. ___, the machine broke within a week.",
+     "a": [
+      "Consequently"
+     ],
+     "opts": [
+      "Consequently",
+      "Consequence",
+      "In consequent",
+      "Hence that"
+     ],
+     "again": {
+      "s": "Demand has fallen and prices have consequently dropped.",
+      "q": "Demand has fallen and prices have ___ dropped.",
+      "a": [
+       "consequently",
+       "therefore",
+       "thus",
+       "as a result"
+      ]
+     },
+     "formal": {
+      "id": "co-consequently-f",
+      "q": "We had no signal, so we couldn't call for help.",
+      "word": "so",
+      "gap": "We had no signal___ we couldn't call for help.",
+      "opts": [
+       "; consequently,",
+       "; nevertheless,",
+       "; moreover,",
+       "; for instance,"
+      ],
+      "a": [
+       "; consequently,"
+      ],
+      "s": "We had no signal; consequently, we couldn't call for help.",
+      "why": "Consequently es el so de los informes, tras punto o punto y coma."
+     }
+    },
+    {
+     "id": "co-hence",
+     "term": "hence",
+     "level": "C1",
+     "group": "resultado",
+     "es": "de ahí",
+     "type": "linker",
+     "reg": "formal",
+     "after": "un nombre, muchas veces",
+     "pos": "En medio, tras una coma.",
+     "why": "Suele ir sin verbo: hence the name. De ahí que no lleva that.",
+     "s": "He grew up in Lisbon, hence his perfect Portuguese.",
+     "q": "He grew up in Lisbon, ___ his perfect Portuguese.",
+     "a": [
+      "hence"
+     ],
+     "opts": [
+      "hence",
+      "therefore of",
+      "so that",
+      "from there that"
+     ],
+     "again": {
+      "s": "It's shaped like a boot, hence the name.",
+      "q": "It's shaped like a boot, ___ the name.",
+      "a": [
+       "hence"
+      ]
+     }
+    },
+    {
+     "id": "co-thus",
+     "term": "thus",
+     "level": "C1",
+     "group": "resultado",
+     "es": "así, por lo tanto",
+     "type": "linker",
+     "reg": "formal",
+     "after": "-ing, o frase",
+     "pos": "En medio, tras una coma, con -ing. También delante del verbo.",
+     "why": "Es muy escrito: hablando suena raro. Úsalo poco.",
+     "s": "They sold the house, thus ending a long family story.",
+     "q": "They sold the house, ___ ending a long family story.",
+     "a": [
+      "thus"
+     ],
+     "opts": [
+      "thus",
+      "hence of",
+      "therefore of",
+      "so that"
+     ],
+     "again": {
+      "s": "The two witnesses disagreed. It is thus impossible to know the truth.",
+      "q": "The two witnesses disagreed. It is ___ impossible to know the truth.",
+      "a": [
+       "thus",
+       "therefore",
+       "hence",
+       "consequently"
+      ]
+     }
+    }
+   ],
+   "texts": [
+    {
+     "id": "co-c1-01-x1",
+     "title": "Una carta al periódico",
+     "text": "The new timetable is confusing. [[1]] it was introduced with no warning. [[2]] most passengers are older people, this is unacceptable. I am not against change. [[3]] I have often asked for more buses. [[4]] changes should be explained, [[5]] how small they are.",
+     "gaps": [
+      {
+       "opts": [
+        "Furthermore,",
+        "Furtherly,",
+        "As well as"
+       ],
+       "a": [
+        "Furthermore,"
+       ],
+       "why": "Suma otro argumento: furthermore."
+      },
+      {
+       "opts": [
+        "Given that",
+        "Given",
+        "In view of"
+       ],
+       "a": [
+        "Given that"
+       ],
+       "why": "Con sujeto y verbo: given that."
+      },
+      {
+       "opts": [
+        "On the contrary,",
+        "By contrary,",
+        "On the other side,"
+       ],
+       "a": [
+        "On the contrary,"
+       ],
+       "why": "Niega lo anterior: on the contrary."
+      },
+      {
+       "opts": [
+        "Nevertheless,",
+        "Whereas that",
+        "Despite"
+       ],
+       "a": [
+        "Nevertheless,"
+       ],
+       "why": "Contraste, con coma detrás: nevertheless."
+      },
+      {
+       "opts": [
+        "regardless of",
+        "regardless to",
+        "careless of"
+       ],
+       "a": [
+        "regardless of"
+       ],
+       "why": "Sin importar, con of: regardless of."
+      }
+     ],
+     "s": "The new timetable is confusing. Furthermore, it was introduced with no warning. Given that most passengers are older people, this is unacceptable. I am not against change. On the contrary, I have often asked for more buses. Nevertheless, changes should be explained, regardless of how small they are."
+    },
+    {
+     "id": "co-c1-01-x2",
+     "title": "Crítica de una serie",
+     "text": "[[1]] I like the main actor, the first episode bored me. The plot is hard to follow, [[2]] explain. [[3]] everyone whispers. [[4]] the ending is superb, [[5]] predictable.",
+     "gaps": [
+      {
+       "opts": [
+        "Much as",
+        "For much that",
+        "However"
+       ],
+       "a": [
+        "Much as"
+       ],
+       "why": "Por mucho que: much as."
+      },
+      {
+       "opts": [
+        "let alone",
+        "leave alone",
+        "much minus"
+       ],
+       "a": [
+        "let alone"
+       ],
+       "why": "Y mucho menos, tras algo difícil: let alone."
+      },
+      {
+       "opts": [
+        "On top of that,",
+        "Over that,",
+        "On the top that,"
+       ],
+       "a": [
+        "On top of that,"
+       ],
+       "why": "Otra queja encima: on top of that."
+      },
+      {
+       "opts": [
+        "Having said that,",
+        "Having told that,",
+        "Said that that,"
+       ],
+       "a": [
+        "Having said that,"
+       ],
+       "why": "Matiza lo que acabas de decir: having said that."
+      },
+      {
+       "opts": [
+        "albeit",
+        "despite",
+        "whereas"
+       ],
+       "a": [
+        "albeit"
+       ],
+       "why": "Delante de un adjetivo suelto: albeit."
+      }
+     ],
+     "s": "Much as I like the main actor, the first episode bored me. The plot is hard to follow, let alone explain. On top of that, everyone whispers. Having said that, the ending is superb, albeit predictable."
+    }
+   ]
+  },
+  {
+   "id": "co-c1-02",
+   "level": "C1",
+   "title": "Conectores",
+   "desc": "",
+   "pv": true,
+   "items": [
+    {
+     "id": "co-thereby",
+     "term": "thereby",
+     "level": "C1",
+     "group": "resultado",
+     "es": "y así, de ese modo",
+     "type": "linker",
+     "reg": "formal",
+     "after": "-ing",
+     "pos": "En medio, tras una coma, con -ing.",
+     "why": "Detrás va -ing con el mismo sujeto, no una frase entera.",
+     "s": "She signed the paper, thereby giving up all her rights.",
+     "q": "She signed the paper, ___ giving up all her rights.",
+     "a": [
+      "thereby"
+     ],
+     "opts": [
+      "thereby",
+      "so that",
+      "hence that",
+      "by there"
+     ],
+     "again": {
+      "s": "He shared the photo online, thereby making the problem worse.",
+      "q": "He shared the photo online, ___ making the problem worse.",
+      "a": [
+       "thereby",
+       "thus"
+      ]
+     }
+    },
+    {
+     "id": "co-with-a-view-to",
+     "term": "with a view to",
+     "level": "C1",
+     "group": "finalidad",
+     "es": "con vistas a",
+     "type": "linker",
+     "reg": "formal",
+     "after": "-ing",
+     "pos": "En medio, sin coma.",
+     "why": "El to es preposición: with a view to buying, no to buy.",
+     "s": "They met with a view to ending the strike.",
+     "q": "They met ___ ending the strike.",
+     "a": [
+      "with a view to"
+     ],
+     "opts": [
+      "with a view to",
+      "in view to",
+      "in order to",
+      "with view of"
+     ],
+     "again": {
+      "s": "She's saving with a view to opening her own restaurant.",
+      "q": "She's saving ___ opening her own restaurant.",
+      "a": [
+       "with a view to",
+       "with the aim of",
+       "with the intention of"
+      ]
+     },
+     "join": {
+      "id": "co-with-a-view-to-u",
+      "type": "transform",
+      "q": "He bought the land. He planned to grow olives.",
+      "stem": "He bought the land with a view to",
+      "a": [
+       "He bought the land with a view to growing olives."
+      ],
+      "s": "He bought the land with a view to growing olives.",
+      "why": "En medio, sin coma."
+     }
+    },
+    {
+     "id": "co-for-fear-of",
+     "term": "for fear of",
+     "level": "C1",
+     "group": "finalidad",
+     "es": "por miedo a",
+     "type": "linker",
+     "reg": "formal",
+     "after": "-ing o nombre",
+     "pos": "En medio, sin coma.",
+     "why": "Es for, no by, y detrás -ing: for fear of losing it.",
+     "s": "Nobody spoke up for fear of losing their job.",
+     "q": "Nobody spoke up ___ losing their job.",
+     "a": [
+      "for fear of"
+     ],
+     "opts": [
+      "for fear of",
+      "by fear to",
+      "for fear to",
+      "for scare of"
+     ],
+     "again": {
+      "s": "He didn't open the letter, for fear of bad news.",
+      "q": "He didn't open the letter, ___ bad news.",
+      "a": [
+       "for fear of"
+      ]
+     },
+     "join": {
+      "id": "co-for-fear-of-u",
+      "type": "transform",
+      "q": "He didn't move. He was afraid of waking the baby.",
+      "stem": "He didn't move for fear of",
+      "a": [
+       "He didn't move for fear of waking the baby.",
+       "He didn't move for fear of waking the baby up.",
+       "He didn't move for fear of waking up the baby."
+      ],
+      "s": "He didn't move for fear of waking the baby.",
+      "why": "En medio, sin coma."
+     }
+    },
+    {
+     "id": "co-assuming",
+     "term": "assuming",
+     "level": "C1",
+     "group": "condicion",
+     "es": "suponiendo que",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "El that es opcional. Detrás, presente, no will.",
+     "s": "Assuming the train's on time, we'll be there by six.",
+     "q": "___ the train's on time, we'll be there by six.",
+     "a": [
+      "Assuming"
+     ],
+     "opts": [
+      "Assuming",
+      "Supposed",
+      "Assumed",
+      "Unless that"
+     ],
+     "again": {
+      "s": "We could eat outside, assuming it doesn't rain.",
+      "q": "We could eat outside, ___ it doesn't rain.",
+      "a": [
+       "assuming",
+       "assuming that",
+       "provided",
+       "as long as",
+       "provided that"
+      ]
+     }
+    },
+    {
+     "id": "co-the-moment",
+     "term": "the moment",
+     "level": "C1",
+     "group": "tiempo",
+     "es": "en el momento en que, nada más",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "sujeto y verbo",
+     "pos": "Al principio con coma, o en medio.",
+     "why": "Sin in ni when: the moment I saw it, no in the moment when.",
+     "s": "I recognised her the moment she walked in.",
+     "q": "I recognised her ___ she walked in.",
+     "a": [
+      "the moment"
+     ],
+     "opts": [
+      "the moment",
+      "in the moment",
+      "from moment",
+      "by moment"
+     ],
+     "again": {
+      "s": "Call me the moment you hear anything.",
+      "q": "Call me ___ you hear anything.",
+      "a": [
+       "the moment",
+       "as soon as",
+       "the minute",
+       "the second",
+       "the instant"
+      ]
+     },
+     "join": {
+      "id": "co-the-moment-u",
+      "type": "transform",
+      "q": "I saw the house. I loved it immediately.",
+      "stem": "The moment",
+      "a": [
+       "The moment I saw the house, I loved it.",
+       "The moment I saw it, I loved {it|the house}."
+      ],
+      "s": "The moment I saw the house, I loved it.",
+      "why": "Al principio con coma, o en medio."
+     }
+    },
+    {
+     "id": "co-subsequently",
+     "term": "subsequently",
+     "level": "C1",
+     "group": "tiempo",
+     "es": "posteriormente",
+     "type": "linker",
+     "reg": "formal",
+     "after": "verbo, o coma y frase",
+     "pos": "Delante del verbo, o al principio con coma.",
+     "why": "Dice que pasó después, no que sea la consecuencia. Eso es consequently.",
+     "s": "He left school at sixteen and subsequently joined a circus.",
+     "q": "He left school at sixteen and ___ joined a circus.",
+     "a": [
+      "subsequently"
+     ],
+     "opts": [
+      "subsequently",
+      "subsequent to",
+      "prior to",
+      "by consequence"
+     ],
+     "again": {
+      "s": "The painting was stolen and subsequently found in a garage.",
+      "q": "The painting was stolen and ___ found in a garage.",
+      "a": [
+       "subsequently",
+       "later",
+       "then",
+       "afterwards"
+      ]
+     },
+     "formal": {
+      "id": "co-subsequently-f",
+      "q": "She studied in Leeds and then moved to Rome.",
+      "word": "then",
+      "gap": "She studied in Leeds and ___ moved to Rome.",
+      "opts": [
+       "subsequently",
+       "namely",
+       "prior to",
+       "thereby"
+      ],
+      "a": [
+       "subsequently"
+      ],
+      "s": "She studied in Leeds and subsequently moved to Rome.",
+      "why": "Subsequently es then en un texto formal o una biografía."
+     }
+    },
+    {
+     "id": "co-prior-to",
+     "term": "prior to",
+     "level": "C1",
+     "group": "tiempo",
+     "es": "antes de, previamente a",
+     "type": "linker",
+     "reg": "formal",
+     "after": "nombre o -ing",
+     "pos": "En medio, o al principio con coma.",
+     "why": "Es before en traje. Con verbo, en -ing: prior to leaving.",
+     "s": "Please turn off your phone prior to entering the theatre.",
+     "q": "Please turn off your phone ___ entering the theatre.",
+     "a": [
+      "prior to"
+     ],
+     "opts": [
+      "prior to",
+      "prior",
+      "before to",
+      "previous"
+     ],
+     "again": {
+      "s": "Prior to the invention of the fridge, people kept food in salt.",
+      "q": "___ the invention of the fridge, people kept food in salt.",
+      "a": [
+       "Prior to",
+       "Before"
+      ]
+     },
+     "formal": {
+      "id": "co-prior-to-f",
+      "q": "Check your seat number before boarding.",
+      "word": "before",
+      "gap": "Check your seat number ___ boarding.",
+      "opts": [
+       "prior to",
+       "owing to",
+       "regardless of",
+       "by means of"
+      ],
+      "a": [
+       "prior to"
+      ],
+      "s": "Check your seat number prior to boarding.",
+      "why": "Prior to es before en los avisos. Con verbo, también -ing."
+     },
+     "join": {
+      "id": "co-prior-to-u",
+      "type": "transform",
+      "q": "I checked the contract. Then I signed it.",
+      "stem": "I checked the contract prior to",
+      "a": [
+       "I checked the contract prior to signing it.",
+       "I checked the contract prior to signing."
+      ],
+      "s": "I checked the contract prior to signing it.",
+      "why": "En medio, o al principio con coma."
+     }
+    },
+    {
+     "id": "co-namely",
+     "term": "namely",
+     "level": "C1",
+     "group": "ejemplos",
+     "es": "a saber, en concreto",
+     "type": "linker",
+     "reg": "formal",
+     "after": "nombres",
+     "pos": "En medio, tras una coma.",
+     "why": "No es por ejemplo: nombra exactamente todo lo que has anunciado.",
+     "s": "One person was missing, namely the groom.",
+     "q": "One person was missing, ___ the groom.",
+     "a": [
+      "namely"
+     ],
+     "opts": [
+      "namely",
+      "such as",
+      "by name of",
+      "mainly of"
+     ],
+     "again": {
+      "s": "Only two countries voted against it, namely France and Malta.",
+      "q": "Only two countries voted against it, ___ France and Malta.",
+      "a": [
+       "namely",
+       "that is",
+       "i.e."
+      ]
+     }
+    },
+    {
+     "id": "co-to-name-but-a-few",
+     "term": "to name but a few",
+     "level": "C1",
+     "group": "ejemplos",
+     "es": "por citar solo algunos",
+     "type": "linker",
+     "reg": "formal",
+     "after": "nada, cierra la lista",
+     "pos": "Al final de una lista, tras una coma.",
+     "why": "Va detrás de los ejemplos, no delante, como such as.",
+     "s": "She's lived in Rome, Oslo and Lima, to name but a few.",
+     "q": "She's lived in Rome, Oslo and Lima, ___.",
+     "a": [
+      "to name but a few"
+     ],
+     "opts": [
+      "to name but a few",
+      "to say but few of",
+      "for naming few",
+      "such as"
+     ],
+     "again": {
+      "s": "They sell cheese, honey and wine, to name but a few.",
+      "q": "They sell cheese, honey and wine, ___.",
+      "a": [
+       "to name but a few",
+       "to name a few",
+       "among other things",
+       "to name just a few",
+       "to name only a few"
+      ]
+     }
+    },
+    {
+     "id": "co-that-is-to-say",
+     "term": "that is to say",
+     "level": "C1",
+     "group": "aclarar",
+     "es": "es decir",
+     "type": "linker",
+     "reg": "formal",
+     "after": "la explicación",
+     "pos": "En medio, entre comas.",
+     "why": "Escrito y corto, i.e. No es this is to say.",
+     "s": "The office opens on weekdays, that is to say, from Monday to Friday.",
+     "q": "The office opens on weekdays, ___, from Monday to Friday.",
+     "a": [
+      "that is to say"
+     ],
+     "opts": [
+      "that is to say",
+      "this is to say it",
+      "it wants to say",
+      "is to say"
+     ],
+     "again": {
+      "s": "He's an only child, that is to say, he has no brothers or sisters.",
+      "q": "He's an only child, ___, he has no brothers or sisters.",
+      "a": [
+       "that is to say",
+       "that is",
+       "in other words",
+       "i.e."
+      ]
+     }
+    },
+    {
+     "id": "co-or-rather",
+     "term": "or rather",
+     "level": "C1",
+     "group": "aclarar",
+     "es": "o mejor dicho",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "la versión corregida",
+     "pos": "En medio, tras una coma.",
+     "why": "Rather, no better: or better said es un calco.",
+     "s": "My cat, or rather my son's cat, has eaten the salmon.",
+     "q": "My cat, ___ my son's cat, has eaten the salmon.",
+     "a": [
+      "or rather"
+     ],
+     "opts": [
+      "or rather",
+      "or better said",
+      "or than",
+      "or other"
+     ],
+     "again": {
+      "s": "I walked home, or rather I ran, because it was dark.",
+      "q": "I walked home, ___ I ran, because it was dark.",
+      "a": [
+       "or rather",
+       "or should I say"
+      ]
+     }
+    },
+    {
+     "id": "co-granted",
+     "term": "granted",
+     "level": "C1",
+     "group": "aclarar",
+     "es": "cierto, lo reconozco",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma, y luego suele venir un but.",
+     "why": "Concedes un punto antes de discutir otro. No es take for granted.",
+     "s": "Granted, it's not a big house, but the garden's huge.",
+     "q": "___, it's not a big house, but the garden's huge.",
+     "a": [
+      "Granted"
+     ],
+     "opts": [
+      "Granted",
+      "Grant",
+      "Given",
+      "Grantedly that"
+     ],
+     "again": {
+      "s": "Granted, he made a mistake, but he did say sorry.",
+      "q": "___, he made a mistake, but he did say sorry.",
+      "a": [
+       "Granted",
+       "Admittedly",
+       "True"
+      ]
+     }
+    },
+    {
+     "id": "co-on-the-whole",
+     "term": "on the whole",
+     "level": "C1",
+     "group": "resumir",
+     "es": "en general, en conjunto",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma.",
+     "why": "Admite excepciones. In general vale, pero es menos natural aquí.",
+     "s": "There were a few problems, but on the whole the party went well.",
+     "q": "There were a few problems, but ___ the party went well.",
+     "a": [
+      "on the whole"
+     ],
+     "opts": [
+      "on the whole",
+      "in the whole",
+      "for the whole",
+      "in whole of"
+     ],
+     "again": {
+      "s": "On the whole, people in the village are friendly.",
+      "q": "___, people in the village are friendly.",
+      "a": [
+       "On the whole",
+       "Generally",
+       "By and large",
+       "In general",
+       "Overall",
+       "For the most part"
+      ]
+     }
+    },
+    {
+     "id": "co-overall",
+     "term": "overall",
+     "level": "C1",
+     "group": "resumir",
+     "es": "en conjunto",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio con coma, o al final.",
+     "why": "No es sobre todo, que es especially o above all.",
+     "s": "The service was slow, but overall we enjoyed the evening.",
+     "q": "The service was slow, but ___ we enjoyed the evening.",
+     "a": [
+      "overall"
+     ],
+     "opts": [
+      "overall",
+      "over all of",
+      "above all of",
+      "especially of"
+     ],
+     "again": {
+      "s": "Overall, it has been a good year for the club.",
+      "q": "___, it has been a good year for the club.",
+      "a": [
+       "Overall",
+       "On the whole",
+       "All in all"
+      ]
+     }
+    },
+    {
+     "id": "co-by-and-large",
+     "term": "by and large",
+     "level": "C1",
+     "group": "resumir",
+     "es": "en líneas generales",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "frase",
+     "pos": "Al principio o en medio, con o sin comas.",
+     "why": "Expresión fija: by and large, no by the large.",
+     "s": "By and large, the critics loved it, although two hated it.",
+     "q": "___, the critics loved it, although two hated it.",
+     "a": [
+      "By and large"
+     ],
+     "opts": [
+      "By and large",
+      "By the large",
+      "By and long",
+      "In large lines"
+     ],
+     "again": {
+      "s": "The students were, by and large, happy with the changes.",
+      "q": "The students were, ___, happy with the changes.",
+      "a": [
+       "by and large",
+       "on the whole",
+       "generally",
+       "in general",
+       "for the most part"
+      ]
+     }
+    },
+    {
+     "id": "co-as-regards",
+     "term": "as regards",
+     "level": "C1",
+     "group": "conversar",
+     "es": "en lo que respecta a",
+     "type": "linker",
+     "reg": "formal",
+     "after": "nombre, coma y frase",
+     "pos": "Al principio.",
+     "why": "Sin to: as regards the price. Con regard, with regard to.",
+     "s": "As regards the date, we haven't decided yet.",
+     "q": "___ the date, we haven't decided yet.",
+     "a": [
+      "As regards"
+     ],
+     "opts": [
+      "As regards",
+      "As regards to",
+      "In regards of",
+      "As regarding of"
+     ],
+     "again": {
+      "s": "As regards food, there will be plenty for everyone.",
+      "q": "___ food, there will be plenty for everyone.",
+      "a": [
+       "As regards",
+       "With regard to",
+       "As for",
+       "Regarding",
+       "Concerning",
+       "With respect to"
+      ]
+     },
+     "formal": {
+      "id": "co-as-regards-f",
+      "q": "As for payment, we accept cash and cards.",
+      "word": "As for",
+      "gap": "___ payment, we accept cash and cards.",
+      "opts": [
+       "As regards",
+       "Unlike",
+       "In spite of",
+       "Owing to"
+      ],
+      "a": [
+       "As regards"
+      ],
+      "s": "As regards payment, we accept cash and cards.",
+      "why": "As regards es más formal que as for. Sin to."
+     }
+    },
+    {
+     "id": "co-come-to-think-of-it",
+     "term": "come to think of it",
+     "level": "C1",
+     "group": "conversar",
+     "es": "ahora que lo pienso",
+     "type": "linker",
+     "reg": "hablado",
+     "after": "coma y frase",
+     "pos": "Al principio o al final, con coma.",
+     "why": "Frase hecha: no cambia ni lleva sujeto. Nada de now that I think it.",
+     "s": "Come to think of it, I haven't seen the cat all day.",
+     "q": "___, I haven't seen the cat all day.",
+     "a": [
+      "Come to think of it"
+     ],
+     "opts": [
+      "Come to think of it",
+      "Coming to think it",
+      "Come to thinking",
+      "Go to think of it"
+     ],
+     "again": {
+      "s": "I've lost my bag. Come to think of it, my keys were in it too.",
+      "q": "I've lost my bag. ___, my keys were in it too.",
+      "a": [
+       "Come to think of it",
+       "Now that I think about it",
+       "Now I come to think of it"
+      ]
+     }
+    },
+    {
+     "id": "co-strictly-speaking",
+     "term": "strictly speaking",
+     "level": "C1",
+     "group": "conversar",
+     "es": "en rigor, estrictamente hablando",
+     "type": "linker",
+     "reg": "neutro",
+     "after": "coma y frase",
+     "pos": "Al principio, con coma, o al final.",
+     "why": "Para ser exacto. Se dice así, no speaking strictly.",
+     "s": "Strictly speaking, a tomato is a fruit.",
+     "q": "___, a tomato is a fruit.",
+     "a": [
+      "Strictly speaking"
+     ],
+     "opts": [
+      "Strictly speaking",
+      "Strictly talking",
+      "Speaking of strict",
+      "Strict to speak"
+     ],
+     "again": {
+      "s": "You're not, strictly speaking, allowed to park here, but nobody checks.",
+      "q": "You're not, ___, allowed to park here, but nobody checks.",
+      "a": [
+       "strictly speaking",
+       "technically"
+      ]
+     }
+    }
+   ],
+   "texts": [
+    {
+     "id": "co-c1-02-x1",
+     "title": "Notas de un museo",
+     "text": "The castle has a sad history. [[1]] the war, it belonged to a duke. He lost all his money at cards, [[2]] leaving his children with nothing. It was [[3]] sold to a rich family, who bought it [[4]] opening a hotel. Only one room is original, [[5]] the kitchen.",
+     "gaps": [
+      {
+       "opts": [
+        "Prior to",
+        "Prior",
+        "Before to"
+       ],
+       "a": [
+        "Prior to"
+       ],
+       "why": "Antes de, con un nombre: prior to."
+      },
+      {
+       "opts": [
+        "thereby",
+        "so that",
+        "by there"
+       ],
+       "a": [
+        "thereby"
+       ],
+       "why": "Con -ing detrás: thereby."
+      },
+      {
+       "opts": [
+        "subsequently",
+        "subsequent",
+        "by consequence"
+       ],
+       "a": [
+        "subsequently"
+       ],
+       "why": "Posteriormente: subsequently."
+      },
+      {
+       "opts": [
+        "with a view to",
+        "in order to",
+        "in view to"
+       ],
+       "a": [
+        "with a view to"
+       ],
+       "why": "Con opening detrás: with a view to."
+      },
+      {
+       "opts": [
+        "namely",
+        "such as",
+        "by name"
+       ],
+       "a": [
+        "namely"
+       ],
+       "why": "Nombra exactamente cuál: namely."
+      }
+     ],
+     "s": "The castle has a sad history. Prior to the war, it belonged to a duke. He lost all his money at cards, thereby leaving his children with nothing. It was subsequently sold to a rich family, who bought it with a view to opening a hotel. Only one room is original, namely the kitchen."
+    },
+    {
+     "id": "co-c1-02-x2",
+     "title": "Opinar sin mojarse demasiado",
+     "text": "[[1]] the city has its problems. [[2]] though, it's a great place to live. [[3]] the weather, you couldn't ask for more. My flat, [[4]] my shoebox, is five minutes from the sea. [[5]] I haven't been to the beach since May!",
+     "gaps": [
+      {
+       "opts": [
+        "Granted,",
+        "Grant,",
+        "Given,"
+       ],
+       "a": [
+        "Granted,"
+       ],
+       "why": "Reconoces un punto: granted."
+      },
+      {
+       "opts": [
+        "On the whole,",
+        "In the whole,",
+        "For the whole,"
+       ],
+       "a": [
+        "On the whole,"
+       ],
+       "why": "En general: on the whole."
+      },
+      {
+       "opts": [
+        "As regards",
+        "As regards to",
+        "In regards of"
+       ],
+       "a": [
+        "As regards"
+       ],
+       "why": "Sin to: as regards."
+      },
+      {
+       "opts": [
+        "or rather",
+        "or better said",
+        "or than"
+       ],
+       "a": [
+        "or rather"
+       ],
+       "why": "O mejor dicho: or rather."
+      },
+      {
+       "opts": [
+        "Come to think of it,",
+        "Coming to think it,",
+        "Go to think of it,"
+       ],
+       "a": [
+        "Come to think of it,"
+       ],
+       "why": "Ahora que lo pienso: come to think of it."
+      }
+     ],
+     "s": "Granted, the city has its problems. On the whole, though, it's a great place to live. As regards the weather, you couldn't ask for more. My flat, or rather my shoebox, is five minutes from the sea. Come to think of it, I haven't been to the beach since May!"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "item": "b1-presentarte-07",
+   "group": "aclarar"
+  },
+  {
+   "item": "b1-presentarte-13",
+   "group": "tiempo"
+  },
+  {
+   "item": "b1-quedar-09",
+   "group": "contraste"
+  },
+  {
+   "item": "b1-quedar-12",
+   "group": "conversar"
+  },
+  {
+   "item": "b2-cena-opinar-01",
+   "group": "conversar"
+  },
+  {
+   "item": "b2-cena-opinar-03",
+   "group": "conversar"
+  },
+  {
+   "item": "b2-cena-opinar-17",
+   "group": "contraste"
+  },
+  {
+   "item": "b2-contar-02",
+   "group": "conversar"
+  },
+  {
+   "item": "b2-contar-04",
+   "group": "sumar"
+  },
+  {
+   "item": "b2-contar-05",
+   "group": "tiempo"
+  },
+  {
+   "item": "b2-contar-06",
+   "group": "conversar"
+  },
+  {
+   "item": "b2-contar-07",
+   "group": "tiempo"
+  },
+  {
+   "item": "b2-contar-08",
+   "group": "conversar"
+  },
+  {
+   "item": "b2-contar-10",
+   "group": "conversar"
+  },
+  {
+   "item": "b2-contar-24",
+   "group": "tiempo"
+  },
+  {
+   "item": "b2-reuniones-25",
+   "group": "tiempo"
+  },
+  {
+   "item": "c1-anecdotas-02",
+   "group": "resumir"
+  },
+  {
+   "item": "c1-matices-11",
+   "group": "aclarar"
+  },
+  {
+   "item": "c1-matices-25",
+   "group": "contraste"
+  }
+ ]
+}

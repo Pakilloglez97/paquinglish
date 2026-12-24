@@ -1,0 +1,388 @@
+{
+ "id": "b1-comparatives",
+ "level": "B1",
+ "title": "Comparatives and superlatives",
+ "intro": "Para comparar cosas, personas y maneras de hacer algo.",
+ "theory": [
+  {
+   "title": "Comparativos",
+   "use": "Los cortos llevan -er. Los largos, more.",
+   "form": "-er than / more… than",
+   "more": [
+    "My car is older than yours.",
+    "This one is more expensive.",
+    "It's easier than it looks."
+   ]
+  },
+  {
+   "title": "Superlativos",
+   "use": "El más de un grupo. Siempre con the, y con in para lugares.",
+   "form": "the -est / the most…",
+   "more": [
+    "It's the tallest building in the city.",
+    "That was the most boring film ever."
+   ]
+  },
+  {
+   "title": "Irregulares",
+   "use": "Good, better, the best. Bad, worse, the worst. Far, further, the furthest.",
+   "form": "better / worse / further",
+   "more": [
+    "Today I feel better.",
+    "It was the worst day of my life."
+   ]
+  },
+  {
+   "title": "Igual o no tanto",
+   "use": "As… as para igual, not as… as para «no tan… como».",
+   "form": "(not) as + adjetivo + as",
+   "more": [
+    "She's as tall as me.",
+    "It's not as cold as yesterday.",
+    "It's much cheaper than the other one."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "She is more tall than me.",
+   "good": "She is taller than me.",
+   "why": "Los adjetivos cortos llevan -er."
+  },
+  {
+   "bad": "It's the best restaurant of the city.",
+   "good": "It's the best restaurant in the city.",
+   "why": "Con lugares, in."
+  },
+  {
+   "bad": "He is as tall than his father.",
+   "good": "He is as tall as his father.",
+   "why": "As… as."
+  }
+ ],
+ "fixed": [
+  "b1-comparatives-8",
+  "b1-comparatives-9",
+  "b1-comparatives-10",
+  "b1-comparatives-11",
+  "b1-comparatives-12",
+  "b1-comparatives-13",
+  "b1-comparatives-14",
+  "b1-comparatives-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-comparatives-8",
+   "type": "choice",
+   "q": "My room is ___ than yours.",
+   "opts": [
+    "smaller",
+    "more small",
+    "the smallest",
+    "small"
+   ],
+   "a": 0,
+   "why": "Corto: -er."
+  },
+  {
+   "id": "b1-comparatives-9",
+   "type": "choice",
+   "q": "This phone is ___ than that one.",
+   "opts": [
+    "more expensive",
+    "expensiver",
+    "most expensive",
+    "the more expensive"
+   ],
+   "a": 0,
+   "why": "Largo: more."
+  },
+  {
+   "id": "b1-comparatives-10",
+   "type": "gap",
+   "q": "That was the ___ (bad) meal of my life.",
+   "a": [
+    "worst"
+   ],
+   "why": "Bad, worse, the worst."
+  },
+  {
+   "id": "b1-comparatives-11",
+   "type": "fix",
+   "q": "She is more old than her husband.",
+   "a": [
+    "She is older than her husband."
+   ],
+   "why": "Old es corto: older."
+  },
+  {
+   "id": "b1-comparatives-12",
+   "type": "choice",
+   "q": "It's the oldest bridge ___ the country.",
+   "opts": [
+    "in",
+    "of",
+    "from",
+    "at"
+   ],
+   "a": 0,
+   "why": "Con lugares, in."
+  },
+  {
+   "id": "b1-comparatives-13",
+   "type": "gap",
+   "q": "This exercise is ___ (easy) than the last one.",
+   "a": [
+    "easier"
+   ],
+   "why": "Acaba en -y: easier."
+  },
+  {
+   "id": "b1-comparatives-14",
+   "type": "choice",
+   "q": "Today isn't as hot ___ yesterday.",
+   "opts": [
+    "as",
+    "than",
+    "that",
+    "like"
+   ],
+   "a": 0,
+   "why": "As… as."
+  },
+  {
+   "id": "b1-comparatives-15",
+   "type": "transform",
+   "q": "My brother is taller than me.",
+   "stem": "I'm not",
+   "a": [
+    "I'm not as tall as {my brother|he is|him}.",
+    "I'm not so tall as my brother."
+   ],
+   "why": "Not as… as: no tan… como."
+  },
+  {
+   "id": "b1-comparatives-16",
+   "type": "choice",
+   "q": "This is ___ film I've ever seen.",
+   "opts": [
+    "the funniest",
+    "the most funny of",
+    "funnier",
+    "the funnier"
+   ],
+   "a": 0,
+   "why": "El más de todos: the -est."
+  },
+  {
+   "id": "b1-comparatives-17",
+   "type": "choice",
+   "q": "He drives ___ than his sister.",
+   "opts": [
+    "more carefully",
+    "carefuler",
+    "more careful",
+    "most carefully"
+   ],
+   "a": 0,
+   "why": "Es una manera de hacer algo: carefully."
+  },
+  {
+   "id": "b1-comparatives-18",
+   "type": "choice",
+   "q": "It's ___ colder in January.",
+   "opts": [
+    "much",
+    "very",
+    "more",
+    "too"
+   ],
+   "a": 0,
+   "why": "Delante de un comparativo: much, no very."
+  },
+  {
+   "id": "b1-comparatives-19",
+   "type": "gap",
+   "q": "You speak English ___ (good) than me.",
+   "a": [
+    "better"
+   ],
+   "why": "Good y well: better."
+  },
+  {
+   "id": "b1-comparatives-20",
+   "type": "gap",
+   "q": "What's the ___ (interesting) place you've visited?",
+   "a": [
+    "most interesting"
+   ],
+   "why": "Largo: the most."
+  },
+  {
+   "id": "b1-comparatives-21",
+   "type": "gap",
+   "q": "The bigger the house, the ___ (high) the bills.",
+   "a": [
+    "higher"
+   ],
+   "why": "Cuanto más…, más…: the + comparativo dos veces."
+  },
+  {
+   "id": "b1-comparatives-22",
+   "type": "fix",
+   "q": "It's the more beautiful beach in Spain.",
+   "a": [
+    "It is the most beautiful beach in Spain."
+   ],
+   "why": "Superlativo: the most."
+  },
+  {
+   "id": "b1-comparatives-23",
+   "type": "fix",
+   "q": "My bag is heavier that yours.",
+   "a": [
+    "My bag is heavier than yours."
+   ],
+   "why": "Than, con n."
+  },
+  {
+   "id": "b1-comparatives-24",
+   "type": "transform",
+   "q": "No river in the world is longer than this one.",
+   "stem": "This is",
+   "a": [
+    "This is the longest river in the world."
+   ],
+   "why": "Superlativo + in the world."
+  },
+  {
+   "id": "b1-comparatives-25",
+   "type": "transform",
+   "q": "The red one costs less than the blue one.",
+   "stem": "The red one is",
+   "a": [
+    "The red one is cheaper than the blue one.",
+    "The red one is less expensive than the blue one."
+   ],
+   "why": "Costar menos: cheaper."
+  },
+  {
+   "id": "b1-comparatives-26",
+   "type": "translate",
+   "q": "Es mejor que el otro.",
+   "a": [
+    "{It is|He is|This is|This one is|That is} better than the other{ one|}."
+   ],
+   "why": "Good: better than."
+  },
+  {
+   "id": "b1-comparatives-27",
+   "type": "translate",
+   "q": "Es el hotel más caro de la ciudad.",
+   "a": [
+    "{It is|This is|That is} the most expensive hotel in {the|this} {city|town}."
+   ],
+   "why": "De la ciudad: in the city."
+  },
+  {
+   "id": "b1-comparatives-28",
+   "type": "translate",
+   "q": "No es tan difícil como parece.",
+   "a": [
+    "It is not as {difficult|hard} as it {looks|seems}.",
+    "It is not so {difficult|hard} as it {looks|seems}."
+   ],
+   "why": "Not as… as."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-comparatives-29",
+   "words": [
+    "this",
+    "is",
+    "the",
+    "best",
+    "coffee",
+    "in",
+    "town"
+   ],
+   "a": [
+    "This is the best coffee in town."
+   ],
+   "why": "In town, sin the."
+  },
+  {
+   "id": "b1-comparatives-30",
+   "words": [
+    "he",
+    "is",
+    "a",
+    "bit",
+    "taller",
+    "than",
+    "his",
+    "brother"
+   ],
+   "a": [
+    "He is a bit taller than his brother.",
+    "His brother is a bit taller than he."
+   ],
+   "why": "A bit + comparativo."
+  },
+  {
+   "id": "b1-comparatives-31",
+   "words": [
+    "my",
+    "flat",
+    "is",
+    "not",
+    "as",
+    "big",
+    "as",
+    "yours"
+   ],
+   "a": [
+    "My flat is not as big as yours.",
+    "Yours is not as big as my flat."
+   ],
+   "why": "Not as… as."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-comparatives-32",
+   "text": "It's getting colder and colder."
+  },
+  {
+   "id": "b1-comparatives-33",
+   "text": "She's the youngest person in the team."
+  },
+  {
+   "id": "b1-comparatives-34",
+   "text": "The train is faster than the bus."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-comparatives-35",
+   "text": "It's better than I expected.",
+   "tip": "Than es débil: «dhən»."
+  },
+  {
+   "id": "b1-comparatives-36",
+   "text": "She's as tall as me.",
+   "tip": "Los dos as son débiles: «əz»."
+  },
+  {
+   "id": "b1-comparatives-37",
+   "text": "That's the most expensive one.",
+   "tip": "Most expensive: la fuerza va en -PEN-."
+  },
+  {
+   "id": "b1-comparatives-38",
+   "text": "It's much easier now.",
+   "tip": "Easier: «ízier»."
+  }
+ ]
+}

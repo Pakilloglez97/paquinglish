@@ -1,0 +1,418 @@
+{
+ "id": "b2-until-by",
+ "level": "B2",
+ "title": "By, until, during, while, in case",
+ "intro": "Para plazos, duraciones y por si acaso.",
+ "theory": [
+  {
+   "title": "By y until",
+   "use": "By es el plazo: como muy tarde. Until es que algo sigue hasta ese momento.",
+   "form": "by + momento / until + momento",
+   "more": [
+    "Please reply by Friday.",
+    "The shop is open until nine."
+   ]
+  },
+  {
+   "title": "During, while y for",
+   "use": "During va con nombre, while con una frase y for con cuánto dura.",
+   "form": "during + nombre / while + frase / for + duración",
+   "more": [
+    "I slept during the film.",
+    "I slept while you were cooking."
+   ]
+  },
+  {
+   "title": "In case",
+   "use": "«Por si…». Va con presente aunque hables del futuro.",
+   "form": "in case + presente",
+   "more": [
+    "Take a coat in case it gets cold.",
+    "I'll write it down in case I forget."
+   ]
+  },
+  {
+   "title": "By the time",
+   "use": "«Para cuando…». También con presente si hablas del futuro.",
+   "form": "by the time + presente, will…",
+   "more": [
+    "By the time you arrive, we'll be ready.",
+    "By the time I got there, it had finished."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I'll finish it until Monday.",
+   "good": "I'll finish it by Monday.",
+   "why": "Es un plazo: by."
+  },
+  {
+   "bad": "I fell asleep during I was reading.",
+   "good": "I fell asleep while I was reading.",
+   "why": "Delante de una frase, while."
+  },
+  {
+   "bad": "Take an umbrella in case it will rain.",
+   "good": "Take an umbrella in case it rains.",
+   "why": "In case va con presente."
+  }
+ ],
+ "fixed": [
+  "b2-until-by-8",
+  "b2-until-by-9",
+  "b2-until-by-10",
+  "b2-until-by-11",
+  "b2-until-by-12",
+  "b2-until-by-13",
+  "b2-until-by-14",
+  "b2-until-by-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-until-by-8",
+   "type": "choice",
+   "q": "You have to hand in the essay ___ Thursday at the latest.",
+   "opts": [
+    "by",
+    "until",
+    "for",
+    "during"
+   ],
+   "a": 0,
+   "why": "Como muy tarde: by."
+  },
+  {
+   "id": "b2-until-by-9",
+   "type": "choice",
+   "q": "I'm staying at the library ___ six, and then I'm going home.",
+   "opts": [
+    "until",
+    "by",
+    "for",
+    "during"
+   ],
+   "a": 0,
+   "why": "Sigue hasta las seis: until."
+  },
+  {
+   "id": "b2-until-by-10",
+   "type": "gap",
+   "q": "Nobody spoke ___ the exam. (a lo largo del examen)",
+   "a": [
+    "during",
+    "throughout"
+   ],
+   "why": "Delante de nombre, during."
+  },
+  {
+   "id": "b2-until-by-11",
+   "type": "choice",
+   "q": "Take my number in case you ___ lost.",
+   "opts": [
+    "get",
+    "will get",
+    "would get",
+    "getting"
+   ],
+   "a": 0,
+   "why": "In case va con presente."
+  },
+  {
+   "id": "b2-until-by-12",
+   "type": "fix",
+   "q": "We were in Rome during five days.",
+   "a": [
+    "We were in Rome for five days."
+   ],
+   "why": "Cuánto dura: for."
+  },
+  {
+   "id": "b2-until-by-13",
+   "type": "gap",
+   "q": "___ I was cooking, the phone rang. (mientras)",
+   "a": [
+    "While",
+    "When",
+    "As"
+   ],
+   "why": "Delante de una frase, while."
+  },
+  {
+   "id": "b2-until-by-14",
+   "type": "fix",
+   "q": "I'll call you when I will arrive.",
+   "a": [
+    "I will call you when I arrive."
+   ],
+   "why": "When, until o as soon as van con presente."
+  },
+  {
+   "id": "b2-until-by-15",
+   "type": "transform",
+   "q": "Take some water because you might get thirsty.",
+   "stem": "Take some water in case",
+   "a": [
+    "Take some water in case you get thirsty.",
+    "Take some water in case you are thirsty."
+   ],
+   "why": "In case + presente."
+  },
+  {
+   "id": "b2-until-by-16",
+   "type": "choice",
+   "q": "By the time we got to the station, the train ___.",
+   "opts": [
+    "had left",
+    "leaves",
+    "has left",
+    "will leave"
+   ],
+   "a": 0,
+   "why": "Ya había salido: past perfect."
+  },
+  {
+   "id": "b2-until-by-17",
+   "type": "choice",
+   "q": "Let's wait ___ it stops raining.",
+   "opts": [
+    "until",
+    "by",
+    "during",
+    "for"
+   ],
+   "a": 0,
+   "why": "Hasta que: until."
+  },
+  {
+   "id": "b2-until-by-18",
+   "type": "choice",
+   "q": "I'll have finished this book ___ the weekend.",
+   "opts": [
+    "by",
+    "until",
+    "while",
+    "for"
+   ],
+   "a": 0,
+   "why": "Para el fin de semana: by."
+  },
+  {
+   "id": "b2-until-by-19",
+   "type": "choice",
+   "q": "She learned a lot of Greek ___ her stay in Athens.",
+   "opts": [
+    "during",
+    "while",
+    "for",
+    "until"
+   ],
+   "a": 0,
+   "why": "Delante de nombre, during."
+  },
+  {
+   "id": "b2-until-by-20",
+   "type": "gap",
+   "q": "I've been waiting ___ more than an hour!",
+   "a": [
+    "for"
+   ],
+   "why": "Cuánto dura: for."
+  },
+  {
+   "id": "b2-until-by-21",
+   "type": "gap",
+   "q": "Don't open your eyes until I ___ (tell) you.",
+   "a": [
+    "tell",
+    "have told"
+   ],
+   "why": "Until va con presente."
+  },
+  {
+   "id": "b2-until-by-22",
+   "type": "gap",
+   "q": "I'll make some sandwiches in case we ___ (be) hungry later.",
+   "a": [
+    "are",
+    "get"
+   ],
+   "why": "In case va con presente."
+  },
+  {
+   "id": "b2-until-by-23",
+   "type": "fix",
+   "q": "The museum is closed by Tuesday. It opens again on Wednesday.",
+   "a": [
+    "The museum is closed until Wednesday.",
+    "The museum is closed until Tuesday. It opens again on Wednesday.",
+    "The museum is closed until Wednesday. It opens again on Wednesday."
+   ],
+   "why": "Sigue cerrado hasta entonces: until."
+  },
+  {
+   "id": "b2-until-by-24",
+   "type": "fix",
+   "q": "He hurt his knee while the match.",
+   "a": [
+    "He hurt his knee during the match."
+   ],
+   "why": "Delante de nombre, during."
+  },
+  {
+   "id": "b2-until-by-25",
+   "type": "fix",
+   "q": "I'll stay here until you will come back.",
+   "a": [
+    "I will stay here until you come back.",
+    "I will stay here till you come back."
+   ],
+   "why": "Until va con presente."
+  },
+  {
+   "id": "b2-until-by-26",
+   "type": "transform",
+   "q": "The latest you can pay is 1 May.",
+   "stem": "You must pay",
+   "a": [
+    "You must pay by {1 May|1st May|the 1st of May|May 1|May 1st}."
+   ],
+   "why": "Plazo: by."
+  },
+  {
+   "id": "b2-until-by-27",
+   "type": "transform",
+   "q": "I fell asleep during the lesson. (while / the teacher / talk)",
+   "stem": "I fell asleep while",
+   "a": [
+    "I fell asleep while the teacher {was talking|talked}."
+   ],
+   "why": "Delante de una frase, while."
+  },
+  {
+   "id": "b2-until-by-28",
+   "type": "translate",
+   "q": "Tengo que terminarlo para el lunes.",
+   "a": [
+    "I {have to|must|need to|have got to} finish it by Monday.",
+    "I {have to|must|need to} {have|get} it {finished|done} by Monday."
+   ],
+   "why": "Plazo: by."
+  },
+  {
+   "id": "b2-until-by-29",
+   "type": "translate",
+   "q": "Me quedé hasta el final.",
+   "a": [
+    "I stayed until the {very |}end.",
+    "I stayed till the {very |}end.",
+    "I stayed to the {very |}end."
+   ],
+   "why": "Hasta: until o till."
+  },
+  {
+   "id": "b2-until-by-30",
+   "type": "translate",
+   "q": "Llévate un abrigo por si hace frío.",
+   "a": [
+    "{Take|Bring} a {coat|jacket} {with you |}in case {it is|it gets|you are|you get} cold."
+   ],
+   "why": "In case + presente."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-until-by-31",
+   "words": [
+    "we",
+    "stayed",
+    "in",
+    "the",
+    "car",
+    "until",
+    "the",
+    "rain",
+    "stopped"
+   ],
+   "a": [
+    "We stayed in the car until the rain stopped.",
+    "Until the rain stopped we stayed in the car."
+   ],
+   "why": "Hasta que: until."
+  },
+  {
+   "id": "b2-until-by-32",
+   "words": [
+    "I'll",
+    "be",
+    "back",
+    "by",
+    "the",
+    "time",
+    "you",
+    "wake",
+    "up"
+   ],
+   "a": [
+    "I'll be back by the time you wake up.",
+    "By the time you wake up I'll be back."
+   ],
+   "why": "By the time + presente."
+  },
+  {
+   "id": "b2-until-by-33",
+   "words": [
+    "she",
+    "phoned",
+    "while",
+    "you",
+    "were",
+    "having",
+    "a",
+    "shower"
+   ],
+   "a": [
+    "She phoned while you were having a shower.",
+    "While you were having a shower she phoned.",
+    "You were having a shower while she phoned."
+   ],
+   "why": "While + frase."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-until-by-34",
+   "text": "I need an answer by tomorrow morning."
+  },
+  {
+   "id": "b2-until-by-35",
+   "text": "Keep the receipt in case you want to change it."
+  },
+  {
+   "id": "b2-until-by-36",
+   "text": "We didn't get home until three in the morning."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-until-by-37",
+   "text": "I'll be there by ten.",
+   "tip": "I'll es débil: «ail»."
+  },
+  {
+   "id": "b2-until-by-38",
+   "text": "Just in case.",
+   "tip": "Just in se une: «yástin»."
+  },
+  {
+   "id": "b2-until-by-39",
+   "text": "I can't stay until the end.",
+   "tip": "La fuerza cae en can't y en end."
+  },
+  {
+   "id": "b2-until-by-40",
+   "text": "What did you do during the summer?",
+   "tip": "During: «diúring» o «chúring»."
+  }
+ ]
+}

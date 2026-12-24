@@ -1,0 +1,16 @@
+{
+  "name": "Paquinglish",
+  "short_name": "Paquinglish",
+  "description": "Inglés de B1 a C1, a ratos y con guasa malagueña",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e6f1f8",
+  "theme_color": "#1f2f63",
+  "icons": [
+    { "src": "icono/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono/redondo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+ "id": "b1-conditionals",
+ "level": "B1",
+ "title": "Zero and first conditional",
+ "intro": "Para lo que siempre pasa y para lo que puede pasar.",
+ "theory": [
+  {
+   "title": "Condicional cero",
+   "use": "Algo que pasa siempre que se da la condición.",
+   "form": "if + presente, presente",
+   "more": [
+    "If you heat ice, it melts.",
+    "If I drink coffee late, I don't sleep."
+   ]
+  },
+  {
+   "title": "Primer condicional",
+   "use": "Algo posible en el futuro. Will va solo en el resultado, nunca detrás de if.",
+   "form": "if + presente, will + infinitivo",
+   "more": [
+    "If it rains, we'll stay at home.",
+    "I'll call you if I need help."
+   ]
+  },
+  {
+   "title": "Unless",
+   "use": "Quiere decir if not: a menos que. El verbo va en afirmativo.",
+   "form": "unless + presente",
+   "more": [
+    "We'll be late unless we leave now.",
+    "I won't go unless you come with me."
+   ]
+  },
+  {
+   "title": "Otras opciones",
+   "use": "En el resultado también caben can, might, should o una orden.",
+   "form": "if + presente, can / might / orden",
+   "more": [
+    "If you're tired, go to bed.",
+    "If we hurry, we might catch the train."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "If it will rain, we'll stay at home.",
+   "good": "If it rains, we'll stay at home.",
+   "why": "Detrás de if va presente."
+  },
+  {
+   "bad": "Unless you don't study, you'll fail.",
+   "good": "Unless you study, you'll fail.",
+   "why": "Unless ya es negativo."
+  },
+  {
+   "bad": "If you will see her, tell her.",
+   "good": "If you see her, tell her.",
+   "why": "Nada de will detrás de if."
+  }
+ ],
+ "fixed": [
+  "b1-conditionals-8",
+  "b1-conditionals-9",
+  "b1-conditionals-10",
+  "b1-conditionals-11",
+  "b1-conditionals-12",
+  "b1-conditionals-13",
+  "b1-conditionals-14",
+  "b1-conditionals-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-conditionals-8",
+   "type": "choice",
+   "q": "If you ___ water to 100 degrees, it boils.",
+   "opts": [
+    "heat",
+    "will heat",
+    "heated",
+    "heating"
+   ],
+   "a": 0,
+   "why": "Siempre pasa: presente en las dos partes."
+  },
+  {
+   "id": "b1-conditionals-9",
+   "type": "choice",
+   "q": "If it rains tomorrow, we ___ at home.",
+   "opts": [
+    "will stay",
+    "stayed",
+    "would stayed",
+    "staying"
+   ],
+   "a": 0,
+   "why": "Futuro posible: will + verbo."
+  },
+  {
+   "id": "b1-conditionals-10",
+   "type": "gap",
+   "q": "If she ___ (call), I'll tell you.",
+   "a": [
+    "calls"
+   ],
+   "why": "Detrás de if, presente, con -s."
+  },
+  {
+   "id": "b1-conditionals-11",
+   "type": "fix",
+   "q": "If I will see him, I'll give him the message.",
+   "a": [
+    "If I see him, I'll give him the message."
+   ],
+   "why": "Nada de will detrás de if."
+  },
+  {
+   "id": "b1-conditionals-12",
+   "type": "choice",
+   "q": "We'll miss the train ___ we hurry.",
+   "opts": [
+    "unless",
+    "if",
+    "when",
+    "because"
+   ],
+   "a": 0,
+   "why": "A menos que: unless."
+  },
+  {
+   "id": "b1-conditionals-13",
+   "type": "gap",
+   "q": "If you don't hurry, you ___ (miss) the bus.",
+   "a": [
+    "will miss",
+    "are going to miss",
+    "might miss",
+    "may miss",
+    "could miss"
+   ],
+   "why": "Resultado futuro: will miss."
+  },
+  {
+   "id": "b1-conditionals-14",
+   "type": "choice",
+   "q": "If you're cold, ___ a jacket.",
+   "opts": [
+    "put on",
+    "to put on",
+    "will put on",
+    "putting on"
+   ],
+   "a": 0,
+   "why": "También cabe una orden."
+  },
+  {
+   "id": "b1-conditionals-15",
+   "type": "transform",
+   "q": "If you don't tell me, I can't help you.",
+   "stem": "Unless",
+   "a": [
+    "Unless you tell me, I can't help you."
+   ],
+   "why": "Unless + afirmativa = if not."
+  },
+  {
+   "id": "b1-conditionals-16",
+   "type": "choice",
+   "q": "Plants ___ if you don't water them.",
+   "opts": [
+    "die",
+    "died",
+    "dying",
+    "would died"
+   ],
+   "a": 0,
+   "why": "Pasa siempre: presente."
+  },
+  {
+   "id": "b1-conditionals-17",
+   "type": "choice",
+   "q": "What will you do if you ___ the job?",
+   "opts": [
+    "don't get",
+    "won't get",
+    "didn't got",
+    "not get"
+   ],
+   "a": 0,
+   "why": "Detrás de if, presente."
+  },
+  {
+   "id": "b1-conditionals-18",
+   "type": "choice",
+   "q": "If we leave now, we ___ arrive before dark. I'm not sure.",
+   "opts": [
+    "might",
+    "must to",
+    "will to",
+    "are"
+   ],
+   "a": 0,
+   "why": "No es seguro: might."
+  },
+  {
+   "id": "b1-conditionals-19",
+   "type": "gap",
+   "q": "I ___ (not / go) to the party if I'm still ill.",
+   "a": [
+    "will not go",
+    "am not going to go"
+   ],
+   "why": "Resultado futuro: won't go."
+  },
+  {
+   "id": "b1-conditionals-20",
+   "type": "gap",
+   "q": "If you ___ (mix) blue and yellow, you get green.",
+   "a": [
+    "mix"
+   ],
+   "why": "Pasa siempre: presente."
+  },
+  {
+   "id": "b1-conditionals-21",
+   "type": "gap",
+   "q": "What ___ (happen) if I press this button?",
+   "a": [
+    "happens",
+    "will happen"
+   ],
+   "why": "Valen las dos: happens si es siempre así, will happen si vas a hacerlo."
+  },
+  {
+   "id": "b1-conditionals-22",
+   "type": "fix",
+   "q": "Unless you don't leave now, you'll be late.",
+   "a": [
+    "Unless you leave now, you'll be late.",
+    "If you don't leave now, you'll be late."
+   ],
+   "why": "Unless ya es negativo."
+  },
+  {
+   "id": "b1-conditionals-23",
+   "type": "fix",
+   "q": "If he don't call, I'll be angry.",
+   "a": [
+    "If he doesn't call, I'll be angry."
+   ],
+   "why": "He doesn't."
+  },
+  {
+   "id": "b1-conditionals-24",
+   "type": "transform",
+   "q": "Study hard and you will pass.",
+   "stem": "If you",
+   "a": [
+    "If you study hard, you will pass."
+   ],
+   "why": "If + presente, will."
+  },
+  {
+   "id": "b1-conditionals-25",
+   "type": "transform",
+   "q": "Take an umbrella, or you'll get wet.",
+   "stem": "If you don't",
+   "a": [
+    "If you don't take an umbrella, you'll get wet."
+   ],
+   "why": "If you don't + verbo."
+  },
+  {
+   "id": "b1-conditionals-26",
+   "type": "translate",
+   "q": "Si llueve, no iremos.",
+   "a": [
+    "If it rains, we {will not|are not going to} go."
+   ],
+   "why": "If + presente, will."
+  },
+  {
+   "id": "b1-conditionals-27",
+   "type": "translate",
+   "q": "Si tienes hambre, come algo.",
+   "a": [
+    "If you are hungry, {eat something|have something|have something to eat|get something to eat}."
+   ],
+   "why": "Resultado con una orden."
+  },
+  {
+   "id": "b1-conditionals-28",
+   "type": "translate",
+   "q": "Si quieres, te ayudo.",
+   "a": [
+    "If you {want|like|want me to}, I {will|can} help you."
+   ],
+   "why": "Lo ofreces ahora: I'll help you."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-conditionals-29",
+   "words": [
+    "I",
+    "will",
+    "be",
+    "angry",
+    "if",
+    "you",
+    "are",
+    "late"
+   ],
+   "a": [
+    "I will be angry if you are late.",
+    "If you are late I will be angry."
+   ],
+   "why": "Con if en medio, sin coma."
+  },
+  {
+   "id": "b1-conditionals-30",
+   "words": [
+    "what",
+    "will",
+    "you",
+    "do",
+    "if",
+    "it",
+    "rains"
+   ],
+   "a": [
+    "What will you do if it rains?",
+    "If it rains what will you do."
+   ],
+   "why": "Will en el resultado y presente tras if."
+  },
+  {
+   "id": "b1-conditionals-31",
+   "words": [
+    "you",
+    "won't",
+    "pass",
+    "unless",
+    "you",
+    "study"
+   ],
+   "a": [
+    "You won't pass unless you study.",
+    "Unless you study you won't pass."
+   ],
+   "why": "Unless + afirmativa."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-conditionals-32",
+   "text": "If you see Mark, say hello."
+  },
+  {
+   "id": "b1-conditionals-33",
+   "text": "I'll wait here unless it rains."
+  },
+  {
+   "id": "b1-conditionals-34",
+   "text": "If I have time, I'll cook dinner."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-conditionals-35",
+   "text": "If it rains, we'll take a taxi.",
+   "tip": "If it se une: «ífit»."
+  },
+  {
+   "id": "b1-conditionals-36",
+   "text": "I'll let you know if I hear anything.",
+   "tip": "Let you know: «létchunóu»."
+  },
+  {
+   "id": "b1-conditionals-37",
+   "text": "What'll we do if they don't come?",
+   "tip": "What'll: «wótəl»."
+  },
+  {
+   "id": "b1-conditionals-38",
+   "text": "You'll be fine if you relax.",
+   "tip": "You'll es corto: «yəl»."
+  }
+ ]
+}

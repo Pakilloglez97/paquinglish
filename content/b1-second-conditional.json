@@ -1,0 +1,394 @@
+{
+ "id": "b1-second-conditional",
+ "level": "B1",
+ "title": "Second conditional",
+ "intro": "Para imaginar algo que no es real o que ves muy difícil.",
+ "theory": [
+  {
+   "title": "Cómo se forma",
+   "use": "Imaginas otra situación, de ahora o del futuro. El verbo va en pasado, pero no hablas del pasado.",
+   "form": "if + pasado simple, would + infinitivo",
+   "more": [
+    "If I had more time, I'd learn Italian.",
+    "If she lived nearer, we'd see her more."
+   ]
+  },
+  {
+   "title": "If I were you",
+   "use": "Con be se usa were para todas las personas. Al hablar también oirás was. Sirve para aconsejar.",
+   "form": "if I were you, I would…",
+   "more": [
+    "If I were you, I'd say no.",
+    "If he were here, he'd know what to do."
+   ]
+  },
+  {
+   "title": "Primero o segundo",
+   "use": "Con el primero lo ves posible. Con el segundo, imaginario o poco probable.",
+   "form": "if I win / if I won",
+   "more": [
+    "If I win the match, I'll be happy.",
+    "If I won the lottery, I'd stop working."
+   ]
+  },
+  {
+   "title": "Could y might",
+   "use": "Could si hablas de lo que podrías hacer y might si no lo tienes claro.",
+   "form": "if + pasado, could / might + infinitivo",
+   "more": [
+    "If we had a car, we could go to the mountains."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "If I would have money, I would travel.",
+   "good": "If I had money, I would travel.",
+   "why": "Detrás de if va pasado, no would."
+  },
+  {
+   "bad": "If I was you, I will tell him.",
+   "good": "If I were you, I would tell him.",
+   "why": "Situación imaginaria: were y would."
+  },
+  {
+   "bad": "If I had a car, I will drive to work.",
+   "good": "If I had a car, I would drive to work.",
+   "why": "Si if va en pasado, el resultado va con would."
+  }
+ ],
+ "fixed": [
+  "b1-second-conditional-8",
+  "b1-second-conditional-9",
+  "b1-second-conditional-10",
+  "b1-second-conditional-11",
+  "b1-second-conditional-12",
+  "b1-second-conditional-13",
+  "b1-second-conditional-14",
+  "b1-second-conditional-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-second-conditional-8",
+   "type": "choice",
+   "q": "If I ___ rich, I'd buy a boat.",
+   "opts": [
+    "were",
+    "am",
+    "would be",
+    "will be"
+   ],
+   "a": 0,
+   "why": "Imaginario: were."
+  },
+  {
+   "id": "b1-second-conditional-9",
+   "type": "gap",
+   "q": "If I had more time, I ___ (learn) Japanese.",
+   "a": [
+    "would learn",
+    "could learn",
+    "might learn"
+   ],
+   "why": "Resultado imaginario: would + verbo."
+  },
+  {
+   "id": "b1-second-conditional-10",
+   "type": "choice",
+   "q": "What would you do if you ___ a wallet in the street?",
+   "opts": [
+    "found",
+    "find",
+    "would find",
+    "have found"
+   ],
+   "a": 0,
+   "why": "Detrás de if, pasado: found."
+  },
+  {
+   "id": "b1-second-conditional-11",
+   "type": "fix",
+   "q": "If I would live near the sea, I would swim every day.",
+   "a": [
+    "If I lived near the sea, I would swim every day."
+   ],
+   "why": "Detrás de if no va would."
+  },
+  {
+   "id": "b1-second-conditional-12",
+   "type": "gap",
+   "q": "If she ___ (not / work) so much, she'd be less tired.",
+   "a": [
+    "did not work"
+   ],
+   "why": "Pasado negativo: didn't work."
+  },
+  {
+   "id": "b1-second-conditional-13",
+   "type": "choice",
+   "q": "If I ___ you, I'd take the job.",
+   "opts": [
+    "were",
+    "am",
+    "would be",
+    "be"
+   ],
+   "a": 0,
+   "why": "Consejo: if I were you."
+  },
+  {
+   "id": "b1-second-conditional-14",
+   "type": "choice",
+   "q": "If we had a bigger car, we ___ take the dog.",
+   "opts": [
+    "could",
+    "can",
+    "will",
+    "could to"
+   ],
+   "a": 0,
+   "why": "Podríamos: could."
+  },
+  {
+   "id": "b1-second-conditional-15",
+   "type": "transform",
+   "q": "I don't have a garden, so I don't have a dog.",
+   "stem": "If I had",
+   "a": [
+    "If I had a garden, I {would|could|might} {have|get} a dog."
+   ],
+   "why": "Lo contrario de la realidad: had, would."
+  },
+  {
+   "id": "b1-second-conditional-16",
+   "type": "choice",
+   "q": "I ___ happier if I had a different job.",
+   "opts": [
+    "would be",
+    "will be",
+    "was",
+    "am"
+   ],
+   "a": 0,
+   "why": "Resultado imaginario: would be."
+  },
+  {
+   "id": "b1-second-conditional-17",
+   "type": "choice",
+   "q": "If you could live anywhere, where ___ live?",
+   "opts": [
+    "would you",
+    "will you",
+    "do you",
+    "you would"
+   ],
+   "a": 0,
+   "why": "Pregunta: would you."
+  },
+  {
+   "id": "b1-second-conditional-18",
+   "type": "choice",
+   "q": "If I ___ the answer, I'd tell you. But I don't.",
+   "opts": [
+    "knew",
+    "know",
+    "would know",
+    "have known"
+   ],
+   "a": 0,
+   "why": "No la sé: pasado, knew."
+  },
+  {
+   "id": "b1-second-conditional-19",
+   "type": "gap",
+   "q": "If it ___ (not / be) so cold, we could eat outside.",
+   "a": [
+    "were not",
+    "was not"
+   ],
+   "why": "Con be, weren't o wasn't."
+  },
+  {
+   "id": "b1-second-conditional-20",
+   "type": "gap",
+   "q": "Who ___ (you / invite) if you had a party?",
+   "a": [
+    "would you invite"
+   ],
+   "why": "Would + sujeto + verbo."
+  },
+  {
+   "id": "b1-second-conditional-21",
+   "type": "gap",
+   "q": "He'd feel better if he ___ (do) more exercise.",
+   "a": [
+    "did"
+   ],
+   "why": "Do, did."
+  },
+  {
+   "id": "b1-second-conditional-22",
+   "type": "fix",
+   "q": "If I had a car, I will drive to work.",
+   "a": [
+    "If I had a car, I would drive to work.",
+    "If I have a car, I will drive to work."
+   ],
+   "why": "If en pasado, resultado con would."
+  },
+  {
+   "id": "b1-second-conditional-23",
+   "type": "fix",
+   "q": "I would call her if I would have her number.",
+   "a": [
+    "I would call her if I had her number.",
+    "If I had her number, I would call her."
+   ],
+   "why": "Detrás de if, had."
+  },
+  {
+   "id": "b1-second-conditional-24",
+   "type": "transform",
+   "q": "I think you should talk to him.",
+   "stem": "If I were you,",
+   "a": [
+    "If I were you, I would {talk|speak} to him."
+   ],
+   "why": "Consejo: if I were you, I'd."
+  },
+  {
+   "id": "b1-second-conditional-25",
+   "type": "transform",
+   "q": "He's so shy that he doesn't talk to people.",
+   "stem": "If he weren't",
+   "a": [
+    "If he weren't {so |}shy, he {would|might|could} talk to people."
+   ],
+   "why": "Lo contrario: weren't, would."
+  },
+  {
+   "id": "b1-second-conditional-26",
+   "type": "translate",
+   "q": "Si tuviera dinero, compraría una casa.",
+   "a": [
+    "If I had {the |some |}money, I would buy a house."
+   ],
+   "why": "Tuviera: had. Compraría: would buy."
+  },
+  {
+   "id": "b1-second-conditional-27",
+   "type": "translate",
+   "q": "Yo que tú, no lo haría.",
+   "a": [
+    "If I {were|was} you, I would not do {it|that|this}."
+   ],
+   "why": "Yo que tú: if I were you."
+  },
+  {
+   "id": "b1-second-conditional-28",
+   "type": "translate",
+   "q": "¿Qué harías si perdieras el trabajo?",
+   "a": [
+    "What would you do if you lost {your|the} job?",
+    "If you lost {your|the} job, what would you do?"
+   ],
+   "why": "Would en el resultado y pasado tras if."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-second-conditional-29",
+   "words": [
+    "I",
+    "would",
+    "help",
+    "you",
+    "if",
+    "I",
+    "could"
+   ],
+   "a": [
+    "I would help you if I could.",
+    "If I could I would help you.",
+    "If I could help you I would.",
+    "I would if I could help you."
+   ],
+   "why": "If I could: si pudiera."
+  },
+  {
+   "id": "b1-second-conditional-30",
+   "words": [
+    "where",
+    "would",
+    "you",
+    "go",
+    "if",
+    "you",
+    "had",
+    "a",
+    "week",
+    "off"
+   ],
+   "a": [
+    "Where would you go if you had a week off?",
+    "If you had a week off where would you go."
+   ],
+   "why": "Would + sujeto, y pasado tras if."
+  },
+  {
+   "id": "b1-second-conditional-31",
+   "words": [
+    "it",
+    "would",
+    "be",
+    "easier",
+    "if",
+    "we",
+    "had",
+    "a",
+    "map"
+   ],
+   "a": [
+    "It would be easier if we had a map.",
+    "If we had a map it would be easier."
+   ],
+   "why": "Resultado con would be."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-second-conditional-32",
+   "text": "If I knew, I would tell you."
+  },
+  {
+   "id": "b1-second-conditional-33",
+   "text": "What would you do in my place?"
+  },
+  {
+   "id": "b1-second-conditional-34",
+   "text": "If we lived closer, I'd visit you."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-second-conditional-35",
+   "text": "If I were you, I'd wait.",
+   "tip": "I'd wait: la d casi no se oye, pero cambia el sentido."
+  },
+  {
+   "id": "b1-second-conditional-36",
+   "text": "What would you do if you won?",
+   "tip": "Would you: «wúdyu» o «wúdju»."
+  },
+  {
+   "id": "b1-second-conditional-37",
+   "text": "I'd go if I had the money.",
+   "tip": "If I had: «ifáihad»."
+  },
+  {
+   "id": "b1-second-conditional-38",
+   "text": "It'd be great if you could come.",
+   "tip": "It'd be: «ítədbi»."
+  }
+ ]
+}

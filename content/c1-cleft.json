@@ -1,0 +1,391 @@
+{
+ "id": "c1-cleft",
+ "level": "C1",
+ "title": "Cleft sentences",
+ "intro": "Para poner el foco en una parte de la frase: «lo que necesito es…», «fue él quien…».",
+ "theory": [
+  {
+   "title": "It is… that",
+   "use": "Destacas una persona, cosa, momento o lugar.",
+   "form": "it is / was + foco + that (who)",
+   "more": [
+    "It was Ana who broke it.",
+    "It's the noise that I can't stand.",
+    "It was in Rome that they met."
+   ]
+  },
+  {
+   "title": "What… is",
+   "use": "Equivale a «lo que». El foco va al final.",
+   "form": "what + frase + is / was + foco",
+   "more": [
+    "What I need is a holiday.",
+    "What annoys me is his tone."
+   ]
+  },
+  {
+   "title": "What… do is",
+   "use": "Para destacar una acción entera.",
+   "form": "what + sujeto + do + is (to) + infinitivo",
+   "more": [
+    "What we did was call the police.",
+    "What you should do is talk to her."
+   ]
+  },
+  {
+   "title": "All, the reason, the thing",
+   "use": "Otras formas de presentar el foco.",
+   "form": "all (that), the reason why, the thing that + is",
+   "more": [
+    "All I want is some peace.",
+    "The reason why I left was the salary."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "It was Ana which told me.",
+   "good": "It was Ana who told me.",
+   "why": "Con personas, who o that."
+  },
+  {
+   "bad": "That I need is time.",
+   "good": "What I need is time.",
+   "why": "«Lo que» es what, no that."
+  },
+  {
+   "bad": "Was in 2010 when we met.",
+   "good": "It was in 2010 that we met.",
+   "why": "No olvides it. Detrás de una fecha así, lo cuidado es that."
+  }
+ ],
+ "fixed": [
+  "c1-cleft-8",
+  "c1-cleft-9",
+  "c1-cleft-10",
+  "c1-cleft-11",
+  "c1-cleft-12",
+  "c1-cleft-13",
+  "c1-cleft-14",
+  "c1-cleft-15"
+ ],
+ "grammar": [
+  {
+   "id": "c1-cleft-8",
+   "type": "choice",
+   "q": "___ I really need is a good night's sleep.",
+   "opts": [
+    "What",
+    "That",
+    "Which",
+    "It"
+   ],
+   "a": 0,
+   "why": "Lo que: what."
+  },
+  {
+   "id": "c1-cleft-9",
+   "type": "choice",
+   "q": "It was my brother ___ taught me to swim.",
+   "opts": [
+    "who",
+    "which",
+    "what",
+    "whom"
+   ],
+   "a": 0,
+   "why": "Persona y sujeto: who o that."
+  },
+  {
+   "id": "c1-cleft-10",
+   "type": "gap",
+   "q": "It was in this café ___ they signed the deal.",
+   "a": [
+    "that",
+    "where"
+   ],
+   "why": "Lo cuidado es that. Where también se oye."
+  },
+  {
+   "id": "c1-cleft-11",
+   "type": "fix",
+   "q": "That I like about her is her honesty.",
+   "a": [
+    "What I like about her is her honesty."
+   ],
+   "why": "Lo que: what."
+  },
+  {
+   "id": "c1-cleft-12",
+   "type": "choice",
+   "q": "What he did ___ all the money.",
+   "opts": [
+    "was spend",
+    "is spent",
+    "spent",
+    "was spends"
+   ],
+   "a": 0,
+   "why": "What he did was + infinitivo."
+  },
+  {
+   "id": "c1-cleft-13",
+   "type": "gap",
+   "q": "___ I want is a quiet weekend, nothing else.",
+   "a": [
+    "all",
+    "what",
+    "all that",
+    "the only thing",
+    "the thing"
+   ],
+   "why": "All I want: lo único que quiero."
+  },
+  {
+   "id": "c1-cleft-14",
+   "type": "choice",
+   "q": "___ reason I'm calling is to say sorry.",
+   "opts": [
+    "The",
+    "A",
+    "What",
+    "It's"
+   ],
+   "a": 0,
+   "why": "The reason (why)… is."
+  },
+  {
+   "id": "c1-cleft-15",
+   "type": "transform",
+   "q": "I can't stand the traffic.",
+   "stem": "What I",
+   "a": [
+    "What I can't stand is the traffic."
+   ],
+   "why": "What + frase + is + foco."
+  },
+  {
+   "id": "c1-cleft-16",
+   "type": "choice",
+   "q": "It's not the price that worries me. ___ worries me is the quality.",
+   "opts": [
+    "What",
+    "That",
+    "It",
+    "Which that"
+   ],
+   "a": 0,
+   "why": "Lo que me preocupa: what worries me."
+  },
+  {
+   "id": "c1-cleft-17",
+   "type": "choice",
+   "q": "It wasn't until Friday ___ I got the results.",
+   "opts": [
+    "that",
+    "what",
+    "which",
+    "than"
+   ],
+   "a": 0,
+   "why": "It wasn't until… that: no fue hasta… cuando."
+  },
+  {
+   "id": "c1-cleft-18",
+   "type": "choice",
+   "q": "What surprised me ___ how calm she was.",
+   "opts": [
+    "was",
+    "were",
+    "it was",
+    "is that"
+   ],
+   "a": 0,
+   "why": "Lo que viene detrás es una sola idea: was."
+  },
+  {
+   "id": "c1-cleft-19",
+   "type": "gap",
+   "q": "What I don't understand ___ (be) why he lied.",
+   "a": [
+    "is"
+   ],
+   "why": "What… is."
+  },
+  {
+   "id": "c1-cleft-20",
+   "type": "gap",
+   "q": "The thing ___ I miss most is the food.",
+   "a": [
+    "that",
+    "which"
+   ],
+   "why": "The thing that… También se puede omitir."
+  },
+  {
+   "id": "c1-cleft-21",
+   "type": "gap",
+   "q": "It ___ (be) Marta who called yesterday, not Eva.",
+   "a": [
+    "was"
+   ],
+   "why": "Yesterday: it was."
+  },
+  {
+   "id": "c1-cleft-22",
+   "type": "fix",
+   "q": "It was in Rome what we met.",
+   "a": [
+    "It was in Rome {that|where|} we met.",
+    "We met in Rome."
+   ],
+   "why": "It was + foco + that."
+  },
+  {
+   "id": "c1-cleft-23",
+   "type": "fix",
+   "q": "What we need it is more time.",
+   "a": [
+    "What we need is more time."
+   ],
+   "why": "What we need ya es el sujeto: sobra it."
+  },
+  {
+   "id": "c1-cleft-24",
+   "type": "transform",
+   "q": "Pedro found the mistake. (not Juan)",
+   "stem": "It was",
+   "a": [
+    "It was Pedro {who|that} found the mistake{|, not Juan|, and not Juan}.",
+    "It was Pedro, not Juan, {who|that} found the mistake."
+   ],
+   "why": "It was + persona + who."
+  },
+  {
+   "id": "c1-cleft-25",
+   "type": "transform",
+   "q": "I only want to sleep.",
+   "stem": "All I",
+   "a": [
+    "All I want {is|to do is} {to |}sleep."
+   ],
+   "why": "All I want is."
+  },
+  {
+   "id": "c1-cleft-26",
+   "type": "translate",
+   "q": "Lo que me gusta es el silencio.",
+   "a": [
+    "{What|The thing|The thing that} I like is {the |}{silence|quiet}."
+   ],
+   "why": "Lo que: what."
+  },
+  {
+   "id": "c1-cleft-27",
+   "type": "translate",
+   "q": "Fue ella quien me llamó.",
+   "a": [
+    "It was {her|she} {who|that} {called|phoned|rang} me.",
+    "She was the one {who|that} {called|phoned|rang} me."
+   ],
+   "why": "It was her who es lo normal al hablar."
+  },
+  {
+   "id": "c1-cleft-28",
+   "type": "translate",
+   "q": "Lo que hicimos fue esperar.",
+   "a": [
+    "What we did was {to |}wait."
+   ],
+   "why": "What we did was + infinitivo."
+  }
+ ],
+ "order": [
+  {
+   "id": "c1-cleft-29",
+   "words": [
+    "it",
+    "is",
+    "his",
+    "attitude",
+    "that",
+    "I",
+    "find",
+    "difficult"
+   ],
+   "a": [
+    "It is his attitude that I find difficult."
+   ],
+   "why": "It is + foco + that."
+  },
+  {
+   "id": "c1-cleft-30",
+   "words": [
+    "what",
+    "matters",
+    "most",
+    "is",
+    "the",
+    "result"
+   ],
+   "a": [
+    "What matters most is the result.",
+    "The result is what matters most."
+   ],
+   "why": "What matters: lo que importa."
+  },
+  {
+   "id": "c1-cleft-31",
+   "words": [
+    "what",
+    "you",
+    "need",
+    "to",
+    "do",
+    "is",
+    "relax"
+   ],
+   "a": [
+    "What you need to do is relax.",
+    "Relax is what you need to do."
+   ],
+   "why": "What you need to do is + infinitivo."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "c1-cleft-32",
+   "text": "What I love about this city is the light."
+  },
+  {
+   "id": "c1-cleft-33",
+   "text": "It was the second question that confused me."
+  },
+  {
+   "id": "c1-cleft-34",
+   "text": "All you have to do is press this button."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "c1-cleft-35",
+   "text": "What I mean is, we don't have time.",
+   "tip": "Pausa corta después de is."
+  },
+  {
+   "id": "c1-cleft-36",
+   "text": "It's you I'm worried about.",
+   "tip": "La fuerza va en you."
+  },
+  {
+   "id": "c1-cleft-37",
+   "text": "What happened was, I missed the train.",
+   "tip": "Muy normal al contar algo. Sube la voz en was."
+  },
+  {
+   "id": "c1-cleft-38",
+   "text": "The thing is, I can't afford it.",
+   "tip": "The thing is: el caso es que."
+  }
+ ]
+}

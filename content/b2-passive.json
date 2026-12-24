@@ -1,0 +1,390 @@
+{
+ "id": "b2-passive",
+ "level": "B2",
+ "title": "The passive",
+ "intro": "Para hablar de lo que se hace sin decir quién, o cuando da igual quién.",
+ "theory": [
+  {
+   "title": "Cómo se forma",
+   "use": "El objeto pasa al principio. El verbo be lleva el tiempo y el verbo principal va en participio.",
+   "form": "be en el tiempo que toque + participio",
+   "more": [
+    "The room is cleaned every day.",
+    "The bridge was built in 1920.",
+    "Two people have been injured."
+   ]
+  },
+  {
+   "title": "Con continuos y modales",
+   "use": "Con continuos aparece being. Con modales, be sin más.",
+   "form": "is being + participio / must be + participio",
+   "more": [
+    "The road is being repaired.",
+    "The report must be finished today.",
+    "The windows can't be opened."
+   ]
+  },
+  {
+   "title": "Quién lo hace",
+   "use": "Solo se dice si importa, con by. La herramienta o el material va con with.",
+   "form": "by + persona / with + herramienta",
+   "more": [
+    "The song was written by a young teacher.",
+    "The door was opened with a hammer."
+   ]
+  },
+  {
+   "title": "Se dice que…",
+   "use": "Para noticias y opiniones generales hay dos formas.",
+   "form": "It is said that… / He is said to…",
+   "more": [
+    "It is said that the house is empty.",
+    "He is said to be very rich."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "The house was build in 1990.",
+   "good": "The house was built in 1990.",
+   "why": "Siempre participio: built, no build."
+  },
+  {
+   "bad": "I was born in Málaga by my mother.",
+   "good": "I was born in Málaga.",
+   "why": "El by solo se pone si aporta algo."
+  },
+  {
+   "bad": "The letter was sended yesterday.",
+   "good": "The letter was sent yesterday.",
+   "why": "Ojo con los irregulares: send, sent, sent."
+  }
+ ],
+ "fixed": [
+  "b2-passive-8",
+  "b2-passive-9",
+  "b2-passive-10",
+  "b2-passive-11",
+  "b2-passive-12",
+  "b2-passive-13",
+  "b2-passive-14",
+  "b2-passive-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-passive-8",
+   "type": "choice",
+   "q": "This bread ___ every morning.",
+   "opts": [
+    "is baked",
+    "bakes",
+    "is baking",
+    "has baked"
+   ],
+   "a": 0,
+   "why": "El pan no hornea: lo hornean. Pasiva en presente."
+  },
+  {
+   "id": "b2-passive-9",
+   "type": "gap",
+   "q": "The bridge ___ (build) in 1920.",
+   "a": [
+    "was built"
+   ],
+   "why": "Una fecha pasada: was + participio."
+  },
+  {
+   "id": "b2-passive-10",
+   "type": "fix",
+   "q": "The letters was sent yesterday.",
+   "a": [
+    "The letters were sent yesterday."
+   ],
+   "why": "Letters es plural: were."
+  },
+  {
+   "id": "b2-passive-11",
+   "type": "choice",
+   "q": "Our kitchen ___ at the moment, so we're eating out.",
+   "opts": [
+    "is being painted",
+    "is painting",
+    "is painted",
+    "has painted"
+   ],
+   "a": 0,
+   "why": "At the moment: is being + participio."
+  },
+  {
+   "id": "b2-passive-12",
+   "type": "gap",
+   "q": "Your order ___ (already / send). It will arrive tomorrow.",
+   "a": [
+    "has already been sent",
+    "was already sent"
+   ],
+   "why": "Hecho reciente sin fecha: has already been sent."
+  },
+  {
+   "id": "b2-passive-13",
+   "type": "choice",
+   "q": "The work ___ by Friday. It's in the contract.",
+   "opts": [
+    "must be finished",
+    "must finish",
+    "must finished",
+    "must been finished"
+   ],
+   "a": 0,
+   "why": "Modal + be + participio."
+  },
+  {
+   "id": "b2-passive-14",
+   "type": "choice",
+   "q": "The lock was broken ___ a hammer.",
+   "opts": [
+    "with",
+    "by",
+    "from",
+    "for"
+   ],
+   "a": 0,
+   "why": "El martillo es la herramienta: with. Con by iría la persona."
+  },
+  {
+   "id": "b2-passive-15",
+   "type": "transform",
+   "q": "Someone stole my bike last night.",
+   "stem": "My bike",
+   "a": [
+    "My bike {was|got} stolen last night."
+   ],
+   "why": "Steal, stole, stolen. Quién lo hizo no se sabe, así que no se dice."
+  },
+  {
+   "id": "b2-passive-16",
+   "type": "choice",
+   "q": "The old cinema ___ down next year.",
+   "opts": [
+    "will be knocked",
+    "will knock",
+    "is knocking",
+    "will have knocked"
+   ],
+   "a": 0,
+   "why": "Futuro: will be + participio."
+  },
+  {
+   "id": "b2-passive-17",
+   "type": "choice",
+   "q": "He is said ___ three languages.",
+   "opts": [
+    "to speak",
+    "that he speaks",
+    "speaking",
+    "speaks"
+   ],
+   "a": 0,
+   "why": "He is said to + infinitivo."
+  },
+  {
+   "id": "b2-passive-18",
+   "type": "choice",
+   "q": "These phones ___ in Korea.",
+   "opts": [
+    "are made",
+    "make",
+    "are making",
+    "made"
+   ],
+   "a": 0,
+   "why": "Pasiva en presente: are made."
+  },
+  {
+   "id": "b2-passive-19",
+   "type": "gap",
+   "q": "The meeting ___ (cancel) because of the snow yesterday.",
+   "a": [
+    "was cancelled"
+   ],
+   "why": "Yesterday: was + participio."
+  },
+  {
+   "id": "b2-passive-20",
+   "type": "gap",
+   "q": "The results ___ (publish) next Monday.",
+   "a": [
+    "will be published",
+    "are going to be published",
+    "are being published",
+    "are published"
+   ],
+   "why": "Futuro: will be published. También valen las otras formas de futuro."
+  },
+  {
+   "id": "b2-passive-21",
+   "type": "gap",
+   "q": "When we arrived, the car ___ (still / repair), so we had to wait.",
+   "a": [
+    "was still being repaired"
+   ],
+   "why": "Estaba en marcha: was being + participio."
+  },
+  {
+   "id": "b2-passive-22",
+   "type": "fix",
+   "q": "The film was directed for a Spanish woman.",
+   "a": [
+    "The film was directed by a Spanish woman."
+   ],
+   "why": "Quien lo hace va con by."
+  },
+  {
+   "id": "b2-passive-23",
+   "type": "fix",
+   "q": "English is speaking here.",
+   "a": [
+    "English is spoken here."
+   ],
+   "why": "Speak, spoke, spoken."
+  },
+  {
+   "id": "b2-passive-24",
+   "type": "transform",
+   "q": "They are building a new hospital.",
+   "stem": "A new hospital",
+   "a": [
+    "A new hospital is being built{| by them}."
+   ],
+   "why": "Presente continuo: is being built."
+  },
+  {
+   "id": "b2-passive-25",
+   "type": "transform",
+   "q": "People say that the hotel is haunted.",
+   "stem": "The hotel",
+   "a": [
+    "The hotel is said to be haunted."
+   ],
+   "why": "Is said to + infinitivo."
+  },
+  {
+   "id": "b2-passive-26",
+   "type": "translate",
+   "q": "Me robaron el móvil en el metro.",
+   "a": [
+    "My {mobile|phone|mobile phone} {was|got} stolen {on|in} the {underground|metro|tube|subway}.",
+    "I had my {mobile|phone|mobile phone} stolen {on|in} the {underground|metro|tube|subway}.",
+    "{Someone|Somebody|They} stole my {mobile|phone|mobile phone} {on|in} the {underground|metro|tube|subway}."
+   ],
+   "why": "Lo normal es pasiva con my phone delante."
+  },
+  {
+   "id": "b2-passive-27",
+   "type": "translate",
+   "q": "Están reparando la carretera.",
+   "a": [
+    "The road is being {repaired|fixed|mended}.",
+    "They are {repairing|fixing|mending} the road."
+   ],
+   "why": "Is being repaired. En activa también es correcto."
+  },
+  {
+   "id": "b2-passive-28",
+   "type": "translate",
+   "q": "Se habla inglés en muchos países.",
+   "a": [
+    "English is spoken in {many|a lot of|lots of} countries.",
+    "{People|They} speak English in {many|a lot of|lots of} countries."
+   ],
+   "why": "El «se habla» español suele ser pasiva en inglés."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-passive-29",
+   "words": [
+    "the",
+    "keys",
+    "must",
+    "be",
+    "left",
+    "at",
+    "reception"
+   ],
+   "a": [
+    "The keys must be left at reception."
+   ],
+   "why": "Modal + be + participio."
+  },
+  {
+   "id": "b2-passive-30",
+   "words": [
+    "the",
+    "photos",
+    "have",
+    "not",
+    "been",
+    "printed",
+    "yet"
+   ],
+   "a": [
+    "The photos have not been printed yet.",
+    "The photos have not yet been printed."
+   ],
+   "why": "Present perfect: have been + participio, y yet al final."
+  },
+  {
+   "id": "b2-passive-31",
+   "words": [
+    "was",
+    "the",
+    "door",
+    "locked",
+    "when",
+    "you",
+    "arrived"
+   ],
+   "a": [
+    "Was the door locked when you arrived?"
+   ],
+   "why": "Pregunta: was va delante."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-passive-32",
+   "text": "The house was built by my grandfather."
+  },
+  {
+   "id": "b2-passive-33",
+   "text": "The lift is being repaired this morning."
+  },
+  {
+   "id": "b2-passive-34",
+   "text": "All the tickets have been sold."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-passive-35",
+   "text": "The meeting's been cancelled.",
+   "tip": "Meeting's been es has been. Suena «mitingsbin»."
+  },
+  {
+   "id": "b2-passive-36",
+   "text": "It was made in Spain.",
+   "tip": "Was es débil: «wəz»."
+  },
+  {
+   "id": "b2-passive-37",
+   "text": "The road is being repaired again.",
+   "tip": "Being tiene dos sílabas: bí-ing."
+  },
+  {
+   "id": "b2-passive-38",
+   "text": "These doors must be kept closed.",
+   "tip": "Must be: la t de must no se oye."
+  }
+ ]
+}

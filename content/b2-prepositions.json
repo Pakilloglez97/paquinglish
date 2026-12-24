@@ -1,0 +1,414 @@
+{
+ "id": "b2-prepositions",
+ "level": "B2",
+ "title": "Fixed prepositions",
+ "intro": "Para saber qué preposición pide cada palabra: good at, depend on, reason for.",
+ "theory": [
+  {
+   "title": "Adjetivo + preposición",
+   "use": "Se aprenden de dos en dos, porque casi nunca coinciden con el español.",
+   "form": "good at / keen on / proud of / famous for",
+   "more": [
+    "She's really good at chess.",
+    "I'm not very keen on seafood."
+   ]
+  },
+  {
+   "title": "Verbo + preposición",
+   "use": "Muchos llevan una preposición fija, y otros que en español la llevan, en inglés no.",
+   "form": "depend on / listen to / laugh at",
+   "more": [
+    "It depends on the weather.",
+    "Everyone laughed at his joke."
+   ]
+  },
+  {
+   "title": "Nombre + preposición",
+   "use": "También los nombres tienen la suya.",
+   "form": "reason for / increase in / solution to",
+   "more": [
+    "What's the reason for the delay?",
+    "There's been an increase in prices."
+   ]
+  },
+  {
+   "title": "Detrás, siempre -ing",
+   "use": "Si después de la preposición va un verbo, termina en -ing.",
+   "form": "preposición + -ing",
+   "more": [
+    "He apologised for being late.",
+    "I'm tired of waiting."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "It depends of you.",
+   "good": "It depends on you.",
+   "why": "Depender de: depend on."
+  },
+  {
+   "bad": "I'm thinking in you.",
+   "good": "I'm thinking about you.",
+   "why": "Pensar en: think about."
+  },
+  {
+   "bad": "She's married with a nurse.",
+   "good": "She's married to a nurse.",
+   "why": "Casada con: married to."
+  }
+ ],
+ "fixed": [
+  "b2-prepositions-8",
+  "b2-prepositions-9",
+  "b2-prepositions-10",
+  "b2-prepositions-11",
+  "b2-prepositions-12",
+  "b2-prepositions-13",
+  "b2-prepositions-14",
+  "b2-prepositions-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-prepositions-8",
+   "type": "choice",
+   "q": "My sister is brilliant ___ languages.",
+   "opts": [
+    "at",
+    "in",
+    "on",
+    "for"
+   ],
+   "a": 0,
+   "why": "Bueno en algo: good at, brilliant at."
+  },
+  {
+   "id": "b2-prepositions-9",
+   "type": "gap",
+   "q": "Whether we go or not depends ___ the price.",
+   "a": [
+    "on",
+    "upon"
+   ],
+   "why": "Depend on."
+  },
+  {
+   "id": "b2-prepositions-10",
+   "type": "choice",
+   "q": "Nobody could find a solution ___ the problem.",
+   "opts": [
+    "to",
+    "at",
+    "with",
+    "on"
+   ],
+   "a": 0,
+   "why": "Solution to."
+  },
+  {
+   "id": "b2-prepositions-11",
+   "type": "gap",
+   "q": "He apologised for ___ (forget) my birthday.",
+   "a": [
+    "forgetting",
+    "having forgotten"
+   ],
+   "why": "Preposición + -ing."
+  },
+  {
+   "id": "b2-prepositions-12",
+   "type": "fix",
+   "q": "Who is she married with?",
+   "a": [
+    "Who is she married to?"
+   ],
+   "why": "Married to."
+  },
+  {
+   "id": "b2-prepositions-13",
+   "type": "choice",
+   "q": "Málaga is famous ___ its fried fish.",
+   "opts": [
+    "for",
+    "by",
+    "of",
+    "in"
+   ],
+   "a": 0,
+   "why": "Famous for."
+  },
+  {
+   "id": "b2-prepositions-14",
+   "type": "fix",
+   "q": "We discussed about the plan for an hour.",
+   "a": [
+    "We discussed the plan for an hour.",
+    "We talked about the plan for an hour.",
+    "We spoke about the plan for an hour."
+   ],
+   "why": "Discuss no lleva preposición."
+  },
+  {
+   "id": "b2-prepositions-15",
+   "type": "transform",
+   "q": "I find spiders frightening.",
+   "stem": "I am afraid",
+   "a": [
+    "I am afraid of spiders."
+   ],
+   "why": "Afraid of."
+  },
+  {
+   "id": "b2-prepositions-16",
+   "type": "choice",
+   "q": "What's the difference ___ these two phones?",
+   "opts": [
+    "between",
+    "of",
+    "among",
+    "from"
+   ],
+   "a": 0,
+   "why": "Between, porque son dos."
+  },
+  {
+   "id": "b2-prepositions-17",
+   "type": "choice",
+   "q": "I'm fed up ___ this weather.",
+   "opts": [
+    "with",
+    "at",
+    "to",
+    "for"
+   ],
+   "a": 0,
+   "why": "Fed up with."
+  },
+  {
+   "id": "b2-prepositions-18",
+   "type": "choice",
+   "q": "She insisted ___ paying for everyone.",
+   "opts": [
+    "on",
+    "in",
+    "to",
+    "for"
+   ],
+   "a": 0,
+   "why": "Insist on + -ing."
+  },
+  {
+   "id": "b2-prepositions-19",
+   "type": "choice",
+   "q": "There has been a big fall ___ the number of visitors.",
+   "opts": [
+    "in",
+    "to",
+    "at",
+    "on"
+   ],
+   "a": 0,
+   "why": "Subidas y bajadas: rise in, fall in."
+  },
+  {
+   "id": "b2-prepositions-20",
+   "type": "gap",
+   "q": "He's responsible ___ looking after the new students.",
+   "a": [
+    "for"
+   ],
+   "why": "Responsible for."
+  },
+  {
+   "id": "b2-prepositions-21",
+   "type": "gap",
+   "q": "I'm not used to people laughing ___ me.",
+   "a": [
+    "at",
+    "with"
+   ],
+   "why": "Laugh at: reírse de alguien."
+  },
+  {
+   "id": "b2-prepositions-22",
+   "type": "gap",
+   "q": "She succeeded in ___ (pass) her driving test at the third attempt.",
+   "a": [
+    "passing"
+   ],
+   "why": "Preposición + -ing."
+  },
+  {
+   "id": "b2-prepositions-23",
+   "type": "gap",
+   "q": "What's the reason ___ this delay?",
+   "a": [
+    "for",
+    "behind"
+   ],
+   "why": "Reason for."
+  },
+  {
+   "id": "b2-prepositions-24",
+   "type": "fix",
+   "q": "He was accused for stealing a bike.",
+   "a": [
+    "He was accused of stealing a bike."
+   ],
+   "why": "Accuse of."
+  },
+  {
+   "id": "b2-prepositions-25",
+   "type": "fix",
+   "q": "I congratulated her for her exam results.",
+   "a": [
+    "I congratulated her on her exam results."
+   ],
+   "why": "Congratulate on."
+  },
+  {
+   "id": "b2-prepositions-26",
+   "type": "fix",
+   "q": "This town is very different of mine.",
+   "a": [
+    "This town is very different {from|to|than} mine."
+   ],
+   "why": "Different from."
+  },
+  {
+   "id": "b2-prepositions-27",
+   "type": "transform",
+   "q": "This suitcase is mine. (belong)",
+   "stem": "This suitcase",
+   "a": [
+    "This suitcase belongs to me."
+   ],
+   "why": "Belong to."
+  },
+  {
+   "id": "b2-prepositions-28",
+   "type": "transform",
+   "q": "He can't cook very well. (good)",
+   "stem": "He is not",
+   "a": [
+    "He is not {very |}good at cooking.",
+    "He is not a {very |}good cook."
+   ],
+   "why": "Good at + -ing."
+  },
+  {
+   "id": "b2-prepositions-29",
+   "type": "translate",
+   "q": "Depende de ti.",
+   "a": [
+    "It depends on you.",
+    "That depends on you.",
+    "It is up to you.",
+    "That is up to you."
+   ],
+   "why": "Depend on."
+  },
+  {
+   "id": "b2-prepositions-30",
+   "type": "translate",
+   "q": "Estoy harto de esperar.",
+   "a": [
+    "I am {|so |really }{fed up with|fed up of|tired of|sick of|sick and tired of} waiting."
+   ],
+   "why": "Preposición + -ing."
+  },
+  {
+   "id": "b2-prepositions-31",
+   "type": "translate",
+   "q": "¿En qué estás pensando?",
+   "a": [
+    "What are you thinking {about|of}?"
+   ],
+   "why": "La preposición, al final."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-prepositions-32",
+   "words": [
+    "she",
+    "is",
+    "very",
+    "proud",
+    "of",
+    "her",
+    "daughter"
+   ],
+   "a": [
+    "She is very proud of her daughter."
+   ],
+   "why": "Proud of."
+  },
+  {
+   "id": "b2-prepositions-33",
+   "words": [
+    "he",
+    "blamed",
+    "me",
+    "for",
+    "the",
+    "accident"
+   ],
+   "a": [
+    "He blamed me for the accident."
+   ],
+   "why": "Blame someone for something."
+  },
+  {
+   "id": "b2-prepositions-34",
+   "words": [
+    "what",
+    "are",
+    "you",
+    "so",
+    "worried",
+    "about"
+   ],
+   "a": [
+    "What are you so worried about?"
+   ],
+   "why": "La preposición, al final."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-prepositions-35",
+   "text": "I'm not very good at remembering names."
+  },
+  {
+   "id": "b2-prepositions-36",
+   "text": "Thank you for helping me with my bags."
+  },
+  {
+   "id": "b2-prepositions-37",
+   "text": "She was disappointed with the result."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-prepositions-38",
+   "text": "It depends on the weather.",
+   "tip": "Depends on se une: «dipéndson»."
+  },
+  {
+   "id": "b2-prepositions-39",
+   "text": "What are you listening to?",
+   "tip": "Aquí to suena fuerte: /tu/."
+  },
+  {
+   "id": "b2-prepositions-40",
+   "text": "I'm really looking forward to it.",
+   "tip": "La fuerza cae en forward."
+  },
+  {
+   "id": "b2-prepositions-41",
+   "text": "She's good at everything.",
+   "tip": "Good at se une: «gúdat»."
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "id": "b2-causative",
+ "level": "B2",
+ "title": "Have something done",
+ "intro": "Para lo que no haces tú: lo hace otra persona por ti.",
+ "theory": [
+  {
+   "title": "La idea",
+   "use": "En español decimos «me he cortado el pelo» aunque lo corte otro. En inglés hay que marcarlo.",
+   "form": "have + cosa + participio",
+   "more": [
+    "I had my hair cut yesterday.",
+    "We're having the kitchen painted.",
+    "She has her car checked every year."
+   ]
+  },
+  {
+   "title": "Con get",
+   "use": "Significa lo mismo y es más coloquial.",
+   "form": "get + cosa + participio",
+   "more": [
+    "I need to get my phone repaired.",
+    "You should get your eyes tested."
+   ]
+  },
+  {
+   "title": "Algo malo que te pasa",
+   "use": "También para lo que te hacen sin querer tú.",
+   "form": "have + cosa + participio",
+   "more": [
+    "He had his wallet stolen on the train.",
+    "They had their windows broken."
+   ]
+  },
+  {
+   "title": "Decir quién lo hace",
+   "use": "Si quieres nombrar a la persona, have va con infinitivo sin to y get con to.",
+   "form": "have somebody do / get somebody to do",
+   "more": [
+    "I had the mechanic check the brakes.",
+    "I got my brother to help me."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I cut my hair at the hairdresser's.",
+   "good": "I had my hair cut at the hairdresser's.",
+   "why": "Si lo hace otra persona: have + cosa + participio."
+  },
+  {
+   "bad": "I had cut my hair.",
+   "good": "I had my hair cut.",
+   "why": "El orden importa: primero la cosa y después el participio."
+  },
+  {
+   "bad": "I got my brother help me.",
+   "good": "I got my brother to help me.",
+   "why": "Get + persona lleva to."
+  }
+ ],
+ "fixed": [
+  "b2-causative-8",
+  "b2-causative-9",
+  "b2-causative-10",
+  "b2-causative-11",
+  "b2-causative-12",
+  "b2-causative-13",
+  "b2-causative-14",
+  "b2-causative-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-causative-8",
+   "type": "choice",
+   "q": "I can't do it myself, so I'm going to have the car ___.",
+   "opts": [
+    "repaired",
+    "repair",
+    "to repair",
+    "repairing"
+   ],
+   "a": 0,
+   "why": "Have + cosa + participio."
+  },
+  {
+   "id": "b2-causative-9",
+   "type": "gap",
+   "q": "She ___ (have / her hair / cut) yesterday. It looks great.",
+   "a": [
+    "had her hair cut"
+   ],
+   "why": "Primero la cosa y después el participio. Cut no cambia."
+  },
+  {
+   "id": "b2-causative-10",
+   "type": "fix",
+   "q": "I had painted my house by a professional.",
+   "a": [
+    "I {had|got} my house painted by a professional."
+   ],
+   "why": "El orden es have + my house + painted."
+  },
+  {
+   "id": "b2-causative-11",
+   "type": "choice",
+   "q": "You should get your eyes ___.",
+   "opts": [
+    "tested",
+    "test",
+    "to test",
+    "testing"
+   ],
+   "a": 0,
+   "why": "Get funciona igual: cosa + participio."
+  },
+  {
+   "id": "b2-causative-12",
+   "type": "gap",
+   "q": "We ___ (have / the roof / fix) at the moment, so there's a lot of noise.",
+   "a": [
+    "are having the roof fixed"
+   ],
+   "why": "At the moment: are having."
+  },
+  {
+   "id": "b2-causative-13",
+   "type": "choice",
+   "q": "He had his phone ___ on the bus.",
+   "opts": [
+    "stolen",
+    "steal",
+    "stole",
+    "stealing"
+   ],
+   "a": 0,
+   "why": "Algo malo que le pasó: had + cosa + participio."
+  },
+  {
+   "id": "b2-causative-14",
+   "type": "choice",
+   "q": "I got my neighbour ___ me with the boxes.",
+   "opts": [
+    "to help",
+    "help",
+    "helped",
+    "to helping"
+   ],
+   "a": 0,
+   "why": "Get + persona + to."
+  },
+  {
+   "id": "b2-causative-15",
+   "type": "transform",
+   "q": "A mechanic checks my car every year.",
+   "stem": "I have",
+   "a": [
+    "I have my car checked {every year|by a mechanic every year|every year by a mechanic}."
+   ],
+   "why": "Lo hace otro por ti: have my car checked."
+  },
+  {
+   "id": "b2-causative-16",
+   "type": "choice",
+   "q": "How often do you ___ your teeth cleaned?",
+   "opts": [
+    "have",
+    "make",
+    "do",
+    "let"
+   ],
+   "a": 0,
+   "why": "Have o get, nunca make."
+  },
+  {
+   "id": "b2-causative-17",
+   "type": "choice",
+   "q": "We had the gardener ___ a new tree.",
+   "opts": [
+    "plant",
+    "to plant",
+    "planted",
+    "plants"
+   ],
+   "a": 0,
+   "why": "Have + persona + infinitivo sin to."
+  },
+  {
+   "id": "b2-causative-18",
+   "type": "choice",
+   "q": "She's going to ___ a dress made for the wedding.",
+   "opts": [
+    "have",
+    "make",
+    "do",
+    "be"
+   ],
+   "a": 0,
+   "why": "Se lo hacen a medida: have a dress made."
+  },
+  {
+   "id": "b2-causative-19",
+   "type": "gap",
+   "q": "I must ___ (get / this jacket / clean) before Friday.",
+   "a": [
+    "get this jacket cleaned"
+   ],
+   "why": "Get + cosa + participio."
+  },
+  {
+   "id": "b2-causative-20",
+   "type": "gap",
+   "q": "They ___ (have / their house / break) into last summer.",
+   "a": [
+    "had their house broken"
+   ],
+   "why": "Break into: entrar a robar. Had + casa + broken into."
+  },
+  {
+   "id": "b2-causative-21",
+   "type": "gap",
+   "q": "Have you ever ___ (have / your fortune / tell)?",
+   "a": [
+    "had your fortune told"
+   ],
+   "why": "Tell, told, told: que te lean el futuro."
+  },
+  {
+   "id": "b2-causative-22",
+   "type": "fix",
+   "q": "She got her hair cutted.",
+   "a": [
+    "She got her hair cut.",
+    "She had her hair cut."
+   ],
+   "why": "Cut, cut, cut."
+  },
+  {
+   "id": "b2-causative-23",
+   "type": "fix",
+   "q": "I'll have my assistant to call you.",
+   "a": [
+    "I will have my assistant call you.",
+    "I will get my assistant to call you."
+   ],
+   "why": "Have + persona va sin to."
+  },
+  {
+   "id": "b2-causative-24",
+   "type": "transform",
+   "q": "Someone delivered the shopping to our house.",
+   "stem": "We had",
+   "a": [
+    "We had the shopping delivered {to our house|}."
+   ],
+   "why": "Have + cosa + participio."
+  },
+  {
+   "id": "b2-causative-25",
+   "type": "transform",
+   "q": "Someone stole her bag at the airport.",
+   "stem": "She had",
+   "a": [
+    "She had her bag stolen at the airport."
+   ],
+   "why": "Algo malo que le pasó."
+  },
+  {
+   "id": "b2-causative-26",
+   "type": "translate",
+   "q": "Tengo que arreglar el coche. (Lo hará un mecánico.)",
+   "a": [
+    "I {have to|need to|must} {have|get} {the|my} car {repaired|fixed}.",
+    "I have got to {have|get} {the|my} car {repaired|fixed}."
+   ],
+   "why": "Lo hace otro: have o get + cosa + participio."
+  },
+  {
+   "id": "b2-causative-27",
+   "type": "translate",
+   "q": "Me corté el pelo ayer. (En la peluquería.)",
+   "a": [
+    "I {had|got} my hair cut yesterday.",
+    "Yesterday{,|} I {had|got} my hair cut."
+   ],
+   "why": "Had my hair cut, en ese orden."
+  },
+  {
+   "id": "b2-causative-28",
+   "type": "translate",
+   "q": "Le robaron la cartera.",
+   "a": [
+    "{He|She} had {his|her} {wallet|purse} stolen.",
+    "{His|Her} {wallet|purse} was stolen.",
+    "{Someone|Somebody|They} stole {his|her} {wallet|purse}."
+   ],
+   "why": "Had + cosa + stolen. También vale la pasiva."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-causative-29",
+   "words": [
+    "we",
+    "are",
+    "having",
+    "the",
+    "bathroom",
+    "painted",
+    "next",
+    "week"
+   ],
+   "a": [
+    "We are having the bathroom painted next week.",
+    "Next week we are having the bathroom painted."
+   ],
+   "why": "Are having + cosa + participio."
+  },
+  {
+   "id": "b2-causative-30",
+   "words": [
+    "where",
+    "do",
+    "you",
+    "get",
+    "your",
+    "suits",
+    "made"
+   ],
+   "a": [
+    "Where do you get your suits made?"
+   ],
+   "why": "Pregunta con do, y al final el participio."
+  },
+  {
+   "id": "b2-causative-31",
+   "words": [
+    "he",
+    "had",
+    "his",
+    "licence",
+    "taken",
+    "away"
+   ],
+   "a": [
+    "He had his licence taken away."
+   ],
+   "why": "Algo que le hicieron: had + cosa + participio."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-causative-32",
+   "text": "I need to have my watch repaired."
+  },
+  {
+   "id": "b2-causative-33",
+   "text": "She had her photo taken for the website."
+  },
+  {
+   "id": "b2-causative-34",
+   "text": "We got the walls painted white."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-causative-35",
+   "text": "I'm getting my hair cut tomorrow.",
+   "tip": "Getting my: une la g con la m."
+  },
+  {
+   "id": "b2-causative-36",
+   "text": "We had the car checked last week.",
+   "tip": "Checked acaba en /kt/ y con last la t casi se pierde."
+  },
+  {
+   "id": "b2-causative-37",
+   "text": "Where did you have it done?",
+   "tip": "Have it done: la fuerza va en done."
+  },
+  {
+   "id": "b2-causative-38",
+   "text": "You should get that looked at.",
+   "tip": "Looked at se une: «lúktat»."
+  }
+ ]
+}

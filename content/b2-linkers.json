@@ -1,0 +1,401 @@
+{
+ "id": "b2-linkers",
+ "level": "B2",
+ "title": "Linking words",
+ "intro": "Para unir ideas: contraste, causa, resultado y finalidad.",
+ "theory": [
+  {
+   "title": "Contraste",
+   "use": "Although y even though llevan frase. Despite e in spite of llevan nombre o -ing. However va con pausa.",
+   "form": "although + frase / despite + nombre o -ing",
+   "more": [
+    "Although it was late, we went out.",
+    "Despite the rain, we enjoyed it.",
+    "It was expensive. However, we bought it."
+   ]
+  },
+  {
+   "title": "Causa",
+   "use": "Because, as y since llevan frase. Because of y due to, un nombre.",
+   "form": "because + frase / because of + nombre",
+   "more": [
+    "We stayed in because it was cold.",
+    "We stayed in because of the cold."
+   ]
+  },
+  {
+   "title": "Resultado",
+   "use": "So en la conversación. Therefore y as a result, más formales.",
+   "form": "so / therefore / as a result",
+   "more": [
+    "I was tired, so I went home.",
+    "The road was closed. As a result, we arrived late."
+   ]
+  },
+  {
+   "title": "Finalidad",
+   "use": "To o in order to si el sujeto es el mismo. So that si hay otro sujeto o un modal.",
+   "form": "to + infinitivo / so that + sujeto + can, could",
+   "more": [
+    "I called to say thanks.",
+    "Speak up so that everyone can hear you."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "Despite it was late, we went out.",
+   "good": "Although it was late, we went out.",
+   "why": "Despite no lleva sujeto y verbo."
+  },
+  {
+   "bad": "I went there for see her.",
+   "good": "I went there to see her.",
+   "why": "La finalidad con verbo va con to, no con for."
+  },
+  {
+   "bad": "Although it was cold, but we went out.",
+   "good": "Although it was cold, we went out.",
+   "why": "Con although sobra but."
+  }
+ ],
+ "fixed": [
+  "b2-linkers-8",
+  "b2-linkers-9",
+  "b2-linkers-10",
+  "b2-linkers-11",
+  "b2-linkers-12",
+  "b2-linkers-13",
+  "b2-linkers-14",
+  "b2-linkers-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-linkers-8",
+   "type": "choice",
+   "q": "___ it was raining, we went for a walk.",
+   "opts": [
+    "Although",
+    "Despite",
+    "However",
+    "Because of"
+   ],
+   "a": 0,
+   "why": "Detrás hay sujeto y verbo: although."
+  },
+  {
+   "id": "b2-linkers-9",
+   "type": "choice",
+   "q": "___ the traffic, we arrived on time.",
+   "opts": [
+    "Despite",
+    "Although",
+    "Even though",
+    "However"
+   ],
+   "a": 0,
+   "why": "Detrás hay un nombre: despite."
+  },
+  {
+   "id": "b2-linkers-10",
+   "type": "fix",
+   "q": "Despite he was tired, he kept working.",
+   "a": [
+    "Although he was tired, he kept working.",
+    "Despite being tired, he kept working.",
+    "{Even though|Though} he was tired, he kept working.",
+    "In spite of being tired, he kept working.",
+    "He kept working {although|even though|though} he was tired.",
+    "He kept working {despite|in spite of} being tired."
+   ],
+   "why": "Despite no lleva sujeto y verbo."
+  },
+  {
+   "id": "b2-linkers-11",
+   "type": "choice",
+   "q": "The flight was cancelled ___ the storm.",
+   "opts": [
+    "because of",
+    "because",
+    "so that",
+    "although"
+   ],
+   "a": 0,
+   "why": "Un nombre detrás: because of."
+  },
+  {
+   "id": "b2-linkers-12",
+   "type": "gap",
+   "q": "I went to the shop ___ (buy) some bread.",
+   "a": [
+    "to buy",
+    "in order to buy",
+    "so as to buy"
+   ],
+   "why": "Finalidad: to + infinitivo."
+  },
+  {
+   "id": "b2-linkers-13",
+   "type": "choice",
+   "q": "She spoke slowly ___ everyone could understand.",
+   "opts": [
+    "so that",
+    "in order to",
+    "for",
+    "because of"
+   ],
+   "a": 0,
+   "why": "Otro sujeto detrás: so that."
+  },
+  {
+   "id": "b2-linkers-14",
+   "type": "choice",
+   "q": "The hotel was cheap. ___, the rooms were lovely.",
+   "opts": [
+    "However",
+    "Although",
+    "Despite",
+    "Because"
+   ],
+   "a": 0,
+   "why": "Entre dos frases y con coma: however."
+  },
+  {
+   "id": "b2-linkers-15",
+   "type": "transform",
+   "q": "It was very cold, but we swam in the sea.",
+   "stem": "Although",
+   "a": [
+    "Although it was {very |}cold, we swam in the sea."
+   ],
+   "why": "Although sustituye a but."
+  },
+  {
+   "id": "b2-linkers-16",
+   "type": "choice",
+   "q": "He failed the test ___ studying hard.",
+   "opts": [
+    "in spite of",
+    "although",
+    "even though",
+    "however"
+   ],
+   "a": 0,
+   "why": "Detrás hay -ing: in spite of."
+  },
+  {
+   "id": "b2-linkers-17",
+   "type": "choice",
+   "q": "The bridge was closed. ___, we had to take another road.",
+   "opts": [
+    "As a result",
+    "Because",
+    "Although",
+    "So that"
+   ],
+   "a": 0,
+   "why": "Consecuencia: as a result."
+  },
+  {
+   "id": "b2-linkers-18",
+   "type": "choice",
+   "q": "I'll write it down ___ I don't forget.",
+   "opts": [
+    "so that",
+    "in order",
+    "for",
+    "to"
+   ],
+   "a": 0,
+   "why": "Para que no: so that + frase."
+  },
+  {
+   "id": "b2-linkers-19",
+   "type": "gap",
+   "q": "We couldn't sleep because ___ the noise.",
+   "a": [
+    "of"
+   ],
+   "why": "Because of + nombre."
+  },
+  {
+   "id": "b2-linkers-20",
+   "type": "gap",
+   "q": "He's rich, but he isn't happy. In other words, even ___ he's rich, he isn't happy.",
+   "a": [
+    "though"
+   ],
+   "why": "Even though: aunque, con más fuerza."
+  },
+  {
+   "id": "b2-linkers-21",
+   "type": "gap",
+   "q": "In spite of ___ (feel) ill, she went to work.",
+   "a": [
+    "feeling"
+   ],
+   "why": "In spite of + -ing."
+  },
+  {
+   "id": "b2-linkers-22",
+   "type": "fix",
+   "q": "I came here for learn English.",
+   "a": [
+    "I came here to learn English.",
+    "I came here in order to learn English."
+   ],
+   "why": "Finalidad con verbo: to."
+  },
+  {
+   "id": "b2-linkers-23",
+   "type": "fix",
+   "q": "Although it was late, but nobody was tired.",
+   "a": [
+    "Although it was late, nobody was tired.",
+    "It was late, but nobody was tired."
+   ],
+   "why": "Although o but, no los dos."
+  },
+  {
+   "id": "b2-linkers-24",
+   "type": "transform",
+   "q": "We cancelled the picnic because it was raining.",
+   "stem": "We cancelled the picnic because of",
+   "a": [
+    "We cancelled the picnic because of {the |}rain."
+   ],
+   "why": "Because of + nombre."
+  },
+  {
+   "id": "b2-linkers-25",
+   "type": "transform",
+   "q": "He had a bad knee, but he won.",
+   "stem": "Despite",
+   "a": [
+    "Despite {having |}{a|his} bad knee, he won."
+   ],
+   "why": "Despite + nombre o -ing."
+  },
+  {
+   "id": "b2-linkers-26",
+   "type": "translate",
+   "q": "Aunque estaba cansado, salí.",
+   "a": [
+    "{Although|Even though|Though} I was tired, I went out.",
+    "I went out {although|even though|though} I was tired.",
+    "{Despite|In spite of} being tired, I went out."
+   ],
+   "why": "Aunque + frase: although."
+  },
+  {
+   "id": "b2-linkers-27",
+   "type": "translate",
+   "q": "Llegamos tarde por el tráfico.",
+   "a": [
+    "We {arrived|were|got there} late because of {the |}traffic.",
+    "We {arrived|were|got there} late due to {the |}traffic."
+   ],
+   "why": "Por + nombre, como causa: because of."
+  },
+  {
+   "id": "b2-linkers-28",
+   "type": "translate",
+   "q": "Te llamo para darte las gracias.",
+   "a": [
+    "I am {calling|phoning|ringing} {|you }to {thank you|say thank you|say thanks}.",
+    "I am {calling|phoning|ringing} {you |}in order to thank you."
+   ],
+   "why": "Finalidad: to + infinitivo."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-linkers-29",
+   "words": [
+    "despite",
+    "feeling",
+    "nervous",
+    "she",
+    "spoke",
+    "very",
+    "well"
+   ],
+   "a": [
+    "Despite feeling nervous she spoke very well.",
+    "She spoke very well despite feeling nervous."
+   ],
+   "why": "Despite + -ing."
+  },
+  {
+   "id": "b2-linkers-30",
+   "words": [
+    "we",
+    "left",
+    "early",
+    "to",
+    "avoid",
+    "the",
+    "traffic"
+   ],
+   "a": [
+    "We left early to avoid the traffic.",
+    "To avoid the traffic we left early."
+   ],
+   "why": "Finalidad: to avoid."
+  },
+  {
+   "id": "b2-linkers-31",
+   "words": [
+    "I",
+    "bought",
+    "it",
+    "even",
+    "though",
+    "it",
+    "was",
+    "expensive"
+   ],
+   "a": [
+    "I bought it even though it was expensive.",
+    "Even though it was expensive I bought it."
+   ],
+   "why": "Even though + frase."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-linkers-32",
+   "text": "Although it was dark, we found the house."
+  },
+  {
+   "id": "b2-linkers-33",
+   "text": "We took a taxi because of the rain."
+  },
+  {
+   "id": "b2-linkers-34",
+   "text": "Write it down so that you remember it."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-linkers-35",
+   "text": "It was cheap. However, it broke in a week.",
+   "tip": "Haz una pausa después de however."
+  },
+  {
+   "id": "b2-linkers-36",
+   "text": "We went out in spite of the cold.",
+   "tip": "In spite of se une: «inspáitəv»."
+  },
+  {
+   "id": "b2-linkers-37",
+   "text": "I left early so that I could get a seat.",
+   "tip": "That es débil: «dhət»."
+  },
+  {
+   "id": "b2-linkers-38",
+   "text": "Even though I was tired, I couldn't sleep.",
+   "tip": "Though es /ðəʊ/, la gh no se oye."
+  }
+ ]
+}

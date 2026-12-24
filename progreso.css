@@ -1,0 +1,8 @@
+/* Avisos y Tu progreso. Usa las variables y clases de style.css */
+.wrong{justify-self:start;display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:12px;padding:6px 0;border:0;background:none;color:var(--soft);font-size:15px;font-weight:600}.wrong svg{width:17px;height:17px;flex:none}
+.aviso{width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid var(--line);border-radius:20px;padding:20px 18px 12px;background:var(--page);color:var(--ink)}.aviso::backdrop{background:#0b1220b3}
+.aviso textarea{min-height:76px}.aviso .link{justify-self:center}.aviso .opts{grid-template-columns:1fr 1fr}.aviso .opt{font-size:16px;padding:10px 12px}
+.card.one{grid-template-columns:minmax(0,1fr)}.card.one p{margin:0;overflow-wrap:anywhere}.card.one .link{justify-self:start}
+[data-sec=progreso]{--blue:#8a2d5c}
+.cafes{list-style:none;margin:0;padding:0;display:grid;gap:10px}.cafes li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border-radius:18px;padding:10px 18px 10px 10px}.cafes .glass{width:64px;display:block}.cafes b{display:block;font-size:20px}.cafes .soft{display:block}.cafes b,.cafes strong{font-family:"Lilita One",Overpass,sans-serif;font-weight:400}.cafes strong{font-size:30px;color:light-dark(#8a2d5c,#e58ab5);white-space:nowrap}
+.t-progreso{background:#8a2d5c}

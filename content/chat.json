@@ -1,0 +1,5688 @@
+{
+ "days": [
+  {
+   "id": "ch-b1-n01",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Las llaves",
+   "msgs": [
+    "Morning! Slight problem. I've [[locked myself out]] again.",
+    "I only [[popped out]] to take the rubbish down, and the door shut behind me. In my swimming trunks."
+   ],
+   "close": [
+    [
+     "loli",
+     "Come down to the beach, Nigel. At least here your outfit is normal."
+    ]
+   ],
+   "words": [
+    {
+     "term": "lock yourself out",
+     "es": "quedarse fuera sin llaves"
+    },
+    {
+     "term": "pop out",
+     "es": "salir un momento"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You close yourself outside? Again?",
+     "ok": 0,
+     "back": "Did I what? Oh, lock myself out! Yes. Twice this week.",
+     "note": "Es calco del español. Se dice lock yourself out."
+    },
+    {
+     "t": "Oh no! You must to call your landlord.",
+     "ok": 0,
+     "back": "He's in Granada. And my phone's in the flat, so I'm writing from a stranger's.",
+     "note": "La idea es buena, pero must va sin to: you must call."
+    },
+    {
+     "t": "Oh no! Can your landlord let you in?",
+     "ok": 2,
+     "back": "He's in Granada. He laughed for a full minute.",
+     "note": "Perfecto. Let somebody in: abrirle a alguien, dejarle entrar."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n02",
+   "level": "B1",
+   "who": "nigel",
+   "title": "La copia de la llave",
+   "msgs": [
+    "Good news! I've made a [[spare key]]. Now I can never get locked out again.",
+    "I wanted to give it to Loli today, but it [[slipped my mind]].",
+    "So it's on my kitchen table. Next to the other one. And I'm outside."
+   ],
+   "close": [
+    [
+     "loli",
+     "Bring it to the bar tomorrow. I'll put it in the box with your other two hats."
+    ]
+   ],
+   "words": [
+    {
+     "term": "spare key",
+     "es": "copia de la llave"
+    },
+    {
+     "term": "slip my mind",
+     "es": "olvidársele a uno"
+    }
+   ],
+   "replies": [
+    {
+     "t": "No wonder you're always outside!",
+     "ok": 2,
+     "back": "That's fair. My neighbours think I live on the stairs.",
+     "note": "No wonder + frase: no me extraña que. Suena muy natural."
+    },
+    {
+     "t": "It's normal that you're always outside.",
+     "ok": 1,
+     "back": "Normal? I wouldn't call it normal, but thank you.",
+     "note": "Correcto, pero normal que se dice mejor no wonder."
+    },
+    {
+     "t": "You forgot you the key?",
+     "ok": 0,
+     "back": "I forgot me the key, yes. Both of them.",
+     "note": "Olvidarse no es reflexivo en inglés: you forgot the key."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n03",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Ni un euro",
+   "msgs": [
+    "I went out for a short walk and [[ended up]] in Torremolinos.",
+    "Now I need the train back, and I haven't got any money [[on me]].",
+    "Don't worry, though. I'll [[sort it out]]. I always do. Well, sometimes."
+   ],
+   "close": [
+    [
+     "loli",
+     "Torremolinos is a long way for a short walk. Were you wearing the hat, at least?"
+    ]
+   ],
+   "words": [
+    {
+     "term": "end up",
+     "es": "acabar en un sitio o haciendo algo sin querer"
+    },
+    {
+     "term": "have something on you",
+     "es": "llevar algo encima"
+    },
+    {
+     "term": "sort something out",
+     "es": "solucionar algo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "How did you finish in Torremolinos?",
+     "ok": 0,
+     "back": "I followed the sea. Nobody told me it doesn't stop.",
+     "note": "Para acabar en un sitio sin haberlo planeado, end up: how did you end up there?"
+    },
+    {
+     "t": "You don't have money over you?",
+     "ok": 0,
+     "back": "Over me? No, only a seagull.",
+     "note": "Llevar encima es have something on you, no over you."
+    },
+    {
+     "t": "Can you pay for the train with your phone?",
+     "ok": 2,
+     "back": "I could, if I had any battery left. I'm on two per cent!",
+     "note": "Muy bien: pay for algo, with your phone."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n04",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Hasta luego",
+   "msgs": [
+    "Three neighbours said \"hasta luego\" to me on the stairs this morning.",
+    "So I [[tidied up]] the flat and bought biscuits. It's nine at night and nobody has [[turned up]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "How many biscuits are we talking about? I can be there in ten minutes."
+    ]
+   ],
+   "words": [
+    {
+     "term": "tidy up",
+     "es": "recoger, ordenar"
+    },
+    {
+     "term": "turn up",
+     "es": "aparecer, presentarse"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Hasta luego just means goodbye, Nigel.",
+     "ok": 2,
+     "back": "Oh. So the lady at the bank isn't coming either.",
+     "note": "Just means: solo quiere decir. Claro y con cariño."
+    },
+    {
+     "t": "It wants to say goodbye.",
+     "ok": 0,
+     "back": "Who wants to say goodbye? Are you leaving too?",
+     "note": "Querer decir es mean, no want to say: it means goodbye."
+    },
+    {
+     "t": "They won't come. It's only a word for go.",
+     "ok": 0,
+     "back": "A word for go? Like in a race?",
+     "note": "Una forma de despedirse es a way of saying goodbye."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n05",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Dos besos",
+   "msgs": [
+    "I met Loli's aunt today. Nobody told me which cheek [[goes first]].",
+    "I went left, she went left, and we [[bumped into]] each other. Nose to nose."
+   ],
+   "close": [
+    [
+     "loli",
+     "My aunt says you're lovely. She's also asking for a new pair of glasses."
+    ]
+   ],
+   "words": [
+    {
+     "term": "go first",
+     "es": "ir primero"
+    },
+    {
+     "term": "bump into somebody",
+     "es": "chocarse con alguien; también encontrárselo por casualidad"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Oh dear! Did you say sorry?",
+     "ok": 2,
+     "back": "Yes. Then I tried again and kissed her glasses.",
+     "note": "Oh dear es un ay, pobre muy inglés. Say sorry: pedir perdón."
+    },
+    {
+     "t": "What shame! I want to die.",
+     "ok": 0,
+     "back": "Please don't. It was only a nose.",
+     "note": "Qué vergüenza es how embarrassing. Shame es otra cosa: what a shame, qué pena."
+    },
+    {
+     "t": "In Spain we give two kisses always.",
+     "ok": 0,
+     "back": "Two! I gave three. Four, if you count the glasses.",
+     "note": "Always va delante del verbo: we always give two kisses."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n06",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El gazpacho",
+   "msgs": [
+    "I made my first gazpacho! I [[followed the recipe]] and everything.",
+    "Then I [[warmed it up]] and had it with a spoon and some toast. Very nice, but a bit strange."
+   ],
+   "close": [
+    [
+     "loli",
+     "I'm going to pretend I never read this."
+    ]
+   ],
+   "words": [
+    {
+     "term": "follow the recipe",
+     "es": "seguir la receta"
+    },
+    {
+     "term": "warm something up",
+     "es": "calentar algo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You warmed it up? But it's a cold soup!",
+     "ok": 2,
+     "back": "Cold? On purpose? But I've just burnt my tongue on it!",
+     "note": "But it's + lo que es. Directo y natural."
+    },
+    {
+     "t": "The gazpacho is taken cold.",
+     "ok": 0,
+     "back": "Taken where? Is it a medicine?",
+     "note": "Tomar comida o bebida no es take: you have it cold, you drink it cold."
+    },
+    {
+     "t": "You have to drink it cold, man. Hot is horrible.",
+     "ok": 1,
+     "back": "Horrible is a strong word. I had two bowls.",
+     "note": "Bien. Más suave: it's much better cold."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n07",
+   "level": "B1",
+   "who": "nigel",
+   "title": "La cinta de la pared",
+   "msgs": [
+    "I've lived here for a month and my bedroom is always dark. Day and night.",
+    "There's a strap on the wall. I thought it was for [[working out]], so I [[pull on]] it every morning. It hardly moves."
+   ],
+   "close": [
+    [
+     "loli",
+     "A month in the dark! No wonder he comes to the beach with a torch."
+    ]
+   ],
+   "words": [
+    {
+     "term": "work out",
+     "es": "hacer ejercicio"
+    },
+    {
+     "term": "pull on something",
+     "es": "tirar de algo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "It's for the blind! Pull harder and the light will come in.",
+     "ok": 2,
+     "back": "Oh, wow. There's a window here! And a sea!",
+     "note": "The blind es la persiana. Y pull harder: tirar más fuerte."
+    },
+    {
+     "t": "It's for up the persiana.",
+     "ok": 0,
+     "back": "Up the what? Is Persiana a street?",
+     "note": "Subir algo es pull it up o raise it, y persiana se dice blind: it's for raising the blind."
+    },
+    {
+     "t": "That is for the window. You must pull more strong.",
+     "ok": 0,
+     "back": "I've pulled so strong that I've got one big arm.",
+     "note": "Con más fuerza es harder: pull harder."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n08",
+   "level": "B1",
+   "who": "nigel",
+   "title": "La camiseta del vecino",
+   "msgs": [
+    "My favourite T-shirt [[fell off]] the washing line last week. Four floors down.",
+    "Today I saw it again. The man from the first floor was wearing it. It [[suits]] him, too."
+   ],
+   "close": [
+    [
+     "loli",
+     "If he comes here, I'll take a photo. Then you can decide who wears it better."
+    ]
+   ],
+   "words": [
+    {
+     "term": "fall off",
+     "es": "caerse de un sitio"
+    },
+    {
+     "term": "suit somebody",
+     "es": "quedarle bien a alguien, sentarle bien"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Why don't you ask him for it?",
+     "ok": 2,
+     "back": "I tried. I said \"nice T-shirt\" and he said \"thank you\".",
+     "note": "Ask somebody for something: pedirle algo a alguien."
+    },
+    {
+     "t": "You should to tell him it's yours.",
+     "ok": 0,
+     "back": "I can't now. He's wearing it in his profile picture.",
+     "note": "Buen consejo, pero should va sin to: you should tell him."
+    },
+    {
+     "t": "Ask to him the T-shirt.",
+     "ok": 0,
+     "back": "Ask to him? Ask him what? What is the T-shirt?",
+     "note": "Ask va sin to, y lo que pides lleva for: ask him for the T-shirt."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n09",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Ahora te llamo",
+   "msgs": [
+    "The man from the internet company said \"ahora te llamo\" at ten this morning.",
+    "I'm still sitting [[by the phone]]. I haven't even had a shower, [[just in case]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "Ahora can also mean tomorrow. Have the shower, Nigel. We'll all be happier."
+    ]
+   ],
+   "words": [
+    {
+     "term": "by the phone",
+     "es": "al lado del teléfono"
+    },
+    {
+     "term": "just in case",
+     "es": "por si acaso"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Go to the shower! He won't call now.",
+     "ok": 1,
+     "back": "Now is what he said! That's the whole problem.",
+     "note": "Se entiende. Ducharse es have a shower: go and have a shower."
+    },
+    {
+     "t": "Don't wait. Here, ahora can mean any time today.",
+     "ok": 2,
+     "back": "Any time? So it's not a word, it's a feeling.",
+     "note": "Can mean: puede significar. Perfecto."
+    },
+    {
+     "t": "Ahora is not now, is after.",
+     "ok": 0,
+     "back": "After what? After who?",
+     "note": "Falta it, y luego se dice later: it means later."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n10",
+   "level": "B1",
+   "who": "nigel",
+   "title": "¿Quién es el último?",
+   "msgs": [
+    "I [[walked into]] the bank and a lady shouted \"¿Quién es el último?\" She was looking at me.",
+    "The last one! At what? I [[felt so bad]] that I left."
+   ],
+   "close": [
+    [
+     "loli",
+     "I shout that every morning at the bakery. It's how I make friends."
+    ]
+   ],
+   "words": [
+    {
+     "term": "walk into a place",
+     "es": "entrar en un sitio"
+    },
+    {
+     "term": "feel bad",
+     "es": "sentirse mal"
+    }
+   ],
+   "replies": [
+    {
+     "t": "She was asking who was last in the queue.",
+     "ok": 2,
+     "back": "Oh! So it wasn't about my life in general.",
+     "note": "The queue es la cola, y last in the queue, el último."
+    },
+    {
+     "t": "She asked who is the last of the tail.",
+     "ok": 0,
+     "back": "The tail? Was there a dog in the bank?",
+     "note": "La cola de gente es the queue. Tail es la del animal."
+    },
+    {
+     "t": "It's a question for know your turn.",
+     "ok": 0,
+     "back": "My turn to do what? I only wanted a pen.",
+     "note": "Casi: para saber es to know. A question to know your turn."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n11",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Gimnasia en el agua",
+   "msgs": [
+    "I've [[joined]] a water exercise class at the pool. I'm the youngest by thirty years.",
+    "I thought it would be easy. I had to stop after ten minutes. They [[kept going]] for an hour."
+   ],
+   "close": [
+    [
+     "loli",
+     "Carmen has breakfast here after the class. She says you're very brave."
+    ]
+   ],
+   "words": [
+    {
+     "term": "join a class",
+     "es": "apuntarse a una clase"
+    },
+    {
+     "term": "keep going",
+     "es": "seguir, no parar"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Ha! You need to get fit, Nigel.",
+     "ok": 2,
+     "back": "Carmen said the same. Carmen's eighty-three.",
+     "note": "Get fit: ponerse en forma."
+    },
+    {
+     "t": "You need put in form.",
+     "ok": 0,
+     "back": "In a form? With my name and address?",
+     "note": "Ponerse en forma es get fit. Form es un impreso."
+    },
+    {
+     "t": "You are a little old, no?",
+     "ok": 1,
+     "back": "I'm thirty-six! In the water I feel ninety.",
+     "note": "Correcto, pero la coletilla no no se usa así: you're a bit old, aren't you?"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n12",
+   "level": "B1",
+   "who": "nigel",
+   "title": "La tortilla",
+   "msgs": [
+    "You know that moment when you [[turn over]] the tortilla with a plate? I didn't use a plate.",
+    "I threw it in the air. It went up. I'm still [[waiting for it]] to come down."
+   ],
+   "close": [
+    [
+     "loli",
+     "With onion or without onion? This is important. Everything else can wait."
+    ]
+   ],
+   "words": [
+    {
+     "term": "turn something over",
+     "es": "darle la vuelta a algo"
+    },
+    {
+     "term": "wait for something to",
+     "es": "esperar a que algo haga algo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Is it stuck to the ceiling?",
+     "ok": 2,
+     "back": "Yes. It looks quite nice, actually. Like a lamp.",
+     "note": "Stuck to: pegado a. Y ceiling es el techo por dentro."
+    },
+    {
+     "t": "Is it in the roof?",
+     "ok": 0,
+     "back": "Not that high! I'm strong, but not that strong.",
+     "note": "Roof es el tejado, por fuera. El techo de la cocina es the ceiling."
+    },
+    {
+     "t": "Is it hit in the ceiling?",
+     "ok": 0,
+     "back": "It did hit it, yes. And then it moved in.",
+     "note": "Pegado es stuck, del verbo stick. Hit es golpear."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n13",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Kevin",
+   "msgs": [
+    "There's a cockroach in my kitchen. It's huge. I think it [[pays rent]].",
+    "I tried to [[get rid of]] it, but it looked at me. So now it's called Kevin."
+   ],
+   "close": [
+    [
+     "loli",
+     "If you come for lunch on Sunday, please come alone."
+    ]
+   ],
+   "words": [
+    {
+     "term": "pay rent",
+     "es": "pagar el alquiler"
+    },
+    {
+     "term": "get rid of something",
+     "es": "deshacerse de algo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Don't give it a name! Now it's your pet.",
+     "ok": 2,
+     "back": "Too late. He's got his own cup.",
+     "note": "Give it a name: ponerle nombre."
+    },
+    {
+     "t": "You have to kill it before it has sons.",
+     "ok": 0,
+     "back": "Sons? What about daughters?",
+     "note": "Las crías de un bicho son babies: before it has babies."
+    },
+    {
+     "t": "I have fear of the cockroaches.",
+     "ok": 0,
+     "back": "Kevin has fear of you too. He's hiding behind the toaster.",
+     "note": "Tener miedo es be afraid: I'm afraid of cockroaches."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n14",
+   "level": "B1",
+   "who": "nigel",
+   "title": "La lavadora",
+   "msgs": [
+    "I [[put on]] a wash this morning. All my white shirts and one small red sock.",
+    "Now everything I own is pink. I've got a job interview [[in an hour]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "Come here first. I've got a white shirt. It says \"Chiringuito Loli\" on the back, but it's white."
+    ]
+   ],
+   "words": [
+    {
+     "term": "put on a wash",
+     "es": "poner una lavadora"
+    },
+    {
+     "term": "in an hour",
+     "es": "dentro de una hora"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Pink is in fashion. Say you did it on purpose!",
+     "ok": 2,
+     "back": "Good idea. I've put on the sock as well, so it all matches.",
+     "note": "On purpose: aposta. Y say you did it, sin that, suena más natural."
+    },
+    {
+     "t": "Say that you made it to propose.",
+     "ok": 0,
+     "back": "Propose? It's an interview, not a wedding!",
+     "note": "Aposta es on purpose. Propose es proponer, o pedir matrimonio."
+    },
+    {
+     "t": "It doesn't matter. Pink goes well with you.",
+     "ok": 0,
+     "back": "With me? I'm quite pink already, so yes.",
+     "note": "Go with es combinar. Quedarle bien a alguien es suit: pink suits you."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n15",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Mi propia silla",
+   "msgs": [
+    "I went to the flea market and I [[fell in love with]] an old chair. Only thirty euros!",
+    "I got home and the other chair looked lonely. Then I remembered. I [[gave away]] this same chair last week."
+   ],
+   "close": [
+    [
+     "loli",
+     "Next time, bring your things here first. I'll sell them back to you with a coffee."
+    ]
+   ],
+   "words": [
+    {
+     "term": "fall in love with",
+     "es": "enamorarse de"
+    },
+    {
+     "term": "give something away",
+     "es": "regalar algo, deshacerse de algo dándolo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Wait. You bought your own chair?",
+     "ok": 2,
+     "back": "Yes. And I didn't even ask for a discount.",
+     "note": "Your own chair: tu propia silla. Perfecto."
+    },
+    {
+     "t": "You bought your proper chair?",
+     "ok": 0,
+     "back": "Very proper. It's got four legs and everything.",
+     "note": "Propio es own. Proper es como es debido."
+    },
+    {
+     "t": "You've bought your chair the last Sunday?",
+     "ok": 0,
+     "back": "It was today! You're even worse with days than I am.",
+     "note": "El domingo pasado es last Sunday, sin the, y con past simple."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n16",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El perro de la vecina",
+   "msgs": [
+    "I'm [[looking after]] my neighbour's dog this weekend. He's called Bruno and he's the size of a horse.",
+    "I wanted to walk him round the block. He walked me to Pedregalejo. I can't [[feel]] my arm."
+   ],
+   "close": [
+    [
+     "loli",
+     "I saw them! I thought, how nice, a horse with a small man behind."
+    ]
+   ],
+   "words": [
+    {
+     "term": "look after",
+     "es": "cuidar de"
+    },
+    {
+     "term": "feel your arm",
+     "es": "sentir el brazo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Hold the lead with two hands!",
+     "ok": 2,
+     "back": "I did. Now both arms are the same length again.",
+     "note": "The lead es la correa. Sencillo y claro."
+    },
+    {
+     "t": "Take the dog with two hands!",
+     "ok": 0,
+     "back": "I tried to pick him up. He picked me up.",
+     "note": "Agarrar la correa es hold the lead."
+    },
+    {
+     "t": "You must carry him with the belt.",
+     "ok": 0,
+     "back": "My belt? Then who holds my trousers?",
+     "note": "Belt es el cinturón. La correa del perro es the lead."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n17",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El armario",
+   "msgs": [
+    "I've just finished [[putting together]] my new wardrobe. Six hours, no instructions, no help.",
+    "It looks great. There's only one problem. I built it round me and I [[can't get out]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "Is there a coat hanger in there? I need two for the bar."
+    ]
+   ],
+   "words": [
+    {
+     "term": "put something together",
+     "es": "montar algo por piezas"
+    },
+    {
+     "term": "get out",
+     "es": "salir"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Are you writing to me from inside the wardrobe?",
+     "ok": 2,
+     "back": "Yes. It's roomy, to be fair. I may stay.",
+     "note": "From inside: desde dentro. Muy bien."
+    },
+    {
+     "t": "Are you writing me since the wardrobe?",
+     "ok": 0,
+     "back": "Since the wardrobe? Since about four o'clock.",
+     "note": "Desde un lugar es from. Since es desde un momento."
+    },
+    {
+     "t": "Why did you enter inside?",
+     "ok": 0,
+     "back": "I didn't. The wardrobe grew around me.",
+     "note": "Enter ya es entrar, así que inside sobra. Hablando: why did you get inside it?"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n18",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El festivo",
+   "msgs": [
+    "I went shopping this morning. Everything's closed! Is it Sunday? I've [[lost track of]] the days.",
+    "There's nothing in the fridge, so for lunch I had crisps. For dinner I'll [[have the rest]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "We're open today. We've got fish, salad and other food that doesn't come in a bag."
+    ]
+   ],
+   "words": [
+    {
+     "term": "lose track of",
+     "es": "perder la cuenta, perder la noción de"
+    },
+    {
+     "term": "have the rest",
+     "es": "tomarse lo que queda"
+    }
+   ],
+   "replies": [
+    {
+     "t": "It's a bank holiday. The shops open tomorrow.",
+     "ok": 2,
+     "back": "A bank holiday! Then why is everyone else on holiday too?",
+     "note": "Bank holiday: día festivo. Y para horarios, presente: open tomorrow."
+    },
+    {
+     "t": "Today it's party.",
+     "ok": 0,
+     "back": "Really? Where? What do I bring?",
+     "note": "Es fiesta, de día festivo, es it's a bank holiday. Party es la de bailar."
+    },
+    {
+     "t": "Today is festive. You can to eat in a bar.",
+     "ok": 0,
+     "back": "Very festive. Me and my crisps.",
+     "note": "Can va sin to: you can eat. Y festivo es a bank holiday."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n19",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El grupo de vecinos",
+   "msgs": [
+    "I wrote \"I love you, sleep well\" to my mum last night. At least, I thought I did.",
+    "I'd [[picked]] the wrong chat. It went to the neighbours' group. Forty-two people have [[replied]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "My cousin's in that group. She says it's the nicest message of the year."
+    ]
+   ],
+   "words": [
+    {
+     "term": "pick",
+     "es": "elegir, escoger"
+    },
+    {
+     "term": "reply",
+     "es": "contestar"
+    }
+   ],
+   "replies": [
+    {
+     "t": "What did they answer to you?",
+     "ok": 0,
+     "back": "\"Good night\" and nine hearts. The man on the second floor just wrote \"Who are you?\"",
+     "note": "Answer va sin to: what did they answer? Y más normal todavía: what did they say?"
+    },
+    {
+     "t": "Can't you delete it?",
+     "ok": 2,
+     "back": "I tried. I deleted my mum.",
+     "note": "Can't you…? ¿No puedes…? Para sugerir algo, va genial."
+    },
+    {
+     "t": "Why don't you erase you?",
+     "ok": 0,
+     "back": "Erase me? That's a bit strong. It was only a message.",
+     "note": "Borrar un mensaje es delete it. Y salirte del grupo, leave the group."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n20",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El telefonillo",
+   "msgs": [
+    "Every time my doorbell rings, somebody says \"¡Yo!\" and I [[let them in]]. It seems polite.",
+    "I've just [[found out]] that nobody knows these people. One of them is asleep on the stairs."
+   ],
+   "close": [
+    [
+     "loli",
+     "The one on the stairs is my cousin Paqui's husband. Leave him there. He knows why."
+    ]
+   ],
+   "words": [
+    {
+     "term": "let somebody in",
+     "es": "dejar pasar a alguien, abrirle"
+    },
+    {
+     "term": "find out",
+     "es": "enterarse de algo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You can't open the door to everybody!",
+     "ok": 2,
+     "back": "But they all sound so sure of themselves.",
+     "note": "Open the door to somebody. Y everybody, en singular."
+    },
+    {
+     "t": "Ask who is before to open.",
+     "ok": 0,
+     "back": "I did. He said \"yo\". It was very convincing.",
+     "note": "Falta it, y before va con -ing: ask who it is before opening."
+    },
+    {
+     "t": "Don't open to all the people.",
+     "ok": 0,
+     "back": "Not all of them. Only the ones who ring.",
+     "note": "A todo el mundo es everybody: don't open the door to everybody."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n21",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Tres vueltas a Málaga",
+   "msgs": [
+    "I fell asleep on the bus and [[missed my stop]]. I woke up at the last one. Then I fell asleep again.",
+    "I've been [[all the way]] round Málaga three times. The driver has shown me photos of his kids."
+   ],
+   "close": [
+    [
+     "loli",
+     "That's Rafa's bus. He says you snore in English."
+    ]
+   ],
+   "words": [
+    {
+     "term": "miss your stop",
+     "es": "pasarse de parada"
+    },
+    {
+     "term": "all the way",
+     "es": "todo el camino, hasta el final"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You should set an alarm on your phone.",
+     "ok": 2,
+     "back": "I did. It woke up everyone except me.",
+     "note": "Set an alarm: poner una alarma."
+    },
+    {
+     "t": "You should put the alarm clock.",
+     "ok": 0,
+     "back": "Put it where? On the driver?",
+     "note": "Poner la alarma es set the alarm, no put."
+    },
+    {
+     "t": "You passed your stop three times? What sleep!",
+     "ok": 0,
+     "back": "Yes, what sleep! Very good sleep. Ten out of ten.",
+     "note": "Qué sueño no se traduce tal cual: you must be tired! Y pasarse de parada, miss your stop."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n22",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El jamón",
+   "msgs": [
+    "I won a whole leg of ham in a raffle! I've [[never won anything]] before.",
+    "It doesn't [[fit in]] the fridge, so I've put it on the sofa. I'm sleeping on the floor."
+   ],
+   "close": [
+    [
+     "loli",
+     "Don't touch it until I get there. I'm bringing the knife, the bread and nine friends."
+    ]
+   ],
+   "words": [
+    {
+     "term": "never win anything",
+     "es": "no ganar nunca nada, que nunca te toque nada"
+    },
+    {
+     "term": "fit in something",
+     "es": "caber en un sitio"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You don't need to keep ham in the fridge!",
+     "ok": 2,
+     "back": "Really? Then I took all the shelves out for nothing.",
+     "note": "Don't need to: no hace falta. Keep food in the fridge: guardarla ahí."
+    },
+    {
+     "t": "It's not necessary that you put it in the fridge.",
+     "ok": 1,
+     "back": "Good, because I was thinking of buying a bigger fridge.",
+     "note": "Correcto, pero pesado. Hablando: you don't need to put it in the fridge."
+    },
+    {
+     "t": "The ham doesn't go in the cold. You have to hook it.",
+     "ok": 0,
+     "back": "Hook it? Is this ham or fishing?",
+     "note": "Colgar es hang: you hang it up. Hook es el gancho."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n23",
+   "level": "B1",
+   "who": "nigel",
+   "title": "La peluquería",
+   "msgs": [
+    "I went for a haircut. I wanted to say \"just a little\", so I [[held up]] two fingers, very close together.",
+    "He understood \"leave this much\". I've got [[hardly any]] hair left. My head's cold for the first time in Málaga."
+   ],
+   "close": [
+    [
+     "loli",
+     "I didn't recognise him. I gave him the tourist menu."
+    ]
+   ],
+   "words": [
+    {
+     "term": "hold something up",
+     "es": "levantar algo para enseñarlo"
+    },
+    {
+     "term": "hardly any",
+     "es": "casi nada de"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Don't worry. It'll grow back in no time.",
+     "ok": 2,
+     "back": "That's what he said. While he was looking at the floor.",
+     "note": "Grow back: volver a crecer. In no time: en nada."
+    },
+    {
+     "t": "Don't worry. The hair will grow another time.",
+     "ok": 0,
+     "back": "Another time? Like next year?",
+     "note": "Volver a crecer es grow back, y tu pelo va sin the."
+    },
+    {
+     "t": "Calm! You are more beautiful bald.",
+     "ok": 0,
+     "back": "Thank you. That's either lovely or terrible.",
+     "note": "Tranquilo es don't worry, no calm. Y a un hombre se le dice handsome o good-looking."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n24",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Las uvas",
+   "msgs": [
+    "Loli told me about the twelve grapes at New Year. One for each bell. I'm [[practising]] tonight.",
+    "I'm [[doing it]] with olives, because the shop had no grapes. Nobody told me about the stones."
+   ],
+   "close": [
+    [
+     "loli",
+     "Twelve olives in twelve seconds. And the English say that we are strange."
+    ]
+   ],
+   "words": [
+    {
+     "term": "practise",
+     "es": "practicar, ensayar"
+    },
+    {
+     "term": "do it with",
+     "es": "hacerlo con"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Olives? Be careful, you could choke!",
+     "ok": 2,
+     "back": "I'm fine now. The man downstairs heard me and ran up.",
+     "note": "Choke: atragantarse. Could, para un peligro posible."
+    },
+    {
+     "t": "Attention with the olives! You can drown.",
+     "ok": 0,
+     "back": "Drown? In olives? What a way to go!",
+     "note": "Cuidado es be careful. Drown es ahogarse en agua; atragantarse es choke."
+    },
+    {
+     "t": "It's better if you practise with little things.",
+     "ok": 1,
+     "back": "I tried rice. It takes ages to count.",
+     "note": "Little things se entiende; para tamaño suena mejor something smaller."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n25",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El té de las cuatro",
+   "msgs": [
+    "I [[invited everyone over]] for tea at four. Nobody came, so I [[went to bed]].",
+    "At half past ten the doorbell rang. Twenty people, five tortillas and a guitar. It's half past two now and they've just started singing."
+   ],
+   "close": [
+    [
+     "loli",
+     "I'm the one with the guitar. Open another packet of biscuits, please."
+    ]
+   ],
+   "words": [
+    {
+     "term": "invite somebody over",
+     "es": "invitar a alguien a casa"
+    },
+    {
+     "term": "go to bed",
+     "es": "acostarse"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Tea at four? Nobody's awake at four!",
+     "ok": 2,
+     "back": "I know that now. I'm in my pyjamas and I'm clapping.",
+     "note": "Awake: despierto. Nobody lleva el verbo en afirmativa."
+    },
+    {
+     "t": "Nobody didn't come at four? Normal!",
+     "ok": 0,
+     "back": "Nobody didn't? So somebody did?",
+     "note": "Nobody ya es negativo: nobody came. Con didn't sobra una negación."
+    },
+    {
+     "t": "In Spain at four we are doing siesta.",
+     "ok": 0,
+     "back": "Doing it? You make it sound like sport.",
+     "note": "La siesta se echa con have: we're having a siesta."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n26",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El pájaro",
+   "msgs": [
+    "Something has been waking me up at six every morning. It sounds [[exactly like]] my phone.",
+    "I've bought two new phones. Today I looked [[out of]] the window. It's a bird."
+   ],
+   "close": [
+    [
+     "loli",
+     "I know that bird. Last summer it copied my coffee machine."
+    ]
+   ],
+   "words": [
+    {
+     "term": "sound like",
+     "es": "sonar como, parecer por el sonido"
+    },
+    {
+     "term": "look out of the window",
+     "es": "mirar por la ventana"
+    }
+   ],
+   "replies": [
+    {
+     "t": "A bird that sounds like a phone? That's brilliant!",
+     "ok": 2,
+     "back": "I answered it. We talked for a while.",
+     "note": "Sound like + nombre: sonar a, sonar como."
+    },
+    {
+     "t": "A bird who sounds as a phone?",
+     "ok": 0,
+     "back": "As a phone, yes. A very old one, with feathers.",
+     "note": "Con animales, that o which, y sounds like."
+    },
+    {
+     "t": "You have bought two mobiles for nothing? What strong!",
+     "ok": 0,
+     "back": "Strong? No, just tired.",
+     "note": "Qué fuerte no es what strong. Se dice that's crazy o I can't believe it."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-n27",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Presidente",
+   "msgs": [
+    "I went to my first meeting with the neighbours. I didn't understand much, so I [[nodded]] and smiled.",
+    "Everyone clapped and [[shook my hand]]. They've given me a folder and some keys. What's a \"presidente\"?"
+   ],
+   "close": [
+    [
+     "loli",
+     "Nobody has said yes to that job in eleven years. They were crying."
+    ]
+   ],
+   "words": [
+    {
+     "term": "nod",
+     "es": "decir que sí con la cabeza"
+    },
+    {
+     "term": "shake somebody's hand",
+     "es": "darle la mano a alguien"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Congratulations! You're in charge of the building now.",
+     "ok": 2,
+     "back": "In charge? Me? I can't even get into it!",
+     "note": "Be in charge of: estar al mando de, ser el responsable de."
+    },
+    {
+     "t": "Congratulations! Now you're the chief of the neighbours.",
+     "ok": 0,
+     "back": "Chief? Do I get a hat?",
+     "note": "Chief suena a jefe de tribu. Mejor you're in charge."
+    },
+    {
+     "t": "Now you command in the stairs. What responsibility!",
+     "ok": 0,
+     "back": "I tried. I said \"stairs, come here\" and nothing happened.",
+     "note": "Mandar en un sitio es be in charge of. Y escalera, de vecinos, es building."
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l01",
+   "level": "B1",
+   "who": "loli",
+   "title": "El pescado",
+   "msgs": [
+    "Good morning! {I have called} the fish man yesterday and he didn't pick up.",
+    "Now I have forty people for lunch and I {am not agree} with serving only salad."
+   ],
+   "close": [
+    [
+     "loli",
+     "Oh, that's better. Thank you! I'll put your name on a sardine."
+    ],
+    [
+     "nigel",
+     "Salad sounds lovely, actually. Is there any left?"
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "I called"
+     ],
+     "bad": [
+      "I did called",
+      "I have been calling"
+     ],
+     "why": "Con yesterday el momento está cerrado: past simple.",
+     "topic": "b1-present-perfect",
+     "wrong": "I have called"
+    },
+    {
+     "a": [
+      "don't agree",
+      "do not agree"
+     ],
+     "bad": [
+      "am not agreed",
+      "don't be agree"
+     ],
+     "why": "Agree es un verbo: I agree, I don't agree. Sin am.",
+     "topic": "b1-present",
+     "wrong": "am not agree"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l02",
+   "level": "B1",
+   "who": "loli",
+   "title": "El camarero nuevo",
+   "msgs": [
+    "We have a new waiter today. {Is} very tall and he can carry nine plates.",
+    "He's lovely, but he hits his head on the lamp {all the days}."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you! Now I only have to move the lamp."
+    ],
+    [
+     "nigel",
+     "Is that why there was a dent in it? I thought that was me."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "He is",
+      "he's"
+     ],
+     "bad": [
+      "Has",
+      "It is"
+     ],
+     "why": "En inglés el sujeto no se quita: he is very tall.",
+     "topic": "b1-word-order",
+     "wrong": "Is"
+    },
+    {
+     "a": [
+      "every day",
+      "each day"
+     ],
+     "bad": [
+      "all days",
+      "every days"
+     ],
+     "why": "Todos los días es every day, en singular.",
+     "topic": "b1-articles",
+     "wrong": "all the days"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l03",
+   "level": "B1",
+   "who": "loli",
+   "title": "La sombrilla",
+   "msgs": [
+    "A lady told me that her umbrella was {more big} than ours, so she wanted a bigger table.",
+    "I said no. Then the other {people was} very quiet, because she stood up and she was very, very tall."
+   ],
+   "close": [
+    [
+     "loli",
+     "Perfect. I gave her the bigger table in the end."
+    ],
+    [
+     "nigel",
+     "Very wise. Never argue with an umbrella."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "bigger"
+     ],
+     "bad": [
+      "most big",
+      "more bigger"
+     ],
+     "why": "Los adjetivos cortos llevan -er: big, bigger.",
+     "topic": "b1-comparatives",
+     "wrong": "more big"
+    },
+    {
+     "a": [
+      "people were"
+     ],
+     "bad": [
+      "peoples were",
+      "people is"
+     ],
+     "why": "People es plural: people were, people are.",
+     "topic": "b1-countable",
+     "wrong": "people was"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l04",
+   "level": "B1",
+   "who": "loli",
+   "title": "La boda",
+   "msgs": [
+    "We've got a wedding on Saturday. The bride wants to arrive {in boat}.",
+    "I said yes. Then I asked her, how many people {there are} on this boat? She said sixty."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. Now I need to find sixty towels."
+    ],
+    [
+     "nigel",
+     "I could come and help. I've got one towel."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "by boat",
+      "on a boat",
+      "in a boat"
+     ],
+     "bad": [
+      "with boat",
+      "on boat"
+     ],
+     "why": "El medio de transporte va con by y sin artículo: by boat, by car.",
+     "topic": "b1-prepositions",
+     "wrong": "in boat"
+    },
+    {
+     "a": [
+      "are there"
+     ],
+     "bad": [
+      "they are",
+      "have there"
+     ],
+     "why": "En las preguntas se da la vuelta: there are, are there?",
+     "topic": "b1-questions",
+     "wrong": "there are"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l05",
+   "level": "B1",
+   "who": "loli",
+   "title": "Gracias por todo",
+   "msgs": [
+    "A man left his wallet on the table. I ran after him along the whole beach {for give} it back.",
+    "He was so happy that he {gave to me} a kiss and a melon. I don't know where the melon came from."
+   ],
+   "close": [
+    [
+     "loli",
+     "Much better. And the melon was very good, by the way."
+    ],
+    [
+     "nigel",
+     "Nobody ever gives me a melon. I must be running after the wrong people."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "to give",
+      "in order to give",
+      "so as to give"
+     ],
+     "bad": [
+      "for to give",
+      "for giving"
+     ],
+     "why": "Para qué haces algo: to + verbo. I ran to give it back.",
+     "topic": "b1-prepositions",
+     "wrong": "for give"
+    },
+    {
+     "a": [
+      "gave me"
+     ],
+     "bad": [
+      "gave at me",
+      "me gave"
+     ],
+     "why": "Give somebody something: la persona va detrás del verbo, sin to.",
+     "topic": "b1-word-order",
+     "wrong": "gave to me"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l06",
+   "level": "B1",
+   "who": "loli",
+   "title": "El cumpleaños de mi madre",
+   "msgs": [
+    "My mother {has seventy years} today. She came to the bar and told me the fish was dry.",
+    "It's her birthday, so I didn't {said} anything. I gave her a bigger piece."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. She had three plates of the dry fish."
+    ],
+    [
+     "nigel",
+     "Wish her a happy birthday from me! And ask if she's finished with the third plate."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "is seventy",
+      "is seventy years old",
+      "turns seventy",
+      "is 70",
+      "is 70 years old",
+      "turns 70",
+      "is turning seventy",
+      "is turning 70"
+     ],
+     "bad": [
+      "has seventy",
+      "is seventy years"
+     ],
+     "why": "La edad va con be: she is seventy.",
+     "topic": "b1-present",
+     "wrong": "has seventy years"
+    },
+    {
+     "a": [
+      "say"
+     ],
+     "bad": [
+      "saying",
+      "to say"
+     ],
+     "why": "Did ya lleva el pasado, así que el verbo no cambia: didn't say.",
+     "topic": "b1-past",
+     "wrong": "said"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l07",
+   "level": "B1",
+   "who": "loli",
+   "title": "Muebles nuevos",
+   "msgs": [
+    "I bought {a furniture} for the terrace yesterday. Twelve chairs and a sofa.",
+    "Today it rained for the first time in five months. I'm very {boring} with this sofa already."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. Do you know anybody who wants a wet sofa?"
+    ],
+    [
+     "nigel",
+     "Is it free? Don't answer. I'm already on the bus."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "some furniture",
+      "furniture",
+      "new furniture"
+     ],
+     "bad": [
+      "some furnitures",
+      "one furniture"
+     ],
+     "why": "Furniture no se cuenta: some furniture, a piece of furniture.",
+     "topic": "b1-countable",
+     "wrong": "a furniture"
+    },
+    {
+     "a": [
+      "bored"
+     ],
+     "bad": [
+      "bore",
+      "boredom"
+     ],
+     "why": "Boring es lo que aburre. Si lo sientes tú, bored.",
+     "topic": "b1-adjectives",
+     "wrong": "boring"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l08",
+   "level": "B1",
+   "who": "loli",
+   "title": "El señor del periódico",
+   "msgs": [
+    "There's a man {which} comes every day at eleven. He reads the paper and drinks one coffee in three hours.",
+    "Yesterday he didn't come and I was worried. I almost {call} his wife!"
+   ],
+   "close": [
+    [
+     "loli",
+     "Thanks! He was at the dentist. He brought me a note."
+    ],
+    [
+     "nigel",
+     "A note, like at school? I like this man."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "who",
+      "that"
+     ],
+     "bad": [
+      "what",
+      "he"
+     ],
+     "why": "Para personas, who o that. Which es para cosas.",
+     "topic": "b1-relatives",
+     "wrong": "which"
+    },
+    {
+     "a": [
+      "called",
+      "rang",
+      "phoned"
+     ],
+     "bad": [
+      "calling",
+      "to call"
+     ],
+     "why": "Es algo de ayer, así que el verbo va en pasado: I almost called.",
+     "topic": "b1-past",
+     "wrong": "call"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l09",
+   "level": "B1",
+   "who": "loli",
+   "title": "El precio de las gambas",
+   "msgs": [
+    "Prawns are very expensive this week. If the price {will go} up again, I'll take them off the menu.",
+    "A customer told me I {must to} be joking. I showed him the bill and he ordered the soup."
+   ],
+   "close": [
+    [
+     "loli",
+     "Perfect, thank you. The soup is also going up tomorrow, but don't tell him."
+    ],
+    [
+     "nigel",
+     "Would it help if I ate the prawns quickly, before they go up?"
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "goes"
+     ],
+     "bad": [
+      "would go",
+      "go"
+     ],
+     "why": "Detrás de if, presente: if the price goes up, I'll…",
+     "topic": "b1-conditionals",
+     "wrong": "will go"
+    },
+    {
+     "a": [
+      "must",
+      "have to",
+      "had to"
+     ],
+     "bad": [
+      "must have to",
+      "musted"
+     ],
+     "why": "Must va directo al verbo, sin to: you must be joking.",
+     "topic": "b1-modals",
+     "wrong": "must to"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l10",
+   "level": "B1",
+   "who": "loli",
+   "title": "Cuando era pequeña",
+   "msgs": [
+    "When I was little, I {use to} help my grandfather with the nets. We got up at five.",
+    "He sang all the time. The fish {was knowing} we were coming."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. He sang very badly, so the fish left. That's why we were poor."
+    ],
+    [
+     "nigel",
+     "That's a beautiful story. I sing in the shower and it's the neighbours who leave."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "used to",
+      "would"
+     ],
+     "bad": [
+      "was used to",
+      "used"
+     ],
+     "why": "En afirmativa, used to con d: antes solía hacerlo.",
+     "topic": "b1-used-to",
+     "wrong": "use to"
+    },
+    {
+     "a": [
+      "knew"
+     ],
+     "bad": [
+      "knowed",
+      "was know"
+     ],
+     "why": "Know es de estado y no va en continuo: the fish knew.",
+     "topic": "b1-past",
+     "wrong": "was knowing"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l11",
+   "level": "B1",
+   "who": "loli",
+   "title": "Los turistas perdidos",
+   "msgs": [
+    "Two girls came in and {asked to me} for directions to the castle. I drew them a map on a napkin.",
+    "They {enjoyed} so much with the map that they stayed here until ten. They never saw the castle."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you! They left the napkin. I've put it on the wall."
+    ],
+    [
+     "nigel",
+     "Could you draw me one to my flat? I'm asking for a friend."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "asked me"
+     ],
+     "bad": [
+      "asked at me",
+      "me asked"
+     ],
+     "why": "Ask va sin to: ask somebody for something.",
+     "topic": "b1-questions",
+     "wrong": "asked to me"
+    },
+    {
+     "a": [
+      "enjoyed themselves"
+     ],
+     "bad": [
+      "enjoyed them",
+      "enjoyed each other"
+     ],
+     "why": "Pasarlo bien es enjoy yourself: they enjoyed themselves.",
+     "topic": "b1-reflexives",
+     "wrong": "enjoyed"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l12",
+   "level": "B1",
+   "who": "loli",
+   "title": "El móvil en la mesa",
+   "msgs": [
+    "A family came in and all five {was looking} at their phones. Nobody looked at the sea!",
+    "If I {would be} their mother, I'd put all the phones in the paella."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. I turned off the wifi. Ten minutes later they were talking!"
+    ],
+    [
+     "nigel",
+     "So that was you? I thought the whole internet was broken."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "were looking"
+     ],
+     "bad": [
+      "was look",
+      "did looking"
+     ],
+     "why": "Cinco personas son plural: they were looking.",
+     "topic": "b1-past",
+     "wrong": "was looking"
+    },
+    {
+     "a": [
+      "were",
+      "was"
+     ],
+     "bad": [
+      "will be",
+      "had be"
+     ],
+     "why": "Detrás de if no va would: if I were their mother, I'd…",
+     "topic": "b1-second-conditional",
+     "wrong": "would be"
+    }
+   ]
+  },
+  {
+   "id": "ch-b1-l13",
+   "level": "B1",
+   "who": "loli",
+   "title": "Un favor",
+   "msgs": [
+    "My cousin is coming tomorrow and I have no time to cook. {Do you want help me} in the kitchen?",
+    "Don't worry, it's easy. I think {I make} rice with fish, the one with lots of garlic."
+   ],
+   "close": [
+    [
+     "loli",
+     "Great! Bring an old shirt. My cousin talks a lot with her hands."
+    ],
+    [
+     "nigel",
+     "I'm free too! No? Nobody? All right, I'll just come for the rice."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "Will you help me",
+      "Can you help me",
+      "Could you help me",
+      "Would you help me",
+      "Do you want to help me"
+     ],
+     "bad": [
+      "You want help me",
+      "Do you want that you help me"
+     ],
+     "why": "Para pedir un favor: will you, can you o could you help me?",
+     "topic": "b1-requests",
+     "wrong": "Do you want help me"
+    },
+    {
+     "a": [
+      "I'll make",
+      "I'm going to make",
+      "I will make"
+     ],
+     "bad": [
+      "I going to make",
+      "I will to make"
+     ],
+     "why": "Lo que decides hacer mañana va con will o going to.",
+     "topic": "b1-future",
+     "wrong": "I make"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n01",
+   "level": "B2",
+   "who": "nigel",
+   "title": "Clase de español",
+   "msgs": [
+    "I've finally [[signed up for]] Spanish classes. The chairs are tiny, but everyone's really friendly.",
+    "It took me a week to [[work out]] why. It's the children's group. I'm in the class for ages seven to nine."
+   ],
+   "close": [
+    [
+     "loli",
+     "My nephew's in that class. He says Nigel is good, but he talks too much."
+    ]
+   ],
+   "words": [
+    {
+     "term": "sign up for",
+     "es": "apuntarse a"
+    },
+    {
+     "term": "work something out",
+     "es": "deducir, llegar a entender"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Didn't the crayons give it away?",
+     "ok": 2,
+     "back": "I thought it was a modern method.",
+     "note": "Give something away: delatar. Didn't…? marca la sorpresa."
+    },
+    {
+     "t": "How didn't you realise before?",
+     "ok": 0,
+     "back": "I was busy. We were making a paper crocodile.",
+     "note": "Suena a traducción. Mejor how come you didn't realise? o how did you not notice?"
+    },
+    {
+     "t": "You didn't give yourself account?",
+     "ok": 0,
+     "back": "An account? At the bank? They're eight!",
+     "note": "Darse cuenta es realise o notice: didn't you realise?"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n02",
+   "level": "B2",
+   "who": "nigel",
+   "title": "Cansado y casado",
+   "msgs": [
+    "I've been telling everybody that I'm \"casado\" because I've been sleeping badly. I [[mixed up]] two words.",
+    "Now the whole street wants to meet my wife. A lady from the bakery has [[gone to the trouble of]] making us a cake."
+   ],
+   "close": [
+    [
+     "loli",
+     "I've heard about the wife. Apparently she's very quiet and she never comes down."
+    ]
+   ],
+   "words": [
+    {
+     "term": "mix something up",
+     "es": "confundir una cosa con otra"
+    },
+    {
+     "term": "go to the trouble of",
+     "es": "tomarse la molestia de"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You'll have to come clean sooner or later.",
+     "ok": 2,
+     "back": "After the cake. It's lemon.",
+     "note": "Come clean: confesar la verdad. Sooner or later: tarde o temprano."
+    },
+    {
+     "t": "You must say them the truth.",
+     "ok": 0,
+     "back": "Say them? Which ones do I say?",
+     "note": "A alguien se le dice con tell: you must tell them the truth."
+    },
+    {
+     "t": "You should explain them the mistake.",
+     "ok": 0,
+     "back": "I tried. They think we've had an argument.",
+     "note": "Casi. Explain necesita to: explain the mistake to them."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n03",
+   "level": "B2",
+   "who": "nigel",
+   "title": "La planta de Pilar",
+   "msgs": [
+    "I watered my neighbour Pilar's plant while she was away. Every day, for three months. I even [[talked to]] it.",
+    "She got back this morning and [[burst out laughing]]. It's plastic."
+   ],
+   "close": [
+    [
+     "loli",
+     "Pilar says it has never looked so clean."
+    ]
+   ],
+   "words": [
+    {
+     "term": "talk to somebody",
+     "es": "hablar con alguien"
+    },
+    {
+     "term": "burst out laughing",
+     "es": "echarse a reír"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Three months! Didn't you notice it wasn't growing?",
+     "ok": 2,
+     "back": "I thought it was shy.",
+     "note": "Notice + frase: darse cuenta de que. Preguntado así, con naturalidad."
+    },
+    {
+     "t": "Didn't you notice that it didn't grow up?",
+     "ok": 0,
+     "back": "It seemed quite mature to me.",
+     "note": "Grow up es hacerse mayor, para personas. Las plantas simplemente grow."
+    },
+    {
+     "t": "You had to touch her for know it.",
+     "ok": 0,
+     "back": "Touch Pilar? I hardly know her!",
+     "note": "Las plantas son it, y para saberlo es to know: you should have touched it to find out."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n04",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El intercambio de idiomas",
+   "msgs": [
+    "I went to a language exchange last night. At least, that's what I thought I'd [[turned up for]].",
+    "A woman asked about my strengths and weaknesses. I start on Monday. I've no idea what I've been [[taken on]] to do."
+   ],
+   "close": [
+    [
+     "loli",
+     "Monday? He told me he couldn't help me on Monday because he was on holiday."
+    ]
+   ],
+   "words": [
+    {
+     "term": "turn up for",
+     "es": "presentarse a"
+    },
+    {
+     "term": "take somebody on",
+     "es": "contratar a alguien"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You got a job by accident? How do you manage it?",
+     "ok": 2,
+     "back": "I said my weakness was biscuits. She wrote it down.",
+     "note": "Manage it: apañárselas, conseguirlo. By accident: sin querer."
+    },
+    {
+     "t": "You've got a job for casualty? Incredible!",
+     "ok": 0,
+     "back": "A casualty? Is it dangerous?",
+     "note": "Por casualidad es by chance o by accident. Casualty es una víctima."
+    },
+    {
+     "t": "You found a work without wanting?",
+     "ok": 0,
+     "back": "Without wanting, without a tie and without shoes that match.",
+     "note": "Work no se cuenta: you found a job. Y sin querer: without meaning to."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n05",
+   "level": "B2",
+   "who": "nigel",
+   "title": "Vado permanente",
+   "msgs": [
+    "There's a restaurant here that must be really popular. It's got signs [[all over the place]]. \"Vado Permanente\".",
+    "I parked in front of one to have a look at the menu. When I came out, my hire car had been [[towed away]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "My brother-in-law works at the place where they keep the cars. He says \"table for two\" has become a joke there."
+    ]
+   ],
+   "words": [
+    {
+     "term": "all over the place",
+     "es": "por todas partes"
+    },
+    {
+     "term": "tow a car away",
+     "es": "llevarse un coche la grúa"
+    }
+   ],
+   "replies": [
+    {
+     "t": "It means \"no parking\", Nigel. It's a garage entrance.",
+     "ok": 2,
+     "back": "So who do I speak to about a table for two?",
+     "note": "No parking: prohibido aparcar. Así se dice en un cartel y al hablar."
+    },
+    {
+     "t": "Your car has been taken by the crane.",
+     "ok": 0,
+     "back": "A crane? Did they lift it over the buildings?",
+     "note": "Crane es la de levantar cosas; la que se lleva coches es a tow truck."
+    },
+    {
+     "t": "It means you can't park never there.",
+     "ok": 0,
+     "back": "I can't never? So I can?",
+     "note": "Can't ya es negativo: you can never park there, o you can't ever park there."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n06",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El disfraz",
+   "msgs": [
+    "I was invited to a dinner that said \"ven de gala\". I [[looked it up]] in a hurry and read \"de gamba\".",
+    "Everyone else is in black tie. I'm a prawn. I can't sit down and I [[stand out]] a bit."
+   ],
+   "close": [
+    [
+     "loli",
+     "I lent him the costume. He said it was for something formal."
+    ]
+   ],
+   "words": [
+    {
+     "term": "look something up",
+     "es": "buscar algo en un diccionario o en internet"
+    },
+    {
+     "term": "stand out",
+     "es": "destacar, llamar la atención"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Just act as if nothing's wrong.",
+     "ok": 2,
+     "back": "I'm trying. The waiter keeps putting me near the lemon.",
+     "note": "As if nothing's wrong: como si nada. Muy útil."
+    },
+    {
+     "t": "Make as nothing happens.",
+     "ok": 0,
+     "back": "Make what? I've already made a fool of myself.",
+     "note": "Hacer como si nada es act as if nothing's wrong."
+    },
+    {
+     "t": "Do like if you were elegant.",
+     "ok": 0,
+     "back": "I am elegant. I'm a very elegant prawn.",
+     "note": "La idea se entiende, pero como si es as if: act as if you were elegant."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n07",
+   "level": "B2",
+   "who": "nigel",
+   "title": "Silencio",
+   "msgs": [
+    "I'm on a silent retreat in the mountains. No talking for three days. I [[was looking forward to]] it.",
+    "I [[lasted]] eleven minutes. Somebody sneezed and I said \"bless you\"."
+   ],
+   "close": [
+    [
+     "loli",
+     "The best three days of the year. I mean, for him. For him."
+    ]
+   ],
+   "words": [
+    {
+     "term": "look forward to",
+     "es": "tener muchas ganas de algo que viene"
+    },
+    {
+     "term": "last",
+     "es": "durar, aguantar"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Shouldn't your phone be switched off as well?",
+     "ok": 2,
+     "back": "Technically, I'm typing in silence.",
+     "note": "Shouldn't + be: para recordarle a alguien lo que toca, con guasa."
+    },
+    {
+     "t": "You shouldn't have the mobile turned out.",
+     "ok": 0,
+     "back": "Turned out? How did it turn out?",
+     "note": "Encendido es on: you shouldn't have your phone on. Turn out es resultar."
+    },
+    {
+     "t": "Are you not supposed to use the mobile?",
+     "ok": 1,
+     "back": "I'm not supposed to do anything. It's very stressful.",
+     "note": "Cambia el sentido: pregunta si está prohibido. Para recordárselo, you're not supposed to use your phone, are you?"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n08",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El concurso de la radio",
+   "msgs": [
+    "I rang a radio station to complain about the music, and I [[came first]] in a competition.",
+    "The prize has arrived. Eighty kilos of oranges. I've [[run out of]] places to put them. I'm sleeping next to them."
+   ],
+   "close": [
+    [
+     "loli",
+     "Today's special is orange juice. Tomorrow's special will be orange juice."
+    ]
+   ],
+   "words": [
+    {
+     "term": "come first",
+     "es": "quedar el primero"
+    },
+    {
+     "term": "run out of",
+     "es": "quedarse sin algo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Give some to the neighbours before they go off.",
+     "ok": 2,
+     "back": "I've tried. They've stopped opening the door.",
+     "note": "Go off: estropearse, la comida. Muy buena elección."
+    },
+    {
+     "t": "Give them to the neighbours before they put bad.",
+     "ok": 0,
+     "back": "Put bad? What have the neighbours done?",
+     "note": "Ponerse malo, un alimento, es go off."
+    },
+    {
+     "t": "Share out them with the neighbours.",
+     "ok": 0,
+     "back": "I did. They shared them back.",
+     "note": "Con un pronombre, share va partido: share them out."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n09",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El extra",
+   "msgs": [
+    "I got a part as an extra in a TV series! All I had to do was [[walk past]] and look normal.",
+    "We [[ended up]] doing it nineteen times. I kept waving at the camera."
+   ],
+   "close": [
+    [
+     "loli",
+     "I watched it last night. You can see one ear. It's a very good ear."
+    ]
+   ],
+   "words": [
+    {
+     "term": "walk past",
+     "es": "pasar por delante andando"
+    },
+    {
+     "term": "end up doing",
+     "es": "acabar haciendo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Nineteen? They must have been fed up with you!",
+     "ok": 2,
+     "back": "The director lay down on the pavement for a while.",
+     "note": "Must have been: seguro que estaban. Fed up with: hartos de."
+    },
+    {
+     "t": "They had to be until the hat of you!",
+     "ok": 0,
+     "back": "There was a hat, yes. They took it off me.",
+     "note": "Estar hasta el gorro no se traduce: they must have been fed up with you."
+    },
+    {
+     "t": "They should be very angry with you.",
+     "ok": 0,
+     "back": "Should they? I thought I was rather good.",
+     "note": "Should be es deberían estar. Para una suposición de algo pasado: they must have been angry."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n10",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El maratón",
+   "msgs": [
+    "I was running for the bus this morning when people started clapping. It would have been rude to stop, so I [[carried on]].",
+    "Turns out it was a race. I [[came in]] four hundredth and I've got a medal. I missed the bus."
+   ],
+   "close": [
+    [
+     "loli",
+     "I was giving out water at kilometre six. He asked me for a beer."
+    ]
+   ],
+   "words": [
+    {
+     "term": "carry on",
+     "es": "seguir adelante"
+    },
+    {
+     "term": "come in (fourth)",
+     "es": "llegar en tal puesto"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You ran a race in your work shoes?",
+     "ok": 2,
+     "back": "And with a bag of frozen peas. They came in handy at the end.",
+     "note": "Directo y natural: en inglés basta con repetir lo increíble como pregunta."
+    },
+    {
+     "t": "Did you win your proper medal?",
+     "ok": 0,
+     "back": "It seems proper. It's quite heavy.",
+     "note": "Propio es own, y ganar por participar es get: you got your own medal!"
+    },
+    {
+     "t": "You made a race with the work shoes?",
+     "ok": 0,
+     "back": "I didn't make it. It was already there.",
+     "note": "Correr una carrera es run a race. Y your work shoes, con posesivo."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n11",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El robot",
+   "msgs": [
+    "I bought one of those robot vacuum cleaners to [[save time]]. I left the front door open and it's gone.",
+    "It's cleaned three floors on its own. The neighbours are asking when it's [[coming round]] again."
+   ],
+   "close": [
+    [
+     "loli",
+     "I don't want to be mean, but that robot has made more friends than he has."
+    ]
+   ],
+   "words": [
+    {
+     "term": "save time",
+     "es": "ahorrar tiempo"
+    },
+    {
+     "term": "come round",
+     "es": "pasarse por casa de alguien"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You should charge them for it!",
+     "ok": 2,
+     "back": "I'm paid in croquettes now. It's the best job I've ever had.",
+     "note": "Charge somebody for something: cobrarle a alguien por algo."
+    },
+    {
+     "t": "You should cobrate them by hour.",
+     "ok": 0,
+     "back": "Cobra what? Are there snakes?",
+     "note": "Cobrar es charge, y por horas, by the hour: charge them by the hour."
+    },
+    {
+     "t": "You should ask them money for it.",
+     "ok": 0,
+     "back": "I asked. Then the robot went back on its own.",
+     "note": "Falta for: ask them for money. Más preciso, charge them."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n12",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El amigo invisible",
+   "msgs": [
+    "We did a Secret Santa in the building. I [[put a lot of thought into]] my present. A lovely woolly hat.",
+    "Then I opened the one I got. Same hat. I'd [[picked my own name]] and hadn't noticed."
+   ],
+   "close": [
+    [
+     "loli",
+     "So who bought a present for Señor Antonio? He's been waiting by the lift since Friday."
+    ]
+   ],
+   "words": [
+    {
+     "term": "put a lot of thought into",
+     "es": "pensarse mucho algo, currárselo"
+    },
+    {
+     "term": "pick a name",
+     "es": "sacar un nombre a suertes"
+    }
+   ],
+   "replies": [
+    {
+     "t": "At least you know it was chosen with love.",
+     "ok": 2,
+     "back": "True. I got quite emotional when I read the card.",
+     "note": "At least: por lo menos. Y la pasiva, was chosen, muy fina."
+    },
+    {
+     "t": "As minimum you like the present.",
+     "ok": 0,
+     "back": "Minimum? I love it!",
+     "note": "Por lo menos es at least. As minimum no existe."
+    },
+    {
+     "t": "You could notice it before, no?",
+     "ok": 0,
+     "back": "I did think the handwriting looked familiar.",
+     "note": "Podías haberlo notado es you could have noticed. Y la coletilla: couldn't you?"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n13",
+   "level": "B2",
+   "who": "nigel",
+   "title": "La biblioteca",
+   "msgs": [
+    "Went to the library for some [[peace and quiet]]. Found a lovely armchair. Very lovely.",
+    "I must have [[dozed off]]. It's ten at night, the lights are out and I'm on my own with forty thousand books."
+   ],
+   "close": [
+    [
+     "loli",
+     "A night with no shouting and a good chair. I'd pay for that."
+    ]
+   ],
+   "words": [
+    {
+     "term": "peace and quiet",
+     "es": "paz y tranquilidad"
+    },
+    {
+     "term": "doze off",
+     "es": "quedarse dormido sin querer"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Is there anyone you can call to let you out?",
+     "ok": 2,
+     "back": "I've tried shouting, but it feels wrong in here.",
+     "note": "Let somebody out: abrirle a alguien para que salga."
+    },
+    {
+     "t": "Is there somebody for open you?",
+     "ok": 0,
+     "back": "Open me? Like a book?",
+     "note": "Abrirle a alguien es let somebody out: is there somebody to let you out?"
+    },
+    {
+     "t": "Don't get nervous and call to the police.",
+     "ok": 0,
+     "back": "I'm not nervous. I'm reading about penguins.",
+     "note": "Bien pensado, pero call va sin to: call the police."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n14",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El tatuaje",
+   "msgs": [
+    "I wanted a tattoo that said how I feel about this city, so I [[went for it]].",
+    "It says \"Magala\". The man [[spelt it]] exactly the way I'd written it down."
+   ],
+   "close": [
+    [
+     "loli",
+     "Magala sounds like a nice place, too. I hope he's very happy there."
+    ]
+   ],
+   "words": [
+    {
+     "term": "go for it",
+     "es": "lanzarse a hacer algo"
+    },
+    {
+     "term": "spell something",
+     "es": "escribir o decir cómo se escribe algo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Could you turn it into something else?",
+     "ok": 2,
+     "back": "He's offered me a dolphin. I'm considering the dolphin.",
+     "note": "Turn something into: convertir algo en."
+    },
+    {
+     "t": "Can't you erase you it?",
+     "ok": 0,
+     "back": "I've tried. It's not a pencil, unfortunately.",
+     "note": "Un tatuaje se quita con have it removed: can't you have it removed?"
+    },
+    {
+     "t": "You can convert it in another thing.",
+     "ok": 0,
+     "back": "In another thing? In a dolphin, possibly.",
+     "note": "Convertir en es turn into, y otra cosa, something else."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n15",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El loro",
+   "msgs": [
+    "Every night at three, a voice in the wall says my name. I've hardly slept. I was [[scared to death]].",
+    "I finally [[plucked up the courage]] to knock next door. It's a parrot. It's learnt it from the neighbours complaining about me."
+   ],
+   "close": [
+    [
+     "loli",
+     "That parrot used to live in my bar. Ask it about the bill of table four."
+    ]
+   ],
+   "words": [
+    {
+     "term": "scared to death",
+     "es": "muerto de miedo"
+    },
+    {
+     "term": "pluck up the courage",
+     "es": "armarse de valor"
+    }
+   ],
+   "replies": [
+    {
+     "t": "What else does it say about you?",
+     "ok": 2,
+     "back": "\"Nigel, the music.\" And something I had to look up.",
+     "note": "What else: qué más. Pregunta corta y con mala idea."
+    },
+    {
+     "t": "And what more it says of you?",
+     "ok": 0,
+     "back": "More than my name? Plenty.",
+     "note": "Qué más es what else, y en la pregunta hace falta does: what else does it say?"
+    },
+    {
+     "t": "How strange that a parrot speaks at three!",
+     "ok": 1,
+     "back": "Yes. I'd have expected nine to five.",
+     "note": "Correcto, pero con how strange suena mejor for a parrot to talk at three."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n16",
+   "level": "B2",
+   "who": "nigel",
+   "title": "La guitarra",
+   "msgs": [
+    "I've [[taken up]] the guitar! I practise every evening on the balcony.",
+    "The neighbours have been so kind. They've [[clubbed together]] to buy me lessons. In Granada."
+   ],
+   "close": [
+    [
+     "loli",
+     "I gave five euros. I'd have given ten."
+    ]
+   ],
+   "words": [
+    {
+     "term": "take something up",
+     "es": "empezar una afición"
+    },
+    {
+     "term": "club together",
+     "es": "poner dinero entre varios"
+    }
+   ],
+   "replies": [
+    {
+     "t": "I hate to tell you, but that's a hint.",
+     "ok": 2,
+     "back": "A hint? They even bought me the ticket. One way.",
+     "note": "Hint: indirecta. I hate to tell you, but… prepara la mala noticia."
+    },
+    {
+     "t": "I think it's an indirect, Nigel.",
+     "ok": 0,
+     "back": "An indirect what? Train? No, it's direct.",
+     "note": "Una indirecta es a hint. Indirect solo es adjetivo."
+    },
+    {
+     "t": "I think they are telling you to shut up.",
+     "ok": 1,
+     "back": "That's a bit harsh. They clapped when I stopped.",
+     "note": "Correcto, pero shut up es fuerte. Más fino: they're trying to tell you something."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n17",
+   "level": "B2",
+   "who": "nigel",
+   "title": "La sala de escape",
+   "msgs": [
+    "My new colleagues took me to an escape room. We had an hour to [[get out]].",
+    "I spent forty minutes trying to open one door. It was the toilet. Somebody was in there. I'll [[never live it down]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "Four people have now told me that story. In four different bars."
+    ]
+   ],
+   "words": [
+    {
+     "term": "get out",
+     "es": "salir, escapar"
+    },
+    {
+     "term": "never live something down",
+     "es": "que nunca te dejen olvidar un ridículo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "And did you get out in the end?",
+     "ok": 2,
+     "back": "They did. I'm still in here. There's a second room!",
+     "note": "In the end: al final, después de todo."
+    },
+    {
+     "t": "And did you achieve to go out?",
+     "ok": 0,
+     "back": "Achieve? I've never achieved anything in this room.",
+     "note": "Conseguir hacer algo es manage to: did you manage to get out?"
+    },
+    {
+     "t": "And at the end you went out?",
+     "ok": 0,
+     "back": "At the end of what? There is no end.",
+     "note": "Al final, después de todo, es in the end. At the end pide of algo."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n18",
+   "level": "B2",
+   "who": "nigel",
+   "title": "La foto de familia",
+   "msgs": [
+    "Do you remember that wedding photo in the shop window on the corner? I walk past it every day.",
+    "I've only just [[spotted]] myself. I'm at the back, eating an ice cream. I must have been [[in the way]] all afternoon."
+   ],
+   "close": [
+    [
+     "loli",
+     "That's my cousin's wedding! We've been trying to work out who he was for two years."
+    ]
+   ],
+   "words": [
+    {
+     "term": "spot somebody",
+     "es": "ver a alguien entre la gente, localizar"
+    },
+    {
+     "term": "in the way",
+     "es": "en medio, estorbando"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Did you ask the shop for a copy?",
+     "ok": 2,
+     "back": "I did. They said the family call me \"Uncle Ice Cream\".",
+     "note": "Ask somebody for something, sin to detrás de ask."
+    },
+    {
+     "t": "You go out very well in the photo!",
+     "ok": 0,
+     "back": "Go out? I went in, that's the problem.",
+     "note": "Salir bien en una foto es look good o come out well: you look great in the photo!"
+    },
+    {
+     "t": "You were bothering in the middle.",
+     "ok": 0,
+     "back": "I wasn't bothering anyone. I was on my second scoop.",
+     "note": "Bother necesita a quién. Estorbar es be in the way."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n19",
+   "level": "B2",
+   "who": "nigel",
+   "title": "La pizarra",
+   "msgs": [
+    "Loli left me [[in charge of]] the board outside for five minutes. I wanted to write \"fresh fish, caught today\".",
+    "I wrote \"pescador fresco\". Fresh fisherman. People are [[queuing up]] to take photos of it."
+   ],
+   "close": [
+    [
+     "loli",
+     "Three ladies have asked how much he is by the kilo."
+    ]
+   ],
+   "words": [
+    {
+     "term": "in charge of",
+     "es": "a cargo de"
+    },
+    {
+     "term": "queue up",
+     "es": "hacer cola"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Leave it! You couldn't buy publicity like that.",
+     "ok": 2,
+     "back": "That's what Loli said. After the shouting.",
+     "note": "You couldn't buy…: eso no se paga con dinero."
+    },
+    {
+     "t": "Leave it! It's very good propaganda.",
+     "ok": 0,
+     "back": "Propaganda? I'm not running for president.",
+     "note": "Propaganda en inglés es la política. La de un negocio es publicity o advertising."
+    },
+    {
+     "t": "Let it so! It does grace.",
+     "ok": 0,
+     "back": "Who's Grace?",
+     "note": "Hacer gracia es be funny: leave it like that, it's funny."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n20",
+   "level": "B2",
+   "who": "nigel",
+   "title": "Ropa de oficina",
+   "msgs": [
+    "Video call with my new boss this morning. Shirt, tie, hair combed. I was really [[making an effort]].",
+    "Then the doorbell rang and I stood up. I'd [[left out]] one detail. Well, two. Trousers and slippers."
+   ],
+   "close": [
+    [
+     "loli",
+     "The slippers have little crabs on them. I know because he wears them here."
+    ]
+   ],
+   "words": [
+    {
+     "term": "make an effort",
+     "es": "esforzarse"
+    },
+    {
+     "term": "leave something out",
+     "es": "dejarse algo, omitirlo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Please tell me your camera was off.",
+     "ok": 2,
+     "back": "My camera was very much on. In high definition.",
+     "note": "Please tell me…: dime que… Perfecto para temerse lo peor."
+    },
+    {
+     "t": "Tell me that you had closed the camera.",
+     "ok": 0,
+     "back": "Closed? It hasn't got a door.",
+     "note": "La cámara se apaga: turn off the camera."
+    },
+    {
+     "t": "What a cut, no? Earth, swallow me!",
+     "ok": 0,
+     "back": "A cut? No, no, just bare legs.",
+     "note": "Qué corte es how embarrassing. Y tierra trágame, I wanted the ground to swallow me up."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n21",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El coro",
+   "msgs": [
+    "I followed a crowd indoors to [[get out of]] the rain. Someone handed me a folder.",
+    "I'm now in a choir. We've got a concert in June. I can't bring myself to [[let them down]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "I've bought a ticket. I've also bought something for my ears."
+    ]
+   ],
+   "words": [
+    {
+     "term": "get out of the rain",
+     "es": "resguardarse de la lluvia"
+    },
+    {
+     "term": "let somebody down",
+     "es": "fallarle a alguien, dejarlo tirado"
+    }
+   ],
+   "replies": [
+    {
+     "t": "But can you actually sing?",
+     "ok": 2,
+     "back": "No. They've asked me to move my lips and look happy.",
+     "note": "Actually: de verdad. Falso amigo de actualmente."
+    },
+    {
+     "t": "But do you know to sing?",
+     "ok": 0,
+     "back": "I know to stand. We're working on the rest.",
+     "note": "Saber hacer algo es can, o know how to: do you know how to sing?"
+    },
+    {
+     "t": "But you sing actually or not?",
+     "ok": 0,
+     "back": "Actually not. But I hold the folder beautifully.",
+     "note": "Falta el auxiliar delante, y actually va antes del verbo: do you actually sing?"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n22",
+   "level": "B2",
+   "who": "nigel",
+   "title": "La subasta",
+   "msgs": [
+    "I went to an auction just to watch. My nose was [[itching]], so I scratched it. Big mistake.",
+    "I now own a grand piano. I got quite [[carried away]], to be honest. I scratched it twice."
+   ],
+   "close": [
+    [
+     "loli",
+     "If anybody sees him scratching near a car dealer, please hold his hands."
+    ]
+   ],
+   "words": [
+    {
+     "term": "itch",
+     "es": "picar, dar picor"
+    },
+    {
+     "term": "get carried away",
+     "es": "dejarse llevar, emocionarse de más"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Where on earth are you going to put it?",
+     "ok": 2,
+     "back": "In the kitchen. I've had to say goodbye to the fridge.",
+     "note": "Where on earth: dónde demonios. Muy inglés."
+    },
+    {
+     "t": "Where the hell of place will you put it?",
+     "ok": 0,
+     "back": "The hell of place? It's called my kitchen.",
+     "note": "Es where the hell, a secas, y es bastante fuerte. Mejor where on earth."
+    },
+    {
+     "t": "And where will you put so big piano?",
+     "ok": 0,
+     "back": "I may have to live underneath it.",
+     "note": "Con nombre es such: such a big piano. So va solo con el adjetivo."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n23",
+   "level": "B2",
+   "who": "nigel",
+   "title": "La cena de los pimientos",
+   "msgs": [
+    "We were having those little green peppers. Everyone said only one in ten is hot, so I thought I'd [[get away with it]].",
+    "Mine was hot. All of mine. I drank the water, then the wine, then the water from the flowers. I [[made a scene]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "It's true, it's one in ten. I counted them. He ate eleven."
+    ]
+   ],
+   "words": [
+    {
+     "term": "get away with it",
+     "es": "salirse con la suya, librarse"
+    },
+    {
+     "term": "make a scene",
+     "es": "montar un numerito"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You should have eaten some bread instead.",
+     "ok": 2,
+     "back": "I did. It was a napkin.",
+     "note": "Should have + participio: lo que tenías que haber hecho. Instead: en vez de eso."
+    },
+    {
+     "t": "You had to eat bread, no water.",
+     "ok": 0,
+     "back": "Nobody told me! They were all filming.",
+     "note": "Tenías que haber comido es you should have eaten. Y no agua: not water."
+    },
+    {
+     "t": "They bite a lot, the peppers.",
+     "ok": 0,
+     "back": "They bite? Nobody mentioned teeth.",
+     "note": "Picar, de sabor, es be hot o be spicy: the peppers are really hot."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n24",
+   "level": "B2",
+   "who": "nigel",
+   "title": "Una mente ordenada",
+   "msgs": [
+    "I read that you should throw away anything that doesn't make you happy. I [[got rid of]] quite a lot.",
+    "The electricity bill, for example. It's dark now, and I've [[had second thoughts]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "He threw away his phone charger too. He charges it here. That makes me happy, he says."
+    ]
+   ],
+   "words": [
+    {
+     "term": "get rid of",
+     "es": "deshacerse de"
+    },
+    {
+     "term": "have second thoughts",
+     "es": "pensárselo mejor, arrepentirse"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You took it a bit too literally, didn't you?",
+     "ok": 2,
+     "back": "Yes. I can't even find the article to complain about it.",
+     "note": "Take something literally: tomarse algo al pie de la letra. Y la coletilla, clavada."
+    },
+    {
+     "t": "You took it at the foot of the letter.",
+     "ok": 0,
+     "back": "Which letter? I threw away all the letters.",
+     "note": "Al pie de la letra es literally: you took it literally."
+    },
+    {
+     "t": "You've passed a little with the cleaning.",
+     "ok": 0,
+     "back": "Passed? I failed, I think.",
+     "note": "Se intuye. Pasarse es go too far o overdo it: you've overdone it a bit."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n25",
+   "level": "B2",
+   "who": "nigel",
+   "title": "Reunión de vecinos",
+   "msgs": [
+    "Remember I'm president of the building? Two neighbours aren't speaking because of a plant pot. I had to [[step in]].",
+    "I told each of them that the other one had apologised. They've [[made up]]! They're having dinner. They'll find out any minute."
+   ],
+   "close": [
+    [
+     "loli",
+     "I know both of them. The plant pot is mine, by the way."
+    ]
+   ],
+   "words": [
+    {
+     "term": "step in",
+     "es": "intervenir"
+    },
+    {
+     "term": "make up",
+     "es": "hacer las paces"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You'd better not be there when they do!",
+     "ok": 2,
+     "back": "I'm already in Cádiz.",
+     "note": "You'd better not: más te vale no. Y when they do evita repetir find out."
+    },
+    {
+     "t": "Better if you are not there when they discover it.",
+     "ok": 1,
+     "back": "Agreed. I'm packing.",
+     "note": "Se entiende. Con un verbo delante gana mucho: you'd better not be there when they find out."
+    },
+    {
+     "t": "They will kill you when they will know it.",
+     "ok": 0,
+     "back": "Will they will? That's a lot of will.",
+     "note": "Detrás de when no va will: when they find out."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n26",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El entrenador",
+   "msgs": [
+    "I offered to help at the kids' football club. I meant making sandwiches. There was a [[misunderstanding]].",
+    "I'm the coach. We lost fourteen nil, but we're [[getting better]]. Last week it was twenty."
+   ],
+   "close": [
+    [
+     "loli",
+     "Their sponsor is a chiringuito. I'd prefer not to say which one."
+    ]
+   ],
+   "words": [
+    {
+     "term": "misunderstanding",
+     "es": "malentendido"
+    },
+    {
+     "term": "get better",
+     "es": "mejorar"
+    }
+   ],
+   "replies": [
+    {
+     "t": "What do you tell them at half-time?",
+     "ok": 2,
+     "back": "I tell them about the sandwiches. It keeps them going.",
+     "note": "Half-time: el descanso. Y tell them, sin to."
+    },
+    {
+     "t": "What do you say them in the rest?",
+     "ok": 0,
+     "back": "The rest of what?",
+     "note": "Decirles es tell them, y el descanso de un partido, half-time."
+    },
+    {
+     "t": "Do you know something of football?",
+     "ok": 0,
+     "back": "I know it's round. The ball, I mean.",
+     "note": "Mejor anything en la pregunta, y about: do you know anything about football?"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-n27",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El camino al puerto",
+   "msgs": [
+    "An old couple asked me the way to the port. I live here now, so I was very [[sure of myself]].",
+    "They've just sent me a photo. They're in a lovely village in the mountains. I [[feel awful]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "They came here afterwards. They asked me for the mountains, and I didn't dare tell them."
+    ]
+   ],
+   "words": [
+    {
+     "term": "sure of yourself",
+     "es": "seguro de uno mismo"
+    },
+    {
+     "term": "feel awful",
+     "es": "sentirse fatal"
+    }
+   ],
+   "replies": [
+    {
+     "t": "How did they get your number?",
+     "ok": 2,
+     "back": "I gave it to them in case they got lost.",
+     "note": "Get somebody's number: conseguirlo. Y justo la pregunta que había que hacer."
+    },
+    {
+     "t": "You sent them to the other point!",
+     "ok": 0,
+     "back": "The other point? What was the first one?",
+     "note": "Mandar a la otra punta es send somebody to the other side of town, o miles away."
+    },
+    {
+     "t": "You indicated them bad the way.",
+     "ok": 0,
+     "back": "I indicated very well. With both arms.",
+     "note": "Indicar mal el camino: you gave them the wrong directions."
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l01",
+   "level": "B2",
+   "who": "loli",
+   "title": "La peluquería nueva",
+   "msgs": [
+    "I've {cut my hair} at the new place next to the market. The girl was very nervous. It was her first day.",
+    "When people ask me about it, I {would rather to} say nothing. I'm wearing a hat until August."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. It's a nice hat, at least."
+    ],
+    [
+     "nigel",
+     "I like it. Now we both look as if we're hiding from someone."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "had my hair cut",
+      "got my hair cut",
+      "had a haircut",
+      "got a haircut",
+      "had my hair done"
+     ],
+     "bad": [
+      "done my hair cut",
+      "made cut my hair"
+     ],
+     "why": "Si te lo corta otra persona: have o get + algo + participio.",
+     "topic": "b2-causative",
+     "wrong": "cut my hair"
+    },
+    {
+     "a": [
+      "would rather",
+      "had rather",
+      "prefer to",
+      "would prefer to"
+     ],
+     "bad": [
+      "would rather than",
+      "would better"
+     ],
+     "why": "Would rather va seguido del verbo sin to: I'd rather say nothing.",
+     "topic": "b2-had-better",
+     "wrong": "would rather to"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l02",
+   "level": "B2",
+   "who": "loli",
+   "title": "La mesa seis",
+   "msgs": [
+    "Table six left without paying! If I {would have seen} them, I'd have run after them with the bill.",
+    "They must {forget} it, my waiter says. Yes, of course. All eight of them, at the same time."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you! They came back, by the way. They'd forgotten a phone. Now they've paid."
+    ],
+    [
+     "nigel",
+     "And did they leave a tip? Asking as someone who's never seen one."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "had seen",
+      "'d seen"
+     ],
+     "bad": [
+      "have seen",
+      "would see"
+     ],
+     "why": "Detrás de if no va would: if I had seen them, I'd have run.",
+     "topic": "b2-conditionals",
+     "wrong": "would have seen"
+    },
+    {
+     "a": [
+      "have forgotten",
+      "'ve forgotten"
+     ],
+     "bad": [
+      "had forgotten",
+      "to have forgotten"
+     ],
+     "why": "Una suposición sobre algo que ya pasó: must have + participio.",
+     "topic": "b2-deduction",
+     "wrong": "forget"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l03",
+   "level": "B2",
+   "who": "loli",
+   "title": "La nevera de los helados",
+   "msgs": [
+    "The ice cream freezer broke down at noon, so we had to finish all the ice cream {until} four o'clock.",
+    "It was {so hard} job, but the whole team helped. Nobody wanted dinner."
+   ],
+   "close": [
+    [
+     "loli",
+     "Much better, thanks. I never want to see a strawberry again."
+    ],
+    [
+     "nigel",
+     "Next time, please call me. I can be there in four minutes."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "by",
+      "before"
+     ],
+     "bad": [
+      "for",
+      "since"
+     ],
+     "why": "Fecha límite es by. Until es seguir haciendo algo hasta esa hora.",
+     "topic": "b2-until-by",
+     "wrong": "until"
+    },
+    {
+     "a": [
+      "such a hard",
+      "a very hard",
+      "a really hard",
+      "a hard",
+      "quite a hard",
+      "a pretty hard"
+     ],
+     "bad": [
+      "such hard",
+      "a so hard"
+     ],
+     "why": "Con un nombre detrás, such a: such a hard job.",
+     "topic": "b2-so-such",
+     "wrong": "so hard"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l04",
+   "level": "B2",
+   "who": "loli",
+   "title": "La crítica",
+   "msgs": [
+    "Someone gave us one star. She says she {asked to the waiter} for a quiet table and he pointed at the sea.",
+    "She also {told that} the sand was too sandy. I read that part to the whole kitchen."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. I've answered her. I said we'd speak to the sand."
+    ],
+    [
+     "nigel",
+     "Five stars from me. I'd give six if there were a cushion."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "asked the waiter",
+      "had asked the waiter"
+     ],
+     "bad": [
+      "asked at the waiter",
+      "said the waiter"
+     ],
+     "why": "Ask va sin to: ask somebody for something.",
+     "topic": "b2-reported",
+     "wrong": "asked to the waiter"
+    },
+    {
+     "a": [
+      "said that",
+      "said",
+      "told us that",
+      "told us",
+      "told me that",
+      "complained that",
+      "claimed that"
+     ],
+     "bad": [
+      "said us that",
+      "told to us that"
+     ],
+     "why": "Tell necesita a quién se lo dices. Si no lo pones, say: she said that…",
+     "topic": "b2-reported",
+     "wrong": "told that"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l05",
+   "level": "B2",
+   "who": "loli",
+   "title": "Las gafas del abuelo",
+   "msgs": [
+    "My grandfather lost his glasses, and we {are looking} for them since breakfast. The whole family.",
+    "He was wearing them! {Despite of} that, he says somebody must have put them there."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. He'd like an apology from everybody. Including the dog."
+    ],
+    [
+     "nigel",
+     "I once lost a hat that way. It's a lonely feeling."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "have been looking",
+      "'ve been looking"
+     ],
+     "bad": [
+      "have being looking",
+      "had looking"
+     ],
+     "why": "Empezó antes y sigue: have been + -ing, con since.",
+     "topic": "b2-perfect-continuous",
+     "wrong": "are looking"
+    },
+    {
+     "a": [
+      "Despite",
+      "In spite of"
+     ],
+     "bad": [
+      "In spite",
+      "Although"
+     ],
+     "why": "Despite va sin of. Con of es in spite of.",
+     "topic": "b2-linkers",
+     "wrong": "Despite of"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l06",
+   "level": "B2",
+   "who": "loli",
+   "title": "La trompeta",
+   "msgs": [
+    "The bar next door has new music. I'm {used to hear} the waves, not a trumpet at ten in the morning.",
+    "I {suggested them to play} something softer. Now it's a soft trumpet."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. I'm starting to like it, but please don't tell them."
+    ],
+    [
+     "nigel",
+     "Is it the one that goes \"pa, pa, paaa\"? Sorry. That's me. I've changed instrument."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "used to hearing",
+      "accustomed to hearing"
+     ],
+     "bad": [
+      "use to hear",
+      "used hearing"
+     ],
+     "why": "Be used to, estar acostumbrado, va con -ing.",
+     "topic": "b2-gerunds",
+     "wrong": "used to hear"
+    },
+    {
+     "a": [
+      "suggested that they play",
+      "suggested playing",
+      "suggested they play",
+      "asked them to play",
+      "told them to play",
+      "suggested they could play",
+      "suggested that they could play",
+      "suggested they played",
+      "suggested they should play",
+      "suggested that they should play",
+      "suggested that they played"
+     ],
+     "bad": [
+      "suggested to play",
+      "suggested them play"
+     ],
+     "why": "Suggest nunca va con persona + to: suggest doing, o suggest that they do.",
+     "topic": "b2-verb-person",
+     "wrong": "suggested them to play"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l07",
+   "level": "B2",
+   "who": "loli",
+   "title": "La sobrina",
+   "msgs": [
+    "My niece wants {that I teach her} to cook. She's eleven and she's already told me my kitchen is badly organised.",
+    "I {made her to peel} two kilos of potatoes. She organised them by size."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. She starts on Saturday. I'm a bit scared."
+    ],
+    [
+     "nigel",
+     "Eleven? I hope she never sees my kitchen. Or my wardrobe."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "me to teach her"
+     ],
+     "bad": [
+      "that I teaching her",
+      "I teach her"
+     ],
+     "why": "Want + persona + to: she wants me to teach her.",
+     "topic": "b2-verb-person",
+     "wrong": "that I teach her"
+    },
+    {
+     "a": [
+      "made her peel",
+      "had her peel",
+      "got her to peel"
+     ],
+     "bad": [
+      "made her peeling",
+      "made that she peel"
+     ],
+     "why": "Make somebody do something, sin to.",
+     "topic": "b2-verb-person",
+     "wrong": "made her to peel"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l08",
+   "level": "B2",
+   "who": "loli",
+   "title": "El premio",
+   "msgs": [
+    "Our sardines {have been chosen} as the best on the beach last night! I cried on the mayor.",
+    "I wish my father {would be} here to see it. He always said I burnt them."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. Tonight the sardines are on the house. Only tonight. Only one each."
+    ],
+    [
+     "nigel",
+     "I'm bringing my whole choir. We'll sing for a second one."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "were chosen",
+      "were voted",
+      "were named",
+      "got chosen"
+     ],
+     "bad": [
+      "are been chosen",
+      "were choose"
+     ],
+     "why": "Last night es un momento cerrado: pasiva en pasado, were chosen.",
+     "topic": "b2-passive",
+     "wrong": "have been chosen"
+    },
+    {
+     "a": [
+      "were",
+      "was",
+      "could be",
+      "could have been",
+      "had been"
+     ],
+     "bad": [
+      "is",
+      "will be"
+     ],
+     "why": "Wish para algo que ahora no es verdad: pasado. I wish he were here.",
+     "topic": "b2-wish",
+     "wrong": "would be"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l09",
+   "level": "B2",
+   "who": "loli",
+   "title": "Dos primos",
+   "msgs": [
+    "I have two cousins in the kitchen and {none} of them can cook. One does the plates and the other does the jokes.",
+    "Yesterday they were arguing {for} a spoon for twenty minutes. We have two hundred spoons."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you! I took the spoon away. Now they're arguing about a fork."
+    ],
+    [
+     "nigel",
+     "Is there a job for somebody who eats? I could stand between them."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "neither",
+      "neither one"
+     ],
+     "bad": [
+      "either",
+      "both"
+     ],
+     "why": "De dos, ninguno es neither. None es de tres o más.",
+     "topic": "b2-quantifiers",
+     "wrong": "none"
+    },
+    {
+     "a": [
+      "about",
+      "over",
+      "because of"
+     ],
+     "bad": [
+      "of",
+      "by"
+     ],
+     "why": "Discutir por algo es argue about o argue over.",
+     "topic": "b2-prepositions",
+     "wrong": "for"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l10",
+   "level": "B2",
+   "who": "loli",
+   "title": "El vestido",
+   "msgs": [
+    "When I got to the wedding, I realised I {left} the present on the bus. So I went in with a very big smile.",
+    "Then I saw my cousin, {that} dress was exactly the same as mine. We stood at opposite ends all night."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. The driver brought me the present later. He'd opened it. It was a lamp."
+    ],
+    [
+     "nigel",
+     "If that was a yellow lamp, I may have bought it at the flea market."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "had left",
+      "'d left"
+     ],
+     "bad": [
+      "have left",
+      "was leaving"
+     ],
+     "why": "Lo del autobús pasó antes: past perfect, had left.",
+     "topic": "b2-past-perfect",
+     "wrong": "left"
+    },
+    {
+     "a": [
+      "whose"
+     ],
+     "bad": [
+      "who's",
+      "which"
+     ],
+     "why": "De quién es algo: whose. My cousin, whose dress was the same.",
+     "topic": "b2-relatives",
+     "wrong": "that"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l11",
+   "level": "B2",
+   "who": "loli",
+   "title": "Este verano",
+   "msgs": [
+    "This time next week I {will lie} on a sunbed with a book. My first holiday in four years!",
+    "My cousins are going to run the bar. They've promised to {look it after} well."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. I've left them a list of instructions. It has forty pages."
+    ],
+    [
+     "nigel",
+     "I'll keep an eye on them. From table two. With a plate, so nobody suspects."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "will be lying",
+      "'ll be lying",
+      "am going to be lying",
+      "'m going to be lying"
+     ],
+     "bad": [
+      "will lying",
+      "will have lie"
+     ],
+     "why": "Una acción que estará en marcha en ese momento: will be + -ing.",
+     "topic": "b2-future",
+     "wrong": "will lie"
+    },
+    {
+     "a": [
+      "look after it",
+      "take care of it"
+     ],
+     "bad": [
+      "look after",
+      "look for it"
+     ],
+     "why": "Look after no se separa nunca: look after it.",
+     "topic": "b2-phrasal",
+     "wrong": "look it after"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l12",
+   "level": "B2",
+   "who": "loli",
+   "title": "La gaviota",
+   "msgs": [
+    "There's a seagull that walks in every morning {like if} it owned the place. It sits by the till.",
+    "I tried to scare it, but it's {enough clever} to know I'm not serious. We've called it Manager."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. Manager says good morning."
+    ],
+    [
+     "nigel",
+     "So that's who told me I couldn't have a second coffee."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "as if",
+      "as though",
+      "like"
+     ],
+     "bad": [
+      "as like",
+      "how if"
+     ],
+     "why": "Como si es as if o as though: as if it owned the place.",
+     "topic": "b2-like-as",
+     "wrong": "like if"
+    },
+    {
+     "a": [
+      "clever enough",
+      "smart enough",
+      "intelligent enough",
+      "bright enough"
+     ],
+     "bad": [
+      "enough of clever",
+      "clever too"
+     ],
+     "why": "Enough va detrás del adjetivo: clever enough.",
+     "topic": "b2-so-such",
+     "wrong": "enough clever"
+    }
+   ]
+  },
+  {
+   "id": "ch-b2-l13",
+   "level": "B2",
+   "who": "loli",
+   "title": "El examen de inglés",
+   "msgs": [
+    "I had my English exam today! I was nervous, but I {could finish} it ten minutes early.",
+    "In the speaking part they asked about my job. I ended up {to give} the examiner my recipe for squid."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you! The examiner is coming on Sunday. She's bringing the family."
+    ],
+    [
+     "nigel",
+     "Well done, Loli! You speak better English than half my family."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "managed to finish",
+      "was able to finish",
+      "finished",
+      "succeeded in finishing"
+     ],
+     "bad": [
+      "could finished",
+      "managed finish"
+     ],
+     "why": "Conseguirlo una vez concreta es managed to o was able to, no could.",
+     "topic": "b1-modals",
+     "wrong": "could finish"
+    },
+    {
+     "a": [
+      "giving"
+     ],
+     "bad": [
+      "to giving",
+      "give"
+     ],
+     "why": "End up va con -ing: I ended up giving her the recipe.",
+     "topic": "b2-gerunds",
+     "wrong": "to give"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n01",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El correo a todos",
+   "msgs": [
+    "I've written a [[scathing]] email about the office coffee. I compared it to a wet dog. It was only meant for Dave.",
+    "I hit \"reply all\". The person who chooses the coffee has just [[owned up]]. It's my boss."
+   ],
+   "close": [
+    [
+     "loli",
+     "I'd have respected him more if he'd brought the coffee here for a second opinion."
+    ]
+   ],
+   "words": [
+    {
+     "term": "scathing",
+     "es": "mordaz, demoledor"
+    },
+    {
+     "term": "own up",
+     "es": "confesar, admitir que has sido tú"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Well, at least you've broken the ice.",
+     "ok": 2,
+     "back": "I've broken the ice, the machine and possibly my contract.",
+     "note": "Break the ice: romper el hielo. La ironía está en el at least."
+    },
+    {
+     "t": "Well, you've put the leg in it, no?",
+     "ok": 0,
+     "back": "Whose leg? I only put my name.",
+     "note": "Meter la pata es put your foot in it, con foot. Y la coletilla: haven't you?"
+    },
+    {
+     "t": "You should apologise yourself as soon as possible.",
+     "ok": 0,
+     "back": "I have. I used \"reply all\" for that as well.",
+     "note": "Buen consejo, pero apologise no es reflexivo: you should apologise."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n02",
+   "level": "C1",
+   "who": "nigel",
+   "title": "Cita previa",
+   "msgs": [
+    "To renew a document I needed an appointment. To get the appointment I needed the document. It's [[mind-boggling]].",
+    "I [[resigned myself to]] it and brought a sandwich. The security guard and I are on first-name terms."
+   ],
+   "close": [
+    [
+     "loli",
+     "You have to go at five to two. They'll do anything if it means going home."
+    ]
+   ],
+   "words": [
+    {
+     "term": "mind-boggling",
+     "es": "alucinante, que no te cabe en la cabeza"
+    },
+    {
+     "term": "resign yourself to",
+     "es": "resignarse a"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Talk about a vicious circle!",
+     "ok": 2,
+     "back": "It's more of a vicious roundabout. I've been round it six times.",
+     "note": "Talk about…! equivale a ¡vaya…!, ¡eso sí que es…! Vicious circle, tal cual."
+    },
+    {
+     "t": "That's the fish that bites its tail.",
+     "ok": 0,
+     "back": "Is there a fish? I haven't got a document for a fish.",
+     "note": "No existe en inglés. Se dice a vicious circle o a catch-22."
+    },
+    {
+     "t": "It's a circle without exit, truly.",
+     "ok": 0,
+     "back": "Truly. And the exit is only open on Tuesdays.",
+     "note": "Se entiende y tiene su encanto, pero la expresión hecha es a vicious circle."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n03",
+   "level": "C1",
+   "who": "nigel",
+   "title": "Reelegido",
+   "msgs": [
+    "Annual meeting of the building. I'd prepared a moving speech about [[stepping down]] as president.",
+    "I was re-elected before I'd found my glasses. It was unanimous. Someone had brought a cake, which suggests it was [[a foregone conclusion]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "I made that cake. They ordered it in March."
+    ]
+   ],
+   "words": [
+    {
+     "term": "step down",
+     "es": "dejar un cargo"
+    },
+    {
+     "term": "a foregone conclusion",
+     "es": "algo decidido de antemano"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You walked straight into that one.",
+     "ok": 2,
+     "back": "I did. I even said \"how kind\" and had seconds.",
+     "note": "Walk straight into something: caer de lleno en la trampa."
+    },
+    {
+     "t": "You fell in the trap of four legs.",
+     "ok": 0,
+     "back": "Four legs? I'd have noticed a trap with legs.",
+     "note": "Caer de cuatro patas no existe en inglés: you walked straight into it."
+    },
+    {
+     "t": "They cheated you well, my friend.",
+     "ok": 0,
+     "back": "Cheated? They voted. That's what hurts.",
+     "note": "Cheat es hacer trampas. Engañar o liar a alguien: they tricked you, o they had you."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n04",
+   "level": "C1",
+   "who": "nigel",
+   "title": "La carta de amor",
+   "msgs": [
+    "A neighbour asked me to help with a letter to the woman on the fourth floor. I may have [[laid it on a bit thick]].",
+    "It worked. She's [[smitten]]. Unfortunately, now he has to talk to her in person, and he wants me under the table."
+   ],
+   "close": [
+    [
+     "loli",
+     "They had dinner here. The table kept giving him ideas."
+    ]
+   ],
+   "words": [
+    {
+     "term": "lay it on thick",
+     "es": "cargar las tintas, pasarse de efusivo"
+    },
+    {
+     "term": "smitten",
+     "es": "prendado, coladito"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You realise this has been done before? It ended badly.",
+     "ok": 2,
+     "back": "Yes, but he had a big nose. Mine's perfectly average.",
+     "note": "Guiño a Cyrano. You realise…? con entonación de pregunta: ¿sabes que…?"
+    },
+    {
+     "t": "This sounds me of a film with a big nose.",
+     "ok": 0,
+     "back": "It sounds you? What sound does it make?",
+     "note": "Me suena es it rings a bell o it reminds me of: it reminds me of a film."
+    },
+    {
+     "t": "Who puts himself there comes out scalded.",
+     "ok": 0,
+     "back": "Scalded? She's only offering tea.",
+     "note": "La gramática pasa, pero el refrán no se conoce. En inglés: you're playing with fire."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n05",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El actor",
+   "msgs": [
+    "I got a part in the local theatre group. I play a tree. I was told to be [[understated]].",
+    "I was so still in Act One that I [[nodded off]]. I fell on the prince. The critics called it \"a brave decision\"."
+   ],
+   "close": [
+    [
+     "loli",
+     "It's the first time I've cried at a tree. I couldn't breathe."
+    ]
+   ],
+   "words": [
+    {
+     "term": "understated",
+     "es": "contenido, sin exagerar"
+    },
+    {
+     "term": "nod off",
+     "es": "quedarse traspuesto, dar una cabezada"
+    }
+   ],
+   "replies": [
+    {
+     "t": "So you literally brought the house down.",
+     "ok": 2,
+     "back": "Just the prince and half a castle. But yes.",
+     "note": "Bring the house down: arrancar una ovación. Aquí, además, al pie de la letra."
+    },
+    {
+     "t": "So you remained asleep on the scene?",
+     "ok": 0,
+     "back": "I remained asleep on the prince.",
+     "note": "Quedarse dormido es fall asleep, y en el escenario, on stage."
+    },
+    {
+     "t": "So the theatre fell down with the clapping?",
+     "ok": 0,
+     "back": "The theatre's fine. The castle fell down.",
+     "note": "Se viene abajo de aplausos no se traduce así: you brought the house down."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n06",
+   "level": "C1",
+   "who": "nigel",
+   "title": "Cata de vinos",
+   "msgs": [
+    "I was invited to a wine tasting. Fourteen wines. Everyone else kept using a little bucket, which I found [[off-putting]].",
+    "By the ninth I was describing the wine as \"loyal\". By the twelfth I was [[on first-name terms]] with the bucket."
+   ],
+   "close": [
+    [
+     "loli",
+     "He rang me to say I was \"full-bodied, with a long finish\". I took it as a compliment."
+    ]
+   ],
+   "words": [
+    {
+     "term": "off-putting",
+     "es": "que echa para atrás, desagradable"
+    },
+    {
+     "term": "on first-name terms with",
+     "es": "de tuteo con, con mucha confianza con"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You're supposed to spit it out, you know.",
+     "ok": 2,
+     "back": "I know that now. At the time it seemed ungrateful.",
+     "note": "Be supposed to: lo que toca hacer. You know, al final, quita dureza."
+    },
+    {
+     "t": "You have to split it, not to drink it.",
+     "ok": 0,
+     "back": "Split it with whom? The bucket?",
+     "note": "Escupir es spit. Split es dividir. Y el segundo verbo, sin to: not drink it."
+    },
+    {
+     "t": "The wine is for tasting it, not for finishing.",
+     "ok": 0,
+     "back": "In my family those are the same thing.",
+     "note": "Sobra it: wine is for tasting. Más natural: you're meant to taste it, not finish it."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n07",
+   "level": "C1",
+   "who": "nigel",
+   "title": "La gallina",
+   "msgs": [
+    "My neighbour's gone away and left me his hen. \"She's [[no trouble]],\" he said. She's living in the shower.",
+    "She hasn't laid an egg since Tuesday and I'm [[at my wits' end]]. I've tried classical music."
+   ],
+   "close": [
+    [
+     "loli",
+     "An egg a day, that hen. The best omelettes in the street. I'm not worried at all."
+    ]
+   ],
+   "words": [
+    {
+     "term": "no trouble",
+     "es": "ninguna molestia"
+    },
+    {
+     "term": "at my wits' end",
+     "es": "desesperado, sin saber ya qué hacer"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Have you considered that she might just want some privacy?",
+     "ok": 2,
+     "back": "I hadn't. I've been reading to her while she tries.",
+     "note": "Have you considered that… might: sugerir con guante de seda."
+    },
+    {
+     "t": "Maybe she's stressed because you don't stop to look her.",
+     "ok": 0,
+     "back": "If I stop to look at her, she stops too.",
+     "note": "No paras de mirarla es you won't stop looking at her. Stop to es pararse para."
+    },
+    {
+     "t": "It could be that she misses her house, no?",
+     "ok": 1,
+     "back": "She's got a view of the sea. I haven't.",
+     "note": "Bien, aunque la coletilla no es no: couldn't it? O más fácil: maybe she's homesick."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n08",
+   "level": "C1",
+   "who": "nigel",
+   "title": "La entrevista",
+   "msgs": [
+    "The local paper interviewed me about life in Málaga. I said the traffic \"leaves something to be desired\". I was being [[tactful]].",
+    "The headline is \"Foreigner declares war on buses\". I've been [[quoted out of context]]. The number eleven didn't stop for me today."
+   ],
+   "close": [
+    [
+     "loli",
+     "Rafa has the page up in his bus. With darts in it."
+    ]
+   ],
+   "words": [
+    {
+     "term": "tactful",
+     "es": "diplomático, con tacto"
+    },
+    {
+     "term": "quote somebody out of context",
+     "es": "sacar de contexto lo que alguien dice"
+    }
+   ],
+   "replies": [
+    {
+     "t": "They've blown it out of all proportion!",
+     "ok": 2,
+     "back": "There's a cartoon of me with a helmet. It's rather good.",
+     "note": "Blow something out of proportion: sacarlo de quicio, exagerarlo."
+    },
+    {
+     "t": "They've taken out the things of context!",
+     "ok": 0,
+     "back": "Which things? They left the bus in.",
+     "note": "Se dice take something out of context, con el objeto en medio."
+    },
+    {
+     "t": "They have exaggerated it a lot, truly.",
+     "ok": 1,
+     "back": "The helmet, certainly.",
+     "note": "Correcto y algo plano. Con más fuerza: they've blown it out of all proportion."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n09",
+   "level": "C1",
+   "who": "nigel",
+   "title": "La disculpa",
+   "msgs": [
+    "I spent forty minutes on the phone to the phone company. I was [[courteous but firm]], and I refused to hang up until they apologised.",
+    "They did, in the end. It was the wrong number. I'd been shouting at a florist. She was very [[gracious about it]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "She gave him a discount on his phone bill. Nobody knows how."
+    ]
+   ],
+   "words": [
+    {
+     "term": "courteous but firm",
+     "es": "educado pero firme"
+    },
+    {
+     "term": "be gracious about something",
+     "es": "tomárselo con elegancia"
+    }
+   ],
+   "replies": [
+    {
+     "t": "The least you can do is send her flowers.",
+     "ok": 2,
+     "back": "I did. I had to ring her to order them.",
+     "note": "The least you can do is + verbo sin to: lo menos que puedes hacer."
+    },
+    {
+     "t": "As minimum, send to her some flowers.",
+     "ok": 0,
+     "back": "To a florist? She must have a minimum already.",
+     "note": "Como mínimo es at least, y send va sin to delante de la persona."
+    },
+    {
+     "t": "It's the less you can do, to send flowers.",
+     "ok": 0,
+     "back": "The less I do, the better, apparently.",
+     "note": "Lo menos es the least. Y luego is: the least you can do is send flowers."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n10",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El crucigrama",
+   "msgs": [
+    "I've been stuck on the same crossword clue since Sunday. \"Capital of Peru\", four letters. It's [[doing my head in]].",
+    "I was sure it was \"Peru\". It fits perfectly. I'd [[dug my heels in]], and now the whole left side is nonsense."
+   ],
+   "close": [
+    [
+     "loli",
+     "I filled it in for him in pen. He thinks he did it in his sleep."
+    ]
+   ],
+   "words": [
+    {
+     "term": "do somebody's head in",
+     "es": "poner de los nervios, volver loco"
+    },
+    {
+     "term": "dig your heels in",
+     "es": "cerrarse en banda, no dar el brazo a torcer"
+    }
+   ],
+   "replies": [
+    {
+     "t": "I'm saying nothing. I'd hate to spoil it for you.",
+     "ok": 2,
+     "back": "So you do know! Is it Paraguay?",
+     "note": "Spoil it: chafarte la sorpresa. I'd hate to: no me gustaría nada."
+    },
+    {
+     "t": "I don't say you nothing, for not break you the surprise.",
+     "ok": 0,
+     "back": "You've broken quite a lot there, actually.",
+     "note": "Sería I won't tell you anything, so as not to spoil the surprise."
+    },
+    {
+     "t": "You are more stubborn than a mule.",
+     "ok": 1,
+     "back": "A mule? Four letters. That doesn't fit either.",
+     "note": "Se entiende perfectamente. La fórmula hecha es as stubborn as a mule."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n11",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El catarro",
+   "msgs": [
+    "I lost my voice on Monday, so I've been communicating by notes. People have never been so nice to me. It's [[an eye-opener]].",
+    "Apparently I'm \"a wonderful listener\". Two people have [[poured their hearts out]] to me. I only came to buy bread."
+   ],
+   "close": [
+    [
+     "loli",
+     "I told him something I've never told anyone. He'd better not get well."
+    ]
+   ],
+   "words": [
+    {
+     "term": "an eye-opener",
+     "es": "toda una revelación"
+    },
+    {
+     "term": "pour your heart out",
+     "es": "desahogarse, abrir el corazón"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Perhaps you should lose it more often.",
+     "ok": 2,
+     "back": "That's what everybody says. In the same tone.",
+     "note": "Pulla cariñosa: perhaps you should suena más fino que el imperativo."
+    },
+    {
+     "t": "You could stay mute more times, perhaps.",
+     "ok": 0,
+     "back": "My mother has just written the same.",
+     "note": "Más veces es more often, y callado, quiet: you could stay quiet more often."
+    },
+    {
+     "t": "In shut mouth don't enter flies.",
+     "ok": 0,
+     "back": "Flies? No, just soup and a lot of tea.",
+     "note": "El refrán no se traduce. En inglés: silence is golden."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n12",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El cuadro del ascensor",
+   "msgs": [
+    "I got chatting to a man in a lift and told him the painting in the lobby was a real [[eyesore]].",
+    "He painted it. Then the lift stopped between floors, so we had an hour to [[clear the air]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "So that's why he looked at my menu board and asked who the artist was."
+    ]
+   ],
+   "words": [
+    {
+     "term": "eyesore",
+     "es": "adefesio, cosa que hace daño a la vista"
+    },
+    {
+     "term": "clear the air",
+     "es": "aclarar las cosas, limar asperezas"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Of all the people to be stuck with!",
+     "ok": 2,
+     "back": "He showed me photos of his other paintings. All of them.",
+     "note": "Of all the people…!: ¡con la de gente que hay…! Muy expresivo."
+    },
+    {
+     "t": "What a coincidence more bad!",
+     "ok": 0,
+     "back": "It had its good side. He had mints.",
+     "note": "Qué casualidad tan mala es what an unlucky coincidence, o what bad luck."
+    },
+    {
+     "t": "It had to touch you precisely him!",
+     "ok": 0,
+     "back": "Nobody touched anybody. It was a small lift, though.",
+     "note": "Tocarle a uno no es touch: it just had to be him, didn't it?"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n13",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El concurso de salmorejo",
+   "msgs": [
+    "I entered a salmorejo competition with a family recipe. I didn't specify whose family. I may have been [[economical with the truth]].",
+    "I won. The judge would like to meet my grandmother from Córdoba, so I've been trying to [[wriggle out of it]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "The recipe was mine. And I'm not old enough to be anybody's grandmother."
+    ]
+   ],
+   "words": [
+    {
+     "term": "economical with the truth",
+     "es": "que no cuenta toda la verdad"
+    },
+    {
+     "term": "wriggle out of something",
+     "es": "escaquearse de algo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You could always quit while you're ahead and confess.",
+     "ok": 2,
+     "back": "Or I could find a grandmother by Friday.",
+     "note": "Quit while you're ahead: retirarse a tiempo, cuando vas ganando."
+    },
+    {
+     "t": "The lies have the legs very short, Nigel.",
+     "ok": 0,
+     "back": "Mine has a walking stick and lives in Córdoba.",
+     "note": "El refrán no se traduce. En inglés: the truth will out."
+    },
+    {
+     "t": "You could confess before it is late.",
+     "ok": 0,
+     "back": "Late? The dinner's at nine.",
+     "note": "Es before it's too late. Sin too, late es solo tarde, de hora."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n14",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El doble",
+   "msgs": [
+    "There's a man in Málaga who looks exactly like me. A [[dead ringer]]. People keep telling me off for things he's done.",
+    "I've finally met him. He's lovely. He's been [[taking the blame]] for me since March."
+   ],
+   "close": [
+    [
+     "loli",
+     "One of them has paid his bill. I've decided it was the other one."
+    ]
+   ],
+   "words": [
+    {
+     "term": "a dead ringer",
+     "es": "clavado a otra persona, su vivo retrato"
+    },
+    {
+     "term": "take the blame",
+     "es": "cargar con las culpas"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Which of you came off worse, do you think?",
+     "ok": 2,
+     "back": "Him. He's been banned from two libraries.",
+     "note": "Come off worse: salir peor parado."
+    },
+    {
+     "t": "Who of the two went out losing?",
+     "ok": 0,
+     "back": "Neither of us goes out much these days.",
+     "note": "Salir perdiendo es lose out o come off worse: which of you came off worse?"
+    },
+    {
+     "t": "You are like two drops of water!",
+     "ok": 1,
+     "back": "He's the drop with the better haircut.",
+     "note": "Se entiende, pero en inglés lo que se parece son guisantes: like two peas in a pod."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n15",
+   "level": "C1",
+   "who": "nigel",
+   "title": "La reseña",
+   "msgs": [
+    "I was asked to write a short profile of myself for work. Modest but [[compelling]]. It took me a fortnight.",
+    "I've just reread it. I [[come across as]] a retired admiral. I once rented a pedalo."
+   ],
+   "close": [
+    [
+     "loli",
+     "He once asked me for a life jacket to have dinner on the terrace."
+    ]
+   ],
+   "words": [
+    {
+     "term": "compelling",
+     "es": "convincente, que engancha"
+    },
+    {
+     "term": "come across as",
+     "es": "dar la impresión de ser"
+    }
+   ],
+   "replies": [
+    {
+     "t": "There's a fine line between modest and fictional.",
+     "ok": 2,
+     "back": "I crossed it somewhere near \"decorated\".",
+     "note": "A fine line between: una línea muy fina entre. Ironía de la buena."
+    },
+    {
+     "t": "You have passed yourself three towns.",
+     "ok": 0,
+     "back": "Which three? I only mentioned Portsmouth.",
+     "note": "Pasarse tres pueblos es go way over the top: you've gone way over the top."
+    },
+    {
+     "t": "You have exaggerated a bit too much, I think so.",
+     "ok": 0,
+     "back": "A bit? You're very kind.",
+     "note": "Sobra so: a bit too much, I think. I think so solo sirve para contestar."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n16",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El tomate",
+   "msgs": [
+    "I grew a tomato. One. It took five months, and by my calculations it cost me [[in the region of]] ninety euros.",
+    "I couldn't bring myself to eat it, so I put it on show. Someone at my party had it on toast. I'm still [[reeling]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "It was me. It did need salt."
+    ]
+   ],
+   "words": [
+    {
+     "term": "in the region of",
+     "es": "alrededor de, del orden de"
+    },
+    {
+     "term": "be reeling",
+     "es": "estar todavía en shock"
+    }
+   ],
+   "replies": [
+    {
+     "t": "I hope they at least had the decency to enjoy it.",
+     "ok": 2,
+     "back": "They said it needed salt.",
+     "note": "Have the decency to: tener la decencia de."
+    },
+    {
+     "t": "I hope that at least it took advantage them.",
+     "ok": 0,
+     "back": "They took advantage of me. And of the tomato.",
+     "note": "Aprovechar no es siempre take advantage. Que lo disfrutaran: I hope they enjoyed it."
+    },
+    {
+     "t": "What a pity of tomato, after so much work.",
+     "ok": 0,
+     "back": "Thank you. The funeral's on Thursday.",
+     "note": "Lástima de tomate no va con of: what a waste of a tomato! O what a pity, a secas."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n17",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El hombre del tiempo",
+   "msgs": [
+    "On a cloudless day I said it would rain. An hour later it [[poured]]. Now strangers ask me about their weddings.",
+    "I've no idea what I'm doing, but I've got a [[reputation to uphold]]. My knee has been right four times."
+   ],
+   "close": [
+    [
+     "loli",
+     "I moved a communion indoors because of that knee. The sun was glorious."
+    ]
+   ],
+   "words": [
+    {
+     "term": "pour",
+     "es": "llover a cántaros"
+    },
+    {
+     "term": "have a reputation to uphold",
+     "es": "tener una reputación que mantener"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Quit now, before your luck runs out.",
+     "ok": 2,
+     "back": "I can't. There's a christening on Saturday and they've paid a deposit.",
+     "note": "Run out: agotarse. Before your luck runs out: antes de que se te acabe la suerte."
+    },
+    {
+     "t": "Leave it already, before to finish your luck.",
+     "ok": 0,
+     "back": "I'd love to finish something, for once.",
+     "note": "Sería give it up now, before your luck runs out."
+    },
+    {
+     "t": "Leave it before your luck will finish.",
+     "ok": 0,
+     "back": "My knee says it won't.",
+     "note": "Detrás de before, presente: before your luck runs out. Run out va mejor que finish."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n18",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El traductor",
+   "msgs": [
+    "Loli asked me to [[brush up]] the English on her menu. I got rather creative. \"Sardines\" became \"silver whispers of the bay\".",
+    "Nobody has ordered them all week. Meanwhile, \"chips\" are [[selling like hot cakes]]. I hadn't touched the chips."
+   ],
+   "close": [
+    [
+     "loli",
+     "A gentleman asked me what time the whispers started."
+    ]
+   ],
+   "words": [
+    {
+     "term": "brush up something",
+     "es": "pulir, darle un repaso a"
+    },
+    {
+     "term": "sell like hot cakes",
+     "es": "venderse como rosquillas"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Sometimes less is more, Nigel.",
+     "ok": 2,
+     "back": "That's what I said about the \"humble golden batons\".",
+     "note": "Less is more: menos es más. Aquí el refrán sí coincide."
+    },
+    {
+     "t": "Sometimes the less is the more, Nigel.",
+     "ok": 0,
+     "back": "The less? The more? You sound like my menu.",
+     "note": "La fórmula va sin artículos: less is more."
+    },
+    {
+     "t": "You went up through the branches, Nigel.",
+     "ok": 0,
+     "back": "There are no trees on the menu. There was one in the salad.",
+     "note": "Irse por las ramas es go off on a tangent. Aquí, you got carried away."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n19",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El reloj inteligente",
+   "msgs": [
+    "My new watch monitors my sleep, my steps and my mood. Yesterday it told me to breathe. I found that slightly [[patronising]].",
+    "At dinner it announced to the whole table that I was \"[[winding down]]\". I was telling a story."
+   ],
+   "close": [
+    [
+     "loli",
+     "My watch only tells the time. When he starts a story, that's all I need."
+    ]
+   ],
+   "words": [
+    {
+     "term": "patronising",
+     "es": "condescendiente"
+    },
+    {
+     "term": "wind down",
+     "es": "ir relajándose, desconectar poco a poco"
+    }
+   ],
+   "replies": [
+    {
+     "t": "In its defence, we've all heard your stories.",
+     "ok": 2,
+     "back": "It gave me a badge for finishing.",
+     "note": "In its defence: en su defensa. La pulla va envuelta en educación."
+    },
+    {
+     "t": "In its defend, your stories are for sleep.",
+     "ok": 0,
+     "back": "It should defend itself. I've put it in a drawer.",
+     "note": "El nombre es defence, y dan sueño: your stories send people to sleep."
+    },
+    {
+     "t": "To be fair with it, your stories are quite long.",
+     "ok": 0,
+     "back": "They're not long. They're thorough.",
+     "note": "Es fair to, no with: to be fair to it. El resto, perfecto."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n20",
+   "level": "C1",
+   "who": "nigel",
+   "title": "La guía turística",
+   "msgs": [
+    "I showed some friends round. Whenever I didn't know something, I [[made it up]]. \"This door is from 1412.\" That sort of thing.",
+    "A real guide was listening. She's now telling her groups about the door. I daren't [[set the record straight]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "That door is from my uncle's garage. It's from 1987."
+    ]
+   ],
+   "words": [
+    {
+     "term": "make something up",
+     "es": "inventarse algo"
+    },
+    {
+     "term": "set the record straight",
+     "es": "dejar las cosas claras, corregir una versión falsa"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Give it a few years and it'll be in the guidebooks.",
+     "ok": 2,
+     "back": "It already has a plaque. I may have paid for the plaque.",
+     "note": "Give it a few years and…: dale unos años y ya verás."
+    },
+    {
+     "t": "With the time it will go out in the guides.",
+     "ok": 0,
+     "back": "Go out with whom? The time?",
+     "note": "Con el tiempo es in time o eventually, y salir en un libro, be in it."
+    },
+    {
+     "t": "In some years it will appear in all guides.",
+     "ok": 0,
+     "back": "In some years? I was hoping for October.",
+     "note": "Suena mejor in a few years' time, y all the guides."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n21",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El vegano",
+   "msgs": [
+    "A couple invited me to dinner and I brought a chorizo. They're vegan. There was a [[deafening silence]].",
+    "To [[make amends]], I had them round and cooked lentils. My mother's recipe. You can see where this is going."
+   ],
+   "close": [
+    [
+     "loli",
+     "They have lunch here now. They ask me to swear on the salad."
+    ]
+   ],
+   "words": [
+    {
+     "term": "a deafening silence",
+     "es": "un silencio sepulcral"
+    },
+    {
+     "term": "make amends",
+     "es": "compensar a alguien, reparar el daño"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Don't tell me there was chorizo in the lentils.",
+     "ok": 2,
+     "back": "Only a bit. For the flavour. Of chorizo.",
+     "note": "Don't tell me…: no me digas que… Justo cuando te lo ves venir."
+    },
+    {
+     "t": "Not me say that you threw them chorizo!",
+     "ok": 0,
+     "back": "I didn't throw it! It was a dinner, not a battle.",
+     "note": "No me digas es don't tell me, y echarle algo a la comida, put it in."
+    },
+    {
+     "t": "Don't say me that it had chorizo.",
+     "ok": 0,
+     "back": "All right, I won't. But it did.",
+     "note": "Falta tell: don't tell me. Say no lleva a la persona detrás sin to."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n22",
+   "level": "C1",
+   "who": "nigel",
+   "title": "Vecinos nuevos",
+   "msgs": [
+    "I [[slipped a note]] under the new neighbour's door: \"Could you possibly keep the noise down?\" Three drafts. Terribly polite.",
+    "The flat's empty. The noise was my own washing machine. And I've had a reply. I'm a bit [[on edge]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "I had the keys that week. I was watering the plants. I also asked him to keep it down."
+    ]
+   ],
+   "words": [
+    {
+     "term": "slip a note under the door",
+     "es": "deslizar una nota por debajo de la puerta"
+    },
+    {
+     "term": "on edge",
+     "es": "nervioso, en tensión"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Hang on. If it's empty, who wrote back?",
+     "ok": 2,
+     "back": "That's rather what I'd like to know. Nice handwriting.",
+     "note": "Hang on: espera, espera. Y write back: contestar por escrito."
+    },
+    {
+     "t": "Wait. If it is empty, who has answered to you?",
+     "ok": 0,
+     "back": "Exactly. And in blue ink.",
+     "note": "Answer va sin to: who answered you? Y con una nota encaja mejor write back."
+    },
+    {
+     "t": "Wait. If there isn't nobody, who is that has answered?",
+     "ok": 0,
+     "back": "There isn't nobody? So there is somebody!",
+     "note": "Dos negativas se anulan: if there's nobody there, who answered?"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n23",
+   "level": "C1",
+   "who": "nigel",
+   "title": "La siesta profesional",
+   "msgs": [
+    "I've been asked to take part in a sleep study. Finally, something I'm [[cut out for]].",
+    "I was so excited that I didn't sleep a wink. They've sent me home. Even as a sleeper I'm [[not up to scratch]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "He fell asleep here while he was telling me. Standing up. With an olive."
+    ]
+   ],
+   "words": [
+    {
+     "term": "cut out for",
+     "es": "hecho para, con madera de"
+    },
+    {
+     "term": "not up to scratch",
+     "es": "que no da la talla"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Don't lose any sleep over it.",
+     "ok": 2,
+     "back": "That's exactly what they wrote in the report.",
+     "note": "Lose sleep over something: quitarte el sueño. Aquí, juego de palabras redondo."
+    },
+    {
+     "t": "Don't let that it takes you the dream.",
+     "ok": 0,
+     "back": "It can have the dream. It was about paperwork.",
+     "note": "Que no te quite el sueño es don't lose any sleep over it."
+    },
+    {
+     "t": "Don't worry yourself so much for that.",
+     "ok": 0,
+     "back": "I'm not worried. I'm awake. It's different.",
+     "note": "Worry va sin yourself y con about: don't worry so much about it."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n24",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El jarrón",
+   "msgs": [
+    "Someone gave me a hideous vase, so I [[passed it on]] to a neighbour. It's been round the whole building since.",
+    "Today was my birthday. Guess what's [[come full circle]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "There's a crack in it from when it was mine."
+    ]
+   ],
+   "words": [
+    {
+     "term": "pass something on",
+     "es": "pasárselo a otro"
+    },
+    {
+     "term": "come full circle",
+     "es": "volver al punto de partida"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You can't fault it for loyalty.",
+     "ok": 2,
+     "back": "I'm starting to grow fond of it. That worries me.",
+     "note": "You can't fault something for: no se le puede reprochar nada en cuanto a."
+    },
+    {
+     "t": "You can't say that it isn't faithful to you.",
+     "ok": 1,
+     "back": "More faithful than my umbrella, certainly.",
+     "note": "Correcto, pero largo. Más ágil: you can't fault its loyalty."
+    },
+    {
+     "t": "It has given the turn to the tortilla.",
+     "ok": 0,
+     "back": "What tortilla? It's a vase. It has a swan on it.",
+     "note": "Dar la vuelta a la tortilla es turn the tables. Volver al principio, come full circle."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n25",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El discurso",
+   "msgs": [
+    "I gave the speech at a friend's birthday. I'd [[rehearsed]] for weeks. I was told to keep it light and brief.",
+    "I kept it neither. The candles [[burnt out]]. Somebody's baby learnt to walk."
+   ],
+   "close": [
+    [
+     "loli",
+     "I left for work in the middle. I came back for the end."
+    ]
+   ],
+   "words": [
+    {
+     "term": "rehearse",
+     "es": "ensayar"
+    },
+    {
+     "term": "burn out",
+     "es": "consumirse, apagarse solo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "How long did you actually go on for?",
+     "ok": 2,
+     "back": "They're calling it \"the first half\".",
+     "note": "Go on for: durar, y con retintín, enrollarse."
+    },
+    {
+     "t": "How much time were you speaking?",
+     "ok": 0,
+     "back": "Enough for the ice cream to become soup.",
+     "note": "Cuánto rato es how long: how long were you speaking for?"
+    },
+    {
+     "t": "You rolled yourself like the blinds!",
+     "ok": 0,
+     "back": "I didn't roll anywhere. I stood on a chair.",
+     "note": "Enrollarse es go on and on: you went on and on!"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n26",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El detective",
+   "msgs": [
+    "Somebody's been stealing my yoghurts from the office fridge. I've [[drawn up]] a list of suspects. I've interviewed Dave twice.",
+    "I've checked the camera. It's me. Every day at four. I've no recollection of it. I must be on [[autopilot]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "Somebody eats half a portion of croquettes here every day at five. I haven't said anything."
+    ]
+   ],
+   "words": [
+    {
+     "term": "draw up a list",
+     "es": "elaborar una lista"
+    },
+    {
+     "term": "be on autopilot",
+     "es": "ir con el piloto automático"
+    }
+   ],
+   "replies": [
+    {
+     "t": "I take it you owe Dave an apology.",
+     "ok": 2,
+     "back": "And a yoghurt. I'd eaten his too.",
+     "note": "I take it: deduzco que, supongo que. Elegante y muy útil."
+    },
+    {
+     "t": "I suppose that you have to ask forgiveness to Dave.",
+     "ok": 0,
+     "back": "He's thinking about it. He's making a list.",
+     "note": "Correcto en la idea, pero ask forgiveness lleva from, no to, y suena a iglesia. Mejor apologise to Dave."
+    },
+    {
+     "t": "You were the thief and thief of the yoghurts!",
+     "ok": 0,
+     "back": "Twice? I only confessed once.",
+     "note": "Pillado se dice caught red-handed: you've been caught red-handed!"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-n27",
+   "level": "C1",
+   "who": "nigel",
+   "title": "Un año aquí",
+   "msgs": [
+    "I've been here a whole year! I wanted to do something [[meaningful]], so I climbed up to the castle to watch the sun come up.",
+    "It comes up on the other side. I saw a wall get slightly pinker. Still, I [[wouldn't trade it for]] anything."
+   ],
+   "close": [
+    [
+     "loli",
+     "Happy anniversary, Nigel. The keys are behind the bar. They've always been behind the bar."
+    ]
+   ],
+   "words": [
+    {
+     "term": "meaningful",
+     "es": "con significado, especial"
+    },
+    {
+     "term": "not trade something for",
+     "es": "no cambiar algo por"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Here's to another year of getting it wrong.",
+     "ok": 2,
+     "back": "Cheers! I've already started. Where are my keys?",
+     "note": "Here's to…: brindo por… Así se propone un brindis."
+    },
+    {
+     "t": "For another year of making it bad!",
+     "ok": 0,
+     "back": "For another year? Is it a contract?",
+     "note": "Para brindar por algo, here's to o simplemente to. Y hacerlo mal es getting it wrong."
+    },
+    {
+     "t": "I toast for another year of mistakes.",
+     "ok": 0,
+     "back": "You make toast? I've only got crisps.",
+     "note": "El verbo toast no lleva for. Al brindar se dice here's to another year."
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l01",
+   "level": "C1",
+   "who": "loli",
+   "title": "El inspector",
+   "msgs": [
+    "We had a health inspection today. Not only {he checked} the kitchen, but he also asked for my squid recipe.",
+    "I refused. It's essential that every chiringuito {to keep} at least one secret, isn't it?"
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. We got full marks, but he left looking heartbroken."
+    ],
+    [
+     "nigel",
+     "Did he try the \"you can trust me\" face? It didn't work for me either."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "did he check"
+     ],
+     "bad": [
+      "did he checked",
+      "he did check"
+     ],
+     "why": "Con not only delante se invierte como en una pregunta: not only did he…",
+     "topic": "c1-inversion",
+     "wrong": "he checked"
+    },
+    {
+     "a": [
+      "keep",
+      "should keep",
+      "keeps"
+     ],
+     "bad": [
+      "keeping",
+      "to keeps"
+     ],
+     "why": "Tras it's essential that, forma base sin to. Keeps también se oye hablando.",
+     "topic": "c1-subjunctive",
+     "wrong": "to keep"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l02",
+   "level": "C1",
+   "who": "loli",
+   "title": "El truco de la abuela",
+   "msgs": [
+    "Everybody asks about the sauce. {That} makes it special is the vinegar, but my grandmother took that secret to Australia.",
+    "She's alive. She emigrated. {Having calling} her at three in the morning, I now know which vinegar."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. She also told me I looked tired. We weren't on video."
+    ],
+    [
+     "nigel",
+     "Could you ask her what's wrong with my gazpacho? Actually, don't."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "What",
+      "The thing that"
+     ],
+     "bad": [
+      "Which",
+      "The what"
+     ],
+     "why": "Lo que es what: what makes it special is the vinegar.",
+     "topic": "c1-cleft",
+     "wrong": "That"
+    },
+    {
+     "a": [
+      "Having called",
+      "After calling",
+      "After having called",
+      "After I called",
+      "Since I called",
+      "As I called"
+     ],
+     "bad": [
+      "Have calling",
+      "Being call"
+     ],
+     "why": "Después de haber hecho algo: having + participio.",
+     "topic": "c1-participle",
+     "wrong": "Having calling"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l03",
+   "level": "C1",
+   "who": "loli",
+   "title": "El concierto",
+   "msgs": [
+    "A band is playing on the beach tonight. {Should they will need} electricity, they can use ours.",
+    "The singer is supposed {having sold} a million records. My mother has never heard of him, so he's nobody."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. My mother danced for three hours. Now he's somebody."
+    ],
+    [
+     "nigel",
+     "I asked him to play my favourite. He said the trumpet had already played it."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "Should they need",
+      "If they need",
+      "If they should need",
+      "If they do need"
+     ],
+     "bad": [
+      "Should they needed",
+      "Would they need"
+     ],
+     "why": "Should delante sustituye a if, y el verbo va en forma base: should they need…",
+     "topic": "c1-conditionals",
+     "wrong": "Should they will need"
+    },
+    {
+     "a": [
+      "to have sold"
+     ],
+     "bad": [
+      "to had sold",
+      "have sold"
+     ],
+     "why": "Se supone que ha vendido: is supposed to have + participio.",
+     "topic": "c1-passives",
+     "wrong": "having sold"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l04",
+   "level": "C1",
+   "who": "loli",
+   "title": "¿Llueve mañana?",
+   "msgs": [
+    "Is it going to rain tomorrow? My cousin says it is, but I {hope no}. I've got sixty people booked.",
+    "I {needn't to have worried}. It's sunny, and my cousin has gone into hiding."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. My cousin is available for weddings and other disasters."
+    ],
+    [
+     "nigel",
+     "Tell him to check with my knee next time."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "hope not"
+     ],
+     "bad": [
+      "don't hope so",
+      "not hope"
+     ],
+     "why": "Para no repetir la frase: I hope so, I hope not.",
+     "topic": "c1-ellipsis",
+     "wrong": "hope no"
+    },
+    {
+     "a": [
+      "needn't have worried",
+      "didn't need to worry",
+      "didn't have to worry",
+      "shouldn't have worried"
+     ],
+     "bad": [
+      "needn't had worried",
+      "don't need have worried"
+     ],
+     "why": "Te preocupaste para nada: needn't have + participio, sin to.",
+     "topic": "c1-modals",
+     "wrong": "needn't to have worried"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l05",
+   "level": "C1",
+   "who": "loli",
+   "title": "La carta al ayuntamiento",
+   "msgs": [
+    "I'm writing to the council about the showers. \"The {grow} in the number of visitors has been considerable.\" Very serious.",
+    "\"It {would seem be} that they all shower at the same time.\" I think that's quite elegant."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. I've signed it \"Yours sincerely, Loli\". My mother wanted \"Fix it\"."
+    ],
+    [
+     "nigel",
+     "I'd have gone with your mother's version. It has rhythm."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "growth",
+      "increase",
+      "rise"
+     ],
+     "bad": [
+      "growing up",
+      "grew"
+     ],
+     "why": "En una carta formal, nombres: the growth in, the increase in.",
+     "topic": "c1-nominalisation",
+     "wrong": "grow"
+    },
+    {
+     "a": [
+      "would seem",
+      "seems",
+      "would appear",
+      "appears"
+     ],
+     "bad": [
+      "would seems",
+      "would to seem"
+     ],
+     "why": "Para no afirmar en seco: it would seem that…",
+     "topic": "c1-hedging",
+     "wrong": "would seem be"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l06",
+   "level": "C1",
+   "who": "loli",
+   "title": "El crítico",
+   "msgs": [
+    "A famous food critic had lunch here. Never {I have been} so nervous. I served him the napkin.",
+    "He'd rather nobody {to know} he was here, so please don't tell anyone. I've only told the beach."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. He wrote \"honest food\". Is that good? It sounds like a crime."
+    ],
+    [
+     "nigel",
+     "It's the highest praise there is. Mine was described as \"present\"."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "have I been",
+      "had I been"
+     ],
+     "bad": [
+      "I had been",
+      "did I been"
+     ],
+     "why": "Never delante obliga a invertir: never have I been so nervous.",
+     "topic": "c1-inversion",
+     "wrong": "I have been"
+    },
+    {
+     "a": [
+      "knew",
+      "knows"
+     ],
+     "bad": [
+      "knowing",
+      "known"
+     ],
+     "why": "Would rather + otra persona pide pasado: he'd rather nobody knew.",
+     "topic": "b2-had-better",
+     "wrong": "to know"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l07",
+   "level": "C1",
+   "who": "loli",
+   "title": "El fregadero lleno",
+   "msgs": [
+    "We had two hundred people for lunch. {Had I know it}, I'd have hidden in the fridge.",
+    "I'm proud of the team, though. {If it wasn't by} my brother, we'd still be washing up."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. My brother has asked for a pay rise and a new back."
+    ],
+    [
+     "nigel",
+     "I offered to help. I was told my help was \"best kept for emergencies\"."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "Had I known",
+      "If I had known",
+      "If I'd known"
+     ],
+     "bad": [
+      "Have I known",
+      "Had I knew"
+     ],
+     "why": "Sin if, se invierte: had I known = if I had known.",
+     "topic": "c1-conditionals",
+     "wrong": "Had I know it"
+    },
+    {
+     "a": [
+      "If it weren't for",
+      "If it wasn't for",
+      "Were it not for",
+      "But for",
+      "If it hadn't been for",
+      "Had it not been for",
+      "Without"
+     ],
+     "bad": [
+      "If it wasn't from",
+      "If not by"
+     ],
+     "why": "Si no fuera por es siempre con for: if it weren't for…",
+     "topic": "c1-conditionals",
+     "wrong": "If it wasn't by"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l08",
+   "level": "C1",
+   "who": "loli",
+   "title": "La paellera",
+   "msgs": [
+    "My neighbour borrowed my big pan six years ago. He {might well forgot} whose it is by now.",
+    "It's about time I {ask} for it back, but he's invited me to a paella on Sunday. In my pan."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. The paella was excellent. It's a wonderful pan."
+    ],
+    [
+     "nigel",
+     "He lent it to me last spring. I'd rather not say what for."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "might well have forgotten",
+      "may well have forgotten",
+      "could well have forgotten",
+      "might have forgotten",
+      "may have forgotten",
+      "must have forgotten",
+      "has probably forgotten"
+     ],
+     "bad": [
+      "might well had forgotten",
+      "might well forgotten"
+     ],
+     "why": "Es muy posible que haya olvidado: might well have + participio.",
+     "topic": "c1-modals",
+     "wrong": "might well forgot"
+    },
+    {
+     "a": [
+      "asked"
+     ],
+     "bad": [
+      "asking",
+      "will ask"
+     ],
+     "why": "It's about time pide pasado, aunque hables de ahora: it's about time I asked.",
+     "topic": "b2-had-better",
+     "wrong": "ask"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l09",
+   "level": "C1",
+   "who": "loli",
+   "title": "La sopa",
+   "msgs": [
+    "{Not having told} about the salt, all three of us added some. That soup could have preserved a ship.",
+    "The customers {were offering} a free dessert to forgive us. Table two asked for the soup again."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. Table two is a retired sailor. He cried."
+    ],
+    [
+     "nigel",
+     "It was the best soup I've ever had. I was awake for two days."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "Not having been told",
+      "Not being told",
+      "As we hadn't been told",
+      "Since we hadn't been told",
+      "Because we hadn't been told",
+      "As nobody had told us"
+     ],
+     "bad": [
+      "Not have been told",
+      "Not having be told"
+     ],
+     "why": "Nadie nos lo había dicho: pasiva, having been + participio.",
+     "topic": "c1-participle",
+     "wrong": "Not having told"
+    },
+    {
+     "a": [
+      "were offered",
+      "were given",
+      "got",
+      "got offered"
+     ],
+     "bad": [
+      "were offer",
+      "have offering"
+     ],
+     "why": "A ellos les ofrecieron: en inglés la persona puede ser sujeto de la pasiva.",
+     "topic": "c1-passives",
+     "wrong": "were offering"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l10",
+   "level": "C1",
+   "who": "loli",
+   "title": "La foto de la pared",
+   "msgs": [
+    "You asked about the photo by the door. It was my father {who he} opened this place, in 1974, with two tables.",
+    "He told me never to change the chairs. I promised I wouldn't, and I {haven't it}. That's why they hurt."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. He still comes in on Thursdays to count the tables."
+    ],
+    [
+     "nigel",
+     "So that's who told me to sit up straight. I thought he was a doctor."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "who",
+      "that"
+     ],
+     "bad": [
+      "which he",
+      "whom"
+     ],
+     "why": "Para destacar a alguien: it was… who, y sin repetir el sujeto.",
+     "topic": "c1-cleft",
+     "wrong": "who he"
+    },
+    {
+     "a": [
+      "haven't",
+      "haven't done",
+      "haven't changed them",
+      "have not changed them",
+      "haven't done so"
+     ],
+     "bad": [
+      "didn't have",
+      "haven't change them"
+     ],
+     "why": "Para no repetir el verbo basta el auxiliar: I promised I wouldn't, and I haven't.",
+     "topic": "c1-ellipsis",
+     "wrong": "haven't it"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l11",
+   "level": "C1",
+   "who": "loli",
+   "title": "El anuncio de la radio",
+   "msgs": [
+    "We recorded an advert for the radio. Under no circumstances {I will listen} to it again. I sound like my aunt.",
+    "It {tends to being} on at two o'clock, exactly when my aunt is having lunch. She thinks it's her."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. My aunt is now asking to be paid."
+    ],
+    [
+     "nigel",
+     "I heard it and rang to book. Your aunt picked up. We had a lovely chat."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "will I listen",
+      "am I going to listen",
+      "would I listen",
+      "shall I listen",
+      "will I be listening",
+      "will I ever listen"
+     ],
+     "bad": [
+      "I am listening",
+      "will listen I"
+     ],
+     "why": "Under no circumstances, delante, obliga a invertir: will I listen.",
+     "topic": "c1-inversion",
+     "wrong": "I will listen"
+    },
+    {
+     "a": [
+      "tends to be",
+      "is usually",
+      "is generally",
+      "is normally"
+     ],
+     "bad": [
+      "tends be",
+      "is tending being"
+     ],
+     "why": "Tend to + infinitivo: suele estar. Va muy bien para no generalizar.",
+     "topic": "c1-hedging",
+     "wrong": "tends to being"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l12",
+   "level": "C1",
+   "who": "loli",
+   "title": "El turista perfecto",
+   "msgs": [
+    "A gentleman requested that his fish {to be} cooked \"with kindness\". I looked at my cook. My cook looked at the fish.",
+    "Afterwards he {congratulated to us on} the \"emotional sauce\". It was mayonnaise."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you. He's booked for August. The fish are very excited."
+    ],
+    [
+     "nigel",
+     "I once asked for my egg \"without judgement\". She judged me."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "be",
+      "should be",
+      "was"
+     ],
+     "bad": [
+      "being",
+      "been"
+     ],
+     "why": "Request that, en registro formal, pide forma base: that his fish be cooked.",
+     "topic": "c1-subjunctive",
+     "wrong": "to be"
+    },
+    {
+     "a": [
+      "congratulated us on",
+      "congratulated us for"
+     ],
+     "bad": [
+      "congratulated at us on",
+      "congratulated to us for"
+     ],
+     "why": "Congratulate va directo a la persona, sin to.",
+     "topic": "b2-prepositions",
+     "wrong": "congratulated to us on"
+    }
+   ]
+  },
+  {
+   "id": "ch-c1-l13",
+   "level": "C1",
+   "who": "loli",
+   "title": "Fin de temporada",
+   "msgs": [
+    "Last night of the season! The {arrive} of autumn always makes me sad for about ten minutes. Then I sleep.",
+    "Thank you for all your corrections. {You must to know} that my mother now corrects me too. In Spanish."
+   ],
+   "close": [
+    [
+     "loli",
+     "Thank you, truly. There'll always be a sardine here with your name on it."
+    ],
+    [
+     "nigel",
+     "And with mine? Loli? Is there one with mine? She's turned the light off."
+    ]
+   ],
+   "fixes": [
+    {
+     "a": [
+      "arrival",
+      "coming",
+      "start",
+      "beginning",
+      "onset"
+     ],
+     "bad": [
+      "arrived",
+      "arrivement"
+     ],
+     "why": "El nombre de arrive es arrival: the arrival of autumn.",
+     "topic": "c1-nominalisation",
+     "wrong": "arrive"
+    },
+    {
+     "a": [
+      "You should know",
+      "You must know",
+      "You have to know",
+      "You need to know",
+      "You ought to know",
+      "I should tell you",
+      "I must tell you"
+     ],
+     "bad": [
+      "You should to know",
+      "You ought know"
+     ],
+     "why": "Para avisar de algo con gracia: you should know that… Must y should van sin to.",
+     "topic": "c1-modals",
+     "wrong": "You must to know"
+    }
+   ]
+  }
+ ]
+}

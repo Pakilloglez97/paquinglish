@@ -1,0 +1,385 @@
+{
+ "id": "c1-hedging",
+ "level": "C1",
+ "title": "Hedging",
+ "intro": "Para opinar con tacto, sin sonar tajante. En inglés se nota mucho.",
+ "theory": [
+  {
+   "title": "Verbos que suavizan",
+   "use": "Seem, appear, tend to, suggest.",
+   "form": "seem / appear / tend + to + infinitivo",
+   "more": [
+    "There seems to be a problem.",
+    "Prices tend to rise in summer.",
+    "The data suggests that demand is falling."
+   ]
+  },
+  {
+   "title": "Modales y adverbios",
+   "use": "May, might, could, probably, arguably, apparently.",
+   "form": "may well + infinitivo / arguably",
+   "more": [
+    "This may well be true.",
+    "It's arguably his best film."
+   ]
+  },
+  {
+   "title": "Medir la afirmación",
+   "use": "To some extent, in most cases, more or less, somewhat.",
+   "form": "expresión + frase",
+   "more": [
+    "I agree to some extent.",
+    "The results are somewhat unclear."
+   ]
+  },
+  {
+   "title": "Desacuerdo y peticiones con tacto",
+   "use": "Un no directo suena brusco. Funciona mejor I'm not sure, I'm afraid o I was wondering if.",
+   "form": "I'm not sure (that)… / I was wondering if…",
+   "more": [
+    "I'm not sure I agree.",
+    "I was wondering if you could help me.",
+    "I'm afraid that won't be possible."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "You are wrong.",
+   "good": "I'm not sure that's right.",
+   "why": "No es un error gramatical, pero en una reunión suena muy brusco."
+  },
+  {
+   "bad": "It seems to be that he is ill.",
+   "good": "It seems that he is ill.",
+   "why": "O it seems that he is, o he seems to be."
+  },
+  {
+   "bad": "I was wondering if could you help me.",
+   "good": "I was wondering if you could help me.",
+   "why": "Detrás de if, orden normal."
+  }
+ ],
+ "fixed": [
+  "c1-hedging-8",
+  "c1-hedging-9",
+  "c1-hedging-10",
+  "c1-hedging-11",
+  "c1-hedging-12",
+  "c1-hedging-13",
+  "c1-hedging-14",
+  "c1-hedging-15"
+ ],
+ "grammar": [
+  {
+   "id": "c1-hedging-8",
+   "type": "choice",
+   "q": "There ___ to be a mistake in the bill.",
+   "opts": [
+    "seems",
+    "seem that",
+    "is seem",
+    "appear"
+   ],
+   "a": 0,
+   "why": "There seems to be: parece que hay."
+  },
+  {
+   "id": "c1-hedging-9",
+   "type": "choice",
+   "q": "Which is the most tactful?",
+   "opts": [
+    "I'm not sure I agree with that.",
+    "You're wrong about that.",
+    "That's nonsense.",
+    "No, that isn't true."
+   ],
+   "a": 0,
+   "why": "I'm not sure I agree: no estoy de acuerdo, con tacto."
+  },
+  {
+   "id": "c1-hedging-10",
+   "type": "gap",
+   "q": "People tend ___ (forget) bad experiences.",
+   "a": [
+    "to forget"
+   ],
+   "why": "Tend to: soler, tender a."
+  },
+  {
+   "id": "c1-hedging-11",
+   "type": "fix",
+   "q": "I was wondering if could you send me the file.",
+   "a": [
+    "I was wondering if you could send me the file."
+   ],
+   "why": "Detrás de if, orden normal."
+  },
+  {
+   "id": "c1-hedging-12",
+   "type": "choice",
+   "q": "It ___ well rain this afternoon.",
+   "opts": [
+    "may",
+    "must",
+    "does",
+    "will to"
+   ],
+   "a": 0,
+   "why": "May well: es bastante probable."
+  },
+  {
+   "id": "c1-hedging-13",
+   "type": "gap",
+   "q": "He appears ___ (leave) already. His coat has gone.",
+   "a": [
+    "to have left"
+   ],
+   "why": "Anterior: to have + participio."
+  },
+  {
+   "id": "c1-hedging-14",
+   "type": "choice",
+   "q": "I agree with you ___, but not completely.",
+   "opts": [
+    "to some extent",
+    "at all",
+    "by all means",
+    "in the least"
+   ],
+   "a": 0,
+   "why": "Hasta cierto punto."
+  },
+  {
+   "id": "c1-hedging-15",
+   "type": "transform",
+   "q": "It seems that she knows him.",
+   "stem": "She seems",
+   "a": [
+    "She seems to know him."
+   ],
+   "why": "Seem to + infinitivo."
+  },
+  {
+   "id": "c1-hedging-16",
+   "type": "choice",
+   "q": "This is ___ the best restaurant in town. Many people would agree.",
+   "opts": [
+    "arguably",
+    "arguable",
+    "doubtful",
+    "arguing"
+   ],
+   "a": 0,
+   "why": "Arguably: posiblemente, y se puede defender."
+  },
+  {
+   "id": "c1-hedging-17",
+   "type": "choice",
+   "q": "I'm ___ I can't come on Friday.",
+   "opts": [
+    "afraid",
+    "fear",
+    "sorry for",
+    "regret"
+   ],
+   "a": 0,
+   "why": "I'm afraid: lo siento, pero."
+  },
+  {
+   "id": "c1-hedging-18",
+   "type": "choice",
+   "q": "The figures ___ that sales are falling.",
+   "opts": [
+    "suggest",
+    "tend",
+    "look",
+    "appear to"
+   ],
+   "a": 0,
+   "why": "Suggest that: apuntan a que."
+  },
+  {
+   "id": "c1-hedging-19",
+   "type": "gap",
+   "q": "It would ___ (seem) that we were wrong.",
+   "a": [
+    "seem"
+   ],
+   "why": "It would seem that: aún más suave que it seems."
+  },
+  {
+   "id": "c1-hedging-20",
+   "type": "gap",
+   "q": "She doesn't seem ___ (understand) the problem.",
+   "a": [
+    "to understand"
+   ],
+   "why": "Seem to + infinitivo."
+  },
+  {
+   "id": "c1-hedging-21",
+   "type": "gap",
+   "q": "It is ___ (like) that prices will go up.",
+   "a": [
+    "likely"
+   ],
+   "why": "It is likely that: es probable que."
+  },
+  {
+   "id": "c1-hedging-22",
+   "type": "fix",
+   "q": "He seems that he is tired.",
+   "a": [
+    "He seems {to be |}tired.",
+    "It seems {that |}he is tired."
+   ],
+   "why": "He seems to be, o it seems that he is."
+  },
+  {
+   "id": "c1-hedging-23",
+   "type": "fix",
+   "q": "Spanish people tends to eat late.",
+   "a": [
+    "Spanish people tend to eat late."
+   ],
+   "why": "People es plural: tend."
+  },
+  {
+   "id": "c1-hedging-24",
+   "type": "transform",
+   "q": "There is a problem with the lift. (seem)",
+   "stem": "There seems",
+   "a": [
+    "There seems to be a problem with the lift."
+   ],
+   "why": "There seems to be."
+  },
+  {
+   "id": "c1-hedging-25",
+   "type": "transform",
+   "q": "Can you help me? (more tactful)",
+   "stem": "I was wondering",
+   "a": [
+    "I was wondering {if|whether} you {could|can|would be able to|might be able to} help me."
+   ],
+   "why": "I was wondering if you could."
+  },
+  {
+   "id": "c1-hedging-26",
+   "type": "translate",
+   "q": "Parece que hay un error.",
+   "a": [
+    "There {seems|appears} to be {a mistake|an error}.",
+    "It {seems|appears} {that |}there is {a mistake|an error}.",
+    "It {looks like|looks as if|looks as though} there is {a mistake|an error}."
+   ],
+   "why": "There seems to be."
+  },
+  {
+   "id": "c1-hedging-27",
+   "type": "translate",
+   "q": "No estoy seguro de estar de acuerdo.",
+   "a": [
+    "I am not sure {that |if |whether |}I agree."
+   ],
+   "why": "I'm not sure I agree."
+  },
+  {
+   "id": "c1-hedging-28",
+   "type": "translate",
+   "q": "Me temo que no es posible.",
+   "a": [
+    "I am afraid {that |}{it is|that is|this is} not possible.",
+    "I am afraid it is impossible."
+   ],
+   "why": "I'm afraid."
+  }
+ ],
+ "order": [
+  {
+   "id": "c1-hedging-29",
+   "words": [
+    "this",
+    "could",
+    "possibly",
+    "be",
+    "the",
+    "reason"
+   ],
+   "a": [
+    "This could possibly be the reason.",
+    "Possibly this could be the reason.",
+    "The reason could possibly be this."
+   ],
+   "why": "Could possibly: con mucha cautela."
+  },
+  {
+   "id": "c1-hedging-30",
+   "words": [
+    "it",
+    "might",
+    "be",
+    "better",
+    "to",
+    "wait"
+   ],
+   "a": [
+    "It might be better to wait."
+   ],
+   "why": "Might be better: consejo suave."
+  },
+  {
+   "id": "c1-hedging-31",
+   "words": [
+    "there",
+    "appears",
+    "to",
+    "have",
+    "been",
+    "a",
+    "misunderstanding"
+   ],
+   "a": [
+    "There appears to have been a misunderstanding."
+   ],
+   "why": "There appears to have been: parece que ha habido."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "c1-hedging-32",
+   "text": "It seems to me that we need more time."
+  },
+  {
+   "id": "c1-hedging-33",
+   "text": "In most cases, this isn't a problem."
+  },
+  {
+   "id": "c1-hedging-34",
+   "text": "I was wondering if you were free on Friday."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "c1-hedging-35",
+   "text": "I'm afraid I can't help you there.",
+   "tip": "La voz baja despacio. Suena amable."
+  },
+  {
+   "id": "c1-hedging-36",
+   "text": "It's sort of complicated.",
+   "tip": "Sort of: «sórtə»."
+  },
+  {
+   "id": "c1-hedging-37",
+   "text": "I might be wrong, but I think it's closed.",
+   "tip": "La fuerza va en might."
+  },
+  {
+   "id": "c1-hedging-38",
+   "text": "I was wondering if I could leave early.",
+   "tip": "Wondering if I: sin pausas."
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+{
+ "id": "c1-conditionals",
+ "level": "C1",
+ "title": "Conditionals without if",
+ "intro": "Para decir «si» de otras maneras.",
+ "theory": [
+  {
+   "title": "Were, had y should",
+   "use": "Formal. Quitas if y el verbo auxiliar pasa delante del sujeto.",
+   "form": "had + sujeto… / were + sujeto… / should + sujeto…",
+   "more": [
+    "Had I known, I would have come.",
+    "Were I in your place, I'd refuse.",
+    "Should you need help, call me."
+   ]
+  },
+  {
+   "title": "Providing, as long as, on condition that",
+   "use": "Con tal de que. Detrás va presente, no will.",
+   "form": "as long as / provided (that) + presente",
+   "more": [
+    "You can borrow it as long as you're careful.",
+    "I'll go provided that you pay."
+   ]
+  },
+  {
+   "title": "Supposing, what if",
+   "use": "Para imaginar y preguntar.",
+   "form": "supposing / what if + frase",
+   "more": [
+    "Supposing you lost your job, what would you do?",
+    "What if they say no?"
+   ]
+  },
+  {
+   "title": "But for y otherwise",
+   "use": "But for quiere decir «si no hubiera sido por». Otherwise, «si no».",
+   "form": "but for + nombre / otherwise",
+   "more": [
+    "But for your help, I would have failed.",
+    "Hurry up. Otherwise, we'll miss it."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "If had I known, I'd have told you.",
+   "good": "Had I known, I'd have told you.",
+   "why": "O if I had known, o had I known. Nunca los dos."
+  },
+  {
+   "bad": "As long as you will be careful, you can use it.",
+   "good": "As long as you are careful, you can use it.",
+   "why": "Detrás de as long as va presente."
+  },
+  {
+   "bad": "Hadn't I seen it, I wouldn't believe it.",
+   "good": "Had I not seen it, I wouldn't believe it.",
+   "why": "En la inversión, el not va separado: had I not."
+  }
+ ],
+ "fixed": [
+  "c1-conditionals-8",
+  "c1-conditionals-9",
+  "c1-conditionals-10",
+  "c1-conditionals-11",
+  "c1-conditionals-12",
+  "c1-conditionals-13",
+  "c1-conditionals-14",
+  "c1-conditionals-15"
+ ],
+ "grammar": [
+  {
+   "id": "c1-conditionals-8",
+   "type": "choice",
+   "q": "___ I known about the strike, I would have driven.",
+   "opts": [
+    "Had",
+    "If",
+    "Have",
+    "Would"
+   ],
+   "a": 0,
+   "why": "Had I known = if I had known."
+  },
+  {
+   "id": "c1-conditionals-9",
+   "type": "choice",
+   "q": "___ you need any help, please contact us.",
+   "opts": [
+    "Should",
+    "Would",
+    "Had",
+    "Unless"
+   ],
+   "a": 0,
+   "why": "Should you need = if you need, más formal."
+  },
+  {
+   "id": "c1-conditionals-10",
+   "type": "gap",
+   "q": "You can go out as long as you ___ (be) back by ten.",
+   "a": [
+    "are"
+   ],
+   "why": "Detrás de as long as, presente."
+  },
+  {
+   "id": "c1-conditionals-11",
+   "type": "fix",
+   "q": "If had she asked, I would have helped her.",
+   "a": [
+    "Had she asked, I would have helped her.",
+    "If she had asked, I would have helped her."
+   ],
+   "why": "O if, o inversión."
+  },
+  {
+   "id": "c1-conditionals-12",
+   "type": "choice",
+   "q": "___ your support, we would have lost everything.",
+   "opts": [
+    "But for",
+    "Unless",
+    "Otherwise",
+    "In case"
+   ],
+   "a": 0,
+   "why": "But for + nombre: si no hubiera sido por."
+  },
+  {
+   "id": "c1-conditionals-13",
+   "type": "gap",
+   "q": "___ (be) I in charge, things would be different.",
+   "a": [
+    "were"
+   ],
+   "why": "Were I = if I were."
+  },
+  {
+   "id": "c1-conditionals-14",
+   "type": "choice",
+   "q": "Leave now. ___, you'll be stuck in traffic.",
+   "opts": [
+    "Otherwise",
+    "Unless",
+    "Provided",
+    "But for"
+   ],
+   "a": 0,
+   "why": "Otherwise: si no."
+  },
+  {
+   "id": "c1-conditionals-15",
+   "type": "transform",
+   "q": "If I had not seen it, I would not have believed it.",
+   "stem": "Had I",
+   "a": [
+    "Had I not seen it, I would not have believed it."
+   ],
+   "why": "Had I not + participio."
+  },
+  {
+   "id": "c1-conditionals-16",
+   "type": "choice",
+   "q": "___ they refuse, what will we do then?",
+   "opts": [
+    "Supposing",
+    "Otherwise",
+    "But for",
+    "Had"
+   ],
+   "a": 0,
+   "why": "Supposing: supongamos que."
+  },
+  {
+   "id": "c1-conditionals-17",
+   "type": "choice",
+   "q": "I'll lend you the money ___ you pay me back this month.",
+   "opts": [
+    "on condition that",
+    "unless",
+    "but for",
+    "otherwise"
+   ],
+   "a": 0,
+   "why": "Con la condición de que."
+  },
+  {
+   "id": "c1-conditionals-18",
+   "type": "choice",
+   "q": "Take a coat ___ it gets cold later.",
+   "opts": [
+    "in case",
+    "as long as",
+    "unless",
+    "provided"
+   ],
+   "a": 0,
+   "why": "In case: por si. No es una condición, es una precaución."
+  },
+  {
+   "id": "c1-conditionals-19",
+   "type": "gap",
+   "q": "___ (should) you change your mind, let me know.",
+   "a": [
+    "should"
+   ],
+   "why": "Should you: si llegas a."
+  },
+  {
+   "id": "c1-conditionals-20",
+   "type": "gap",
+   "q": "Had they left earlier, they ___ (not / miss) the flight.",
+   "a": [
+    "would not have missed",
+    "might not have missed"
+   ],
+   "why": "Es un tercer condicional: would have + participio."
+  },
+  {
+   "id": "c1-conditionals-21",
+   "type": "gap",
+   "q": "What ___ the train is late? Do we have a plan B?",
+   "a": [
+    "if"
+   ],
+   "why": "What if: y si."
+  },
+  {
+   "id": "c1-conditionals-22",
+   "type": "fix",
+   "q": "Hadn't we stopped, we would have arrived on time.",
+   "a": [
+    "Had we not stopped, we would have arrived on time.",
+    "If we had not stopped, we would have arrived on time."
+   ],
+   "why": "Had we not, separado."
+  },
+  {
+   "id": "c1-conditionals-23",
+   "type": "fix",
+   "q": "I'll help you provided you will tell me the truth.",
+   "a": [
+    "I'll help you provided {that |}you tell me the truth."
+   ],
+   "why": "Provided + presente."
+  },
+  {
+   "id": "c1-conditionals-24",
+   "type": "transform",
+   "q": "If you hadn't helped me, I would have failed.",
+   "stem": "But for",
+   "a": [
+    "But for your help, I would have failed."
+   ],
+   "why": "But for + nombre."
+  },
+  {
+   "id": "c1-conditionals-25",
+   "type": "transform",
+   "q": "If you see Mark, say hello from me.",
+   "stem": "Should you",
+   "a": [
+    "Should you see Mark, say hello from me."
+   ],
+   "why": "Should + sujeto + verbo."
+  },
+  {
+   "id": "c1-conditionals-26",
+   "type": "translate",
+   "q": "Si lo hubiera sabido, habría ido. (Sin if.)",
+   "a": [
+    "Had I known{| it| that| about it| about that}, I would have {gone|come}."
+   ],
+   "why": "Had I known."
+  },
+  {
+   "id": "c1-conditionals-27",
+   "type": "translate",
+   "q": "Puedes venir siempre que no hagas ruido.",
+   "a": [
+    "You can come {as long as|so long as|provided that|provided|providing that|providing|on condition that} you {do not make any noise|do not make noise|do not make a noise|make no noise|are quiet|keep quiet}."
+   ],
+   "why": "As long as + presente."
+  },
+  {
+   "id": "c1-conditionals-28",
+   "type": "translate",
+   "q": "¿Y si no viene nadie?",
+   "a": [
+    "{|And }What if {nobody|no one} comes?"
+   ],
+   "why": "What if + presente."
+  }
+ ],
+ "order": [
+  {
+   "id": "c1-conditionals-29",
+   "words": [
+    "were",
+    "it",
+    "not",
+    "for",
+    "the",
+    "cost",
+    "I",
+    "would",
+    "buy",
+    "it"
+   ],
+   "a": [
+    "Were it not for the cost I would buy it.",
+    "I would buy it were it not for the cost."
+   ],
+   "why": "Were it not for: si no fuera por."
+  },
+  {
+   "id": "c1-conditionals-30",
+   "words": [
+    "had",
+    "they",
+    "told",
+    "us",
+    "we",
+    "would",
+    "have",
+    "waited"
+   ],
+   "a": [
+    "Had they told us we would have waited.",
+    "We would have waited had they told us."
+   ],
+   "why": "Had they told us = if they had told us."
+  },
+  {
+   "id": "c1-conditionals-31",
+   "words": [
+    "you",
+    "may",
+    "stay",
+    "provided",
+    "that",
+    "you",
+    "are",
+    "quiet"
+   ],
+   "a": [
+    "You may stay provided that you are quiet.",
+    "Provided that you are quiet you may stay."
+   ],
+   "why": "Provided that + presente."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "c1-conditionals-32",
+   "text": "Had it not rained, we would have gone sailing."
+  },
+  {
+   "id": "c1-conditionals-33",
+   "text": "You can use my car as long as you drive carefully."
+  },
+  {
+   "id": "c1-conditionals-34",
+   "text": "Should you have any questions, please ask."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "c1-conditionals-35",
+   "text": "Had I known, I would have waited.",
+   "tip": "La voz sube en known y baja al final."
+  },
+  {
+   "id": "c1-conditionals-36",
+   "text": "What if it doesn't work?",
+   "tip": "What if it: «wótifit»."
+  },
+  {
+   "id": "c1-conditionals-37",
+   "text": "Were it not for you, I'd be lost.",
+   "tip": "Pausa después de you."
+  },
+  {
+   "id": "c1-conditionals-38",
+   "text": "I don't mind as long as it's clean.",
+   "tip": "As long as it's: sin pausas."
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "id": "b1-future",
+ "level": "B1",
+ "title": "Talking about the future",
+ "intro": "Para elegir entre will, going to y el presente continuo.",
+ "theory": [
+  {
+   "title": "Will",
+   "use": "Lo decides en ese momento, prometes algo o das tu opinión sobre el futuro.",
+   "form": "will + infinitivo",
+   "more": [
+    "I'll help you with that.",
+    "I think it'll be fun.",
+    "I won't tell anyone."
+   ]
+  },
+  {
+   "title": "Be going to",
+   "use": "Ya lo tenías pensado, o ves que va a pasar.",
+   "form": "am / is / are going to + infinitivo",
+   "more": [
+    "We're going to buy a flat.",
+    "Look at those clouds. It's going to rain."
+   ]
+  },
+  {
+   "title": "Presente continuo",
+   "use": "Citas y planes cerrados, normalmente con día u hora.",
+   "form": "am / is / are + -ing",
+   "more": [
+    "I'm seeing the dentist on Monday.",
+    "They're getting married in June."
+   ]
+  },
+  {
+   "title": "Presente simple",
+   "use": "Horarios de trenes, clases o cines.",
+   "form": "verbo en presente",
+   "more": [
+    "The train leaves at six.",
+    "The film starts at nine."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I go to the dentist tomorrow at five.",
+   "good": "I'm going to the dentist tomorrow at five.",
+   "why": "Una cita cerrada va en presente continuo."
+  },
+  {
+   "bad": "Wait, I help you.",
+   "good": "Wait, I'll help you.",
+   "why": "Si lo decides ahora, will."
+  },
+  {
+   "bad": "I will to call you later.",
+   "good": "I will call you later.",
+   "why": "Will va sin to."
+  }
+ ],
+ "fixed": [
+  "b1-future-8",
+  "b1-future-9",
+  "b1-future-10",
+  "b1-future-11",
+  "b1-future-12",
+  "b1-future-13",
+  "b1-future-14",
+  "b1-future-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-future-8",
+   "type": "choice",
+   "q": "That bag looks heavy. I ___ you.",
+   "opts": [
+    "'ll help",
+    "help",
+    "'m helping",
+    "'m going help"
+   ],
+   "a": 0,
+   "why": "Lo decides en ese momento: will."
+  },
+  {
+   "id": "b1-future-9",
+   "type": "choice",
+   "q": "Look at the sky! It ___.",
+   "opts": [
+    "is going to rain",
+    "rains",
+    "will raining",
+    "is rain"
+   ],
+   "a": 0,
+   "why": "Ves que va a pasar: going to."
+  },
+  {
+   "id": "b1-future-10",
+   "type": "gap",
+   "q": "We ___ (meet) Laura at eight tonight. I've booked a table.",
+   "a": [
+    "are meeting",
+    "are going to meet"
+   ],
+   "why": "Plan cerrado: are meeting."
+  },
+  {
+   "id": "b1-future-11",
+   "type": "fix",
+   "q": "I will to phone you tonight.",
+   "a": [
+    "I will phone you tonight."
+   ],
+   "why": "Will va sin to."
+  },
+  {
+   "id": "b1-future-12",
+   "type": "choice",
+   "q": "The last bus ___ at 11.30, according to the timetable.",
+   "opts": [
+    "leaves",
+    "is going leave",
+    "leave",
+    "will leaving"
+   ],
+   "a": 0,
+   "why": "Horario: presente simple."
+  },
+  {
+   "id": "b1-future-13",
+   "type": "gap",
+   "q": "I promise I ___ (not / be) late.",
+   "a": [
+    "will not be"
+   ],
+   "why": "Promesa: won't be."
+  },
+  {
+   "id": "b1-future-14",
+   "type": "choice",
+   "q": "What ___ do this weekend? Have you got any plans?",
+   "opts": [
+    "are you going to",
+    "will you to",
+    "do you",
+    "are you"
+   ],
+   "a": 0,
+   "why": "Planes ya pensados: going to."
+  },
+  {
+   "id": "b1-future-15",
+   "type": "transform",
+   "q": "My plan is to study medicine.",
+   "stem": "I'm going",
+   "a": [
+    "I'm going to study medicine."
+   ],
+   "why": "Intención: going to."
+  },
+  {
+   "id": "b1-future-16",
+   "type": "choice",
+   "q": "I'm thirsty. I think I ___ some water.",
+   "opts": [
+    "'ll get",
+    "get",
+    "'m getting to",
+    "going to get"
+   ],
+   "a": 0,
+   "why": "I think + will."
+  },
+  {
+   "id": "b1-future-17",
+   "type": "choice",
+   "q": "They ___ married on 5 May. We've had the invitation.",
+   "opts": [
+    "are getting",
+    "will getting",
+    "gets",
+    "going to get"
+   ],
+   "a": 0,
+   "why": "Fecha cerrada: presente continuo."
+  },
+  {
+   "id": "b1-future-18",
+   "type": "choice",
+   "q": "Do you think Spain ___ the match?",
+   "opts": [
+    "will win",
+    "to win",
+    "is winning",
+    "win"
+   ],
+   "a": 0,
+   "why": "Opinión sobre el futuro: will."
+  },
+  {
+   "id": "b1-future-19",
+   "type": "gap",
+   "q": "Be careful! You ___ (fall)!",
+   "a": [
+    "are going to fall",
+    "will fall"
+   ],
+   "why": "Lo ves venir: are going to fall."
+  },
+  {
+   "id": "b1-future-20",
+   "type": "gap",
+   "q": "Don't worry. I ___ (tell) nobody.",
+   "a": [
+    "will tell"
+   ],
+   "why": "Promesa: will."
+  },
+  {
+   "id": "b1-future-21",
+   "type": "gap",
+   "q": "What time ___ (the shop / open) tomorrow?",
+   "a": [
+    "does the shop open",
+    "will the shop open"
+   ],
+   "why": "Horario: presente simple."
+  },
+  {
+   "id": "b1-future-22",
+   "type": "fix",
+   "q": "I'm going visit my aunt on Sunday.",
+   "a": [
+    "I'm going to visit my aunt on Sunday.",
+    "I'm visiting my aunt on Sunday."
+   ],
+   "why": "Going to + infinitivo."
+  },
+  {
+   "id": "b1-future-23",
+   "type": "fix",
+   "q": "It's cold. I close the window.",
+   "a": [
+    "It is cold. I'll close the window.",
+    "I'll close the window."
+   ],
+   "why": "Lo decides ahora: will."
+  },
+  {
+   "id": "b1-future-24",
+   "type": "transform",
+   "q": "We have a meeting with the bank at ten tomorrow.",
+   "stem": "We are meeting",
+   "a": [
+    "We are meeting the bank at {ten|10} tomorrow.",
+    "We are meeting with the bank at {ten|10} tomorrow."
+   ],
+   "why": "Cita cerrada: presente continuo."
+  },
+  {
+   "id": "b1-future-25",
+   "type": "transform",
+   "q": "I don't intend to sell the car.",
+   "stem": "I'm not going",
+   "a": [
+    "I'm not going to sell the car."
+   ],
+   "why": "Intención negativa: not going to."
+  },
+  {
+   "id": "b1-future-26",
+   "type": "translate",
+   "q": "Te llamaré mañana.",
+   "a": [
+    "I will {call you|phone you|ring you|give you a call|give you a ring} tomorrow."
+   ],
+   "why": "Promesa: will."
+  },
+  {
+   "id": "b1-future-27",
+   "type": "translate",
+   "q": "Voy a aprender a conducir.",
+   "a": [
+    "I am going to learn {how |}to drive."
+   ],
+   "why": "Intención: going to."
+  },
+  {
+   "id": "b1-future-28",
+   "type": "translate",
+   "q": "¿A qué hora sale el tren?",
+   "a": [
+    "{What time|When|At what time} does the train {leave|depart}?"
+   ],
+   "why": "Horario: presente simple."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-future-29",
+   "words": [
+    "are",
+    "you",
+    "doing",
+    "anything",
+    "on",
+    "Saturday",
+    "night"
+   ],
+   "a": [
+    "Are you doing anything on Saturday night?"
+   ],
+   "why": "Plan: presente continuo."
+  },
+  {
+   "id": "b1-future-30",
+   "words": [
+    "I",
+    "don't",
+    "think",
+    "it",
+    "will",
+    "take",
+    "long"
+   ],
+   "a": [
+    "I don't think it will take long."
+   ],
+   "why": "En inglés se niega think: I don't think it will."
+  },
+  {
+   "id": "b1-future-31",
+   "words": [
+    "they",
+    "are",
+    "going",
+    "to",
+    "open",
+    "a",
+    "new",
+    "shop"
+   ],
+   "a": [
+    "They are going to open a new shop."
+   ],
+   "why": "Are going to + verbo."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-future-32",
+   "text": "I'll see you tomorrow morning."
+  },
+  {
+   "id": "b1-future-33",
+   "text": "Are you going to buy that car?"
+  },
+  {
+   "id": "b1-future-34",
+   "text": "She's starting a new job on Monday."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-future-35",
+   "text": "I'll do it later.",
+   "tip": "I'll es corto: casi «al»."
+  },
+  {
+   "id": "b1-future-36",
+   "text": "What are you going to do?",
+   "tip": "Going to hablado rápido suena «gónə»."
+  },
+  {
+   "id": "b1-future-37",
+   "text": "It won't take long.",
+   "tip": "Won't suena «wóunt», no como want."
+  },
+  {
+   "id": "b1-future-38",
+   "text": "We're leaving in ten minutes.",
+   "tip": "We're: «wíə»."
+  }
+ ]
+}

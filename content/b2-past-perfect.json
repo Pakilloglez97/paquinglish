@@ -1,0 +1,388 @@
+{
+ "id": "b2-past-perfect",
+ "level": "B2",
+ "title": "Past perfect",
+ "intro": "Para lo que pasó antes de otro momento del pasado.",
+ "theory": [
+  {
+   "title": "Un pasado antes de otro",
+   "use": "Cuentas algo del pasado y necesitas ir un paso más atrás.",
+   "form": "had + participio",
+   "more": [
+    "When I arrived, the train had left.",
+    "She was sad because she had lost her ring.",
+    "I had never seen snow before that day."
+   ]
+  },
+  {
+   "title": "Past perfect continuo",
+   "use": "Lo que llevaba un rato pasando hasta ese momento.",
+   "form": "had been + -ing",
+   "more": [
+    "We had been waiting for an hour when the bus came.",
+    "His eyes were red because he had been crying."
+   ]
+  },
+  {
+   "title": "Cuándo no hace falta",
+   "use": "Si cuentas los hechos en orden, basta el pasado simple. Con before y after suele valer cualquiera de los dos.",
+   "form": "pasado simple en orden",
+   "more": [
+    "I got up, had a shower and left.",
+    "I called her after I had finished."
+   ]
+  },
+  {
+   "title": "Palabras que lo acompañan",
+   "use": "Already, just, never, by the time y until.",
+   "form": "by the time + pasado simple, had + participio",
+   "more": [
+    "By the time we got there, the shop had closed.",
+    "I had just gone to bed when the phone rang."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "When we arrived, the film started ten minutes ago.",
+   "good": "When we arrived, the film had started ten minutes before.",
+   "why": "Ago cuenta desde ahora. Desde un momento pasado se usa had y before o earlier."
+  },
+  {
+   "bad": "I had went home.",
+   "good": "I had gone home.",
+   "why": "Después de had va el participio: gone."
+  },
+  {
+   "bad": "I was tired because I have worked all day.",
+   "good": "I was tired because I had worked all day.",
+   "why": "Si la frase está en pasado, have pasa a had."
+  }
+ ],
+ "fixed": [
+  "b2-past-perfect-8",
+  "b2-past-perfect-9",
+  "b2-past-perfect-10",
+  "b2-past-perfect-11",
+  "b2-past-perfect-12",
+  "b2-past-perfect-13",
+  "b2-past-perfect-14",
+  "b2-past-perfect-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-past-perfect-8",
+   "type": "choice",
+   "q": "When I got to the station, the train ___. I had to wait for the next one.",
+   "opts": [
+    "had left",
+    "left already has",
+    "has left",
+    "was leaving yet"
+   ],
+   "a": 0,
+   "why": "El tren salió antes de que llegaras: had left."
+  },
+  {
+   "id": "b2-past-perfect-9",
+   "type": "gap",
+   "q": "She was upset because she ___ (lose) her passport.",
+   "a": [
+    "had lost",
+    "lost"
+   ],
+   "why": "Perderlo fue antes de estar disgustada. Lost también se acepta, porque el orden ya se entiende."
+  },
+  {
+   "id": "b2-past-perfect-10",
+   "type": "gap",
+   "q": "I ___ (never / fly) before that trip.",
+   "a": [
+    "had never flown"
+   ],
+   "why": "Never va entre had y el participio: fly, flew, flown."
+  },
+  {
+   "id": "b2-past-perfect-11",
+   "type": "fix",
+   "q": "I had went home before the party finished.",
+   "a": [
+    "I had gone home before the party finished.",
+    "I went home before the party finished."
+   ],
+   "why": "Go, went, gone."
+  },
+  {
+   "id": "b2-past-perfect-12",
+   "type": "choice",
+   "q": "We ___ for an hour when the bus finally came.",
+   "opts": [
+    "had been waiting",
+    "have been waiting",
+    "are waiting",
+    "have waited"
+   ],
+   "a": 0,
+   "why": "Llevábamos una hora: had been + -ing."
+  },
+  {
+   "id": "b2-past-perfect-13",
+   "type": "choice",
+   "q": "By the time the police arrived, the thieves ___.",
+   "opts": [
+    "had escaped",
+    "have escaped",
+    "escape",
+    "are escaping"
+   ],
+   "a": 0,
+   "why": "By the time marca el momento: antes ya habían escapado."
+  },
+  {
+   "id": "b2-past-perfect-14",
+   "type": "gap",
+   "q": "The ground was wet because it ___ (rain) all night.",
+   "a": [
+    "had been raining",
+    "had rained"
+   ],
+   "why": "Una acción larga hasta ese momento: had been raining. Had rained también vale."
+  },
+  {
+   "id": "b2-past-perfect-15",
+   "type": "transform",
+   "q": "I arrived after the end of the meeting.",
+   "stem": "When I arrived,",
+   "a": [
+    "When I arrived, the meeting had {already |}{finished|ended}."
+   ],
+   "why": "La reunión terminó antes: had finished."
+  },
+  {
+   "id": "b2-past-perfect-16",
+   "type": "choice",
+   "q": "He couldn't pay because he ___ his wallet at home.",
+   "opts": [
+    "had left",
+    "has left",
+    "leaves",
+    "was leaving"
+   ],
+   "a": 0,
+   "why": "Se la dejó antes de ir a pagar."
+  },
+  {
+   "id": "b2-past-perfect-17",
+   "type": "choice",
+   "q": "I opened the door, ___ off my coat and sat down.",
+   "opts": [
+    "took",
+    "had taken",
+    "have taken",
+    "had been taking"
+   ],
+   "a": 0,
+   "why": "Hechos en orden: pasado simple."
+  },
+  {
+   "id": "b2-past-perfect-18",
+   "type": "choice",
+   "q": "___ you ever been to Rome before you moved there?",
+   "opts": [
+    "Had",
+    "Have",
+    "Did",
+    "Were"
+   ],
+   "a": 0,
+   "why": "Antes de un momento pasado: had."
+  },
+  {
+   "id": "b2-past-perfect-19",
+   "type": "gap",
+   "q": "I recognised him because I ___ (see) his photo.",
+   "a": [
+    "had seen"
+   ],
+   "why": "Vi la foto antes de reconocerle."
+  },
+  {
+   "id": "b2-past-perfect-20",
+   "type": "gap",
+   "q": "When she got the job, she ___ (look) for work for six months.",
+   "a": [
+    "had been looking",
+    "had looked"
+   ],
+   "why": "Llevaba seis meses buscando: had been looking."
+  },
+  {
+   "id": "b2-past-perfect-21",
+   "type": "gap",
+   "q": "They ___ (just / finish) dinner when we arrived.",
+   "a": [
+    "had just finished"
+   ],
+   "why": "Just va entre had y el participio."
+  },
+  {
+   "id": "b2-past-perfect-22",
+   "type": "fix",
+   "q": "I was tired because I have worked all day.",
+   "a": [
+    "I was tired because I had {worked|been working} all day."
+   ],
+   "why": "La frase está en pasado: had."
+  },
+  {
+   "id": "b2-past-perfect-23",
+   "type": "fix",
+   "q": "After he had ate, he went out.",
+   "a": [
+    "After he had eaten, he went out.",
+    "After he ate, he went out."
+   ],
+   "why": "Eat, ate, eaten."
+  },
+  {
+   "id": "b2-past-perfect-24",
+   "type": "transform",
+   "q": "First she locked the door. Then she remembered the keys inside.",
+   "stem": "She had already locked",
+   "a": [
+    "She had already locked the door when she remembered {the keys inside|the keys|that the keys were inside|the keys were inside}."
+   ],
+   "why": "Primero cerró: had already locked."
+  },
+  {
+   "id": "b2-past-perfect-25",
+   "type": "transform",
+   "q": "This was my first time on a boat.",
+   "stem": "I had never been",
+   "a": [
+    "I had never been on a boat {before|}."
+   ],
+   "why": "Hasta ese día, nunca: had never been."
+  },
+  {
+   "id": "b2-past-perfect-26",
+   "type": "translate",
+   "q": "Cuando llegué, ya se habían ido.",
+   "a": [
+    "When I {arrived|got there}, they had already {left|gone}.",
+    "When I {arrived|got there}, they had {left|gone} already.",
+    "They had {already |}{left|gone} {already |}when I {arrived|got there}."
+   ],
+   "why": "Habían ido: had left o had gone."
+  },
+  {
+   "id": "b2-past-perfect-27",
+   "type": "translate",
+   "q": "Nunca había probado el sushi.",
+   "a": [
+    "{I|He|She} had never {tried|tasted|eaten|had} sushi {before|}."
+   ],
+   "why": "Había probado: had tried."
+  },
+  {
+   "id": "b2-past-perfect-28",
+   "type": "translate",
+   "q": "Llevábamos una hora esperando.",
+   "a": [
+    "We had been waiting {for |}{an hour|one hour}."
+   ],
+   "why": "Llevar + tiempo + gerundio en pasado: had been + -ing."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-past-perfect-29",
+   "words": [
+    "the",
+    "shop",
+    "had",
+    "closed",
+    "by",
+    "the",
+    "time",
+    "we",
+    "arrived"
+   ],
+   "a": [
+    "The shop had closed by the time we arrived.",
+    "By the time we arrived the shop had closed."
+   ],
+   "why": "By the time + pasado, y lo anterior con had."
+  },
+  {
+   "id": "b2-past-perfect-30",
+   "words": [
+    "he",
+    "told",
+    "me",
+    "that",
+    "he",
+    "had",
+    "never",
+    "met",
+    "her"
+   ],
+   "a": [
+    "He told me that he had never met her."
+   ],
+   "why": "Never va entre had y el participio."
+  },
+  {
+   "id": "b2-past-perfect-31",
+   "words": [
+    "had",
+    "they",
+    "finished",
+    "when",
+    "you",
+    "called"
+   ],
+   "a": [
+    "Had they finished when you called?",
+    "Had you finished when they called?"
+   ],
+   "why": "Pregunta: had va delante del sujeto."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-past-perfect-32",
+   "text": "The film had already started when we sat down."
+  },
+  {
+   "id": "b2-past-perfect-33",
+   "text": "I had forgotten my keys again."
+  },
+  {
+   "id": "b2-past-perfect-34",
+   "text": "She had been working there for ten years."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-past-perfect-35",
+   "text": "I'd never seen anything like it.",
+   "tip": "I'd es had. Se nota porque detrás va seen."
+  },
+  {
+   "id": "b2-past-perfect-36",
+   "text": "They'd already gone when I got there.",
+   "tip": "They'd already se une: «dheidolrédi»."
+  },
+  {
+   "id": "b2-past-perfect-37",
+   "text": "We'd been waiting for ages.",
+   "tip": "Been es corto: «bin»."
+  },
+  {
+   "id": "b2-past-perfect-38",
+   "text": "He'd left his phone on the bus.",
+   "tip": "He'd left: la d apenas suena."
+  }
+ ]
+}

@@ -1,0 +1,2222 @@
+{
+ "questions": 20,
+ "topics": [
+  {
+   "id": "b1-present",
+   "level": "B1"
+  },
+  {
+   "id": "b1-questions",
+   "level": "B1"
+  },
+  {
+   "id": "b1-word-order",
+   "level": "B1"
+  },
+  {
+   "id": "b1-past",
+   "level": "B1"
+  },
+  {
+   "id": "b1-present-perfect",
+   "level": "B1"
+  },
+  {
+   "id": "b1-future",
+   "level": "B1"
+  },
+  {
+   "id": "b1-comparatives",
+   "level": "B1"
+  },
+  {
+   "id": "b1-adjectives",
+   "level": "B1"
+  },
+  {
+   "id": "b1-articles",
+   "level": "B1"
+  },
+  {
+   "id": "b1-countable",
+   "level": "B1"
+  },
+  {
+   "id": "b1-modals",
+   "level": "B1"
+  },
+  {
+   "id": "b1-requests",
+   "level": "B1"
+  },
+  {
+   "id": "b1-conditionals",
+   "level": "B1"
+  },
+  {
+   "id": "b1-second-conditional",
+   "level": "B1"
+  },
+  {
+   "id": "b1-used-to",
+   "level": "B1"
+  },
+  {
+   "id": "b1-relatives",
+   "level": "B1"
+  },
+  {
+   "id": "b1-reflexives",
+   "level": "B1"
+  },
+  {
+   "id": "b1-prepositions",
+   "level": "B1"
+  },
+  {
+   "id": "b2-past-perfect",
+   "level": "B2"
+  },
+  {
+   "id": "b2-perfect-continuous",
+   "level": "B2"
+  },
+  {
+   "id": "b2-future",
+   "level": "B2"
+  },
+  {
+   "id": "b2-conditionals",
+   "level": "B2"
+  },
+  {
+   "id": "b2-wish",
+   "level": "B2"
+  },
+  {
+   "id": "b2-had-better",
+   "level": "B2"
+  },
+  {
+   "id": "b2-passive",
+   "level": "B2"
+  },
+  {
+   "id": "b2-causative",
+   "level": "B2"
+  },
+  {
+   "id": "b2-reported",
+   "level": "B2"
+  },
+  {
+   "id": "b2-deduction",
+   "level": "B2"
+  },
+  {
+   "id": "b2-gerunds",
+   "level": "B2"
+  },
+  {
+   "id": "b2-verb-person",
+   "level": "B2"
+  },
+  {
+   "id": "b2-prepositions",
+   "level": "B2"
+  },
+  {
+   "id": "b2-relatives",
+   "level": "B2"
+  },
+  {
+   "id": "b2-phrasal",
+   "level": "B2"
+  },
+  {
+   "id": "b2-linkers",
+   "level": "B2"
+  },
+  {
+   "id": "b2-until-by",
+   "level": "B2"
+  },
+  {
+   "id": "b2-like-as",
+   "level": "B2"
+  },
+  {
+   "id": "b2-so-such",
+   "level": "B2"
+  },
+  {
+   "id": "b2-quantifiers",
+   "level": "B2"
+  },
+  {
+   "id": "c1-inversion",
+   "level": "C1"
+  },
+  {
+   "id": "c1-cleft",
+   "level": "C1"
+  },
+  {
+   "id": "c1-participle",
+   "level": "C1"
+  },
+  {
+   "id": "c1-passives",
+   "level": "C1"
+  },
+  {
+   "id": "c1-conditionals",
+   "level": "C1"
+  },
+  {
+   "id": "c1-modals",
+   "level": "C1"
+  },
+  {
+   "id": "c1-subjunctive",
+   "level": "C1"
+  },
+  {
+   "id": "c1-ellipsis",
+   "level": "C1"
+  },
+  {
+   "id": "c1-nominalisation",
+   "level": "C1"
+  },
+  {
+   "id": "c1-hedging",
+   "level": "C1"
+  }
+ ],
+ "texts": {
+  "A2": "Por debajo de B1. Los temas de B1 son tu sitio para empezar.",
+  "B1": "Te defiendes con lo básico. Lo que toca es cerrar huecos de B1 y entrar en B2.",
+  "B2": "Controlas casi todo lo de B1 y buena parte de B2. Lo que toca es rematar B2 y asomarte a C1.",
+  "C1": "Controlas B2 y te manejas con las estructuras de C1. Lo que toca es afinar.",
+  "note": "Es una orientación, no un nivel oficial. Solo mide gramática: no mide cómo escuchas, hablas ni escribes."
+ },
+ "items": [
+  {
+   "id": "n-b1-present-1",
+   "topic": "b1-present",
+   "level": "B1",
+   "q": "My parents ___ near the sea, so I visit them every summer.",
+   "opts": [
+    "live",
+    "are live",
+    "lives",
+    "living"
+   ],
+   "a": 0,
+   "why": "My parents = they: live, sin -s."
+  },
+  {
+   "id": "n-b1-present-2",
+   "topic": "b1-present",
+   "level": "B1",
+   "q": "Why ___ a coat right now? It's really warm in here.",
+   "opts": [
+    "are you wearing",
+    "do you wear",
+    "you are wearing",
+    "does you wear"
+   ],
+   "a": 0,
+   "why": "Ahora mismo: presente continuo, con el verbo delante de you."
+  },
+  {
+   "id": "n-b1-present-3",
+   "topic": "b1-present",
+   "level": "B1",
+   "q": "This bag ___ to my sister. It isn't mine.",
+   "opts": [
+    "belongs",
+    "is belonging",
+    "belong",
+    "is belong"
+   ],
+   "a": 0,
+   "why": "Belong no se usa en continuo."
+  },
+  {
+   "id": "n-b1-past-1",
+   "topic": "b1-past",
+   "level": "B1",
+   "q": "How much ___ for those shoes in the sale last week?",
+   "opts": [
+    "did you pay",
+    "you paid",
+    "did you paid",
+    "have you paid"
+   ],
+   "a": 0,
+   "why": "Pregunta en pasado: did + sujeto + verbo normal."
+  },
+  {
+   "id": "n-b1-past-2",
+   "topic": "b1-past",
+   "level": "B1",
+   "q": "We ___ along the beach when it started to rain.",
+   "opts": [
+    "were walking",
+    "was walking",
+    "are walking",
+    "have walked"
+   ],
+   "a": 0,
+   "why": "Lo que estaba en marcha va en pasado continuo: we were walking."
+  },
+  {
+   "id": "n-b1-past-3",
+   "topic": "b1-past",
+   "level": "B1",
+   "q": "She fell and ___ her leg while she was skiing.",
+   "opts": [
+    "broke",
+    "was breaking",
+    "broken",
+    "has broke"
+   ],
+   "a": 0,
+   "why": "Break, broke, broken. Un hecho terminado: broke."
+  },
+  {
+   "id": "n-b1-present-perfect-1",
+   "topic": "b1-present-perfect",
+   "level": "B1",
+   "q": "I ___ my passport. Can you help me look for it?",
+   "opts": [
+    "have lost",
+    "am losing",
+    "have lose",
+    "was losing"
+   ],
+   "a": 0,
+   "why": "Ha pasado y afecta a ahora: have + participio."
+  },
+  {
+   "id": "n-b1-present-perfect-2",
+   "topic": "b1-present-perfect",
+   "level": "B1",
+   "q": "I ___ sushi when I was in Japan last year.",
+   "opts": [
+    "tried",
+    "have tried",
+    "have try",
+    "did tried"
+   ],
+   "a": 0,
+   "why": "Last year ya terminó: pasado simple."
+  },
+  {
+   "id": "n-b1-present-perfect-3",
+   "topic": "b1-present-perfect",
+   "level": "B1",
+   "q": "They've been married ___ they were twenty-five.",
+   "opts": [
+    "since",
+    "for",
+    "from",
+    "during"
+   ],
+   "a": 0,
+   "why": "Since marca cuándo empezó."
+  },
+  {
+   "id": "n-b1-future-1",
+   "topic": "b1-future",
+   "level": "B1",
+   "q": "'The phone's ringing.' 'Don't worry, I ___ it.'",
+   "opts": [
+    "'ll answer",
+    "answer",
+    "'m answer",
+    "going to answer"
+   ],
+   "a": 0,
+   "why": "Lo decides en el momento: will."
+  },
+  {
+   "id": "n-b1-future-2",
+   "topic": "b1-future",
+   "level": "B1",
+   "q": "I can't come on Saturday. I ___ my cousins. We arranged it weeks ago.",
+   "opts": [
+    "'m meeting",
+    "meet",
+    "'ll to meet",
+    "'m meet"
+   ],
+   "a": 0,
+   "why": "Plan ya cerrado: presente continuo."
+  },
+  {
+   "id": "n-b1-future-3",
+   "topic": "b1-future",
+   "level": "B1",
+   "q": "My train ___ at 6.15 tomorrow morning, so I need to be up at five.",
+   "opts": [
+    "leaves",
+    "leave",
+    "is leave",
+    "will leaves"
+   ],
+   "a": 0,
+   "why": "Un horario va en presente simple."
+  },
+  {
+   "id": "n-b1-comparatives-1",
+   "topic": "b1-comparatives",
+   "level": "B1",
+   "q": "Your English is ___ than it was last year.",
+   "opts": [
+    "better",
+    "more good",
+    "gooder",
+    "best"
+   ],
+   "a": 0,
+   "why": "Good, better, the best."
+  },
+  {
+   "id": "n-b1-comparatives-2",
+   "topic": "b1-comparatives",
+   "level": "B1",
+   "q": "This is the ___ book I've read this year.",
+   "opts": [
+    "most interesting",
+    "more interesting",
+    "interestingest",
+    "as interesting"
+   ],
+   "a": 0,
+   "why": "Superlativo: the most + adjetivo largo."
+  },
+  {
+   "id": "n-b1-comparatives-3",
+   "topic": "b1-comparatives",
+   "level": "B1",
+   "q": "The train isn't ___ the plane, but it's more comfortable.",
+   "opts": [
+    "as fast as",
+    "so fast than",
+    "faster as",
+    "as fast than"
+   ],
+   "a": 0,
+   "why": "Not as + adjetivo + as."
+  },
+  {
+   "id": "n-b1-articles-1",
+   "topic": "b1-articles",
+   "level": "B1",
+   "q": "I'd like to live in ___ old house by the sea.",
+   "opts": [
+    "an",
+    "a",
+    "many",
+    "(nada)"
+   ],
+   "a": 0,
+   "why": "An delante de sonido de vocal."
+  },
+  {
+   "id": "n-b1-articles-2",
+   "topic": "b1-articles",
+   "level": "B1",
+   "q": "My grandmother says that ___ life was harder when she was young.",
+   "opts": [
+    "(nada)",
+    "the",
+    "a",
+    "some"
+   ],
+   "a": 0,
+   "why": "La vida en general: sin artículo."
+  },
+  {
+   "id": "n-b1-articles-3",
+   "topic": "b1-articles",
+   "level": "B1",
+   "q": "Hurry up! We've only got ___ time before the shop closes.",
+   "opts": [
+    "a little",
+    "a few",
+    "many",
+    "any"
+   ],
+   "a": 0,
+   "why": "Time es incontable: a little."
+  },
+  {
+   "id": "n-b1-modals-1",
+   "topic": "b1-modals",
+   "level": "B1",
+   "q": "You ___ bring any food, but you can if you want.",
+   "opts": [
+    "don't have to",
+    "mustn't",
+    "haven't to",
+    "don't must"
+   ],
+   "a": 0,
+   "why": "No hace falta: don't have to."
+  },
+  {
+   "id": "n-b1-modals-2",
+   "topic": "b1-modals",
+   "level": "B1",
+   "q": "When I was five, I ___ swim, but I couldn't ride a bike.",
+   "opts": [
+    "could",
+    "can",
+    "must",
+    "should"
+   ],
+   "a": 0,
+   "why": "Saber hacer algo en el pasado: could."
+  },
+  {
+   "id": "n-b1-modals-3",
+   "topic": "b1-modals",
+   "level": "B1",
+   "q": "You ___ swim here. The sign says it's dangerous.",
+   "opts": [
+    "mustn't",
+    "don't have to",
+    "don't must",
+    "mustn't to"
+   ],
+   "a": 0,
+   "why": "Prohibido: mustn't, sin to."
+  },
+  {
+   "id": "n-b1-conditionals-1",
+   "topic": "b1-conditionals",
+   "level": "B1",
+   "q": "If I ___ late tonight, I'll send you a message.",
+   "opts": [
+    "am",
+    "will be",
+    "would be",
+    "being"
+   ],
+   "a": 0,
+   "why": "Detrás de if, presente."
+  },
+  {
+   "id": "n-b1-conditionals-2",
+   "topic": "b1-conditionals",
+   "level": "B1",
+   "q": "You'll be hungry later ___ you eat something now.",
+   "opts": [
+    "unless",
+    "if",
+    "when",
+    "because"
+   ],
+   "a": 0,
+   "why": "Unless = si no."
+  },
+  {
+   "id": "n-b1-conditionals-3",
+   "topic": "b1-conditionals",
+   "level": "B1",
+   "q": "Ice ___ if you leave it in the sun.",
+   "opts": [
+    "melts",
+    "melt",
+    "melted",
+    "is melt"
+   ],
+   "a": 0,
+   "why": "Siempre pasa: presente en las dos partes."
+  },
+  {
+   "id": "n-b1-second-conditional-1",
+   "topic": "b1-second-conditional",
+   "level": "B1",
+   "q": "If I ___ more free time, I'd learn the piano.",
+   "opts": [
+    "had",
+    "have",
+    "would have",
+    "will have"
+   ],
+   "a": 0,
+   "why": "If + pasado, would + verbo."
+  },
+  {
+   "id": "n-b1-second-conditional-2",
+   "topic": "b1-second-conditional",
+   "level": "B1",
+   "q": "She ___ so tired if she went to bed earlier.",
+   "opts": [
+    "wouldn't be",
+    "won't be",
+    "isn't",
+    "weren't"
+   ],
+   "a": 0,
+   "why": "If + pasado, wouldn't + verbo."
+  },
+  {
+   "id": "n-b1-second-conditional-3",
+   "topic": "b1-second-conditional",
+   "level": "B1",
+   "q": "What ___ if you lost your phone on holiday?",
+   "opts": [
+    "would you do",
+    "will you do",
+    "you would do",
+    "do you do"
+   ],
+   "a": 0,
+   "why": "Situación imaginada, en pregunta: would you do."
+  },
+  {
+   "id": "n-b1-used-to-1",
+   "topic": "b1-used-to",
+   "level": "B1",
+   "q": "There ___ a cinema in this street, but it closed years ago.",
+   "opts": [
+    "used to be",
+    "use to be",
+    "used to being",
+    "was used to be"
+   ],
+   "a": 0,
+   "why": "Antes sí y ahora no: used to + verbo."
+  },
+  {
+   "id": "n-b1-used-to-2",
+   "topic": "b1-used-to",
+   "level": "B1",
+   "q": "___ play any sport at school when you were little?",
+   "opts": [
+    "Did you use to",
+    "Do you use to",
+    "Were you used to",
+    "Have you use to"
+   ],
+   "a": 0,
+   "why": "Con did, use sin -d."
+  },
+  {
+   "id": "n-b1-used-to-3",
+   "topic": "b1-used-to",
+   "level": "B1",
+   "q": "I've lived in the centre for years, so I ___ the noise.",
+   "opts": [
+    "am used to",
+    "used to",
+    "use to",
+    "am use to"
+   ],
+   "a": 0,
+   "why": "Estar acostumbrado: be used to + nombre."
+  },
+  {
+   "id": "n-b1-relatives-1",
+   "topic": "b1-relatives",
+   "level": "B1",
+   "q": "The woman ___ works in the library is my neighbour.",
+   "opts": [
+    "who",
+    "which",
+    "she",
+    "where"
+   ],
+   "a": 0,
+   "why": "Personas: who."
+  },
+  {
+   "id": "n-b1-relatives-2",
+   "topic": "b1-relatives",
+   "level": "B1",
+   "q": "That's the restaurant ___ we had dinner on my birthday.",
+   "opts": [
+    "where",
+    "which",
+    "who",
+    "what"
+   ],
+   "a": 0,
+   "why": "El lugar en el que: where."
+  },
+  {
+   "id": "n-b1-relatives-3",
+   "topic": "b1-relatives",
+   "level": "B1",
+   "q": "The jacket ___ yesterday is too small.",
+   "opts": [
+    "I bought",
+    "I bought it",
+    "what I bought",
+    "that I bought it"
+   ],
+   "a": 0,
+   "why": "No se repite it: the jacket (that) I bought."
+  },
+  {
+   "id": "n-b1-prepositions-1",
+   "topic": "b1-prepositions",
+   "level": "B1",
+   "q": "I was born ___ July.",
+   "opts": [
+    "in",
+    "on",
+    "at",
+    "to"
+   ],
+   "a": 0,
+   "why": "Los meses van con in."
+  },
+  {
+   "id": "n-b1-prepositions-2",
+   "topic": "b1-prepositions",
+   "level": "B1",
+   "q": "My brother is really good ___ cooking.",
+   "opts": [
+    "at",
+    "in",
+    "on",
+    "for"
+   ],
+   "a": 0,
+   "why": "Good at."
+  },
+  {
+   "id": "n-b1-prepositions-3",
+   "topic": "b1-prepositions",
+   "level": "B1",
+   "q": "We might go to the beach. It depends ___ the weather.",
+   "opts": [
+    "on",
+    "of",
+    "from",
+    "in"
+   ],
+   "a": 0,
+   "why": "Depend on."
+  },
+  {
+   "id": "n-b2-past-perfect-1",
+   "topic": "b2-past-perfect",
+   "level": "B2",
+   "q": "I didn't recognise Luke because he ___ a beard.",
+   "opts": [
+    "had grown",
+    "have grown",
+    "was grow",
+    "had grew"
+   ],
+   "a": 0,
+   "why": "Pasó antes de verlo: had + participio."
+  },
+  {
+   "id": "n-b2-past-perfect-2",
+   "topic": "b2-past-perfect",
+   "level": "B2",
+   "q": "She was exhausted because she ___ since six that morning.",
+   "opts": [
+    "had been working",
+    "has been working",
+    "was working",
+    "had been work"
+   ],
+   "a": 0,
+   "why": "Venía de antes, en el pasado: had been + -ing."
+  },
+  {
+   "id": "n-b2-past-perfect-3",
+   "topic": "b2-past-perfect",
+   "level": "B2",
+   "q": "By the time we found a table, the kitchen ___.",
+   "opts": [
+    "had closed",
+    "has closed",
+    "was close",
+    "would close"
+   ],
+   "a": 0,
+   "why": "By the time + pasado, had + participio."
+  },
+  {
+   "id": "n-b2-perfect-continuous-1",
+   "topic": "b2-perfect-continuous",
+   "level": "B2",
+   "q": "Your eyes are red. ___?",
+   "opts": [
+    "Have you been crying",
+    "Did you been crying",
+    "Do you cry",
+    "Have you been cry"
+   ],
+   "a": 0,
+   "why": "Se nota el resultado: have been + -ing."
+  },
+  {
+   "id": "n-b2-perfect-continuous-2",
+   "topic": "b2-perfect-continuous",
+   "level": "B2",
+   "q": "I ___ this book for weeks and I'm still only on page fifty.",
+   "opts": [
+    "have been reading",
+    "am reading",
+    "have been read",
+    "do read"
+   ],
+   "a": 0,
+   "why": "Empezó antes y sigue: have been + -ing."
+  },
+  {
+   "id": "n-b2-perfect-continuous-3",
+   "topic": "b2-perfect-continuous",
+   "level": "B2",
+   "q": "She ___ three novels, and now she's working on the fourth.",
+   "opts": [
+    "has written",
+    "has been writing",
+    "is writing",
+    "writes"
+   ],
+   "a": 0,
+   "why": "Cantidad terminada: have + participio, no continuo."
+  },
+  {
+   "id": "n-b2-future-1",
+   "topic": "b2-future",
+   "level": "B2",
+   "q": "Don't call between two and three. We ___ lunch then.",
+   "opts": [
+    "will be having",
+    "will have had",
+    "have had",
+    "will having"
+   ],
+   "a": 0,
+   "why": "En marcha en ese momento: will be + -ing."
+  },
+  {
+   "id": "n-b2-future-2",
+   "topic": "b2-future",
+   "level": "B2",
+   "q": "I ___ this book by Sunday, so you can borrow it then.",
+   "opts": [
+    "will have finished",
+    "will be finishing",
+    "have finished",
+    "finish"
+   ],
+   "a": 0,
+   "why": "Terminado antes de esa fecha: will have + participio."
+  },
+  {
+   "id": "n-b2-future-3",
+   "topic": "b2-future",
+   "level": "B2",
+   "q": "Next month we ___ in this flat for ten years.",
+   "opts": [
+    "will have been living",
+    "will be living",
+    "are living",
+    "have been living"
+   ],
+   "a": 0,
+   "why": "Duración hasta un momento futuro: will have been + -ing."
+  },
+  {
+   "id": "n-b2-conditionals-1",
+   "topic": "b2-conditionals",
+   "level": "B2",
+   "q": "If you ___ me you were coming, I would have cooked more.",
+   "opts": [
+    "had told",
+    "told",
+    "would have told",
+    "have told"
+   ],
+   "a": 0,
+   "why": "Pasado que no ocurrió: if + had + participio."
+  },
+  {
+   "id": "n-b2-conditionals-2",
+   "topic": "b2-conditionals",
+   "level": "B2",
+   "q": "If I hadn't eaten so much at lunch, I ___ sick now.",
+   "opts": [
+    "wouldn't feel",
+    "won't feel",
+    "wouldn't have felt",
+    "didn't feel"
+   ],
+   "a": 0,
+   "why": "Pasado que afecta a ahora: would + verbo."
+  },
+  {
+   "id": "n-b2-conditionals-3",
+   "topic": "b2-conditionals",
+   "level": "B2",
+   "q": "She ___ the accident if she had been looking at the road.",
+   "opts": [
+    "could have avoided",
+    "can avoid",
+    "could avoided",
+    "has avoided"
+   ],
+   "a": 0,
+   "why": "Could have + participio."
+  },
+  {
+   "id": "n-b2-wish-1",
+   "topic": "b2-wish",
+   "level": "B2",
+   "q": "I wish it ___ so cold today.",
+   "opts": [
+    "weren't",
+    "isn't",
+    "won't be",
+    "hasn't been"
+   ],
+   "a": 0,
+   "why": "Deseo sobre ahora: wish + pasado."
+  },
+  {
+   "id": "n-b2-wish-2",
+   "topic": "b2-wish",
+   "level": "B2",
+   "q": "If only we ___ earlier! We've missed the start.",
+   "opts": [
+    "had left",
+    "left",
+    "would leave",
+    "have left"
+   ],
+   "a": 0,
+   "why": "Lamentar el pasado: had + participio."
+  },
+  {
+   "id": "n-b2-wish-3",
+   "topic": "b2-wish",
+   "level": "B2",
+   "q": "I wish you ___ your things everywhere. It's so annoying.",
+   "opts": [
+    "wouldn't leave",
+    "won't leave",
+    "don't leave",
+    "haven't left"
+   ],
+   "a": 0,
+   "why": "Queja sobre lo que hace otro: wish + would."
+  },
+  {
+   "id": "n-b2-passive-1",
+   "topic": "b2-passive",
+   "level": "B2",
+   "q": "The results ___ on the website tomorrow.",
+   "opts": [
+    "will be published",
+    "will publish",
+    "are publishing",
+    "will be publish"
+   ],
+   "a": 0,
+   "why": "Will be + participio."
+  },
+  {
+   "id": "n-b2-passive-2",
+   "topic": "b2-passive",
+   "level": "B2",
+   "q": "The suspects ___ by the police right now.",
+   "opts": [
+    "are being questioned",
+    "are questioning",
+    "have questioned",
+    "are been questioned"
+   ],
+   "a": 0,
+   "why": "Pasiva en marcha: are being + participio."
+  },
+  {
+   "id": "n-b2-passive-3",
+   "topic": "b2-passive",
+   "level": "B2",
+   "q": "It ___ that the painting is worth millions.",
+   "opts": [
+    "is said",
+    "is saying",
+    "is told",
+    "has been say"
+   ],
+   "a": 0,
+   "why": "Se dice que: it is said that."
+  },
+  {
+   "id": "n-b2-causative-1",
+   "topic": "b2-causative",
+   "level": "B2",
+   "q": "Your hair looks great! Where did you ___?",
+   "opts": [
+    "have it cut",
+    "have cut it",
+    "have it cutting",
+    "have it cutted"
+   ],
+   "a": 0,
+   "why": "Te lo hace otro: have + cosa + participio (cut)."
+  },
+  {
+   "id": "n-b2-causative-2",
+   "topic": "b2-causative",
+   "level": "B2",
+   "q": "We're going to ___ before we move in.",
+   "opts": [
+    "have the walls painted",
+    "have the walls paint",
+    "be painted the walls",
+    "have the walls painting"
+   ],
+   "a": 0,
+   "why": "Have + cosa + participio."
+  },
+  {
+   "id": "n-b2-causative-3",
+   "topic": "b2-causative",
+   "level": "B2",
+   "q": "I'll ___ my sister to pick us up at the station.",
+   "opts": [
+    "get",
+    "have",
+    "make",
+    "let"
+   ],
+   "a": 0,
+   "why": "Get + persona + to. Con have, make y let va sin to."
+  },
+  {
+   "id": "n-b2-reported-1",
+   "topic": "b2-reported",
+   "level": "B2",
+   "q": "I asked the waiter ___.",
+   "opts": [
+    "what time the kitchen closed",
+    "what time did the kitchen close",
+    "what time closed the kitchen",
+    "the kitchen what time closed"
+   ],
+   "a": 0,
+   "why": "En estilo indirecto, orden de frase normal y sin did."
+  },
+  {
+   "id": "n-b2-reported-2",
+   "topic": "b2-reported",
+   "level": "B2",
+   "q": "My mother ___ to buy some bread.",
+   "opts": [
+    "told me",
+    "said me",
+    "told to me",
+    "suggested me"
+   ],
+   "a": 0,
+   "why": "Tell + persona + to."
+  },
+  {
+   "id": "n-b2-reported-3",
+   "topic": "b2-reported",
+   "level": "B2",
+   "q": "Paul promised that he ___ us the next day.",
+   "opts": [
+    "would phone",
+    "will phone",
+    "has phoned",
+    "would phoned"
+   ],
+   "a": 0,
+   "why": "Will pasa a would."
+  },
+  {
+   "id": "n-b2-deduction-1",
+   "topic": "b2-deduction",
+   "level": "B2",
+   "q": "She ___ at home. Her car isn't there and the lights are off.",
+   "opts": [
+    "can't be",
+    "doesn't can be",
+    "must be",
+    "can't to be"
+   ],
+   "a": 0,
+   "why": "Seguro que no: can't be."
+  },
+  {
+   "id": "n-b2-deduction-2",
+   "topic": "b2-deduction",
+   "level": "B2",
+   "q": "I can't find my umbrella. I ___ it on the bus.",
+   "opts": [
+    "might have left",
+    "might leave",
+    "can have left",
+    "must leave"
+   ],
+   "a": 0,
+   "why": "Quizá pasó: might have + participio."
+  },
+  {
+   "id": "n-b2-deduction-3",
+   "topic": "b2-deduction",
+   "level": "B2",
+   "q": "He ___ about the party. He looked really surprised when he came in.",
+   "opts": [
+    "can't have known",
+    "couldn't knew",
+    "can't knew",
+    "must have known"
+   ],
+   "a": 0,
+   "why": "Seguro que no pasó: can't have + participio."
+  },
+  {
+   "id": "n-b2-gerunds-1",
+   "topic": "b2-gerunds",
+   "level": "B2",
+   "q": "I'm thinking of ___ a new phone.",
+   "opts": [
+    "buying",
+    "to buy",
+    "buy",
+    "to buying"
+   ],
+   "a": 0,
+   "why": "Después de preposición, -ing."
+  },
+  {
+   "id": "n-b2-gerunds-2",
+   "topic": "b2-gerunds",
+   "level": "B2",
+   "q": "She offered ___ me to the airport.",
+   "opts": [
+    "to take",
+    "taking",
+    "take",
+    "for taking"
+   ],
+   "a": 0,
+   "why": "Offer + to."
+  },
+  {
+   "id": "n-b2-gerunds-3",
+   "topic": "b2-gerunds",
+   "level": "B2",
+   "q": "The tank was nearly empty, so we stopped ___ some petrol.",
+   "opts": [
+    "to get",
+    "getting",
+    "get",
+    "for getting"
+   ],
+   "a": 0,
+   "why": "Parar para hacer algo: stop to."
+  },
+  {
+   "id": "n-b2-relatives-1",
+   "topic": "b2-relatives",
+   "level": "B2",
+   "q": "That's the girl ___ brother plays for Arsenal.",
+   "opts": [
+    "whose",
+    "who",
+    "which",
+    "who's"
+   ],
+   "a": 0,
+   "why": "Cuyo: whose."
+  },
+  {
+   "id": "n-b2-relatives-2",
+   "topic": "b2-relatives",
+   "level": "B2",
+   "q": "My car, ___ is fifteen years old, still works perfectly.",
+   "opts": [
+    "which",
+    "that",
+    "what",
+    "it"
+   ],
+   "a": 0,
+   "why": "Dato extra entre comas: which, nunca that."
+  },
+  {
+   "id": "n-b2-relatives-3",
+   "topic": "b2-relatives",
+   "level": "B2",
+   "q": "The day ___ we met was the hottest of the year.",
+   "opts": [
+    "when",
+    "which",
+    "what",
+    "where"
+   ],
+   "a": 0,
+   "why": "Con momentos: when."
+  },
+  {
+   "id": "n-b2-phrasal-1",
+   "topic": "b2-phrasal",
+   "level": "B2",
+   "q": "I don't know this word. I'll ___ in the dictionary.",
+   "opts": [
+    "look it up",
+    "look up it",
+    "look it",
+    "look after it"
+   ],
+   "a": 0,
+   "why": "El pronombre va en medio: look it up."
+  },
+  {
+   "id": "n-b2-phrasal-2",
+   "topic": "b2-phrasal",
+   "level": "B2",
+   "q": "We've ___ milk. Can you buy some?",
+   "opts": [
+    "run out of",
+    "run out",
+    "run out from",
+    "run off"
+   ],
+   "a": 0,
+   "why": "Quedarse sin algo: run out of."
+  },
+  {
+   "id": "n-b2-phrasal-3",
+   "topic": "b2-phrasal",
+   "level": "B2",
+   "q": "How do you ___ all that noise?",
+   "opts": [
+    "put up with",
+    "put up",
+    "put with up",
+    "put on with"
+   ],
+   "a": 0,
+   "why": "Aguantar: put up with."
+  },
+  {
+   "id": "n-b2-linkers-1",
+   "topic": "b2-linkers",
+   "level": "B2",
+   "q": "___ her illness, she went to the party.",
+   "opts": [
+    "Despite",
+    "Although",
+    "However",
+    "In spite"
+   ],
+   "a": 0,
+   "why": "Despite + nombre. Sería in spite of."
+  },
+  {
+   "id": "n-b2-linkers-2",
+   "topic": "b2-linkers",
+   "level": "B2",
+   "q": "I took a taxi ___ I wouldn't be late.",
+   "opts": [
+    "so that",
+    "in order to",
+    "so as to",
+    "because of"
+   ],
+   "a": 0,
+   "why": "Para que: so that + sujeto + verbo."
+  },
+  {
+   "id": "n-b2-linkers-3",
+   "topic": "b2-linkers",
+   "level": "B2",
+   "q": "The flat is tiny. ___, it's very expensive.",
+   "opts": [
+    "However",
+    "Although",
+    "Despite",
+    "In spite of"
+   ],
+   "a": 0,
+   "why": "Entre dos frases, con coma: however."
+  },
+  {
+   "id": "n-b2-so-such-1",
+   "topic": "b2-so-such",
+   "level": "B2",
+   "q": "There were ___ people that we couldn't get in.",
+   "opts": [
+    "so many",
+    "so much",
+    "such many",
+    "too many"
+   ],
+   "a": 0,
+   "why": "So many + plural + that."
+  },
+  {
+   "id": "n-b2-so-such-2",
+   "topic": "b2-so-such",
+   "level": "B2",
+   "q": "It was ___ bad weather that they closed the beach.",
+   "opts": [
+    "such",
+    "so",
+    "such a",
+    "too"
+   ],
+   "a": 0,
+   "why": "Weather es incontable: such, sin a."
+  },
+  {
+   "id": "n-b2-so-such-3",
+   "topic": "b2-so-such",
+   "level": "B2",
+   "q": "The box was ___ heavy for me to lift.",
+   "opts": [
+    "too",
+    "so",
+    "enough",
+    "such"
+   ],
+   "a": 0,
+   "why": "Too + adjetivo + for + persona + to."
+  },
+  {
+   "id": "n-c1-inversion-1",
+   "topic": "c1-inversion",
+   "level": "C1",
+   "q": "Not only ___ late, but he also forgot the tickets.",
+   "opts": [
+    "did he arrive",
+    "he arrived",
+    "he did arrive",
+    "arrived he"
+   ],
+   "a": 0,
+   "why": "Not only al principio: auxiliar + sujeto."
+  },
+  {
+   "id": "n-c1-inversion-2",
+   "topic": "c1-inversion",
+   "level": "C1",
+   "q": "No sooner had we sat down ___ the fire alarm went off.",
+   "opts": [
+    "than",
+    "that",
+    "then",
+    "after"
+   ],
+   "a": 0,
+   "why": "No sooner… than."
+  },
+  {
+   "id": "n-c1-inversion-3",
+   "topic": "c1-inversion",
+   "level": "C1",
+   "q": "Under no circumstances ___ this door.",
+   "opts": [
+    "should you open",
+    "you should open",
+    "you open",
+    "open you"
+   ],
+   "a": 0,
+   "why": "Negativa al principio: auxiliar + sujeto."
+  },
+  {
+   "id": "n-c1-cleft-1",
+   "topic": "c1-cleft",
+   "level": "C1",
+   "q": "What I love about this city ___ the people.",
+   "opts": [
+    "is",
+    "it is",
+    "they are",
+    "that is"
+   ],
+   "a": 0,
+   "why": "What + frase + is."
+  },
+  {
+   "id": "n-c1-cleft-2",
+   "topic": "c1-cleft",
+   "level": "C1",
+   "q": "___ I want to know is who told you.",
+   "opts": [
+    "The only thing",
+    "The only",
+    "It",
+    "That"
+   ],
+   "a": 0,
+   "why": "The only thing (that)… is."
+  },
+  {
+   "id": "n-c1-cleft-3",
+   "topic": "c1-cleft",
+   "level": "C1",
+   "q": "It was in Granada ___ they first met.",
+   "opts": [
+    "that",
+    "what",
+    "which",
+    "there"
+   ],
+   "a": 0,
+   "why": "It was + foco + that."
+  },
+  {
+   "id": "n-c1-participle-1",
+   "topic": "c1-participle",
+   "level": "C1",
+   "q": "___ in 1890, the theatre is the oldest in the city.",
+   "opts": [
+    "Built",
+    "Building",
+    "Having built",
+    "To build"
+   ],
+   "a": 0,
+   "why": "Sentido pasivo: participio."
+  },
+  {
+   "id": "n-c1-participle-2",
+   "topic": "c1-participle",
+   "level": "C1",
+   "q": "___ the film before, I knew how it would end.",
+   "opts": [
+    "Having seen",
+    "Seen",
+    "Being seen",
+    "Have seen"
+   ],
+   "a": 0,
+   "why": "Algo anterior: having + participio."
+  },
+  {
+   "id": "n-c1-participle-3",
+   "topic": "c1-participle",
+   "level": "C1",
+   "q": "Not ___ what to say, he just smiled.",
+   "opts": [
+    "knowing",
+    "known",
+    "having know",
+    "to know"
+   ],
+   "a": 0,
+   "why": "Como no sabía: not knowing."
+  },
+  {
+   "id": "n-c1-passives-1",
+   "topic": "c1-passives",
+   "level": "C1",
+   "q": "The company is said ___ millions last year.",
+   "opts": [
+    "to have lost",
+    "to lose",
+    "that it lost",
+    "having lost"
+   ],
+   "a": 0,
+   "why": "Lo que se cuenta es anterior: to have + participio."
+  },
+  {
+   "id": "n-c1-passives-2",
+   "topic": "c1-passives",
+   "level": "C1",
+   "q": "We ___ a free dessert by the waiter.",
+   "opts": [
+    "were given",
+    "gave",
+    "were giving",
+    "had given"
+   ],
+   "a": 0,
+   "why": "La persona pasa a sujeto: were given."
+  },
+  {
+   "id": "n-c1-passives-3",
+   "topic": "c1-passives",
+   "level": "C1",
+   "q": "Children don't enjoy ___ to go to bed.",
+   "opts": [
+    "being told",
+    "telling",
+    "to be told",
+    "be told"
+   ],
+   "a": 0,
+   "why": "Enjoy + -ing, en pasiva: being told."
+  },
+  {
+   "id": "n-c1-conditionals-1",
+   "topic": "c1-conditionals",
+   "level": "C1",
+   "q": "___ I to win the lottery, I'd still keep my job.",
+   "opts": [
+    "Were",
+    "Had",
+    "Should",
+    "If"
+   ],
+   "a": 0,
+   "why": "Were + sujeto + to = if I were to."
+  },
+  {
+   "id": "n-c1-conditionals-2",
+   "topic": "c1-conditionals",
+   "level": "C1",
+   "q": "You can borrow the car ___ you're back by ten.",
+   "opts": [
+    "as long as",
+    "unless",
+    "otherwise",
+    "in case"
+   ],
+   "a": 0,
+   "why": "Siempre que: as long as."
+  },
+  {
+   "id": "n-c1-conditionals-3",
+   "topic": "c1-conditionals",
+   "level": "C1",
+   "q": "___ for the lifeguard, he would have drowned.",
+   "opts": [
+    "But",
+    "Without",
+    "Otherwise",
+    "Unless"
+   ],
+   "a": 0,
+   "why": "De no ser por: but for."
+  },
+  {
+   "id": "n-c1-modals-1",
+   "topic": "c1-modals",
+   "level": "C1",
+   "q": "I ___ have worried: everything went perfectly.",
+   "opts": [
+    "needn't",
+    "didn't need",
+    "don't need",
+    "mustn't"
+   ],
+   "a": 0,
+   "why": "Lo hiciste y no hacía falta: needn't have."
+  },
+  {
+   "id": "n-c1-modals-2",
+   "topic": "c1-modals",
+   "level": "C1",
+   "q": "With so much traffic, they're ___ to be late.",
+   "opts": [
+    "bound",
+    "probable",
+    "must",
+    "surely"
+   ],
+   "a": 0,
+   "why": "Seguro que pasa: be bound to."
+  },
+  {
+   "id": "n-c1-modals-3",
+   "topic": "c1-modals",
+   "level": "C1",
+   "q": "You ___ have told me you were vegetarian! I've made a meat pie.",
+   "opts": [
+    "could",
+    "can",
+    "ought",
+    "shall"
+   ],
+   "a": 0,
+   "why": "Reproche: could have + participio."
+  },
+  {
+   "id": "n-c1-subjunctive-1",
+   "topic": "c1-subjunctive",
+   "level": "C1",
+   "q": "I recommended that she ___ a doctor.",
+   "opts": [
+    "see",
+    "to see",
+    "seeing",
+    "is seeing"
+   ],
+   "a": 0,
+   "why": "Recommend that + sujeto + infinitivo sin to."
+  },
+  {
+   "id": "n-c1-subjunctive-2",
+   "topic": "c1-subjunctive",
+   "level": "C1",
+   "q": "It is vital that no one ___ about this yet.",
+   "opts": [
+    "know",
+    "to know",
+    "knowing",
+    "known"
+   ],
+   "a": 0,
+   "why": "It is vital that + infinitivo sin to."
+  },
+  {
+   "id": "n-c1-subjunctive-3",
+   "topic": "c1-subjunctive",
+   "level": "C1",
+   "q": "The doctor suggested that he ___ alone.",
+   "opts": [
+    "not be left",
+    "to not be left",
+    "doesn't be left",
+    "not being left"
+   ],
+   "a": 0,
+   "why": "Negativa: not + infinitivo."
+  },
+  {
+   "id": "n-c1-ellipsis-1",
+   "topic": "c1-ellipsis",
+   "level": "C1",
+   "q": "'Is it going to rain?' 'I ___. We're having a barbecue.'",
+   "opts": [
+    "hope not",
+    "don't hope so",
+    "hope no",
+    "don't hope"
+   ],
+   "a": 0,
+   "why": "Espero que no: I hope not."
+  },
+  {
+   "id": "n-c1-ellipsis-2",
+   "topic": "c1-ellipsis",
+   "level": "C1",
+   "q": "I haven't finished yet, and ___ Marta.",
+   "opts": [
+    "neither has",
+    "so has",
+    "neither hasn't",
+    "nor hasn't"
+   ],
+   "a": 0,
+   "why": "Tampoco: neither + auxiliar afirmativo."
+  },
+  {
+   "id": "n-c1-ellipsis-3",
+   "topic": "c1-ellipsis",
+   "level": "C1",
+   "q": "We could have taken a taxi, but we ___.",
+   "opts": [
+    "didn't",
+    "hadn't",
+    "don't",
+    "aren't"
+   ],
+   "a": 0,
+   "why": "Se omite take a taxi: but we didn't."
+  },
+  {
+   "id": "n-c1-nominalisation-1",
+   "topic": "c1-nominalisation",
+   "level": "C1",
+   "q": "The police are ___ an investigation into the fire.",
+   "opts": [
+    "carrying out",
+    "taking",
+    "giving",
+    "putting"
+   ],
+   "a": 0,
+   "why": "Carry out an investigation."
+  },
+  {
+   "id": "n-c1-nominalisation-2",
+   "topic": "c1-nominalisation",
+   "level": "C1",
+   "q": "Formal: Candidates must ___ their application by 1 June.",
+   "opts": [
+    "submit",
+    "subject",
+    "commit",
+    "admit"
+   ],
+   "a": 0,
+   "why": "Submit: presentar, en formal."
+  },
+  {
+   "id": "n-c1-nominalisation-3",
+   "topic": "c1-nominalisation",
+   "level": "C1",
+   "q": "Her ___ to answer the question surprised everyone.",
+   "opts": [
+    "refusal",
+    "refuse",
+    "denial",
+    "rejection"
+   ],
+   "a": 0,
+   "why": "Refuse, refusal to do something."
+  },
+  {
+   "id": "n-c1-hedging-1",
+   "topic": "c1-hedging",
+   "level": "C1",
+   "q": "She ___ to exaggerate, so don't believe everything she says.",
+   "opts": [
+    "tends",
+    "feels",
+    "sounds",
+    "suggests"
+   ],
+   "a": 0,
+   "why": "Tend to: suele, sin ser tajante."
+  },
+  {
+   "id": "n-c1-hedging-2",
+   "topic": "c1-hedging",
+   "level": "C1",
+   "q": "'They'll cancel the concert.' 'You ___ be right. Look at that sky.'",
+   "opts": [
+    "may well",
+    "may as well",
+    "may good",
+    "can good"
+   ],
+   "a": 0,
+   "why": "May well: es bastante probable."
+  },
+  {
+   "id": "n-c1-hedging-3",
+   "topic": "c1-hedging",
+   "level": "C1",
+   "q": "I was ___ if you could give me a hand.",
+   "opts": [
+    "wondering",
+    "thinking",
+    "wanting",
+    "hoping"
+   ],
+   "a": 0,
+   "why": "I was wondering if…: petición con tacto."
+  },
+  {
+   "id": "n-b1-questions-1",
+   "topic": "b1-questions",
+   "level": "B1",
+   "q": "Who ___ this cake? It's delicious!",
+   "opts": [
+    "made",
+    "did make",
+    "did made",
+    "does make"
+   ],
+   "a": 0,
+   "why": "Who es el sujeto: sin did."
+  },
+  {
+   "id": "n-b1-questions-2",
+   "topic": "b1-questions",
+   "level": "B1",
+   "q": "You haven't seen my glasses, ___?",
+   "opts": [
+    "have you",
+    "haven't you",
+    "did you",
+    "do you"
+   ],
+   "a": 0,
+   "why": "Frase negativa, coletilla afirmativa con el mismo auxiliar."
+  },
+  {
+   "id": "n-b1-questions-3",
+   "topic": "b1-questions",
+   "level": "B1",
+   "q": "It's a beautiful day, ___?",
+   "opts": [
+    "isn't it",
+    "doesn't it",
+    "hasn't it",
+    "wasn't it"
+   ],
+   "a": 0,
+   "why": "It's = it is: isn't it."
+  },
+  {
+   "id": "n-b1-adjectives-1",
+   "topic": "b1-adjectives",
+   "level": "B1",
+   "q": "The film was so ___ that I fell asleep.",
+   "opts": [
+    "boring",
+    "bored",
+    "bore",
+    "boredom"
+   ],
+   "a": 0,
+   "why": "Lo que causa la sensación: -ing."
+  },
+  {
+   "id": "n-b1-adjectives-2",
+   "topic": "b1-adjectives",
+   "level": "B1",
+   "q": "I was ___ when I heard the news. I couldn't believe it.",
+   "opts": [
+    "surprised",
+    "surprising",
+    "surprise",
+    "surprisingly"
+   ],
+   "a": 0,
+   "why": "Lo que siente la persona: -ed."
+  },
+  {
+   "id": "n-b1-adjectives-3",
+   "topic": "b1-adjectives",
+   "level": "B1",
+   "q": "He works very ___, so he's always tired.",
+   "opts": [
+    "hard",
+    "hardly",
+    "harder",
+    "hardest"
+   ],
+   "a": 0,
+   "why": "Hard es también el adverbio. Hardly = apenas."
+  },
+  {
+   "id": "n-b1-countable-1",
+   "topic": "b1-countable",
+   "level": "B1",
+   "q": "Can you give me some ___ about the city?",
+   "opts": [
+    "information",
+    "informations",
+    "an information",
+    "informative"
+   ],
+   "a": 0,
+   "why": "Information es incontable: ni plural ni an."
+  },
+  {
+   "id": "n-b1-countable-2",
+   "topic": "b1-countable",
+   "level": "B1",
+   "q": "How ___ luggage are you taking?",
+   "opts": [
+    "much",
+    "many",
+    "a lot",
+    "few"
+   ],
+   "a": 0,
+   "why": "Luggage es incontable: how much."
+  },
+  {
+   "id": "n-b1-countable-3",
+   "topic": "b1-countable",
+   "level": "B1",
+   "q": "There are too ___ cars in the centre.",
+   "opts": [
+    "many",
+    "much",
+    "lot of",
+    "a lot of"
+   ],
+   "a": 0,
+   "why": "Cars es plural: too many."
+  },
+  {
+   "id": "n-b1-requests-1",
+   "topic": "b1-requests",
+   "level": "B1",
+   "q": "Would you like ___ with us?",
+   "opts": [
+    "to come",
+    "come",
+    "coming",
+    "that you come"
+   ],
+   "a": 0,
+   "why": "Would like + to."
+  },
+  {
+   "id": "n-b1-requests-2",
+   "topic": "b1-requests",
+   "level": "B1",
+   "q": "___ carry that for you? It looks heavy.",
+   "opts": [
+    "Shall I",
+    "Would I",
+    "Do I",
+    "Am I"
+   ],
+   "a": 0,
+   "why": "Para ofrecerte: shall I."
+  },
+  {
+   "id": "n-b1-requests-3",
+   "topic": "b1-requests",
+   "level": "B1",
+   "q": "Could you ___ me your pen for a minute, please?",
+   "opts": [
+    "lend",
+    "borrow",
+    "to lend",
+    "lending"
+   ],
+   "a": 0,
+   "why": "Lend es prestar; borrow, pedir prestado."
+  },
+  {
+   "id": "n-b1-reflexives-1",
+   "topic": "b1-reflexives",
+   "level": "B1",
+   "q": "Be careful with that knife! You'll cut ___.",
+   "opts": [
+    "yourself",
+    "you",
+    "your",
+    "himself"
+   ],
+   "a": 0,
+   "why": "Tú a ti mismo: yourself."
+  },
+  {
+   "id": "n-b1-reflexives-2",
+   "topic": "b1-reflexives",
+   "level": "B1",
+   "q": "Ana and Tom have known ___ since school.",
+   "opts": [
+    "each other",
+    "themselves",
+    "they",
+    "theirselves"
+   ],
+   "a": 0,
+   "why": "El uno al otro: each other."
+  },
+  {
+   "id": "n-b1-reflexives-3",
+   "topic": "b1-reflexives",
+   "level": "B1",
+   "q": "I'd love to have ___.",
+   "opts": [
+    "my own room",
+    "an own room",
+    "the own room",
+    "own room"
+   ],
+   "a": 0,
+   "why": "Own va siempre con my, your, his…"
+  },
+  {
+   "id": "n-b1-word-order-1",
+   "topic": "b1-word-order",
+   "level": "B1",
+   "q": "She ___ late for class.",
+   "opts": [
+    "is never",
+    "never be",
+    "is ever",
+    "not is never"
+   ],
+   "a": 0,
+   "why": "Never va detrás de be."
+  },
+  {
+   "id": "n-b1-word-order-2",
+   "topic": "b1-word-order",
+   "level": "B1",
+   "q": "I like ___.",
+   "opts": [
+    "classical music very much",
+    "very much classical music",
+    "much classical music",
+    "very classical music"
+   ],
+   "a": 0,
+   "why": "El objeto va pegado al verbo; very much, al final."
+  },
+  {
+   "id": "n-b1-word-order-3",
+   "topic": "b1-word-order",
+   "level": "B1",
+   "q": "He gave ___ for my birthday.",
+   "opts": [
+    "me a watch",
+    "a watch me",
+    "to me a watch",
+    "a watch to I"
+   ],
+   "a": 0,
+   "why": "Give + persona + cosa."
+  },
+  {
+   "id": "n-b2-prepositions-1",
+   "topic": "b2-prepositions",
+   "level": "B2",
+   "q": "She's always complaining ___ the food.",
+   "opts": [
+    "about",
+    "for",
+    "on",
+    "with"
+   ],
+   "a": 0,
+   "why": "Complain about."
+  },
+  {
+   "id": "n-b2-prepositions-2",
+   "topic": "b2-prepositions",
+   "level": "B2",
+   "q": "He apologised ___ being late.",
+   "opts": [
+    "for",
+    "of",
+    "to",
+    "by"
+   ],
+   "a": 0,
+   "why": "Apologise for + -ing."
+  },
+  {
+   "id": "n-b2-prepositions-3",
+   "topic": "b2-prepositions",
+   "level": "B2",
+   "q": "This song reminds me ___ our holiday.",
+   "opts": [
+    "of",
+    "to",
+    "at",
+    "with"
+   ],
+   "a": 0,
+   "why": "Remind somebody of something."
+  },
+  {
+   "id": "n-b2-quantifiers-1",
+   "topic": "b2-quantifiers",
+   "level": "B2",
+   "q": "I have two sisters, and ___ of them live abroad.",
+   "opts": [
+    "both",
+    "all",
+    "every",
+    "either"
+   ],
+   "a": 0,
+   "why": "Las dos: both."
+  },
+  {
+   "id": "n-b2-quantifiers-2",
+   "topic": "b2-quantifiers",
+   "level": "B2",
+   "q": "We wanted a balcony, but ___ of the two flats had one.",
+   "opts": [
+    "neither",
+    "none",
+    "both",
+    "any"
+   ],
+   "a": 0,
+   "why": "Ninguno de dos: neither."
+  },
+  {
+   "id": "n-b2-quantifiers-3",
+   "topic": "b2-quantifiers",
+   "level": "B2",
+   "q": "___ student was given a different question.",
+   "opts": [
+    "Each",
+    "All",
+    "Both",
+    "Several"
+   ],
+   "a": 0,
+   "why": "Each + singular."
+  },
+  {
+   "id": "n-b2-had-better-1",
+   "topic": "b2-had-better",
+   "level": "B2",
+   "q": "It's getting dark. We ___ go home.",
+   "opts": [
+    "'d better",
+    "'d rather to",
+    "would better",
+    "better to"
+   ],
+   "a": 0,
+   "why": "Más vale que: had better + verbo sin to."
+  },
+  {
+   "id": "n-b2-had-better-2",
+   "topic": "b2-had-better",
+   "level": "B2",
+   "q": "I'd rather ___ at home tonight.",
+   "opts": [
+    "stay",
+    "to stay",
+    "staying",
+    "stayed"
+   ],
+   "a": 0,
+   "why": "Would rather + verbo sin to."
+  },
+  {
+   "id": "n-b2-had-better-3",
+   "topic": "b2-had-better",
+   "level": "B2",
+   "q": "It's time we ___ home. It's very late.",
+   "opts": [
+    "went",
+    "going",
+    "to go",
+    "will go"
+   ],
+   "a": 0,
+   "why": "It's time + sujeto + pasado."
+  },
+  {
+   "id": "n-b2-like-as-1",
+   "topic": "b2-like-as",
+   "level": "B2",
+   "q": "She worked ___ a waitress when she was a student.",
+   "opts": [
+    "as",
+    "like",
+    "as if",
+    "such as"
+   ],
+   "a": 0,
+   "why": "Era su trabajo de verdad: as."
+  },
+  {
+   "id": "n-b2-like-as-2",
+   "topic": "b2-like-as",
+   "level": "B2",
+   "q": "He looks ___ he hasn't slept for days.",
+   "opts": [
+    "as if",
+    "as",
+    "like if",
+    "such as"
+   ],
+   "a": 0,
+   "why": "Como si: as if + frase."
+  },
+  {
+   "id": "n-b2-like-as-3",
+   "topic": "b2-like-as",
+   "level": "B2",
+   "q": "You look just ___ your father.",
+   "opts": [
+    "like",
+    "as",
+    "as if",
+    "similar"
+   ],
+   "a": 0,
+   "why": "Parecido: like + persona."
+  },
+  {
+   "id": "n-b2-until-by-1",
+   "topic": "b2-until-by",
+   "level": "B2",
+   "q": "You have to finish this ___ Friday at the latest.",
+   "opts": [
+    "by",
+    "until",
+    "in",
+    "during"
+   ],
+   "a": 0,
+   "why": "Como muy tarde: by."
+  },
+  {
+   "id": "n-b2-until-by-2",
+   "topic": "b2-until-by",
+   "level": "B2",
+   "q": "I always carry some cash ___ I need a taxi.",
+   "opts": [
+    "in case",
+    "in case of",
+    "during",
+    "by"
+   ],
+   "a": 0,
+   "why": "Por si: in case + frase."
+  },
+  {
+   "id": "n-b2-until-by-3",
+   "topic": "b2-until-by",
+   "level": "B2",
+   "q": "The shop stays open ___ ten o'clock.",
+   "opts": [
+    "until",
+    "by",
+    "during",
+    "since"
+   ],
+   "a": 0,
+   "why": "Hasta: until."
+  },
+  {
+   "id": "n-b2-verb-person-1",
+   "topic": "b2-verb-person",
+   "level": "B2",
+   "q": "I want ___ me the truth.",
+   "opts": [
+    "you to tell",
+    "that you tell",
+    "you tell",
+    "you telling"
+   ],
+   "a": 0,
+   "why": "Want + persona + to."
+  },
+  {
+   "id": "n-b2-verb-person-2",
+   "topic": "b2-verb-person",
+   "level": "B2",
+   "q": "My parents didn't let me ___ out late.",
+   "opts": [
+    "stay",
+    "to stay",
+    "staying",
+    "stayed"
+   ],
+   "a": 0,
+   "why": "Let + persona + verbo sin to."
+  },
+  {
+   "id": "n-b2-verb-person-3",
+   "topic": "b2-verb-person",
+   "level": "B2",
+   "q": "The film made me ___.",
+   "opts": [
+    "cry",
+    "to cry",
+    "crying",
+    "cried"
+   ],
+   "a": 0,
+   "why": "Make + persona + verbo sin to."
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "id": "b1-modals",
+ "level": "B1",
+ "title": "Basic modals",
+ "intro": "Para poder, deber, tener que y pedir permiso.",
+ "theory": [
+  {
+   "title": "Can y could",
+   "use": "Saber o poder hacer algo, y pedirlo. Could es más educado o habla del pasado.",
+   "form": "can / could + infinitivo sin to",
+   "more": [
+    "I can swim.",
+    "She could read when she was four.",
+    "Could you help me, please?"
+   ]
+  },
+  {
+   "title": "Must y have to",
+   "use": "Obligación. Have to se usa más, sobre todo si la norma viene de fuera.",
+   "form": "must + verbo / have to + verbo",
+   "more": [
+    "I have to work on Saturday.",
+    "You must wear a seat belt."
+   ]
+  },
+  {
+   "title": "Mustn't y don't have to",
+   "use": "No son lo mismo. Mustn't es prohibido. Don't have to es que no hace falta.",
+   "form": "mustn't = prohibido / don't have to = no hace falta",
+   "more": [
+    "You mustn't touch that.",
+    "You don't have to come if you're busy."
+   ]
+  },
+  {
+   "title": "Should",
+   "use": "Consejo.",
+   "form": "should / shouldn't + infinitivo",
+   "more": [
+    "You should see a doctor.",
+    "You shouldn't work so much."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "You must to go.",
+   "good": "You must go.",
+   "why": "Los modales van sin to."
+  },
+  {
+   "bad": "He cans swim.",
+   "good": "He can swim.",
+   "why": "Los modales no llevan -s."
+  },
+  {
+   "bad": "You mustn't pay, it's free.",
+   "good": "You don't have to pay, it's free.",
+   "why": "Si no hace falta, don't have to."
+  }
+ ],
+ "fixed": [
+  "b1-modals-8",
+  "b1-modals-9",
+  "b1-modals-10",
+  "b1-modals-11",
+  "b1-modals-12",
+  "b1-modals-13",
+  "b1-modals-14",
+  "b1-modals-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-modals-8",
+   "type": "choice",
+   "q": "My brother ___ speak three languages.",
+   "opts": [
+    "can",
+    "cans",
+    "can to",
+    "is can"
+   ],
+   "a": 0,
+   "why": "Sin -s y sin to."
+  },
+  {
+   "id": "b1-modals-9",
+   "type": "choice",
+   "q": "It's late. You ___ go to bed.",
+   "opts": [
+    "should",
+    "should to",
+    "shoulds",
+    "ought"
+   ],
+   "a": 0,
+   "why": "Consejo: should + verbo."
+  },
+  {
+   "id": "b1-modals-10",
+   "type": "fix",
+   "q": "You must to stop at the red light.",
+   "a": [
+    "You must stop at the red light.",
+    "You have to stop at the red light."
+   ],
+   "why": "Must sin to."
+  },
+  {
+   "id": "b1-modals-11",
+   "type": "choice",
+   "q": "Tomorrow is a holiday, so I ___ get up early.",
+   "opts": [
+    "don't have to",
+    "mustn't",
+    "haven't to",
+    "must not to"
+   ],
+   "a": 0,
+   "why": "No hace falta: don't have to."
+  },
+  {
+   "id": "b1-modals-12",
+   "type": "choice",
+   "q": "You ___ use your phone during the exam. It's forbidden.",
+   "opts": [
+    "mustn't",
+    "don't have to",
+    "shouldn't to",
+    "needn't"
+   ],
+   "a": 0,
+   "why": "Prohibido: mustn't."
+  },
+  {
+   "id": "b1-modals-13",
+   "type": "gap",
+   "q": "She ___ (have to) work last Sunday.",
+   "a": [
+    "had to"
+   ],
+   "why": "Pasado de have to y de must: had to."
+  },
+  {
+   "id": "b1-modals-14",
+   "type": "gap",
+   "q": "When I was five, I ___ (can / not) swim.",
+   "a": [
+    "could not",
+    "was not able to"
+   ],
+   "why": "Pasado de can: could."
+  },
+  {
+   "id": "b1-modals-15",
+   "type": "transform",
+   "q": "It's a good idea to book early.",
+   "stem": "You should",
+   "a": [
+    "You should book early."
+   ],
+   "why": "Consejo: should."
+  },
+  {
+   "id": "b1-modals-16",
+   "type": "choice",
+   "q": "___ I open the window?",
+   "opts": [
+    "Can",
+    "Have",
+    "Would",
+    "Am"
+   ],
+   "a": 0,
+   "why": "Permiso: can, could o may."
+  },
+  {
+   "id": "b1-modals-17",
+   "type": "choice",
+   "q": "___ you have to wear a uniform at work?",
+   "opts": [
+    "Do",
+    "Must",
+    "Are",
+    "Have"
+   ],
+   "a": 0,
+   "why": "Have to pregunta con do."
+  },
+  {
+   "id": "b1-modals-18",
+   "type": "choice",
+   "q": "Where ___ I buy a ticket?",
+   "opts": [
+    "can",
+    "do can",
+    "am",
+    "to can"
+   ],
+   "a": 0,
+   "why": "Can va delante del sujeto."
+  },
+  {
+   "id": "b1-modals-19",
+   "type": "gap",
+   "q": "He ___ (not / have to) pay. It was free.",
+   "a": [
+    "did not have to"
+   ],
+   "why": "No hizo falta: didn't have to."
+  },
+  {
+   "id": "b1-modals-20",
+   "type": "gap",
+   "q": "I'm sorry, but you ___ (can / not) park here.",
+   "a": [
+    "cannot"
+   ],
+   "why": "No se puede: can't."
+  },
+  {
+   "id": "b1-modals-21",
+   "type": "gap",
+   "q": "___ (we / have to) bring anything to the party tomorrow?",
+   "a": [
+    "do we have to",
+    "will we have to"
+   ],
+   "why": "Pregunta con do."
+  },
+  {
+   "id": "b1-modals-22",
+   "type": "fix",
+   "q": "Can you to help me with this?",
+   "a": [
+    "Can you help me with this?"
+   ],
+   "why": "Can sin to."
+  },
+  {
+   "id": "b1-modals-23",
+   "type": "fix",
+   "q": "She doesn't can come tonight.",
+   "a": [
+    "She can't come tonight."
+   ],
+   "why": "Los modales se niegan solos: can't."
+  },
+  {
+   "id": "b1-modals-24",
+   "type": "transform",
+   "q": "Smoking is not allowed here.",
+   "stem": "You mustn't",
+   "a": [
+    "You mustn't smoke here."
+   ],
+   "why": "Prohibido: mustn't."
+  },
+  {
+   "id": "b1-modals-25",
+   "type": "transform",
+   "q": "It isn't necessary to bring food.",
+   "stem": "You don't",
+   "a": [
+    "You don't have to bring {any |}food.",
+    "You don't need to bring {any |}food."
+   ],
+   "why": "No hace falta: don't have to."
+  },
+  {
+   "id": "b1-modals-26",
+   "type": "translate",
+   "q": "Tengo que irme.",
+   "a": [
+    "I {have to|must|need to} {go|leave}.",
+    "I have got to {go|leave}."
+   ],
+   "why": "Obligación: have to o must."
+  },
+  {
+   "id": "b1-modals-27",
+   "type": "translate",
+   "q": "No deberías comer tanto.",
+   "a": [
+    "You should not eat {so|that} much."
+   ],
+   "why": "Consejo negativo: shouldn't."
+  },
+  {
+   "id": "b1-modals-28",
+   "type": "translate",
+   "q": "¿Puedes ayudarme?",
+   "a": [
+    "{Can|Could} you help me?"
+   ],
+   "why": "Can o could, sin to."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-modals-29",
+   "words": [
+    "you",
+    "should",
+    "not",
+    "drive",
+    "so",
+    "fast"
+   ],
+   "a": [
+    "You should not drive so fast."
+   ],
+   "why": "Not va detrás de should."
+  },
+  {
+   "id": "b1-modals-30",
+   "words": [
+    "do",
+    "I",
+    "have",
+    "to",
+    "sign",
+    "this",
+    "form"
+   ],
+   "a": [
+    "Do I have to sign this form?"
+   ],
+   "why": "Have to pregunta con do."
+  },
+  {
+   "id": "b1-modals-31",
+   "words": [
+    "could",
+    "you",
+    "speak",
+    "more",
+    "slowly",
+    "please"
+   ],
+   "a": [
+    "Could you speak more slowly please?",
+    "Could you please speak more slowly?",
+    "Please could you speak more slowly."
+   ],
+   "why": "Petición educada: could you."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-modals-32",
+   "text": "You don't have to wait for me."
+  },
+  {
+   "id": "b1-modals-33",
+   "text": "We had to walk home last night."
+  },
+  {
+   "id": "b1-modals-34",
+   "text": "Could you repeat that, please?"
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-modals-35",
+   "text": "I can help you.",
+   "tip": "Can es débil: «kən». La fuerza va en help."
+  },
+  {
+   "id": "b1-modals-36",
+   "text": "I can't help you.",
+   "tip": "Can't suena largo y fuerte: «káant»."
+  },
+  {
+   "id": "b1-modals-37",
+   "text": "I have to go now.",
+   "tip": "Have to: «háftə»."
+  },
+  {
+   "id": "b1-modals-38",
+   "text": "You shouldn't worry about it.",
+   "tip": "La l de should es muda."
+  }
+ ]
+}

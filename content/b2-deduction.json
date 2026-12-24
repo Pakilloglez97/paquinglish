@@ -1,0 +1,384 @@
+{
+ "id": "b2-deduction",
+ "level": "B2",
+ "title": "Modals of deduction",
+ "intro": "Para sacar conclusiones: debe de ser, no puede ser, quizá.",
+ "theory": [
+  {
+   "title": "Sobre ahora",
+   "use": "Must si estás casi seguro de que sí. Can't si estás casi seguro de que no. Might, may o could si es posible.",
+   "form": "must, can't, might, may, could + infinitivo",
+   "more": [
+    "She must be at work.",
+    "That can't be true.",
+    "They might be stuck in traffic."
+   ]
+  },
+  {
+   "title": "Sobre algo que está pasando",
+   "use": "Con be + -ing.",
+   "form": "modal + be + -ing",
+   "more": [
+    "He must be sleeping.",
+    "They might be waiting outside."
+   ]
+  },
+  {
+   "title": "Sobre el pasado",
+   "use": "Conclusiones sobre algo que ya pasó.",
+   "form": "modal + have + participio",
+   "more": [
+    "You must have left it in the car.",
+    "She can't have seen us.",
+    "He might have forgotten."
+   ]
+  },
+  {
+   "title": "Ojo con mustn't",
+   "use": "Mustn't es una prohibición. Lo contrario de must be es can't be.",
+   "form": "must be / can't be",
+   "more": [
+    "It can't be easy.",
+    "You mustn't park here."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "She mustn't be at home. The lights are off.",
+   "good": "She can't be at home. The lights are off.",
+   "why": "Para deducir que no, can't. Mustn't prohíbe."
+  },
+  {
+   "bad": "He must to be tired.",
+   "good": "He must be tired.",
+   "why": "Los modales van sin to."
+  },
+  {
+   "bad": "They must had an accident.",
+   "good": "They must have had an accident.",
+   "why": "Para el pasado: must have + participio."
+  }
+ ],
+ "fixed": [
+  "b2-deduction-8",
+  "b2-deduction-9",
+  "b2-deduction-10",
+  "b2-deduction-11",
+  "b2-deduction-12",
+  "b2-deduction-13",
+  "b2-deduction-14",
+  "b2-deduction-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-deduction-8",
+   "type": "choice",
+   "q": "You've been working all day. You ___ be tired.",
+   "opts": [
+    "must",
+    "can't",
+    "should to",
+    "mustn't"
+   ],
+   "a": 0,
+   "why": "Casi seguro de que sí: must."
+  },
+  {
+   "id": "b2-deduction-9",
+   "type": "choice",
+   "q": "That ___ be Tom. He's in Canada this week.",
+   "opts": [
+    "can't",
+    "mustn't",
+    "must",
+    "might"
+   ],
+   "a": 0,
+   "why": "Es imposible: can't."
+  },
+  {
+   "id": "b2-deduction-10",
+   "type": "gap",
+   "q": "I'm not sure where Ana is. She ___ (might / be) in the garden.",
+   "a": [
+    "might be"
+   ],
+   "why": "Posible, sin estar seguro: might be."
+  },
+  {
+   "id": "b2-deduction-11",
+   "type": "choice",
+   "q": "The ground is wet. It ___ last night.",
+   "opts": [
+    "must have rained",
+    "must rain",
+    "can't have rained",
+    "must rained"
+   ],
+   "a": 0,
+   "why": "Conclusión sobre el pasado: must have + participio."
+  },
+  {
+   "id": "b2-deduction-12",
+   "type": "gap",
+   "q": "She ___ (can't / see) the message. She would have answered.",
+   "a": [
+    "can't have seen"
+   ],
+   "why": "Casi seguro de que no lo vio: can't have seen."
+  },
+  {
+   "id": "b2-deduction-13",
+   "type": "fix",
+   "q": "He must to know the answer.",
+   "a": [
+    "He must know the answer."
+   ],
+   "why": "Modal sin to."
+  },
+  {
+   "id": "b2-deduction-14",
+   "type": "choice",
+   "q": "Don't phone him now. He ___.",
+   "opts": [
+    "might be sleeping",
+    "might sleeping",
+    "might have slept",
+    "can't be sleeping"
+   ],
+   "a": 0,
+   "why": "Algo que quizá está pasando: might be + -ing."
+  },
+  {
+   "id": "b2-deduction-15",
+   "type": "transform",
+   "q": "I'm sure they left early.",
+   "stem": "They must",
+   "a": [
+    "They must have left early."
+   ],
+   "why": "Seguro y en pasado: must have left."
+  },
+  {
+   "id": "b2-deduction-16",
+   "type": "choice",
+   "q": "Nobody answers. They ___ gone out.",
+   "opts": [
+    "must have",
+    "must",
+    "must had",
+    "can't have"
+   ],
+   "a": 0,
+   "why": "Must have + participio."
+  },
+  {
+   "id": "b2-deduction-17",
+   "type": "choice",
+   "q": "This ___ be the right key. It doesn't even fit in the lock.",
+   "opts": [
+    "can't",
+    "must",
+    "might",
+    "may"
+   ],
+   "a": 0,
+   "why": "No entra: es imposible que sea esa."
+  },
+  {
+   "id": "b2-deduction-18",
+   "type": "choice",
+   "q": "You ___ smoke in here. It's forbidden.",
+   "opts": [
+    "mustn't",
+    "can't have",
+    "might not",
+    "don't have to"
+   ],
+   "a": 0,
+   "why": "Prohibición: mustn't."
+  },
+  {
+   "id": "b2-deduction-19",
+   "type": "gap",
+   "q": "I can't find my glasses. I ___ (must / leave) them at the office.",
+   "a": [
+    "must have left"
+   ],
+   "why": "Ya pasó: must have left."
+  },
+  {
+   "id": "b2-deduction-20",
+   "type": "gap",
+   "q": "Listen! They ___ (must / argue) again.",
+   "a": [
+    "must be arguing"
+   ],
+   "why": "Está pasando ahora: must be + -ing."
+  },
+  {
+   "id": "b2-deduction-21",
+   "type": "gap",
+   "q": "He's late. He ___ (could / miss) the bus, or maybe he overslept.",
+   "a": [
+    "could have missed"
+   ],
+   "why": "Posibilidad en el pasado: could have missed."
+  },
+  {
+   "id": "b2-deduction-22",
+   "type": "fix",
+   "q": "She mustn't be English. She has a strong French accent.",
+   "a": [
+    "She can't be English. She has a strong French accent.",
+    "She can't be English."
+   ],
+   "why": "Deducir que no: can't be."
+  },
+  {
+   "id": "b2-deduction-23",
+   "type": "fix",
+   "q": "He might has forgotten.",
+   "a": [
+    "He might have forgotten."
+   ],
+   "why": "Tras un modal siempre have, también con he."
+  },
+  {
+   "id": "b2-deduction-24",
+   "type": "transform",
+   "q": "It's possible that she is ill.",
+   "stem": "She might",
+   "a": [
+    "She might be ill."
+   ],
+   "why": "Posibilidad: might be."
+  },
+  {
+   "id": "b2-deduction-25",
+   "type": "transform",
+   "q": "I'm sure he didn't write this.",
+   "stem": "He can't",
+   "a": [
+    "He can't have written this."
+   ],
+   "why": "Seguro de que no, en pasado: can't have written."
+  },
+  {
+   "id": "b2-deduction-26",
+   "type": "translate",
+   "q": "Debes de estar cansado.",
+   "a": [
+    "You must be tired."
+   ],
+   "why": "Debes de, como conclusión: must be."
+  },
+  {
+   "id": "b2-deduction-27",
+   "type": "translate",
+   "q": "No puede ser verdad.",
+   "a": [
+    "{It|That|This} can't be true."
+   ],
+   "why": "Imposible: can't be."
+  },
+  {
+   "id": "b2-deduction-28",
+   "type": "translate",
+   "q": "Deben de haberse perdido.",
+   "a": [
+    "They must have got lost.",
+    "They must have gotten lost.",
+    "They must be lost."
+   ],
+   "why": "Perderse es get lost: must have got lost."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-deduction-29",
+   "words": [
+    "you",
+    "must",
+    "have",
+    "seen",
+    "him",
+    "at",
+    "the",
+    "party"
+   ],
+   "a": [
+    "You must have seen him at the party."
+   ],
+   "why": "Must have + participio."
+  },
+  {
+   "id": "b2-deduction-30",
+   "words": [
+    "she",
+    "can't",
+    "be",
+    "serious",
+    "about",
+    "it"
+   ],
+   "a": [
+    "She can't be serious about it."
+   ],
+   "why": "Can't be: es imposible."
+  },
+  {
+   "id": "b2-deduction-31",
+   "words": [
+    "they",
+    "might",
+    "not",
+    "have",
+    "received",
+    "the",
+    "email"
+   ],
+   "a": [
+    "They might not have received the email."
+   ],
+   "why": "Might not have + participio: el not va tras might."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-deduction-32",
+   "text": "You must be joking."
+  },
+  {
+   "id": "b2-deduction-33",
+   "text": "She can't have finished already."
+  },
+  {
+   "id": "b2-deduction-34",
+   "text": "They might have taken the wrong road."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-deduction-35",
+   "text": "You must have been really tired.",
+   "tip": "Must have been suena «mástəbin»."
+  },
+  {
+   "id": "b2-deduction-36",
+   "text": "He can't have done it on his own.",
+   "tip": "Can't have: «cántəv»."
+  },
+  {
+   "id": "b2-deduction-37",
+   "text": "It might be a good idea.",
+   "tip": "Might be: la t casi no se oye."
+  },
+  {
+   "id": "b2-deduction-38",
+   "text": "They could have got stuck in traffic.",
+   "tip": "Could have got: «cudəgót»."
+  }
+ ]
+}

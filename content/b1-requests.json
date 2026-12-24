@@ -1,0 +1,413 @@
+{
+ "id": "b1-requests",
+ "level": "B1",
+ "title": "Requests, offers and invitations",
+ "intro": "Para pedir, ofrecer, invitar y contestar sin sonar brusco.",
+ "theory": [
+  {
+   "title": "Pedir algo",
+   "use": "De más directo a más educado: can, could, would you mind.",
+   "form": "can / could I have… / could you…",
+   "more": [
+    "Can I have the bill, please?",
+    "Could you open the window?"
+   ]
+  },
+  {
+   "title": "Would you mind",
+   "use": "Literalmente, ¿te importaría? Va con -ing, y para decir que sí se contesta no, of course not.",
+   "form": "would you mind + -ing",
+   "more": [
+    "Would you mind waiting a minute?",
+    "No, not at all."
+   ]
+  },
+  {
+   "title": "Ofrecer",
+   "use": "Shall I es «¿hago yo…?». Would you like es «¿quieres…?».",
+   "form": "shall I + verbo / would you like + nombre",
+   "more": [
+    "Shall I carry that for you?",
+    "Would you like some more coffee?"
+   ]
+  },
+  {
+   "title": "Invitar y proponer",
+   "use": "Would you like to para invitar. How about o let's para proponer.",
+   "form": "would you like to + verbo / how about + -ing",
+   "more": [
+    "Would you like to come with us?",
+    "How about going to the beach?"
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "Do you want that I help you?",
+   "good": "Do you want me to help you?",
+   "why": "Want no lleva that: want me to."
+  },
+  {
+   "bad": "Would you like go to the cinema?",
+   "good": "Would you like to go to the cinema?",
+   "why": "Would you like to + verbo."
+  },
+  {
+   "bad": "Would you mind to close the door?",
+   "good": "Would you mind closing the door?",
+   "why": "Mind va con -ing."
+  }
+ ],
+ "fixed": [
+  "b1-requests-8",
+  "b1-requests-9",
+  "b1-requests-10",
+  "b1-requests-11",
+  "b1-requests-12",
+  "b1-requests-13",
+  "b1-requests-14",
+  "b1-requests-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-requests-8",
+   "type": "choice",
+   "q": "___ I open the window? It's very hot in here.",
+   "opts": [
+    "Shall",
+    "Let",
+    "Would",
+    "Do"
+   ],
+   "a": 0,
+   "why": "Te ofreces a hacerlo: shall I."
+  },
+  {
+   "id": "b1-requests-9",
+   "type": "choice",
+   "q": "Would you mind ___ the music down?",
+   "opts": [
+    "turning",
+    "turn",
+    "to turn",
+    "turned"
+   ],
+   "a": 0,
+   "why": "Mind + -ing."
+  },
+  {
+   "id": "b1-requests-10",
+   "type": "gap",
+   "q": "Would you like ___ (go) for a walk?",
+   "a": [
+    "to go"
+   ],
+   "why": "Would you like to + verbo."
+  },
+  {
+   "id": "b1-requests-11",
+   "type": "gap",
+   "q": "How about ___ (have) lunch together on Friday?",
+   "a": [
+    "having",
+    "we have"
+   ],
+   "why": "How about + -ing."
+  },
+  {
+   "id": "b1-requests-12",
+   "type": "fix",
+   "q": "Can you to help me with these bags?",
+   "a": [
+    "Can you help me with these bags?"
+   ],
+   "why": "Can sin to."
+  },
+  {
+   "id": "b1-requests-13",
+   "type": "choice",
+   "q": "'Would you mind moving your car?' '___, I'll do it now.'",
+   "opts": [
+    "Not at all",
+    "Yes, I would",
+    "Yes, please",
+    "I mind"
+   ],
+   "a": 0,
+   "why": "Not at all: no me importa, lo hago."
+  },
+  {
+   "id": "b1-requests-14",
+   "type": "choice",
+   "q": "Would you like ___ tea?",
+   "opts": [
+    "some",
+    "an",
+    "a few",
+    "many"
+   ],
+   "a": 0,
+   "why": "Al ofrecer algo, some."
+  },
+  {
+   "id": "b1-requests-15",
+   "type": "transform",
+   "q": "Do you want me to call a taxi? (shall)",
+   "stem": "Shall",
+   "a": [
+    "Shall I call {you |us |}a taxi{| for you| for us}?",
+    "Shall I call for a taxi?"
+   ],
+   "why": "Shall I para ofrecerte."
+  },
+  {
+   "id": "b1-requests-16",
+   "type": "choice",
+   "q": "___ I borrow your pen for a second?",
+   "opts": [
+    "Could",
+    "Shall you",
+    "Would",
+    "Do"
+   ],
+   "a": 0,
+   "why": "Pides algo para ti: could I."
+  },
+  {
+   "id": "b1-requests-17",
+   "type": "choice",
+   "q": "'Would you like a biscuit?' '___.'",
+   "opts": [
+    "Yes, please",
+    "Yes, I like",
+    "Yes, I do",
+    "Of nothing"
+   ],
+   "a": 0,
+   "why": "Para aceptar: yes, please."
+  },
+  {
+   "id": "b1-requests-18",
+   "type": "choice",
+   "q": "___ go to that new Italian place.",
+   "opts": [
+    "Let's",
+    "How about",
+    "Shall",
+    "Would you like"
+   ],
+   "a": 0,
+   "why": "Let's + verbo."
+  },
+  {
+   "id": "b1-requests-19",
+   "type": "choice",
+   "q": "I'm afraid I can't come, but thanks ___.",
+   "opts": [
+    "for asking",
+    "to ask",
+    "for ask",
+    "of asking"
+   ],
+   "a": 0,
+   "why": "Thanks for + -ing."
+  },
+  {
+   "id": "b1-requests-20",
+   "type": "gap",
+   "q": "Could you ___ (lend) me ten euros until tomorrow?",
+   "a": [
+    "lend"
+   ],
+   "why": "Could + verbo sin to."
+  },
+  {
+   "id": "b1-requests-21",
+   "type": "gap",
+   "q": "Would you mind ___ (not / smoke) in here?",
+   "a": [
+    "not smoking"
+   ],
+   "why": "Mind + not + -ing."
+  },
+  {
+   "id": "b1-requests-22",
+   "type": "gap",
+   "q": "Do you want me ___ (wait) for you?",
+   "a": [
+    "to wait"
+   ],
+   "why": "Want me to + verbo."
+  },
+  {
+   "id": "b1-requests-23",
+   "type": "fix",
+   "q": "Would you like that I make dinner?",
+   "a": [
+    "Would you like me to make dinner?"
+   ],
+   "why": "Would you like me to + verbo."
+  },
+  {
+   "id": "b1-requests-24",
+   "type": "fix",
+   "q": "How about to order a pizza?",
+   "a": [
+    "How about ordering a pizza?",
+    "How about we order a pizza?"
+   ],
+   "why": "How about + -ing."
+  },
+  {
+   "id": "b1-requests-25",
+   "type": "fix",
+   "q": "Shall I to help you?",
+   "a": [
+    "Shall I help you?"
+   ],
+   "why": "Shall sin to."
+  },
+  {
+   "id": "b1-requests-26",
+   "type": "transform",
+   "q": "Could you speak more slowly? (mind)",
+   "stem": "Would you mind",
+   "a": [
+    "Would you mind {speaking|talking} {more slowly|slower|a bit more slowly|a little more slowly}?"
+   ],
+   "why": "Mind + -ing."
+  },
+  {
+   "id": "b1-requests-27",
+   "type": "transform",
+   "q": "Why don't we meet at eight? (let's)",
+   "stem": "Let's",
+   "a": [
+    "Let's meet at eight."
+   ],
+   "why": "Let's + verbo."
+  },
+  {
+   "id": "b1-requests-28",
+   "type": "translate",
+   "q": "¿Me pasas la sal, por favor?",
+   "a": [
+    "{Can|Could|Would|Will} you pass me the salt, please?",
+    "{Can|Could|Would|Will} you pass the salt, please?",
+    "{Can|Could|Would|Will} you please pass {me |}the salt?",
+    "{Can|Could} I have the salt, please?"
+   ],
+   "why": "Para pedir: can o could you."
+  },
+  {
+   "id": "b1-requests-29",
+   "type": "translate",
+   "q": "¿Quieres venir a mi casa?",
+   "a": [
+    "{Would you like|Do you want} to {come|come over|come round} to my {house|place|home|flat}?"
+   ],
+   "why": "Would you like to + verbo."
+  },
+  {
+   "id": "b1-requests-30",
+   "type": "translate",
+   "q": "¿Te ayudo?",
+   "a": [
+    "Shall I help you?",
+    "{Can|Could|May} I help you?",
+    "Do you want me to help you?",
+    "Would you like me to help you?",
+    "Do you need {any |some |}help?",
+    "Do you want {any |some |}help?",
+    "{Can|Shall} I give you a hand?"
+   ],
+   "why": "Shall I para ofrecerte."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-requests-31",
+   "words": [
+    "would",
+    "you",
+    "like",
+    "something",
+    "to",
+    "drink"
+   ],
+   "a": [
+    "Would you like something to drink?"
+   ],
+   "why": "Para ofrecer: would you like."
+  },
+  {
+   "id": "b1-requests-32",
+   "words": [
+    "could",
+    "you",
+    "tell",
+    "me",
+    "your",
+    "name",
+    "again"
+   ],
+   "a": [
+    "Could you tell me your name again?"
+   ],
+   "why": "Could you + verbo."
+  },
+  {
+   "id": "b1-requests-33",
+   "words": [
+    "do",
+    "you",
+    "want",
+    "me",
+    "to",
+    "come",
+    "with",
+    "you"
+   ],
+   "a": [
+    "Do you want me to come with you?"
+   ],
+   "why": "Want me to + verbo."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-requests-34",
+   "text": "Would you mind opening the door for me?"
+  },
+  {
+   "id": "b1-requests-35",
+   "text": "Shall we meet outside the cinema at seven?"
+  },
+  {
+   "id": "b1-requests-36",
+   "text": "Could I have a glass of water, please?"
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-requests-37",
+   "text": "Would you like some more?",
+   "tip": "Would you se junta: «wúdiu»."
+  },
+  {
+   "id": "b1-requests-38",
+   "text": "Could I ask you a favour?",
+   "tip": "La l de could no suena."
+  },
+  {
+   "id": "b1-requests-39",
+   "text": "Would you mind if I sat here?",
+   "tip": "Mind if I se une: «máindifai»."
+  },
+  {
+   "id": "b1-requests-40",
+   "text": "Shall I make some coffee?",
+   "tip": "Shall I: «shálai»."
+  }
+ ]
+}

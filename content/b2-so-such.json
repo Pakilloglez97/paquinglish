@@ -1,0 +1,384 @@
+{
+ "id": "b2-so-such",
+ "level": "B2",
+ "title": "So, such, too and enough",
+ "intro": "Para decir «tan», «tanto», «demasiado» y «bastante».",
+ "theory": [
+  {
+   "title": "So y such",
+   "use": "So va con adjetivo o adverbio solos. Such, cuando hay un nombre.",
+   "form": "so + adjetivo / such (a) + adjetivo + nombre",
+   "more": [
+    "The film was so boring.",
+    "It was such a boring film.",
+    "They're such nice people."
+   ]
+  },
+  {
+   "title": "So much y so many",
+   "use": "Tanto y tantos, según se pueda contar o no.",
+   "form": "so much + incontable / so many + plural",
+   "more": [
+    "There was so much noise.",
+    "I've never seen so many people."
+   ]
+  },
+  {
+   "title": "Tan… que",
+   "use": "La consecuencia va con that, que se puede omitir.",
+   "form": "so… (that) / such… (that)",
+   "more": [
+    "I was so tired that I fell asleep.",
+    "It was such a good book that I read it twice."
+   ]
+  },
+  {
+   "title": "Too y enough",
+   "use": "Too es demasiado, y va delante. Enough va detrás del adjetivo y delante del nombre.",
+   "form": "too + adjetivo + to / adjetivo + enough + to / enough + nombre",
+   "more": [
+    "It's too cold to swim.",
+    "He isn't old enough to drive.",
+    "We don't have enough chairs."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "It was a so good film.",
+   "good": "It was such a good film.",
+   "why": "Con nombre detrás, such."
+  },
+  {
+   "bad": "He isn't enough tall.",
+   "good": "He isn't tall enough.",
+   "why": "Enough va detrás del adjetivo."
+  },
+  {
+   "bad": "This coffee is too much hot.",
+   "good": "This coffee is too hot.",
+   "why": "Too much va con nombres. Con adjetivos, solo too."
+  }
+ ],
+ "fixed": [
+  "b2-so-such-8",
+  "b2-so-such-9",
+  "b2-so-such-10",
+  "b2-so-such-11",
+  "b2-so-such-12",
+  "b2-so-such-13",
+  "b2-so-such-14",
+  "b2-so-such-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-so-such-8",
+   "type": "choice",
+   "q": "The exam was ___ difficult that nobody passed.",
+   "opts": [
+    "so",
+    "such",
+    "too",
+    "enough"
+   ],
+   "a": 0,
+   "why": "Adjetivo solo: so."
+  },
+  {
+   "id": "b2-so-such-9",
+   "type": "choice",
+   "q": "It was ___ a lovely day that we ate outside.",
+   "opts": [
+    "such",
+    "so",
+    "too",
+    "very"
+   ],
+   "a": 0,
+   "why": "Hay un nombre (day): such."
+  },
+  {
+   "id": "b2-so-such-10",
+   "type": "fix",
+   "q": "He isn't enough tall to play basketball.",
+   "a": [
+    "He isn't tall enough to play basketball."
+   ],
+   "why": "Enough detrás del adjetivo."
+  },
+  {
+   "id": "b2-so-such-11",
+   "type": "choice",
+   "q": "This soup is ___ to eat.",
+   "opts": [
+    "too hot",
+    "too much hot",
+    "enough hot",
+    "so hot"
+   ],
+   "a": 0,
+   "why": "Demasiado + adjetivo + to: too hot to eat."
+  },
+  {
+   "id": "b2-so-such-12",
+   "type": "gap",
+   "q": "There were so ___ people that we couldn't get in.",
+   "a": [
+    "many"
+   ],
+   "why": "Se pueden contar: so many."
+  },
+  {
+   "id": "b2-so-such-13",
+   "type": "choice",
+   "q": "We don't have ___ to paint the whole house.",
+   "opts": [
+    "enough paint",
+    "paint enough of",
+    "too paint",
+    "so paint"
+   ],
+   "a": 0,
+   "why": "Enough delante del nombre."
+  },
+  {
+   "id": "b2-so-such-14",
+   "type": "gap",
+   "q": "I drank so ___ coffee that I couldn't sleep.",
+   "a": [
+    "much"
+   ],
+   "why": "No se cuenta: so much."
+  },
+  {
+   "id": "b2-so-such-15",
+   "type": "transform",
+   "q": "The bag was so heavy that I couldn't carry it.",
+   "stem": "The bag was too",
+   "a": [
+    "The bag was too heavy {for me |}to carry."
+   ],
+   "why": "Too + adjetivo + to. Sin it al final."
+  },
+  {
+   "id": "b2-so-such-16",
+   "type": "choice",
+   "q": "They are ___ nice people.",
+   "opts": [
+    "such",
+    "so",
+    "too",
+    "enough"
+   ],
+   "a": 0,
+   "why": "Nombre plural: such, sin a."
+  },
+  {
+   "id": "b2-so-such-17",
+   "type": "choice",
+   "q": "She speaks ___ quickly that I can't understand her.",
+   "opts": [
+    "so",
+    "such",
+    "too",
+    "enough"
+   ],
+   "a": 0,
+   "why": "Adverbio solo: so."
+  },
+  {
+   "id": "b2-so-such-18",
+   "type": "choice",
+   "q": "He's not ___ to vote. He's only 15.",
+   "opts": [
+    "old enough",
+    "enough old",
+    "too old",
+    "so old"
+   ],
+   "a": 0,
+   "why": "Adjetivo + enough."
+  },
+  {
+   "id": "b2-so-such-19",
+   "type": "gap",
+   "q": "It was ___ a boring party that we left early.",
+   "a": [
+    "such"
+   ],
+   "why": "Hay nombre: such a."
+  },
+  {
+   "id": "b2-so-such-20",
+   "type": "gap",
+   "q": "It's ___ late to call her now. She'll be asleep.",
+   "a": [
+    "too"
+   ],
+   "why": "Demasiado tarde para: too late to."
+  },
+  {
+   "id": "b2-so-such-21",
+   "type": "gap",
+   "q": "Is the water warm ___ to swim in?",
+   "a": [
+    "enough"
+   ],
+   "why": "Adjetivo + enough + to."
+  },
+  {
+   "id": "b2-so-such-22",
+   "type": "fix",
+   "q": "It was a so good book that I read it twice.",
+   "a": [
+    "It was such a good book that I read it twice."
+   ],
+   "why": "Con nombre: such a."
+  },
+  {
+   "id": "b2-so-such-23",
+   "type": "fix",
+   "q": "There is too much people here.",
+   "a": [
+    "There are too many people here."
+   ],
+   "why": "People es plural: are y too many."
+  },
+  {
+   "id": "b2-so-such-24",
+   "type": "transform",
+   "q": "She's too young to drive.",
+   "stem": "She isn't old",
+   "a": [
+    "She isn't old enough to drive."
+   ],
+   "why": "Too young es lo mismo que not old enough."
+  },
+  {
+   "id": "b2-so-such-25",
+   "type": "transform",
+   "q": "It was such a cold night that we lit the fire.",
+   "stem": "The night was so",
+   "a": [
+    "The night was so cold {that |}we lit the fire."
+   ],
+   "why": "Sin nombre detrás del adjetivo: so."
+  },
+  {
+   "id": "b2-so-such-26",
+   "type": "translate",
+   "q": "Es demasiado caro para mí.",
+   "a": [
+    "{It is|That is|This is|He is} too expensive for me."
+   ],
+   "why": "Too + adjetivo."
+  },
+  {
+   "id": "b2-so-such-27",
+   "type": "translate",
+   "q": "Hacía tanto calor que no pude dormir.",
+   "a": [
+    "It was so hot {that |}I {could not|was not able to} sleep."
+   ],
+   "why": "Tan caluroso que: so hot that."
+  },
+  {
+   "id": "b2-so-such-28",
+   "type": "translate",
+   "q": "No tengo suficiente tiempo.",
+   "a": [
+    "I {do not have|have not got} enough time."
+   ],
+   "why": "Enough delante del nombre."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-so-such-29",
+   "words": [
+    "it",
+    "was",
+    "such",
+    "a",
+    "good",
+    "idea",
+    "that",
+    "everyone",
+    "agreed"
+   ],
+   "a": [
+    "It was such a good idea that everyone agreed."
+   ],
+   "why": "Such a + adjetivo + nombre + that."
+  },
+  {
+   "id": "b2-so-such-30",
+   "words": [
+    "are",
+    "you",
+    "strong",
+    "enough",
+    "to",
+    "lift",
+    "this",
+    "box"
+   ],
+   "a": [
+    "Are you strong enough to lift this box?"
+   ],
+   "why": "Adjetivo + enough + to."
+  },
+  {
+   "id": "b2-so-such-31",
+   "words": [
+    "this",
+    "shirt",
+    "is",
+    "too",
+    "small",
+    "for",
+    "me"
+   ],
+   "a": [
+    "This shirt is too small for me."
+   ],
+   "why": "Too + adjetivo + for."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-so-such-32",
+   "text": "It was so cold that the lake froze."
+  },
+  {
+   "id": "b2-so-such-33",
+   "text": "They're such friendly neighbours."
+  },
+  {
+   "id": "b2-so-such-34",
+   "text": "Is this room big enough for everyone?"
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-so-such-35",
+   "text": "It's too late to do anything about it.",
+   "tip": "Too lleva la fuerza. La to de to do es débil."
+  },
+  {
+   "id": "b2-so-such-36",
+   "text": "I've never been so embarrassed in my life.",
+   "tip": "Embarrassed se dice /ɪmˈbærəst/: doble r, doble s y solo tres sílabas."
+  },
+  {
+   "id": "b2-so-such-37",
+   "text": "We had such a good time!",
+   "tip": "Such a se une: «sâtchə»."
+  },
+  {
+   "id": "b2-so-such-38",
+   "text": "She isn't well enough to travel.",
+   "tip": "Well enough se une: «welináf»."
+  }
+ ]
+}

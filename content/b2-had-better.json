@@ -1,0 +1,410 @@
+{
+ "id": "b2-had-better",
+ "level": "B2",
+ "title": "Had better, would rather, it's time",
+ "intro": "Para aconsejar con urgencia, decir qué prefieres y avisar de que ya va siendo hora.",
+ "theory": [
+  {
+   "title": "Had better",
+   "use": "«Más vale que…». Avisa de que, si no, habrá problemas. Habla de ahora, aunque lleve had.",
+   "form": "had better (not) + verbo sin to",
+   "more": [
+    "You'd better hurry.",
+    "We'd better not be late."
+   ]
+  },
+  {
+   "title": "Would rather",
+   "use": "«Prefiero…», aquí y ahora.",
+   "form": "would rather (not) + verbo sin to + than",
+   "more": [
+    "I'd rather stay in tonight.",
+    "I'd rather walk than take the bus."
+   ]
+  },
+  {
+   "title": "Que lo haga otro",
+   "use": "Si quien lo hace es otra persona, el verbo va en pasado aunque hables de ahora.",
+   "form": "I'd rather + persona + pasado",
+   "more": [
+    "I'd rather you didn't smoke here.",
+    "I'd rather he came tomorrow."
+   ]
+  },
+  {
+   "title": "It's time",
+   "use": "Con to, ya es la hora. Con persona y pasado, ya va tarde.",
+   "form": "it's time to + verbo / it's time + persona + pasado",
+   "more": [
+    "It's time to go.",
+    "It's time you went to bed."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "You had better to go now.",
+   "good": "You had better go now.",
+   "why": "Had better va sin to."
+  },
+  {
+   "bad": "I'd rather you don't tell anyone.",
+   "good": "I'd rather you didn't tell anyone.",
+   "why": "Si lo hace otro, en pasado."
+  },
+  {
+   "bad": "I prefer walk than drive.",
+   "good": "I prefer walking to driving.",
+   "why": "Prefer -ing to -ing. Than va con would rather."
+  }
+ ],
+ "fixed": [
+  "b2-had-better-8",
+  "b2-had-better-9",
+  "b2-had-better-10",
+  "b2-had-better-11",
+  "b2-had-better-12",
+  "b2-had-better-13",
+  "b2-had-better-14",
+  "b2-had-better-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-had-better-8",
+   "type": "choice",
+   "q": "It's going to rain. You'd better ___ an umbrella.",
+   "opts": [
+    "take",
+    "to take",
+    "taking",
+    "took"
+   ],
+   "a": 0,
+   "why": "Had better + verbo sin to."
+  },
+  {
+   "id": "b2-had-better-9",
+   "type": "choice",
+   "q": "I'd rather ___ at home than go to the party.",
+   "opts": [
+    "stay",
+    "to stay",
+    "staying",
+    "stayed"
+   ],
+   "a": 0,
+   "why": "Would rather + verbo sin to."
+  },
+  {
+   "id": "b2-had-better-10",
+   "type": "gap",
+   "q": "It's late. It's time we ___ (go) home.",
+   "a": [
+    "went"
+   ],
+   "why": "It's time + persona + pasado."
+  },
+  {
+   "id": "b2-had-better-11",
+   "type": "gap",
+   "q": "I'd rather you ___ (not / open) that letter. It's private.",
+   "a": [
+    "did not open"
+   ],
+   "why": "Si lo hace otro, en pasado."
+  },
+  {
+   "id": "b2-had-better-12",
+   "type": "fix",
+   "q": "We had better to call a doctor.",
+   "a": [
+    "We had better call a doctor.",
+    "We should call a doctor."
+   ],
+   "why": "Had better va sin to."
+  },
+  {
+   "id": "b2-had-better-13",
+   "type": "choice",
+   "q": "You'd better ___ late again, or the boss will be furious.",
+   "opts": [
+    "not be",
+    "don't be",
+    "not to be",
+    "not being"
+   ],
+   "a": 0,
+   "why": "La negativa: had better not."
+  },
+  {
+   "id": "b2-had-better-14",
+   "type": "fix",
+   "q": "I'd rather tea to coffee.",
+   "a": [
+    "I would rather have tea than coffee.",
+    "I would rather drink tea than coffee.",
+    "I prefer tea to coffee.",
+    "I would prefer tea to coffee."
+   ],
+   "why": "Would rather necesita un verbo y than."
+  },
+  {
+   "id": "b2-had-better-15",
+   "type": "transform",
+   "q": "I'd prefer to eat out tonight.",
+   "stem": "I would rather",
+   "a": [
+    "I would rather eat out tonight."
+   ],
+   "why": "Would rather + verbo sin to."
+  },
+  {
+   "id": "b2-had-better-16",
+   "type": "choice",
+   "q": "It's high time you ___ a job!",
+   "opts": [
+    "found",
+    "finds",
+    "will find",
+    "to find"
+   ],
+   "a": 0,
+   "why": "It's high time + pasado: ya va siendo hora."
+  },
+  {
+   "id": "b2-had-better-17",
+   "type": "choice",
+   "q": "'Shall we go out?' 'I'd ___. I'm exhausted.'",
+   "opts": [
+    "rather not",
+    "not rather",
+    "better don't",
+    "rather don't"
+   ],
+   "a": 0,
+   "why": "Prefiero que no: I'd rather not."
+  },
+  {
+   "id": "b2-had-better-18",
+   "type": "choice",
+   "q": "I prefer reading ___ watching TV.",
+   "opts": [
+    "to",
+    "than",
+    "that",
+    "from"
+   ],
+   "a": 0,
+   "why": "Prefer algo to algo."
+  },
+  {
+   "id": "b2-had-better-19",
+   "type": "choice",
+   "q": "Would you rather I ___ later?",
+   "opts": [
+    "called",
+    "calling",
+    "to call",
+    "have call"
+   ],
+   "a": 0,
+   "why": "Would rather + persona + pasado."
+  },
+  {
+   "id": "b2-had-better-20",
+   "type": "gap",
+   "q": "We'd better ___ (leave) now if we want to catch the last train.",
+   "a": [
+    "leave"
+   ],
+   "why": "Had better + verbo sin to."
+  },
+  {
+   "id": "b2-had-better-21",
+   "type": "gap",
+   "q": "I'd rather ___ (not / talk) about it now, if you don't mind.",
+   "a": [
+    "not talk"
+   ],
+   "why": "Would rather not + verbo."
+  },
+  {
+   "id": "b2-had-better-22",
+   "type": "gap",
+   "q": "It's time ___ (have) lunch. I'm starving.",
+   "a": [
+    "to have",
+    "for",
+    "we had"
+   ],
+   "why": "It's time to + verbo."
+  },
+  {
+   "id": "b2-had-better-23",
+   "type": "fix",
+   "q": "You'd better don't touch that.",
+   "a": [
+    "You had better not touch that.",
+    "You should not touch that."
+   ],
+   "why": "Had better not."
+  },
+  {
+   "id": "b2-had-better-24",
+   "type": "fix",
+   "q": "It's time the children go to bed.",
+   "a": [
+    "It is time the children went to bed.",
+    "It is time for the children to go to bed."
+   ],
+   "why": "It's time + persona + pasado."
+  },
+  {
+   "id": "b2-had-better-25",
+   "type": "fix",
+   "q": "I'd rather he pays in cash.",
+   "a": [
+    "I would rather he paid in cash.",
+    "I would prefer him to pay in cash."
+   ],
+   "why": "Si lo hace otro, en pasado."
+  },
+  {
+   "id": "b2-had-better-26",
+   "type": "transform",
+   "q": "You should see a dentist, or it'll get worse.",
+   "stem": "You had better",
+   "a": [
+    "You had better {see|go to|go and see|go to see} a dentist{|, or it will get worse}."
+   ],
+   "why": "Had better avisa de un problema."
+  },
+  {
+   "id": "b2-had-better-27",
+   "type": "transform",
+   "q": "Please don't park here. (rather)",
+   "stem": "I would rather",
+   "a": [
+    "I would rather you did not park here.",
+    "I would rather you parked {somewhere else|elsewhere}."
+   ],
+   "why": "Would rather + persona + pasado."
+  },
+  {
+   "id": "b2-had-better-28",
+   "type": "translate",
+   "q": "Más vale que nos vayamos.",
+   "a": [
+    "We had better {go|leave|get going|be going|be off}."
+   ],
+   "why": "Had better + verbo sin to."
+  },
+  {
+   "id": "b2-had-better-29",
+   "type": "translate",
+   "q": "Prefiero ir andando.",
+   "a": [
+    "I would rather {walk|go on foot}.",
+    "I would prefer to {walk|go on foot}.",
+    "I prefer {walking|to walk|going on foot|to go on foot}.",
+    "I would prefer {walking|going on foot}."
+   ],
+   "why": "Would rather + verbo sin to."
+  },
+  {
+   "id": "b2-had-better-30",
+   "type": "translate",
+   "q": "Ya es hora de que aprendas a cocinar.",
+   "a": [
+    "It is {about |high |}time you learned {how |}to cook.",
+    "It is time for you to learn {how |}to cook."
+   ],
+   "why": "It's time + persona + pasado."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-had-better-31",
+   "words": [
+    "you",
+    "had",
+    "better",
+    "not",
+    "tell",
+    "her"
+   ],
+   "a": [
+    "You had better not tell her."
+   ],
+   "why": "Had better not."
+  },
+  {
+   "id": "b2-had-better-32",
+   "words": [
+    "I",
+    "would",
+    "rather",
+    "have",
+    "the",
+    "window",
+    "seat"
+   ],
+   "a": [
+    "I would rather have the window seat."
+   ],
+   "why": "Would rather + verbo."
+  },
+  {
+   "id": "b2-had-better-33",
+   "words": [
+    "it's",
+    "about",
+    "time",
+    "you",
+    "tidied",
+    "your",
+    "room"
+   ],
+   "a": [
+    "It's about time you tidied your room."
+   ],
+   "why": "It's about time + pasado."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-had-better-34",
+   "text": "You'd better write it down before you forget."
+  },
+  {
+   "id": "b2-had-better-35",
+   "text": "I'd rather you didn't tell my parents."
+  },
+  {
+   "id": "b2-had-better-36",
+   "text": "It's time we had a serious talk."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-had-better-37",
+   "text": "You'd better hurry up.",
+   "tip": "La d casi no suena: «yu béder»."
+  },
+  {
+   "id": "b2-had-better-38",
+   "text": "I'd rather not say.",
+   "tip": "Rather: «ráder», con la a larga."
+  },
+  {
+   "id": "b2-had-better-39",
+   "text": "It's time to go.",
+   "tip": "La fuerza cae en time y en go."
+  },
+  {
+   "id": "b2-had-better-40",
+   "text": "I'd rather you stayed.",
+   "tip": "Stayed es una sola sílaba."
+  }
+ ]
+}

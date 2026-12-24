@@ -1,0 +1,388 @@
+{
+ "id": "b1-present-perfect",
+ "level": "B1",
+ "title": "Present perfect",
+ "intro": "Para lo que ya has hecho y sigue contando ahora.",
+ "theory": [
+  {
+   "title": "Experiencias",
+   "use": "Has hecho algo alguna vez y no dices cuándo.",
+   "form": "have / has + participio",
+   "more": [
+    "I've been to Paris twice.",
+    "Have you ever eaten snails?",
+    "She has never seen the sea."
+   ]
+  },
+  {
+   "title": "Con just, already y yet",
+   "use": "Just es acabar de. Already es ya, en frases afirmativas. Yet va al final, en preguntas y negativas.",
+   "form": "have just done / have already done / haven't done yet",
+   "more": [
+    "I've just finished.",
+    "We've already paid.",
+    "Have you called her yet?"
+   ]
+  },
+  {
+   "title": "For y since",
+   "use": "Algo que empezó antes y sigue. For con la duración y since con el inicio.",
+   "form": "have + participio + for / since",
+   "more": [
+    "I've lived here for ten years.",
+    "She's worked here since May."
+   ]
+  },
+  {
+   "title": "Cuándo toca pasado simple",
+   "use": "Si dices cuándo, o el momento ya acabó, no vale el present perfect.",
+   "form": "yesterday, last week, in 2010 + pasado simple",
+   "more": [
+    "I saw her yesterday.",
+    "We moved here in 2015."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I have seen him yesterday.",
+   "good": "I saw him yesterday.",
+   "why": "Yesterday pide pasado simple."
+  },
+  {
+   "bad": "I live here since 2010.",
+   "good": "I have lived here since 2010.",
+   "why": "Desde 2010 hasta ahora: have lived."
+  },
+  {
+   "bad": "I have been in Rome twice.",
+   "good": "I have been to Rome twice.",
+   "why": "Haber estado de visita es been to."
+  }
+ ],
+ "fixed": [
+  "b1-present-perfect-8",
+  "b1-present-perfect-9",
+  "b1-present-perfect-10",
+  "b1-present-perfect-11",
+  "b1-present-perfect-12",
+  "b1-present-perfect-13",
+  "b1-present-perfect-14",
+  "b1-present-perfect-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-present-perfect-8",
+   "type": "choice",
+   "q": "___ you ever been to Ireland?",
+   "opts": [
+    "Have",
+    "Did",
+    "Are",
+    "Has"
+   ],
+   "a": 0,
+   "why": "Experiencia: have you ever been."
+  },
+  {
+   "id": "b1-present-perfect-9",
+   "type": "gap",
+   "q": "I ___ (never / try) Indian food. Is it good?",
+   "a": [
+    "have never tried"
+   ],
+   "why": "Never va entre have y el participio."
+  },
+  {
+   "id": "b1-present-perfect-10",
+   "type": "choice",
+   "q": "I've ___ finished, so I'm free now.",
+   "opts": [
+    "just",
+    "yet",
+    "ever",
+    "since"
+   ],
+   "a": 0,
+   "why": "Acabar de: just."
+  },
+  {
+   "id": "b1-present-perfect-11",
+   "type": "choice",
+   "q": "Have you done your homework ___?",
+   "opts": [
+    "yet",
+    "already yet",
+    "just",
+    "ever"
+   ],
+   "a": 0,
+   "why": "Yet va al final en preguntas."
+  },
+  {
+   "id": "b1-present-perfect-12",
+   "type": "fix",
+   "q": "I have seen her yesterday.",
+   "a": [
+    "I saw her yesterday."
+   ],
+   "why": "Con yesterday, pasado simple."
+  },
+  {
+   "id": "b1-present-perfect-13",
+   "type": "choice",
+   "q": "She has lived in Leeds ___ 2015.",
+   "opts": [
+    "since",
+    "for",
+    "from",
+    "during"
+   ],
+   "a": 0,
+   "why": "Momento de inicio: since."
+  },
+  {
+   "id": "b1-present-perfect-14",
+   "type": "gap",
+   "q": "They ___ (be) married for thirty years, and they're still happy.",
+   "a": [
+    "have been"
+   ],
+   "why": "Siguen casados: have been."
+  },
+  {
+   "id": "b1-present-perfect-15",
+   "type": "transform",
+   "q": "I moved here five years ago.",
+   "stem": "I have lived",
+   "a": [
+    "I have lived here for five years."
+   ],
+   "why": "Five years es duración: for."
+  },
+  {
+   "id": "b1-present-perfect-16",
+   "type": "choice",
+   "q": "We ___ to Greece last summer.",
+   "opts": [
+    "went",
+    "have gone",
+    "have been",
+    "have went"
+   ],
+   "a": 0,
+   "why": "Last summer: pasado simple."
+  },
+  {
+   "id": "b1-present-perfect-17",
+   "type": "choice",
+   "q": "Where's Tom? He ___ to the shops. He'll be back soon.",
+   "opts": [
+    "has gone",
+    "has been",
+    "is been",
+    "went been"
+   ],
+   "a": 0,
+   "why": "Todavía no ha vuelto: has gone."
+  },
+  {
+   "id": "b1-present-perfect-18",
+   "type": "choice",
+   "q": "I haven't seen her ___ a long time.",
+   "opts": [
+    "for",
+    "since",
+    "from",
+    "ago"
+   ],
+   "a": 0,
+   "why": "Duración: for."
+  },
+  {
+   "id": "b1-present-perfect-19",
+   "type": "gap",
+   "q": "Look! Someone ___ (leave) a bag on the chair.",
+   "a": [
+    "has left"
+   ],
+   "why": "El resultado se ve ahora: has left."
+  },
+  {
+   "id": "b1-present-perfect-20",
+   "type": "gap",
+   "q": "How long ___ (you / know) each other?",
+   "a": [
+    "have you known"
+   ],
+   "why": "How long y sigue siendo verdad: have you known."
+  },
+  {
+   "id": "b1-present-perfect-21",
+   "type": "gap",
+   "q": "I ___ (lose) my phone last week.",
+   "a": [
+    "lost"
+   ],
+   "why": "Last week: pasado simple."
+  },
+  {
+   "id": "b1-present-perfect-22",
+   "type": "fix",
+   "q": "We are here since Monday.",
+   "a": [
+    "We have been here since Monday."
+   ],
+   "why": "Desde el lunes hasta ahora: have been."
+  },
+  {
+   "id": "b1-present-perfect-23",
+   "type": "fix",
+   "q": "She hasn't yet finish her work.",
+   "a": [
+    "She hasn't finished her work yet.",
+    "She hasn't yet finished her work."
+   ],
+   "why": "Participio: finished. Lo normal es yet al final."
+  },
+  {
+   "id": "b1-present-perfect-24",
+   "type": "transform",
+   "q": "This is my first time in Rome.",
+   "stem": "I have never",
+   "a": [
+    "I have never been {to|in} Rome {before|}."
+   ],
+   "why": "Primera vez: never… before."
+  },
+  {
+   "id": "b1-present-perfect-25",
+   "type": "transform",
+   "q": "My last visit to Paris was in 2018.",
+   "stem": "I haven't been",
+   "a": [
+    "I haven't been to Paris since 2018."
+   ],
+   "why": "Desde 2018: since."
+  },
+  {
+   "id": "b1-present-perfect-26",
+   "type": "translate",
+   "q": "¿Has comido alguna vez sushi?",
+   "a": [
+    "Have you ever {eaten|had|tried} sushi?"
+   ],
+   "why": "Alguna vez: ever."
+  },
+  {
+   "id": "b1-present-perfect-27",
+   "type": "translate",
+   "q": "Acabo de llegar.",
+   "a": [
+    "I have just arrived.",
+    "I just arrived.",
+    "I have just got here.",
+    "I just got here."
+   ],
+   "why": "Acabar de: have just. En inglés americano también vale I just arrived."
+  },
+  {
+   "id": "b1-present-perfect-28",
+   "type": "translate",
+   "q": "Todavía no he terminado.",
+   "a": [
+    "I have not finished yet.",
+    "I still have not finished.",
+    "I have not yet finished."
+   ],
+   "why": "Not… yet, con yet al final."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-present-perfect-29",
+   "words": [
+    "have",
+    "you",
+    "ever",
+    "worked",
+    "in",
+    "a",
+    "restaurant"
+   ],
+   "a": [
+    "Have you ever worked in a restaurant?"
+   ],
+   "why": "Ever va delante del participio."
+  },
+  {
+   "id": "b1-present-perfect-30",
+   "words": [
+    "we",
+    "have",
+    "already",
+    "seen",
+    "that",
+    "film"
+   ],
+   "a": [
+    "We have already seen that film.",
+    "We have seen that film already."
+   ],
+   "why": "Already va entre have y el participio."
+  },
+  {
+   "id": "b1-present-perfect-31",
+   "words": [
+    "she",
+    "has",
+    "not",
+    "called",
+    "me",
+    "back",
+    "yet"
+   ],
+   "a": [
+    "She has not called me back yet.",
+    "She has not yet called me back."
+   ],
+   "why": "Yet al final."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-present-perfect-32",
+   "text": "I've never been to Scotland."
+  },
+  {
+   "id": "b1-present-perfect-33",
+   "text": "Have you found your keys yet?"
+  },
+  {
+   "id": "b1-present-perfect-34",
+   "text": "They've known each other for years."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-present-perfect-35",
+   "text": "I've just had lunch.",
+   "tip": "I've just: la t de just no se oye."
+  },
+  {
+   "id": "b1-present-perfect-36",
+   "text": "Have you ever been to Italy?",
+   "tip": "Been es corto: «bin»."
+  },
+  {
+   "id": "b1-present-perfect-37",
+   "text": "She's already left.",
+   "tip": "She's aquí es she has."
+  },
+  {
+   "id": "b1-present-perfect-38",
+   "text": "We haven't met before, have we?",
+   "tip": "La voz sube si preguntas de verdad."
+  }
+ ]
+}

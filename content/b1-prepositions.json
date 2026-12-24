@@ -1,0 +1,390 @@
+{
+ "id": "b1-prepositions",
+ "level": "B1",
+ "title": "Prepositions",
+ "intro": "In, on, at y las que van pegadas a un verbo o a un adjetivo.",
+ "theory": [
+  {
+   "title": "Tiempo",
+   "use": "At con horas, on con días y fechas, in con meses, años y partes del día.",
+   "form": "at 5, at night / on Monday / in May, in the morning",
+   "more": [
+    "The class starts at five.",
+    "I was born on 3 April.",
+    "We met in 2012."
+   ]
+  },
+  {
+   "title": "Lugar",
+   "use": "At para un punto, on para una superficie, in para dentro.",
+   "form": "at the door / on the table / in the box",
+   "more": [
+    "I'm at the bus stop.",
+    "Your keys are on the table.",
+    "She lives in Dublin."
+   ]
+  },
+  {
+   "title": "Movimiento",
+   "use": "To para ir a un sitio. Home va sin to. Arrive nunca lleva to.",
+   "form": "go to / go home / arrive at, arrive in",
+   "more": [
+    "We went to the market.",
+    "I got home late.",
+    "We arrived in London at noon."
+   ]
+  },
+  {
+   "title": "Pegadas a un verbo o adjetivo",
+   "use": "Se aprenden juntas, porque no suelen coincidir con el español.",
+   "form": "depend on, listen to, good at, interested in",
+   "more": [
+    "It depends on the price.",
+    "She's good at maths.",
+    "Listen to me!"
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "It depends of the weather.",
+   "good": "It depends on the weather.",
+   "why": "Depend on, siempre."
+  },
+  {
+   "bad": "We arrived to the airport.",
+   "good": "We arrived at the airport.",
+   "why": "Arrive at para un sitio, in para una ciudad o país."
+  },
+  {
+   "bad": "I'm married with Ana.",
+   "good": "I'm married to Ana.",
+   "why": "Married to."
+  }
+ ],
+ "fixed": [
+  "b1-prepositions-8",
+  "b1-prepositions-9",
+  "b1-prepositions-10",
+  "b1-prepositions-11",
+  "b1-prepositions-12",
+  "b1-prepositions-13",
+  "b1-prepositions-14",
+  "b1-prepositions-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-prepositions-8",
+   "type": "choice",
+   "q": "The meeting is ___ Monday morning.",
+   "opts": [
+    "on",
+    "in",
+    "at",
+    "to"
+   ],
+   "a": 0,
+   "why": "Con un día, on, aunque digas también la mañana."
+  },
+  {
+   "id": "b1-prepositions-9",
+   "type": "choice",
+   "q": "I usually have lunch ___ two o'clock.",
+   "opts": [
+    "at",
+    "in",
+    "on",
+    "to"
+   ],
+   "a": 0,
+   "why": "Horas: at."
+  },
+  {
+   "id": "b1-prepositions-10",
+   "type": "gap",
+   "q": "My birthday is ___ July.",
+   "a": [
+    "in"
+   ],
+   "why": "Meses: in."
+  },
+  {
+   "id": "b1-prepositions-11",
+   "type": "choice",
+   "q": "There's a nice picture ___ the wall.",
+   "opts": [
+    "on",
+    "in",
+    "at",
+    "to"
+   ],
+   "a": 0,
+   "why": "Superficie: on."
+  },
+  {
+   "id": "b1-prepositions-12",
+   "type": "fix",
+   "q": "It depends of the price.",
+   "a": [
+    "It depends on the price."
+   ],
+   "why": "Depend on."
+  },
+  {
+   "id": "b1-prepositions-13",
+   "type": "gap",
+   "q": "I'm not very good ___ cooking.",
+   "a": [
+    "at"
+   ],
+   "why": "Good at."
+  },
+  {
+   "id": "b1-prepositions-14",
+   "type": "choice",
+   "q": "We arrived ___ Paris late last night.",
+   "opts": [
+    "in",
+    "to",
+    "at",
+    "on"
+   ],
+   "a": 0,
+   "why": "Arrive in con ciudades y países."
+  },
+  {
+   "id": "b1-prepositions-15",
+   "type": "transform",
+   "q": "I find history interesting.",
+   "stem": "I'm interested",
+   "a": [
+    "I'm interested in history."
+   ],
+   "why": "Interested in."
+  },
+  {
+   "id": "b1-prepositions-16",
+   "type": "choice",
+   "q": "What do you usually do ___ night?",
+   "opts": [
+    "at",
+    "in",
+    "on",
+    "by the"
+   ],
+   "a": 0,
+   "why": "At night, pero in the evening."
+  },
+  {
+   "id": "b1-prepositions-17",
+   "type": "choice",
+   "q": "She's been married ___ Paul for ten years.",
+   "opts": [
+    "to",
+    "with",
+    "of",
+    "at"
+   ],
+   "a": 0,
+   "why": "Married to."
+  },
+  {
+   "id": "b1-prepositions-18",
+   "type": "choice",
+   "q": "Let's go ___. I'm tired.",
+   "opts": [
+    "home",
+    "to home",
+    "at home",
+    "in home"
+   ],
+   "a": 0,
+   "why": "Go home, sin to."
+  },
+  {
+   "id": "b1-prepositions-19",
+   "type": "gap",
+   "q": "I listen ___ podcasts on the bus.",
+   "a": [
+    "to"
+   ],
+   "why": "Listen to."
+  },
+  {
+   "id": "b1-prepositions-20",
+   "type": "gap",
+   "q": "He's waiting ___ you at the station.",
+   "a": [
+    "for"
+   ],
+   "why": "Wait for."
+  },
+  {
+   "id": "b1-prepositions-21",
+   "type": "gap",
+   "q": "We're thinking ___ moving to the coast.",
+   "a": [
+    "of",
+    "about"
+   ],
+   "why": "Think of o about."
+  },
+  {
+   "id": "b1-prepositions-22",
+   "type": "fix",
+   "q": "I'll see you in Friday.",
+   "a": [
+    "I'll see you on Friday."
+   ],
+   "why": "Días: on."
+  },
+  {
+   "id": "b1-prepositions-23",
+   "type": "fix",
+   "q": "She arrived to work at nine.",
+   "a": [
+    "She arrived at work at nine.",
+    "She got to work at nine."
+   ],
+   "why": "Arrive at."
+  },
+  {
+   "id": "b1-prepositions-24",
+   "type": "transform",
+   "q": "This car is mine.",
+   "stem": "This car belongs",
+   "a": [
+    "This car belongs to me."
+   ],
+   "why": "Belong to."
+  },
+  {
+   "id": "b1-prepositions-25",
+   "type": "transform",
+   "q": "Spiders frighten me.",
+   "stem": "I'm afraid",
+   "a": [
+    "I'm afraid of spiders."
+   ],
+   "why": "Afraid of."
+  },
+  {
+   "id": "b1-prepositions-26",
+   "type": "translate",
+   "q": "Depende de ti.",
+   "a": [
+    "{It|That} depends on you.",
+    "It is up to you."
+   ],
+   "why": "Depend on."
+  },
+  {
+   "id": "b1-prepositions-27",
+   "type": "translate",
+   "q": "Nos vemos el lunes.",
+   "a": [
+    "See you on Monday.",
+    "See you Monday.",
+    "I will see you on Monday.",
+    "We will see each other on Monday."
+   ],
+   "why": "Días: on."
+  },
+  {
+   "id": "b1-prepositions-28",
+   "type": "translate",
+   "q": "Estoy esperando el autobús.",
+   "a": [
+    "I am waiting for the bus."
+   ],
+   "why": "Wait for."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-prepositions-29",
+   "words": [
+    "what",
+    "are",
+    "you",
+    "looking",
+    "at"
+   ],
+   "a": [
+    "What are you looking at?"
+   ],
+   "why": "La preposición va al final de la pregunta."
+  },
+  {
+   "id": "b1-prepositions-30",
+   "words": [
+    "who",
+    "did",
+    "you",
+    "go",
+    "to",
+    "the",
+    "party",
+    "with"
+   ],
+   "a": [
+    "Who did you go to the party with?"
+   ],
+   "why": "With al final."
+  },
+  {
+   "id": "b1-prepositions-31",
+   "words": [
+    "the",
+    "shop",
+    "is",
+    "next",
+    "to",
+    "the",
+    "post",
+    "office"
+   ],
+   "a": [
+    "The shop is next to the post office.",
+    "The post office is next to the shop."
+   ],
+   "why": "Next to: al lado de."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-prepositions-32",
+   "text": "The bus stop is opposite the bank."
+  },
+  {
+   "id": "b1-prepositions-33",
+   "text": "I'll be there in ten minutes."
+  },
+  {
+   "id": "b1-prepositions-34",
+   "text": "She works from Monday to Friday."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-prepositions-35",
+   "text": "It depends on the weather.",
+   "tip": "Depends on se une: «dipéndzon»."
+  },
+  {
+   "id": "b1-prepositions-36",
+   "text": "What are you listening to?",
+   "tip": "To al final suena más claro."
+  },
+  {
+   "id": "b1-prepositions-37",
+   "text": "I'm at the station.",
+   "tip": "At the: «əthə», muy rápido."
+  },
+  {
+   "id": "b1-prepositions-38",
+   "text": "He's really good at it.",
+   "tip": "Good at it: «gúdatit»."
+  }
+ ]
+}

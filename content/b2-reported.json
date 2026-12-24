@@ -1,0 +1,397 @@
+{
+ "id": "b2-reported",
+ "level": "B2",
+ "title": "Reported speech",
+ "intro": "Para contar lo que ha dicho otra persona.",
+ "theory": [
+  {
+   "title": "Afirmaciones",
+   "use": "Si cuentas algo que se dijo antes, el verbo da un paso atrás: presente a pasado, pasado a had, will a would, can a could.",
+   "form": "said (that) + un paso atrás",
+   "more": [
+    "She said she was tired.",
+    "He said he had lost his keys.",
+    "They said they would call us."
+   ]
+  },
+  {
+   "title": "Say y tell",
+   "use": "Con tell siempre dices a quién. Con say no hace falta y, si lo dices, va con to.",
+   "form": "tell + persona / say + frase",
+   "more": [
+    "He told me he was leaving.",
+    "He said he was leaving."
+   ]
+  },
+  {
+   "title": "Preguntas",
+   "use": "Dejan de ser preguntas: el orden es el de una frase normal y no hay do ni did. Si la respuesta era sí o no, usa if o whether.",
+   "form": "asked + where, what… o if + sujeto + verbo",
+   "more": [
+    "She asked me where I lived.",
+    "He asked if I had a car."
+   ]
+  },
+  {
+   "title": "Órdenes y peticiones",
+   "use": "Se pasan a infinitivo.",
+   "form": "told o asked + persona + (not) to + infinitivo",
+   "more": [
+    "She told me to wait outside.",
+    "He asked us not to make noise."
+   ]
+  },
+  {
+   "title": "Tiempo y lugar",
+   "use": "Si ya no es el mismo día o sitio, también cambian: tomorrow a the next day, yesterday a the day before, here a there.",
+   "form": "today a that day, tomorrow a the next day",
+   "more": [
+    "He said he would come the next day."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "She said me that she was tired.",
+   "good": "She told me that she was tired.",
+   "why": "Say no lleva la persona detrás. Tell sí."
+  },
+  {
+   "bad": "He asked me where did I live.",
+   "good": "He asked me where I lived.",
+   "why": "En estilo indirecto desaparecen do y did, y el orden es normal."
+  },
+  {
+   "bad": "She told me to don't wait.",
+   "good": "She told me not to wait.",
+   "why": "El not va delante de to."
+  }
+ ],
+ "fixed": [
+  "b2-reported-9",
+  "b2-reported-10",
+  "b2-reported-11",
+  "b2-reported-12",
+  "b2-reported-13",
+  "b2-reported-14",
+  "b2-reported-15",
+  "b2-reported-16"
+ ],
+ "grammar": [
+  {
+   "id": "b2-reported-9",
+   "type": "choice",
+   "q": "She ___ me she was busy.",
+   "opts": [
+    "told",
+    "said",
+    "asked",
+    "explained"
+   ],
+   "a": 0,
+   "why": "Lleva la persona detrás: tell."
+  },
+  {
+   "id": "b2-reported-10",
+   "type": "gap",
+   "q": "'I am tired.' He said he ___ (be) tired.",
+   "a": [
+    "was",
+    "is"
+   ],
+   "why": "Am da un paso atrás: was. Is solo si sigue siendo verdad."
+  },
+  {
+   "id": "b2-reported-11",
+   "type": "choice",
+   "q": "'I will help you.' She said she ___ help me, but she never did.",
+   "opts": [
+    "would",
+    "will",
+    "can",
+    "did"
+   ],
+   "a": 0,
+   "why": "Will pasa a would."
+  },
+  {
+   "id": "b2-reported-12",
+   "type": "gap",
+   "q": "'I lost my wallet.' He said he ___ (lose) his wallet.",
+   "a": [
+    "had lost",
+    "lost"
+   ],
+   "why": "El pasado pasa a had lost. Al hablar también se deja en lost."
+  },
+  {
+   "id": "b2-reported-13",
+   "type": "choice",
+   "q": "He asked me where ___.",
+   "opts": [
+    "I worked",
+    "did I work",
+    "worked I",
+    "do I work"
+   ],
+   "a": 0,
+   "why": "Orden de frase normal, sin did."
+  },
+  {
+   "id": "b2-reported-14",
+   "type": "fix",
+   "q": "She asked me if did I like coffee.",
+   "a": [
+    "She asked me if I liked coffee."
+   ],
+   "why": "Con if tampoco hay did: if I liked."
+  },
+  {
+   "id": "b2-reported-15",
+   "type": "choice",
+   "q": "The doctor told him ___ so much salt.",
+   "opts": [
+    "not to eat",
+    "to not eating",
+    "don't eat",
+    "didn't eat"
+   ],
+   "a": 0,
+   "why": "Orden negativa: not to + infinitivo."
+  },
+  {
+   "id": "b2-reported-16",
+   "type": "transform",
+   "q": "'Where is the station?' he asked me.",
+   "stem": "He asked me",
+   "a": [
+    "He asked me where the station {was|is}."
+   ],
+   "why": "El verbo va al final: where the station was."
+  },
+  {
+   "id": "b2-reported-17",
+   "type": "choice",
+   "q": "'We can't come.' They said they ___ come.",
+   "opts": [
+    "couldn't",
+    "can't have",
+    "wouldn't have",
+    "didn't"
+   ],
+   "a": 0,
+   "why": "Can't pasa a couldn't."
+  },
+  {
+   "id": "b2-reported-18",
+   "type": "choice",
+   "q": "'I'll do it tomorrow,' she said last week. She said she would do it ___.",
+   "opts": [
+    "the next day",
+    "tomorrow",
+    "yesterday",
+    "the day before"
+   ],
+   "a": 0,
+   "why": "Contado una semana después, tomorrow ya no sirve."
+  },
+  {
+   "id": "b2-reported-19",
+   "type": "choice",
+   "q": "He ___ that the train was late.",
+   "opts": [
+    "said",
+    "told",
+    "asked",
+    "spoke"
+   ],
+   "a": 0,
+   "why": "Sin persona detrás: said that."
+  },
+  {
+   "id": "b2-reported-20",
+   "type": "gap",
+   "q": "'Do you smoke?' The nurse asked me ___ I smoked.",
+   "a": [
+    "if",
+    "whether"
+   ],
+   "why": "Pregunta de sí o no: if o whether."
+  },
+  {
+   "id": "b2-reported-21",
+   "type": "gap",
+   "q": "'Don't touch it.' He told me ___ (not / touch) it.",
+   "a": [
+    "not to touch"
+   ],
+   "why": "Not va delante de to."
+  },
+  {
+   "id": "b2-reported-22",
+   "type": "gap",
+   "q": "'I have finished.' She said she ___ (finish).",
+   "a": [
+    "had finished"
+   ],
+   "why": "Have finished pasa a had finished."
+  },
+  {
+   "id": "b2-reported-23",
+   "type": "fix",
+   "q": "He said me that he was hungry.",
+   "a": [
+    "He told me that he was hungry.",
+    "He said that he was hungry.",
+    "He said to me that he was hungry."
+   ],
+   "why": "Con la persona detrás, tell."
+  },
+  {
+   "id": "b2-reported-24",
+   "type": "fix",
+   "q": "They asked us what were we doing.",
+   "a": [
+    "They asked us what we were doing."
+   ],
+   "why": "Orden normal: we were doing."
+  },
+  {
+   "id": "b2-reported-25",
+   "type": "transform",
+   "q": "'I live in Leeds,' said Emma.",
+   "stem": "Emma said",
+   "a": [
+    "Emma said {that |}she {lived|lives} in Leeds."
+   ],
+   "why": "Live pasa a lived. Si sigue siendo verdad, lives también vale."
+  },
+  {
+   "id": "b2-reported-26",
+   "type": "transform",
+   "q": "'Please open the window,' he said to me.",
+   "stem": "He asked me",
+   "a": [
+    "He asked me to open the window."
+   ],
+   "why": "Petición: ask + persona + to."
+  },
+  {
+   "id": "b2-reported-27",
+   "type": "translate",
+   "q": "Me dijo que no podía venir.",
+   "a": [
+    "{He|She} told me {that |}{he|she} could not come.",
+    "{He|She} said {that |}{he|she} could not come."
+   ],
+   "why": "Podía: could. Con me, tell."
+  },
+  {
+   "id": "b2-reported-28",
+   "type": "translate",
+   "q": "Me preguntó dónde vivía.",
+   "a": [
+    "{He|She} asked me where {I|he|she|they} lived."
+   ],
+   "why": "Sin did y con orden normal."
+  },
+  {
+   "id": "b2-reported-29",
+   "type": "translate",
+   "q": "Les dije que esperaran.",
+   "a": [
+    "I {told|asked} them to wait."
+   ],
+   "why": "Que esperaran es una orden: to wait."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-reported-30",
+   "words": [
+    "she",
+    "asked",
+    "me",
+    "what",
+    "time",
+    "it",
+    "was"
+   ],
+   "a": [
+    "She asked me what time it was."
+   ],
+   "why": "Orden normal: it was al final."
+  },
+  {
+   "id": "b2-reported-31",
+   "words": [
+    "they",
+    "told",
+    "us",
+    "not",
+    "to",
+    "worry",
+    "about",
+    "it"
+   ],
+   "a": [
+    "They told us not to worry about it."
+   ],
+   "why": "Tell + persona + not to."
+  },
+  {
+   "id": "b2-reported-32",
+   "words": [
+    "he",
+    "said",
+    "he",
+    "would",
+    "pay",
+    "the",
+    "next",
+    "day"
+   ],
+   "a": [
+    "He said he would pay the next day.",
+    "The next day he said he would pay."
+   ],
+   "why": "Will pasa a would."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-reported-33",
+   "text": "She told me she would be late."
+  },
+  {
+   "id": "b2-reported-34",
+   "text": "He asked me if I was ready."
+  },
+  {
+   "id": "b2-reported-35",
+   "text": "They told us to wait outside."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-reported-36",
+   "text": "He said he'd call me back.",
+   "tip": "He'd call es he would call."
+  },
+  {
+   "id": "b2-reported-37",
+   "text": "She asked me where I was from.",
+   "tip": "From al final suena completo: «from», no «frem»."
+  },
+  {
+   "id": "b2-reported-38",
+   "text": "I told you not to touch it.",
+   "tip": "Une not to: una sola t."
+  },
+  {
+   "id": "b2-reported-39",
+   "text": "They wanted to know if we'd finished.",
+   "tip": "We'd finished es had finished."
+  }
+ ]
+}

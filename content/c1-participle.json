@@ -1,0 +1,387 @@
+{
+ "id": "c1-participle",
+ "level": "C1",
+ "title": "Participle clauses",
+ "intro": "Para unir ideas con menos palabras. Muy útil al escribir.",
+ "theory": [
+  {
+   "title": "Con -ing",
+   "use": "La persona de la frase hace las dos cosas, a la vez, seguidas o una por causa de la otra.",
+   "form": "-ing…, sujeto + verbo",
+   "more": [
+    "Walking home, I found a wallet.",
+    "Not knowing what to say, I kept quiet."
+   ]
+  },
+  {
+   "title": "Con participio",
+   "use": "Sentido pasivo: a la persona o cosa se lo hacen.",
+   "form": "participio…, sujeto + verbo",
+   "more": [
+    "Built in 1900, the house needs work.",
+    "Surrounded by fans, she couldn't move."
+   ]
+  },
+  {
+   "title": "Having + participio",
+   "use": "La primera acción ya ha terminado antes de la segunda.",
+   "form": "having + participio…, sujeto + verbo",
+   "more": [
+    "Having finished the report, he went home.",
+    "Having been warned, they left early."
+   ]
+  },
+  {
+   "title": "El sujeto tiene que ser el mismo",
+   "use": "Lo que va al principio se refiere siempre al sujeto de después. Si no coincide, la frase queda absurda.",
+   "form": "mismo sujeto en las dos partes",
+   "more": [
+    "Driving home, I saw a fox."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "Walking home, the rain started.",
+   "good": "While I was walking home, the rain started.",
+   "why": "La lluvia no caminaba: distinto sujeto."
+  },
+  {
+   "bad": "Not having money, he couldn't to pay.",
+   "good": "Not having any money, he couldn't pay.",
+   "why": "El not va delante de -ing."
+  },
+  {
+   "bad": "Writing in 1850, the book is still popular.",
+   "good": "Written in 1850, the book is still popular.",
+   "why": "El libro no escribe: lo escriben. Participio."
+  }
+ ],
+ "fixed": [
+  "c1-participle-8",
+  "c1-participle-9",
+  "c1-participle-10",
+  "c1-participle-11",
+  "c1-participle-12",
+  "c1-participle-13",
+  "c1-participle-14",
+  "c1-participle-15"
+ ],
+ "grammar": [
+  {
+   "id": "c1-participle-8",
+   "type": "choice",
+   "q": "___ the street, I saw an old friend.",
+   "opts": [
+    "Crossing",
+    "Crossed",
+    "Cross",
+    "Having cross"
+   ],
+   "a": 0,
+   "why": "Yo cruzaba: activa, -ing."
+  },
+  {
+   "id": "c1-participle-9",
+   "type": "choice",
+   "q": "___ in simple English, the book is easy to read.",
+   "opts": [
+    "Written",
+    "Writing",
+    "Having written",
+    "Wrote"
+   ],
+   "a": 0,
+   "why": "Al libro lo escriben: participio."
+  },
+  {
+   "id": "c1-participle-10",
+   "type": "gap",
+   "q": "___ (not / know) the answer, she said nothing.",
+   "a": [
+    "not knowing"
+   ],
+   "why": "Not + -ing."
+  },
+  {
+   "id": "c1-participle-11",
+   "type": "fix",
+   "q": "Written the letter, he went to post it.",
+   "a": [
+    "Having written the letter, he went to post it.",
+    "After {writing|having written} the letter, he went to post it.",
+    "After he {wrote|had written} the letter, he went to post it."
+   ],
+   "why": "Primero la terminó: having written."
+  },
+  {
+   "id": "c1-participle-12",
+   "type": "choice",
+   "q": "___ all his money, he had to walk home.",
+   "opts": [
+    "Having spent",
+    "Spent",
+    "Having spend",
+    "Being spent"
+   ],
+   "a": 0,
+   "why": "Acción terminada antes: having + participio."
+  },
+  {
+   "id": "c1-participle-13",
+   "type": "gap",
+   "q": "___ (see) from the air, the city looks tiny.",
+   "a": [
+    "seen"
+   ],
+   "why": "La ciudad es vista: participio."
+  },
+  {
+   "id": "c1-participle-14",
+   "type": "choice",
+   "q": "Which sentence is correct?",
+   "opts": [
+    "Looking out of the window, I saw a deer.",
+    "Looking out of the window, a deer appeared.",
+    "Looking out of the window, it was a deer.",
+    "Looked out of the window, I saw a deer."
+   ],
+   "a": 0,
+   "why": "Quien mira tiene que ser el sujeto: I."
+  },
+  {
+   "id": "c1-participle-15",
+   "type": "transform",
+   "q": "Because she felt tired, she went to bed.",
+   "stem": "Feeling",
+   "a": [
+    "Feeling tired, she went to bed."
+   ],
+   "why": "Because she felt pasa a feeling."
+  },
+  {
+   "id": "c1-participle-16",
+   "type": "choice",
+   "q": "The man ___ next to you is my boss.",
+   "opts": [
+    "sitting",
+    "sat down it",
+    "sits",
+    "is sitting"
+   ],
+   "a": 0,
+   "why": "The man who is sitting se queda en sitting."
+  },
+  {
+   "id": "c1-participle-17",
+   "type": "choice",
+   "q": "Any luggage ___ here will be removed.",
+   "opts": [
+    "left",
+    "was left",
+    "leave",
+    "is left"
+   ],
+   "a": 0,
+   "why": "Luggage that is left se queda en left."
+  },
+  {
+   "id": "c1-participle-18",
+   "type": "choice",
+   "q": "___ by the noise, the baby started to cry.",
+   "opts": [
+    "Frightened",
+    "Frightening",
+    "Having frightened",
+    "Frighten"
+   ],
+   "a": 0,
+   "why": "Al bebé lo asustan: participio."
+  },
+  {
+   "id": "c1-participle-19",
+   "type": "gap",
+   "q": "___ (live) in Japan for years, he speaks the language well.",
+   "a": [
+    "having lived"
+   ],
+   "why": "Varios años antes de ahora: having lived."
+  },
+  {
+   "id": "c1-participle-20",
+   "type": "gap",
+   "q": "___ (tell) twice already, she didn't need another reminder.",
+   "a": [
+    "having been told"
+   ],
+   "why": "Pasiva y anterior: having been told."
+  },
+  {
+   "id": "c1-participle-21",
+   "type": "gap",
+   "q": "The people ___ (wait) outside are getting angry.",
+   "a": [
+    "waiting",
+    "who are waiting",
+    "that are waiting"
+   ],
+   "why": "Who are waiting se queda en waiting."
+  },
+  {
+   "id": "c1-participle-22",
+   "type": "fix",
+   "q": "Knowing not where to go, we asked a policeman.",
+   "a": [
+    "Not knowing where to go, we asked a policeman.",
+    "{As|Since|Because} we did not know where to go, we asked a policeman."
+   ],
+   "why": "Not delante de -ing."
+  },
+  {
+   "id": "c1-participle-23",
+   "type": "fix",
+   "q": "The book publishing last year sold very well.",
+   "a": [
+    "The book {|that was |which was }published last year sold very well."
+   ],
+   "why": "Que fue publicado: published."
+  },
+  {
+   "id": "c1-participle-24",
+   "type": "transform",
+   "q": "He had lost his ticket, so he had to buy another.",
+   "stem": "Having",
+   "a": [
+    "Having lost his ticket, he had to buy another{ one| ticket|}."
+   ],
+   "why": "Acción anterior: having lost."
+  },
+  {
+   "id": "c1-participle-25",
+   "type": "transform",
+   "q": "The song was written by a local teacher and became a hit in 1990.",
+   "stem": "Written",
+   "a": [
+    "Written by a local teacher, the song became a hit in 1990."
+   ],
+   "why": "Sentido pasivo: written by."
+  },
+  {
+   "id": "c1-participle-26",
+   "type": "translate",
+   "q": "Al no saber qué hacer, llamé a mi hermano. (Empieza por Not.)",
+   "a": [
+    "Not knowing what to do, I {called|phoned|rang} my brother."
+   ],
+   "why": "Not + -ing."
+  },
+  {
+   "id": "c1-participle-27",
+   "type": "translate",
+   "q": "Habiendo terminado el trabajo, se fue a casa. (Ella)",
+   "a": [
+    "Having {finished|completed} {the |her |}{work|job}, she went home."
+   ],
+   "why": "Having + participio."
+  },
+  {
+   "id": "c1-participle-28",
+   "type": "translate",
+   "q": "La chica sentada a mi lado es francesa.",
+   "a": [
+    "The girl {sitting|seated|sat|who is sitting|that is sitting|who is seated} {next to|beside} me is French."
+   ],
+   "why": "Sitting: en inglés, sentada va en -ing."
+  }
+ ],
+ "order": [
+  {
+   "id": "c1-participle-29",
+   "words": [
+    "arriving",
+    "early",
+    "we",
+    "got",
+    "the",
+    "best",
+    "seats"
+   ],
+   "a": [
+    "Arriving early we got the best seats.",
+    "We got the best seats arriving early."
+   ],
+   "why": "Arriving early: como llegamos pronto."
+  },
+  {
+   "id": "c1-participle-30",
+   "words": [
+    "the",
+    "documents",
+    "sent",
+    "yesterday",
+    "were",
+    "wrong"
+   ],
+   "a": [
+    "The documents sent yesterday were wrong."
+   ],
+   "why": "Que fueron enviados: sent."
+  },
+  {
+   "id": "c1-participle-31",
+   "words": [
+    "having",
+    "read",
+    "the",
+    "contract",
+    "I",
+    "decided",
+    "not",
+    "to",
+    "sign"
+   ],
+   "a": [
+    "Having read the contract I decided not to sign.",
+    "I decided not to sign having read the contract.",
+    "Having decided not to sign I read the contract."
+   ],
+   "why": "Having + participio."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "c1-participle-32",
+   "text": "Feeling hungry, I made a sandwich."
+  },
+  {
+   "id": "c1-participle-33",
+   "text": "Having lost my phone, I couldn't call you."
+  },
+  {
+   "id": "c1-participle-34",
+   "text": "The houses built here are very expensive."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "c1-participle-35",
+   "text": "Generally speaking, it's a safe area.",
+   "tip": "Generally tiene la fuerza en gen."
+  },
+  {
+   "id": "c1-participle-36",
+   "text": "Having said that, I still like it.",
+   "tip": "Having said that: dicho esto."
+  },
+  {
+   "id": "c1-participle-37",
+   "text": "Looking back, I'd do the same.",
+   "tip": "Pausa después de back."
+  },
+  {
+   "id": "c1-participle-38",
+   "text": "Not being an expert, I asked for help.",
+   "tip": "Not being: la t casi no se oye."
+  }
+ ]
+}

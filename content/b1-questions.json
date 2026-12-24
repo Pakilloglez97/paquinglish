@@ -1,0 +1,413 @@
+{
+ "id": "b1-questions",
+ "level": "B1",
+ "title": "Questions and question tags",
+ "intro": "Para preguntar, preguntar con rodeos y buscar que te den la razón.",
+ "theory": [
+  {
+   "title": "Preguntar por el sujeto",
+   "use": "Si preguntas quién o qué hace algo, no hace falta do ni did.",
+   "form": "who / what + verbo",
+   "more": [
+    "Who told you that?",
+    "What happened last night?"
+   ]
+  },
+  {
+   "title": "La preposición, al final",
+   "use": "En inglés la preposición se suele quedar al final de la pregunta.",
+   "form": "pregunta + verbo + preposición",
+   "more": [
+    "Who are you waiting for?",
+    "What are you talking about?"
+   ]
+  },
+  {
+   "title": "Preguntas con rodeos",
+   "use": "Después de can you tell me o do you know, el orden es el de una frase normal, sin do ni did.",
+   "form": "do you know + pregunta + sujeto + verbo",
+   "more": [
+    "Do you know where the station is?",
+    "Can you tell me what time it opens?"
+   ]
+  },
+  {
+   "title": "El «¿verdad?» inglés",
+   "use": "Se repite el auxiliar. Si la frase es afirmativa, la coletilla es negativa, y al revés.",
+   "form": "afirmativa, negativa? / negativa, afirmativa?",
+   "more": [
+    "You live near here, don't you?",
+    "It isn't far, is it?"
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "Who did tell you that?",
+   "good": "Who told you that?",
+   "why": "Who es el sujeto: sin did."
+  },
+  {
+   "bad": "Do you know where is the bank?",
+   "good": "Do you know where the bank is?",
+   "why": "Pregunta con rodeos: primero el sujeto y luego el verbo."
+  },
+  {
+   "bad": "You are Spanish, no?",
+   "good": "You are Spanish, aren't you?",
+   "why": "El «¿no?» español cambia según el verbo de la frase."
+  }
+ ],
+ "fixed": [
+  "b1-questions-8",
+  "b1-questions-9",
+  "b1-questions-10",
+  "b1-questions-11",
+  "b1-questions-12",
+  "b1-questions-13",
+  "b1-questions-14",
+  "b1-questions-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-questions-8",
+   "type": "choice",
+   "q": "Who ___ all this mess? The kitchen looks awful.",
+   "opts": [
+    "made",
+    "did make",
+    "did made",
+    "does make"
+   ],
+   "a": 0,
+   "why": "Who es el sujeto: sin did."
+  },
+  {
+   "id": "b1-questions-9",
+   "type": "choice",
+   "q": "Do you know where ___?",
+   "opts": [
+    "the toilets are",
+    "are the toilets",
+    "do the toilets are",
+    "is the toilets"
+   ],
+   "a": 0,
+   "why": "Con rodeos, orden de frase normal."
+  },
+  {
+   "id": "b1-questions-10",
+   "type": "gap",
+   "q": "You can swim, ___ you?",
+   "a": [
+    "can't"
+   ],
+   "why": "Frase afirmativa con can: can't."
+  },
+  {
+   "id": "b1-questions-11",
+   "type": "gap",
+   "q": "It isn't raining, ___ it?",
+   "a": [
+    "is"
+   ],
+   "why": "Frase negativa con isn't: is."
+  },
+  {
+   "id": "b1-questions-12",
+   "type": "fix",
+   "q": "For who is this present?",
+   "a": [
+    "Who is this present for?",
+    "For whom is this present?",
+    "Whom is this present for?"
+   ],
+   "why": "La preposición, al final."
+  },
+  {
+   "id": "b1-questions-13",
+   "type": "choice",
+   "q": "Your sister works in a bank, ___?",
+   "opts": [
+    "doesn't she",
+    "isn't she",
+    "doesn't it",
+    "don't she"
+   ],
+   "a": 0,
+   "why": "Works es presente simple: doesn't."
+  },
+  {
+   "id": "b1-questions-14",
+   "type": "transform",
+   "q": "Where does he live? (I don't know)",
+   "stem": "I",
+   "a": [
+    "I do not know where he lives."
+   ],
+   "why": "Con rodeos desaparece does y el verbo lleva -s."
+  },
+  {
+   "id": "b1-questions-15",
+   "type": "fix",
+   "q": "Can you tell me what time does the film start?",
+   "a": [
+    "Can you tell me what time the film starts?"
+   ],
+   "why": "Con rodeos, sin does."
+  },
+  {
+   "id": "b1-questions-16",
+   "type": "choice",
+   "q": "What ___ to your phone? The screen's broken.",
+   "opts": [
+    "happened",
+    "did happen",
+    "did happened",
+    "does happen"
+   ],
+   "a": 0,
+   "why": "What es el sujeto: sin did."
+  },
+  {
+   "id": "b1-questions-17",
+   "type": "choice",
+   "q": "Who ___ to at the party last night?",
+   "opts": [
+    "did you talk",
+    "you talked",
+    "talked you",
+    "did you talked"
+   ],
+   "a": 0,
+   "why": "Aquí el sujeto es you: hace falta did."
+  },
+  {
+   "id": "b1-questions-18",
+   "type": "choice",
+   "q": "You've seen this film before, ___?",
+   "opts": [
+    "haven't you",
+    "don't you",
+    "didn't you",
+    "aren't you"
+   ],
+   "a": 0,
+   "why": "El auxiliar de la frase es have."
+  },
+  {
+   "id": "b1-questions-19",
+   "type": "choice",
+   "q": "Let's go out for dinner, ___?",
+   "opts": [
+    "shall we",
+    "do we",
+    "don't we",
+    "will us"
+   ],
+   "a": 0,
+   "why": "Con let's, la coletilla es shall we."
+  },
+  {
+   "id": "b1-questions-20",
+   "type": "gap",
+   "q": "They didn't call you, ___ they?",
+   "a": [
+    "did"
+   ],
+   "why": "Negativa en pasado: did."
+  },
+  {
+   "id": "b1-questions-21",
+   "type": "gap",
+   "q": "You were at school with Dani, ___ you?",
+   "a": [
+    "weren't"
+   ],
+   "why": "Were en afirmativa: weren't."
+  },
+  {
+   "id": "b1-questions-22",
+   "type": "gap",
+   "q": "What are you looking ___? Have you lost something?",
+   "a": [
+    "for"
+   ],
+   "why": "Look for: buscar. La preposición, al final."
+  },
+  {
+   "id": "b1-questions-23",
+   "type": "gap",
+   "q": "We've got time, ___ we?",
+   "a": [
+    "haven't"
+   ],
+   "why": "Have got: haven't."
+  },
+  {
+   "id": "b1-questions-24",
+   "type": "fix",
+   "q": "Who did win the match?",
+   "a": [
+    "Who won the match?"
+   ],
+   "why": "Who es el sujeto: sin did."
+  },
+  {
+   "id": "b1-questions-25",
+   "type": "fix",
+   "q": "Do you know what does this word mean?",
+   "a": [
+    "Do you know what this word means?"
+   ],
+   "why": "Con rodeos, sin does."
+  },
+  {
+   "id": "b1-questions-26",
+   "type": "fix",
+   "q": "You don't like fish, don't you?",
+   "a": [
+    "You don't like fish, do you?",
+    "You like fish, don't you?"
+   ],
+   "why": "Frase negativa, coletilla afirmativa."
+  },
+  {
+   "id": "b1-questions-27",
+   "type": "transform",
+   "q": "How much is it? (can you tell me)",
+   "stem": "Can you",
+   "a": [
+    "Can you tell me how much it {is|costs}?"
+   ],
+   "why": "Primero el sujeto y luego el verbo."
+  },
+  {
+   "id": "b1-questions-28",
+   "type": "transform",
+   "q": "Somebody opened the window. Who?",
+   "stem": "Who",
+   "a": [
+    "Who {opened|has opened} {the window|it}?"
+   ],
+   "why": "Preguntas por el sujeto."
+  },
+  {
+   "id": "b1-questions-29",
+   "type": "translate",
+   "q": "¿Con quién vives?",
+   "a": [
+    "Who do you live with?",
+    "Who are you living with?",
+    "Whom do you live with?",
+    "With whom do you live?"
+   ],
+   "why": "La preposición, al final."
+  },
+  {
+   "id": "b1-questions-30",
+   "type": "translate",
+   "q": "¿Sabes dónde está Ana?",
+   "a": [
+    "Do you know where Ana is?"
+   ],
+   "why": "Con rodeos, el verbo va detrás."
+  },
+  {
+   "id": "b1-questions-31",
+   "type": "translate",
+   "q": "¿Quién ha roto esto?",
+   "a": [
+    "Who {broke|has broken} {this|it|that}?"
+   ],
+   "why": "Who es el sujeto: sin did."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-questions-32",
+   "words": [
+    "do",
+    "you",
+    "know",
+    "what",
+    "time",
+    "it",
+    "is"
+   ],
+   "a": [
+    "Do you know what time it is?"
+   ],
+   "why": "Con rodeos, it is."
+  },
+  {
+   "id": "b1-questions-33",
+   "words": [
+    "who",
+    "are",
+    "you",
+    "going",
+    "on",
+    "holiday",
+    "with"
+   ],
+   "a": [
+    "Who are you going on holiday with?"
+   ],
+   "why": "La preposición, al final."
+  },
+  {
+   "id": "b1-questions-34",
+   "words": [
+    "can",
+    "you",
+    "tell",
+    "me",
+    "where",
+    "you",
+    "bought",
+    "it"
+   ],
+   "a": [
+    "Can you tell me where you bought it?"
+   ],
+   "why": "Con rodeos, sin did."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-questions-35",
+   "text": "Do you know if this bus goes to the centre?"
+  },
+  {
+   "id": "b1-questions-36",
+   "text": "Who taught you to cook like this?"
+  },
+  {
+   "id": "b1-questions-37",
+   "text": "You haven't seen my keys, have you?"
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-questions-38",
+   "text": "What are you thinking about?",
+   "tip": "Las palabras fuertes son what y thinking."
+  },
+  {
+   "id": "b1-questions-39",
+   "text": "You're coming tonight, aren't you?",
+   "tip": "Si ya lo sabes, la voz baja al final."
+  },
+  {
+   "id": "b1-questions-40",
+   "text": "Do you know where they went?",
+   "tip": "Do you se junta: «diu»."
+  },
+  {
+   "id": "b1-questions-41",
+   "text": "It's a lovely day, isn't it?",
+   "tip": "Isn't it se une: «isnit»."
+  }
+ ]
+}

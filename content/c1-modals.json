@@ -1,0 +1,393 @@
+{
+ "id": "c1-modals",
+ "level": "C1",
+ "title": "Advanced modals",
+ "intro": "Matices: lo que no hacía falta, lo que era de esperar y lo que casi pasa.",
+ "theory": [
+  {
+   "title": "Needn't have y didn't need to",
+   "use": "Needn't have done: lo hiciste y no hacía falta. Didn't need to: no hacía falta, y lo normal es que no lo hicieras.",
+   "form": "needn't have + participio / didn't need to + infinitivo",
+   "more": [
+    "You needn't have cooked. We've already eaten.",
+    "I didn't need to queue, so I was home early."
+   ]
+  },
+  {
+   "title": "Should have y ought to have",
+   "use": "Reproche, o algo que era de esperar.",
+   "form": "should / ought to have + participio",
+   "more": [
+    "You should have told me.",
+    "They ought to have arrived by now."
+   ]
+  },
+  {
+   "title": "Could have y might have como reproche",
+   "use": "Podrías haberlo hecho y no lo hiciste. O algo que estuvo a punto de pasar.",
+   "form": "could / might have + participio",
+   "more": [
+    "You could have warned me!",
+    "Be careful. You might have fallen."
+   ]
+  },
+  {
+   "title": "Will y would para costumbres",
+   "use": "Will, para manías de ahora. Would, para lo que se solía hacer, solo con acciones: con live, be o have, used to.",
+   "form": "will / would + infinitivo",
+   "more": [
+    "He'll sit there for hours.",
+    "Every summer, we would sleep outside."
+   ]
+  },
+  {
+   "title": "Be bound to, be likely to, be supposed to",
+   "use": "Seguro que, es probable que, se supone que.",
+   "form": "be + bound / likely / supposed + to",
+   "more": [
+    "It's bound to rain.",
+    "She's likely to win.",
+    "You're supposed to wear a tie."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "You needn't bought it, but thanks.",
+   "good": "You needn't have bought it, but thanks.",
+   "why": "Lo compró y no hacía falta: needn't have + participio."
+  },
+  {
+   "bad": "You should told me.",
+   "good": "You should have told me.",
+   "why": "Pasado: should have + participio."
+  },
+  {
+   "bad": "It is bound that it rains.",
+   "good": "It is bound to rain.",
+   "why": "Bound + to + infinitivo."
+  }
+ ],
+ "fixed": [
+  "c1-modals-9",
+  "c1-modals-10",
+  "c1-modals-11",
+  "c1-modals-12",
+  "c1-modals-13",
+  "c1-modals-14",
+  "c1-modals-15",
+  "c1-modals-16"
+ ],
+ "grammar": [
+  {
+   "id": "c1-modals-9",
+   "type": "choice",
+   "q": "You ___ have brought wine, but thank you. We've got plenty.",
+   "opts": [
+    "needn't",
+    "mustn't",
+    "couldn't",
+    "can't"
+   ],
+   "a": 0,
+   "why": "Lo trajo y no hacía falta: needn't have."
+  },
+  {
+   "id": "c1-modals-10",
+   "type": "choice",
+   "q": "Don't worry, she's bound ___.",
+   "opts": [
+    "to pass",
+    "pass",
+    "that she passes",
+    "passing"
+   ],
+   "a": 0,
+   "why": "Be bound to: seguro que."
+  },
+  {
+   "id": "c1-modals-11",
+   "type": "gap",
+   "q": "You ___ (should / tell) me you were coming. I'd have cooked.",
+   "a": [
+    "should have told"
+   ],
+   "why": "Reproche: should have told."
+  },
+  {
+   "id": "c1-modals-12",
+   "type": "fix",
+   "q": "They ought have arrived by now.",
+   "a": [
+    "They ought to have arrived by now.",
+    "They should have arrived by now."
+   ],
+   "why": "Ought siempre con to."
+  },
+  {
+   "id": "c1-modals-13",
+   "type": "choice",
+   "q": "As a child, he ___ spend hours drawing.",
+   "opts": [
+    "would",
+    "will",
+    "should",
+    "must"
+   ],
+   "a": 0,
+   "why": "Costumbre pasada: would."
+  },
+  {
+   "id": "c1-modals-14",
+   "type": "gap",
+   "q": "You ___ (could / kill) someone, driving like that! Luckily, nobody was hurt.",
+   "a": [
+    "could have killed"
+   ],
+   "why": "Estuvo a punto de pasar: could have killed."
+  },
+  {
+   "id": "c1-modals-15",
+   "type": "choice",
+   "q": "We're not ___ to park here. It's for residents.",
+   "opts": [
+    "supposed",
+    "suppose",
+    "supposing",
+    "supposedly"
+   ],
+   "a": 0,
+   "why": "Se supone que no: not supposed to."
+  },
+  {
+   "id": "c1-modals-16",
+   "type": "transform",
+   "q": "It wasn't necessary for you to wait, but you did.",
+   "stem": "You needn't",
+   "a": [
+    "You needn't have waited."
+   ],
+   "why": "Esperó y no hacía falta: needn't have."
+  },
+  {
+   "id": "c1-modals-17",
+   "type": "choice",
+   "q": "The museum was free, so we ___ pay.",
+   "opts": [
+    "didn't need to",
+    "needn't have",
+    "mustn't",
+    "shouldn't"
+   ],
+   "a": 0,
+   "why": "No hacía falta y no pagaron: didn't need to."
+  },
+  {
+   "id": "c1-modals-18",
+   "type": "choice",
+   "q": "She ___ keep interrupting me. It drives me mad.",
+   "opts": [
+    "will",
+    "shall",
+    "ought",
+    "might"
+   ],
+   "a": 0,
+   "why": "Manía que molesta: will, con fuerza."
+  },
+  {
+   "id": "c1-modals-19",
+   "type": "choice",
+   "q": "You might ___ me! I waited for two hours.",
+   "opts": [
+    "have called",
+    "called",
+    "had called",
+    "to call"
+   ],
+   "a": 0,
+   "why": "Reproche: might have + participio."
+  },
+  {
+   "id": "c1-modals-20",
+   "type": "gap",
+   "q": "Prices are likely ___ (rise) again.",
+   "a": [
+    "to rise"
+   ],
+   "why": "Be likely to."
+  },
+  {
+   "id": "c1-modals-21",
+   "type": "gap",
+   "q": "He ___ (ought / apologise) yesterday, but he didn't.",
+   "a": [
+    "ought to have apologised"
+   ],
+   "why": "Ought to have + participio."
+  },
+  {
+   "id": "c1-modals-22",
+   "type": "gap",
+   "q": "I ___ (may / leave) my umbrella on the train. I'm not sure.",
+   "a": [
+    "may have left"
+   ],
+   "why": "Quizá, en pasado: may have left."
+  },
+  {
+   "id": "c1-modals-23",
+   "type": "fix",
+   "q": "You should phoned me earlier.",
+   "a": [
+    "You should have phoned me earlier."
+   ],
+   "why": "Should have + participio."
+  },
+  {
+   "id": "c1-modals-24",
+   "type": "fix",
+   "q": "It's likely that he to win.",
+   "a": [
+    "He is likely to win.",
+    "It is likely {that |}he {will win|wins|is going to win}."
+   ],
+   "why": "He is likely to, o it's likely that he will."
+  },
+  {
+   "id": "c1-modals-25",
+   "type": "transform",
+   "q": "It was a mistake to sell the house. (we)",
+   "stem": "We shouldn't",
+   "a": [
+    "We shouldn't have sold the house."
+   ],
+   "why": "Shouldn't have + participio."
+  },
+  {
+   "id": "c1-modals-26",
+   "type": "transform",
+   "q": "I'm sure they'll complain.",
+   "stem": "They are bound",
+   "a": [
+    "They are bound to complain."
+   ],
+   "why": "Be bound to."
+  },
+  {
+   "id": "c1-modals-27",
+   "type": "translate",
+   "q": "Deberías haberme avisado.",
+   "a": [
+    "You should have {told me|warned me|let me know}.",
+    "You ought to have {told me|warned me|let me know}."
+   ],
+   "why": "Should have + participio."
+  },
+  {
+   "id": "c1-modals-28",
+   "type": "translate",
+   "q": "No tenías que haberte molestado. (Pero lo hiciste.)",
+   "a": [
+    "You {need not|should not} have bothered.",
+    "You did not {have|need} to bother."
+   ],
+   "why": "Lo más preciso es needn't have bothered."
+  },
+  {
+   "id": "c1-modals-29",
+   "type": "translate",
+   "q": "Se supone que empieza a las ocho.",
+   "a": [
+    "It is {supposed|meant} to {start|begin} at {eight|8}{ o'clock|}."
+   ],
+   "why": "Be supposed to."
+  }
+ ],
+ "order": [
+  {
+   "id": "c1-modals-30",
+   "words": [
+    "you",
+    "might",
+    "have",
+    "let",
+    "me",
+    "know"
+   ],
+   "a": [
+    "You might have let me know."
+   ],
+   "why": "Reproche: might have."
+  },
+  {
+   "id": "c1-modals-31",
+   "words": [
+    "we",
+    "would",
+    "always",
+    "go",
+    "there",
+    "after",
+    "school"
+   ],
+   "a": [
+    "We would always go there after school.",
+    "After school we would always go there."
+   ],
+   "why": "Costumbre pasada: would."
+  },
+  {
+   "id": "c1-modals-32",
+   "words": [
+    "there",
+    "is",
+    "bound",
+    "to",
+    "be",
+    "a",
+    "problem"
+   ],
+   "a": [
+    "There is bound to be a problem."
+   ],
+   "why": "There is bound to be: seguro que hay."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "c1-modals-33",
+   "text": "You needn't have worried about it."
+  },
+  {
+   "id": "c1-modals-34",
+   "text": "They were supposed to call yesterday."
+  },
+  {
+   "id": "c1-modals-35",
+   "text": "He's unlikely to change his mind."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "c1-modals-36",
+   "text": "You shouldn't have!",
+   "tip": "Al recibir un regalo: ¡no tenías que haberte molestado!"
+  },
+  {
+   "id": "c1-modals-37",
+   "text": "You could have told me earlier.",
+   "tip": "Could have: «cúdəv»."
+  },
+  {
+   "id": "c1-modals-38",
+   "text": "She's bound to find out.",
+   "tip": "Bound to: la d no se oye."
+  },
+  {
+   "id": "c1-modals-39",
+   "text": "It was supposed to be a surprise.",
+   "tip": "Supposed to: «səpóustə»."
+  }
+ ]
+}

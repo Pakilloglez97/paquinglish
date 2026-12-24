@@ -1,0 +1,1773 @@
+{
+ "id": "b2-conditionals",
+ "level": "B2",
+ "title": "Third and mixed conditionals",
+ "intro": "Para hablar de lo que no pasó y de cómo habría cambiado todo.",
+ "tags": {
+  "third": "Tercer condicional",
+  "mixpast": "Mixto: pasado que afecta a ahora",
+  "mixpres": "Mixto: algo permanente que afectó al pasado",
+  "forms": "Could have, might have"
+ },
+ "theory": [
+  {
+   "tag": "third",
+   "title": "Tercer condicional",
+   "use": "Las dos partes son pasadas. No pasó ninguna de las dos.",
+   "cond": {
+    "when": "past",
+    "text": "If I had left earlier,"
+   },
+   "res": {
+    "when": "past",
+    "text": "I would have caught the train."
+   },
+   "form": "If + had + participio, would have + participio",
+   "real": "Salí tarde y perdí el tren.",
+   "more": [
+    "If she had told me, I would have helped her.",
+    "We wouldn't have got lost if we had checked the map."
+   ]
+  },
+  {
+   "tag": "mixpast",
+   "title": "Mixto: pasado que afecta a ahora",
+   "use": "La condición es pasada, pero el resultado se nota hoy. Suele llevar now, today o right now.",
+   "cond": {
+    "when": "past",
+    "text": "If I had caught the train,"
+   },
+   "res": {
+    "when": "now",
+    "text": "I would be in London now."
+   },
+   "form": "If + had + participio, would + infinitivo",
+   "real": "Perdí el tren y no estoy en Londres.",
+   "more": [
+    "If he had studied law, he would be a lawyer now.",
+    "I wouldn't be so tired today if I had gone to bed earlier."
+   ]
+  },
+  {
+   "tag": "mixpres",
+   "title": "Mixto: algo permanente que afectó al pasado",
+   "use": "La condición es cierta siempre (cómo eres, qué sabes hacer) y el resultado ya pasó.",
+   "cond": {
+    "when": "now",
+    "text": "If I were more organised,"
+   },
+   "res": {
+    "when": "past",
+    "text": "I wouldn't have missed the train."
+   },
+   "form": "If + pasado simple, would have + participio",
+   "real": "No soy una persona organizada y perdí el tren.",
+   "more": [
+    "If Ana spoke German, she would have got the job.",
+    "If I weren't afraid of flying, I would have gone with them."
+   ]
+  },
+  {
+   "tag": "forms",
+   "title": "Could have y might have",
+   "use": "Cambia would por could si hablas de una posibilidad o capacidad, y por might si no lo tienes claro.",
+   "cond": {
+    "when": "past",
+    "text": "If we had trained harder,"
+   },
+   "res": {
+    "when": "past",
+    "text": "we could have won."
+   },
+   "form": "could / might + have + participio",
+   "real": "Entrenamos poco y perdimos.",
+   "more": [
+    "If you had saved some money, you could have bought it.",
+    "If I had asked, they might have said yes."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "If I would have known, I would have told you.",
+   "good": "If I had known, I would have told you.",
+   "why": "En español no decimos «si lo habría sabido», sino «si lo hubiera sabido». En inglés pasa igual: detrás de if va had, no would have."
+  },
+  {
+   "bad": "I would had called you.",
+   "good": "I would have called you.",
+   "why": "Después de would, could y might siempre va have, aunque el sujeto sea he o she."
+  },
+  {
+   "bad": "If I'd known, I'd told you.",
+   "good": "If I'd known, I'd have told you.",
+   "why": "'d puede ser had o would. En la parte de if es had. En el resultado es would y necesita have."
+  },
+  {
+   "bad": "If I had caught the train, I would have been in London now.",
+   "good": "If I had caught the train, I would be in London now.",
+   "why": "Si el resultado es de ahora, usa would + infinitivo."
+  }
+ ],
+ "sound": "Al hablar casi nadie dice «I would have» completo. Suena «I'd've» /aɪdəv/, y «wouldn't have» suena «wouldn't've». La have se queda en un /əv/ muy débil.",
+ "grammar": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "tag": "third",
+   "q": "If I ___ your message, I would have called you back.",
+   "opts": [
+    "had seen",
+    "saw",
+    "would have seen",
+    "have seen"
+   ],
+   "a": 0,
+   "why": "Las dos partes son pasadas: if + had + participio."
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "tag": "third",
+   "q": "We wouldn't have got lost if we ___ the map.",
+   "opts": [
+    "checked",
+    "would have checked",
+    "had checked",
+    "have checked"
+   ],
+   "a": 2,
+   "why": "Aunque if vaya en medio, detrás sigue llevando had + participio."
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "tag": "mixpast",
+   "q": "If she had studied medicine, she ___ a doctor now.",
+   "opts": [
+    "would have been",
+    "would be",
+    "will be",
+    "had been"
+   ],
+   "a": 1,
+   "why": "Now indica que el resultado es presente: would + infinitivo."
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "tag": "mixpres",
+   "q": "I'm a shy person. If I ___ so shy, I would have spoken to her last night.",
+   "opts": [
+    "wouldn't be",
+    "am not",
+    "haven't been",
+    "weren't"
+   ],
+   "a": 3,
+   "why": "La timidez es permanente, así que la condición va en pasado simple."
+  },
+  {
+   "id": "c5",
+   "type": "choice",
+   "tag": "third",
+   "q": "'Why didn't you come?' 'I ___ if you had told me about it.'",
+   "opts": [
+    "would come",
+    "would have come",
+    "had come",
+    "came"
+   ],
+   "a": 1,
+   "why": "No fui: el resultado es pasado y va con would have + participio."
+  },
+  {
+   "id": "c6",
+   "type": "choice",
+   "tag": "mixpast",
+   "q": "If we hadn't missed the train, we ___ in London by now.",
+   "opts": [
+    "will be",
+    "had been",
+    "would be",
+    "are"
+   ],
+   "a": 2,
+   "why": "El tren se perdió antes, pero el resultado es de ahora."
+  },
+  {
+   "id": "c7",
+   "type": "choice",
+   "tag": "forms",
+   "q": "They ___ have won if their best player hadn't been injured. I'm not sure.",
+   "opts": [
+    "might",
+    "can",
+    "will",
+    "must"
+   ],
+   "a": 0,
+   "why": "I'm not sure pide might have: quizá habrían ganado."
+  },
+  {
+   "id": "c8",
+   "type": "choice",
+   "tag": "mixpast",
+   "q": "He didn't take the job in Rome, so he lives here now. Which sentence means the same?",
+   "opts": [
+    "If he took the job, he wouldn't have lived here.",
+    "If he had taken the job, he wouldn't live here now.",
+    "If he hadn't taken the job, he would live here now.",
+    "If he would have taken the job, he wouldn't live here now."
+   ],
+   "a": 1,
+   "why": "Decisión pasada (had taken) y consecuencia de hoy (wouldn't live)."
+  },
+  {
+   "id": "c9",
+   "type": "choice",
+   "tag": "mixpres",
+   "q": "'If Ana spoke German, she would have got the job.' What do we know?",
+   "opts": [
+    "Ana speaks German and got the job.",
+    "Ana might still get the job.",
+    "Ana doesn't speak German and didn't get the job.",
+    "Ana spoke German when she was younger."
+   ],
+   "a": 2,
+   "why": "Spoke describe algo irreal hoy: no habla alemán. Would have got es irreal en el pasado: no le dieron el trabajo."
+  },
+  {
+   "id": "c10",
+   "type": "choice",
+   "tag": "third",
+   "q": "If I'd known it was your birthday, I'd ___ you a present.",
+   "opts": [
+    "bought",
+    "had bought",
+    "buying",
+    "have bought"
+   ],
+   "a": 3,
+   "why": "El primer 'd es had y el segundo es would, que necesita have + participio."
+  },
+  {
+   "id": "g1",
+   "type": "gap",
+   "tag": "third",
+   "q": "If you ___ (tell) me earlier, I would have helped you.",
+   "a": [
+    "had told"
+   ],
+   "why": "If + had + participio. También vale you'd told."
+  },
+  {
+   "id": "g2",
+   "type": "gap",
+   "tag": "third",
+   "q": "She ___ (not / miss) the flight if she had left on time.",
+   "a": [
+    "{would|might} not have missed"
+   ],
+   "why": "Resultado pasado y negativo: wouldn't have + participio."
+  },
+  {
+   "id": "g3",
+   "type": "gap",
+   "tag": "mixpast",
+   "q": "If they ___ (not / sell) the house, they would still live here.",
+   "a": [
+    "had not sold"
+   ],
+   "why": "La venta fue en el pasado: hadn't + participio. Lo que es de ahora es el resultado."
+  },
+  {
+   "id": "g4",
+   "type": "gap",
+   "tag": "mixpast",
+   "q": "If I had slept better last night, I ___ (not / be) so tired now.",
+   "a": [
+    "{would|might} not be"
+   ],
+   "why": "Now: resultado presente, wouldn't + infinitivo."
+  },
+  {
+   "id": "g5",
+   "type": "gap",
+   "tag": "mixpres",
+   "q": "My brother is afraid of flying. If he ___ (not / be) afraid of flying, he would have come to New York with us last summer.",
+   "a": [
+    "{were|was} not",
+    "had not been"
+   ],
+   "why": "El miedo sigue ahí, así que lo más natural es weren't (o wasn't). Hadn't been también es correcto, pero habla solo de aquel momento."
+  },
+  {
+   "id": "g6",
+   "type": "gap",
+   "tag": "forms",
+   "q": "If you had saved some money, you ___ (can / buy) that car last year.",
+   "a": [
+    "could have bought",
+    "would have been able to buy"
+   ],
+   "why": "Can en pasado irreal es could have + participio."
+  },
+  {
+   "id": "g7",
+   "type": "gap",
+   "tag": "third",
+   "q": "We would have arrived on time if there ___ (not / be) so much traffic.",
+   "a": [
+    "had not been"
+   ],
+   "why": "There hadn't been: el tráfico es parte de la condición pasada."
+  },
+  {
+   "id": "g8",
+   "type": "gap",
+   "tag": "mixpast",
+   "q": "If I ___ (take) that job in Dublin, I would be living in Ireland now.",
+   "a": [
+    "had taken"
+   ],
+   "why": "El participio de take es taken, y la decisión es pasada."
+  },
+  {
+   "id": "g9",
+   "type": "gap",
+   "tag": "third",
+   "q": "What ___ (you / do) if you had lost your passport?",
+   "a": [
+    "would you have done"
+   ],
+   "why": "En la pregunta, would va delante del sujeto: would you have done."
+  },
+  {
+   "id": "g10",
+   "type": "gap",
+   "tag": "mixpres",
+   "q": "Laura can't drive. If she ___ (know) how to drive, she would have picked us up last night.",
+   "a": [
+    "knew",
+    "had known"
+   ],
+   "why": "Sigue sin saber conducir, por eso lo natural es knew. Had known también se acepta."
+  },
+  {
+   "id": "f1",
+   "type": "fix",
+   "tag": "third",
+   "q": "If I would have known, I would have told you.",
+   "a": [
+    "If I had known, I would have told you."
+   ],
+   "why": "Detrás de if no va would have, va had."
+  },
+  {
+   "id": "f2",
+   "type": "fix",
+   "tag": "third",
+   "q": "If he had studied more, he would had passed.",
+   "a": [
+    "If he had studied more, he would have passed."
+   ],
+   "why": "Después de would siempre va have."
+  },
+  {
+   "id": "f3",
+   "type": "fix",
+   "tag": "mixpast",
+   "q": "If we had bought the tickets in May, we would have been in Rome right now.",
+   "a": [
+    "If we had bought the tickets in May, we would be in Rome right now."
+   ],
+   "why": "Right now: resultado presente, would be."
+  },
+  {
+   "id": "f4",
+   "type": "fix",
+   "tag": "third",
+   "q": "If you didn't help me yesterday, I wouldn't have finished.",
+   "a": [
+    "If you had not helped me yesterday, I would not have finished."
+   ],
+   "why": "Yesterday sitúa la condición en el pasado: hadn't helped."
+  },
+  {
+   "id": "f5",
+   "type": "fix",
+   "tag": "mixpres",
+   "q": "If I were you, I would accepted the offer last week.",
+   "a": [
+    "If I were you, I would have accepted the offer last week.",
+    "If I had been you, I would have accepted the offer last week.",
+    "If I was you, I would have accepted the offer last week."
+   ],
+   "why": "Last week: resultado pasado, would have accepted. If I were you se queda igual."
+  },
+  {
+   "id": "f6",
+   "type": "fix",
+   "tag": "third",
+   "q": "She wouldn't have been angry if you would have apologised.",
+   "a": [
+    "She would not have been angry if you had apologised.",
+    "If you had apologised, she would not have been angry."
+   ],
+   "why": "La parte de if va con had, también cuando está al final."
+  },
+  {
+   "id": "t1",
+   "type": "transform",
+   "tag": "third",
+   "q": "I didn't have your number, so I didn't call you.",
+   "stem": "If",
+   "a": [
+    "If I had had your number, I would have called you.",
+    "If I had had your number, I could have called you."
+   ],
+   "why": "Had had es correcto: el primero es el auxiliar y el segundo, el participio de have."
+  },
+  {
+   "id": "t2",
+   "type": "transform",
+   "tag": "mixpast",
+   "q": "He didn't save his work, so he is doing it again now.",
+   "stem": "If",
+   "a": [
+    "If he had saved his work, he {would not be doing|would not have to do} it again {now|}."
+   ],
+   "why": "No guardar fue pasado. Repetirlo es ahora: wouldn't be doing."
+  },
+  {
+   "id": "t3",
+   "type": "transform",
+   "tag": "mixpres",
+   "q": "I can't swim, so I didn't go in the sea with them.",
+   "stem": "If",
+   "a": [
+    "If I {could|knew how to|had been able to} swim, I would have gone {in|into} the sea with them."
+   ],
+   "why": "No saber nadar es permanente: could swim. No meterse fue pasado: would have gone."
+  },
+  {
+   "id": "t4",
+   "type": "transform",
+   "tag": "third",
+   "q": "It rained, so we cancelled the match.",
+   "stem": "If",
+   "a": [
+    "If it had not rained, we would not have cancelled the match."
+   ],
+   "why": "Los hechos son afirmativos, así que las dos partes pasan a negativo."
+  },
+  {
+   "id": "t5",
+   "type": "transform",
+   "tag": "mixpast",
+   "q": "She moved to Madrid. That's why she speaks Spanish so well.",
+   "stem": "If",
+   "a": [
+    "If she had not moved to Madrid, she would not speak Spanish {so|as} well."
+   ],
+   "why": "Mudarse es pasado y hablar bien es presente."
+  },
+  {
+   "id": "t6",
+   "type": "transform",
+   "tag": "third",
+   "q": "They didn't tell us about the delay, so we waited for two hours.",
+   "stem": "If",
+   "a": [
+    "If they had told us about the delay, we would not have {waited|had to wait} {for|} two hours."
+   ],
+   "why": "Dos hechos pasados: had told y wouldn't have waited."
+  },
+  {
+   "id": "r1",
+   "type": "translate",
+   "tag": "third",
+   "q": "Si hubiera tenido tiempo, te habría ayudado.",
+   "a": [
+    "If I had had {|the |enough |some }time, I {would|could} have helped you."
+   ],
+   "why": "Hubiera tenido es had had. Habría ayudado es would have helped."
+  },
+  {
+   "id": "r2",
+   "type": "translate",
+   "tag": "third",
+   "q": "Si hubieras venido, te habrías divertido.",
+   "a": [
+    "If you had come, you would have {had fun|had a good time|had a great time|enjoyed yourself|enjoyed it}."
+   ],
+   "why": "El participio de come es come. Divertirse se dice have fun, have a good time o enjoy yourself."
+  },
+  {
+   "id": "r3",
+   "type": "translate",
+   "tag": "mixpast",
+   "q": "Si no hubiera perdido las llaves, ahora estaría en casa.",
+   "a": [
+    "If I had not lost {my|the} keys, I would be {at |}home {now|right now|}.",
+    "If I had not lost {my|the} keys, now I would be {at |}home.",
+    "If I had not lost {my|the} keys, I would now be {at |}home."
+   ],
+   "why": "Perderlas es pasado (hadn't lost) y estar en casa es ahora (would be)."
+  },
+  {
+   "id": "r4",
+   "type": "translate",
+   "tag": "mixpres",
+   "q": "Si hablara mejor inglés, me habrían dado el trabajo.",
+   "a": [
+    "If I spoke {better English|English better}, they would have given me the job.",
+    "If I spoke {better English|English better}, I would have {got|gotten|been given} the job.",
+    "If my English {were|was} better, they would have given me the job."
+   ],
+   "why": "Hablara es irreal en general (spoke) y me habrían dado es pasado (would have given)."
+  },
+  {
+   "id": "r5",
+   "type": "translate",
+   "tag": "third",
+   "q": "No habríamos llegado tarde si hubiéramos salido antes.",
+   "a": [
+    "We would not have {arrived|been|got there|gotten there} late if we had {left|gone out|set off} {earlier|before|sooner}.",
+    "If we had {left|gone out|set off} {earlier|before|sooner}, we would not have {arrived|been|got there|gotten there} late."
+   ],
+   "why": "Para «antes» sin nada detrás, lo natural es earlier."
+  },
+  {
+   "id": "r6",
+   "type": "translate",
+   "tag": "third",
+   "q": "¿Qué habrías hecho tú en mi lugar?",
+   "a": [
+    "What would you have done {in my place|in my position|in my shoes|if you had been me|if you were me|if you had been in my place|if you were in my place}?"
+   ],
+   "why": "Would va delante de you. Lo más coloquial es in my shoes o in my position."
+  },
+  {
+   "id": "c11",
+   "type": "choice",
+   "tag": "mixpast",
+   "q": "I ___ hungry now if I had eaten breakfast.",
+   "opts": [
+    "wouldn't be",
+    "wouldn't have been",
+    "won't be",
+    "hadn't been"
+   ],
+   "a": 0,
+   "why": "Now: resultado presente, wouldn't be."
+  },
+  {
+   "id": "c12",
+   "type": "choice",
+   "tag": "forms",
+   "q": "You ___ told me! I was waiting for two hours.",
+   "opts": [
+    "could",
+    "could have",
+    "can have",
+    "could had"
+   ],
+   "a": 1,
+   "why": "Could have + participio también sirve para reprochar algo que no se hizo."
+  },
+  {
+   "id": "c13",
+   "type": "choice",
+   "tag": "third",
+   "q": "Would you have bought the car if it ___ cheaper?",
+   "opts": [
+    "would be",
+    "would have been",
+    "had been",
+    "has been"
+   ],
+   "a": 2,
+   "why": "En la pregunta cambia el resultado. La parte de if sigue con had + participio."
+  },
+  {
+   "id": "c14",
+   "type": "choice",
+   "tag": "mixpres",
+   "q": "If I ___ taller, I would have joined the basketball team at school.",
+   "opts": [
+    "am",
+    "would be",
+    "have been",
+    "were"
+   ],
+   "a": 3,
+   "why": "La altura es algo permanente: pasado simple, were."
+  },
+  {
+   "id": "g11",
+   "type": "gap",
+   "tag": "third",
+   "q": "If we ___ (know) about the strike, we would have taken the car.",
+   "a": [
+    "had known"
+   ],
+   "why": "Know, knew, known: el participio es known."
+  },
+  {
+   "id": "g12",
+   "type": "gap",
+   "tag": "forms",
+   "q": "I'm not sure, but he ___ (might / say) yes if you had asked him.",
+   "a": [
+    "might have said"
+   ],
+   "why": "Might have + participio: quizá, pero no lo sabemos."
+  },
+  {
+   "id": "g13",
+   "type": "gap",
+   "tag": "mixpast",
+   "q": "If they had started the work in March, it ___ (be) finished by now.",
+   "a": [
+    "would be",
+    "would have been",
+    "might be",
+    "could be"
+   ],
+   "why": "By now mira al resultado de hoy: would be finished. Would have been finished también se oye."
+  },
+  {
+   "id": "g14",
+   "type": "gap",
+   "tag": "third",
+   "q": "If she ___ (not / write) it down, she would have forgotten it.",
+   "a": [
+    "had not written"
+   ],
+   "why": "Write, wrote, written. Negativo: hadn't written."
+  },
+  {
+   "id": "f7",
+   "type": "fix",
+   "tag": "forms",
+   "q": "We could won the match if we had trained harder.",
+   "a": [
+    "We could have won the match if we had trained harder."
+   ],
+   "why": "Could + have + participio: could have won."
+  },
+  {
+   "id": "f8",
+   "type": "fix",
+   "tag": "third",
+   "q": "If they had went by train, they would have arrived earlier.",
+   "a": [
+    "If they had gone by train, they would have arrived earlier."
+   ],
+   "why": "El participio de go es gone. Went es el pasado simple."
+  },
+  {
+   "id": "t7",
+   "type": "transform",
+   "tag": "third",
+   "q": "The client didn't answer, so we didn't finish the project.",
+   "stem": "If",
+   "a": [
+    "If the client had answered, we {would|could} have finished the project."
+   ],
+   "why": "Dos hechos pasados y negativos pasan a afirmativo."
+  },
+  {
+   "id": "r7",
+   "type": "translate",
+   "tag": "third",
+   "q": "Si me lo hubieras dicho, no habría comprado las entradas.",
+   "a": [
+    "If you had told me, I would not have bought the tickets.",
+    "If you had told me {about it|that}, I would not have bought the tickets."
+   ],
+   "why": "Decírselo a alguien es tell somebody: you had told me, sin it."
+  }
+ ],
+ "audios": [
+  {
+   "id": "l1",
+   "title": "A missed flight",
+   "lines": [
+    [
+     "A",
+     "Tom? I thought you were in Lisbon this week."
+    ],
+    [
+     "B",
+     "I should be. I missed the flight on Monday morning."
+    ],
+    [
+     "A",
+     "Oh no. Did you oversleep?"
+    ],
+    [
+     "B",
+     "No, I was up at five. I took the motorway, and there had been an accident near the airport. If I'd taken the train, I would have got there with an hour to spare."
+    ],
+    [
+     "A",
+     "Couldn't you get a later flight?"
+    ],
+    [
+     "B",
+     "There was one in the evening, but it cost four hundred pounds. The company would have paid if I'd asked before buying it, but my manager was in a meeting and didn't answer. So I went home."
+    ],
+    [
+     "A",
+     "And the client?"
+    ],
+    [
+     "B",
+     "Actually, it turned out fine. We did the meeting online, and they signed. But if I'd been there in person, I'd be eating grilled fish by the sea right now."
+    ],
+    [
+     "A",
+     "Instead of a sandwich with me."
+    ],
+    [
+     "B",
+     "Exactly."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "Why did Tom miss his flight?",
+     "opts": [
+      "He woke up late.",
+      "There was an accident on the road.",
+      "His train was delayed.",
+      "He went to the wrong airport."
+     ],
+     "a": 1
+    },
+    {
+     "q": "Why didn't he take the evening flight?",
+     "opts": [
+      "It was full.",
+      "The company refused to pay.",
+      "He couldn't ask his manager about the cost.",
+      "He was too tired."
+     ],
+     "a": 2
+    },
+    {
+     "q": "What happened with the client?",
+     "opts": [
+      "They signed after an online meeting.",
+      "They cancelled the project.",
+      "They moved the meeting to next month.",
+      "They travelled to see Tom."
+     ],
+     "a": 0
+    },
+    {
+     "q": "What is Tom doing now?",
+     "opts": [
+      "Eating fish in Lisbon.",
+      "Waiting at the airport.",
+      "Talking to his manager.",
+      "Having a sandwich."
+     ],
+     "a": 3
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "The wrong door",
+   "lines": [
+    [
+     "A",
+     "People often ask me how I became a sound engineer. The honest answer is that I opened the wrong door."
+    ],
+    [
+     "A",
+     "I was nineteen and I was studying law, mostly because my father was a lawyer. One afternoon I was looking for a seminar about contracts, and I walked into the university radio station by mistake."
+    ],
+    [
+     "A",
+     "They were desperate. Their technician had just left, and they were going on air in ten minutes. I said I knew a bit about cables, which wasn't completely true."
+    ],
+    [
+     "A",
+     "If I had found the right room that day, I would probably be a lawyer now, and not a very good one."
+    ],
+    [
+     "A",
+     "My father was disappointed at first. But he told me last year that if I'd listened to him, I would have been miserable."
+    ],
+    [
+     "A",
+     "What I regret is not finishing the degree. If I knew more about contracts, I wouldn't have lost so much money on my first album."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "Why did the speaker study law?",
+     "opts": [
+      "Because of a parent's profession.",
+      "To work with contracts in music.",
+      "Because the radio station was at the law school.",
+      "Because lawyers earn good money."
+     ],
+     "a": 0
+    },
+    {
+     "q": "How did the speaker get into the radio station?",
+     "opts": [
+      "By answering an advert.",
+      "By accident.",
+      "Through a friend of the family.",
+      "By winning a competition."
+     ],
+     "a": 1
+    },
+    {
+     "q": "What does the father think now?",
+     "opts": [
+      "Law would have been a better choice.",
+      "The degree was a waste of money.",
+      "Music was the right decision.",
+      "The album was disappointing."
+     ],
+     "a": 2
+    },
+    {
+     "q": "What would have helped with the first album?",
+     "opts": [
+      "Better equipment.",
+      "A more experienced technician.",
+      "More time in the studio.",
+      "Knowing more about contracts."
+     ],
+     "a": 3
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "An old car",
+   "lines": [
+    [
+     "A",
+     "So, how's the new car?"
+    ],
+    [
+     "B",
+     "At the garage. The brakes made a terrible noise the second day we had it."
+    ],
+    [
+     "A",
+     "Didn't you have it checked before you bought it?"
+    ],
+    [
+     "B",
+     "We had the engine and the tyres checked. Nobody looked at the brakes. If we'd had them tested, we would have asked for a lower price."
+    ],
+    [
+     "A",
+     "How old is it?"
+    ],
+    [
+     "B",
+     "Twenty-two years. The mechanic laughed when he saw it."
+    ],
+    [
+     "A",
+     "And can he repair it?"
+    ],
+    [
+     "B",
+     "He could, but he recommends a small electric car. It's more expensive, but there's a grant. The annoying thing is that the grant was bigger last year. If we had bought one in December, we'd be paying half the price now."
+    ],
+    [
+     "A",
+     "You couldn't have known that."
+    ],
+    [
+     "B",
+     "No. And to be fair, if the car weren't so old, we could never have afforded it."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "What did nobody check before they bought the car?",
+     "opts": [
+      "The engine.",
+      "The tyres.",
+      "The brakes.",
+      "The price."
+     ],
+     "a": 2
+    },
+    {
+     "q": "What does the mechanic recommend?",
+     "opts": [
+      "Buying an electric car.",
+      "Repairing the brakes.",
+      "Waiting until next year.",
+      "Changing the tyres."
+     ],
+     "a": 0
+    },
+    {
+     "q": "What do we learn about the grant?",
+     "opts": [
+      "It no longer exists.",
+      "It used to be larger.",
+      "It is only for new drivers.",
+      "It covers the full price."
+     ],
+     "a": 1
+    },
+    {
+     "q": "Why were they able to afford the car?",
+     "opts": [
+      "They received a grant.",
+      "They bought it in December.",
+      "They asked for a discount.",
+      "The car is old."
+     ],
+     "a": 3
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "The lost wallet",
+   "lines": [
+    [
+     "A",
+     "Good evening, and welcome to Small Decisions. Tonight's story comes from Carla, in Bristol."
+    ],
+    [
+     "A",
+     "Three years ago, Carla found a wallet on a bus. There was no phone number inside, only a library card. Most people would have given it to the driver, and Carla nearly did. But the library was on her way home, so she took it there herself."
+    ],
+    [
+     "A",
+     "The owner, Ben, was standing at the desk, asking about his card. He offered to buy her a coffee. She said no, because she was in a hurry."
+    ],
+    [
+     "A",
+     "A week later they met again, at a bus stop, and this time she said yes. They got married in June."
+    ],
+    [
+     "A",
+     "Ben says that if the bus hadn't been late that second day, they would never have spoken again. Carla disagrees. She says that if he weren't so careless with his things, they would never have met at all."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "What was inside the wallet?",
+     "opts": [
+      "A phone number.",
+      "A library card.",
+      "A bus ticket.",
+      "A photograph."
+     ],
+     "a": 1
+    },
+    {
+     "q": "Why did Carla take it to the library herself?",
+     "opts": [
+      "The driver refused to take it.",
+      "She worked there.",
+      "It was on her way home.",
+      "She wanted to meet the owner."
+     ],
+     "a": 2
+    },
+    {
+     "q": "What happened when Ben first invited her for coffee?",
+     "opts": [
+      "She refused because she was in a hurry.",
+      "She accepted immediately.",
+      "She gave him her number.",
+      "She missed her bus."
+     ],
+     "a": 0
+    },
+    {
+     "q": "According to Carla, why did they meet?",
+     "opts": [
+      "Because the bus was late.",
+      "Because she was kind.",
+      "Because the library was open.",
+      "Because Ben is careless."
+     ],
+     "a": 3
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "A quick call from the office",
+   "lines": [
+    [
+     "A",
+     "Hi, it's Nina. Have you got two minutes?"
+    ],
+    [
+     "B",
+     "Sure. Is it about the wedding invitations?"
+    ],
+    [
+     "A",
+     "Yes. We sent the printer the old version on Tuesday. They've already printed the first box."
+    ],
+    [
+     "B",
+     "Oh no. How many are wrong?"
+    ],
+    [
+     "A",
+     "Only sixty, luckily. If Marcus hadn't noticed this morning, they would have printed the other two hundred as well."
+    ],
+    [
+     "B",
+     "So what do we do now?"
+    ],
+    [
+     "A",
+     "They can print them again on Monday, and we'll pay for it. But I don't want this to happen again. If the files had clear dates on them, nobody would have opened the wrong one."
+    ],
+    [
+     "B",
+     "That's my fault. I meant to rename them last week."
+    ],
+    [
+     "A",
+     "Don't worry. If I'd looked at the email before I sent it, we wouldn't be having this conversation."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "What was the problem?",
+     "opts": [
+      "The printer received an old version of the invitations.",
+      "The invitations arrived on the wrong day.",
+      "The paper was the wrong colour.",
+      "The invitations got lost."
+     ],
+     "a": 0
+    },
+    {
+     "q": "What did Marcus do?",
+     "opts": [
+      "He sent the email.",
+      "He noticed the mistake.",
+      "He paid the printer.",
+      "He changed the dates."
+     ],
+     "a": 1
+    },
+    {
+     "q": "What will happen on Monday?",
+     "opts": [
+      "The guests will arrive.",
+      "They will meet Marcus.",
+      "The invitations will be printed again.",
+      "The files will be deleted."
+     ],
+     "a": 2
+    },
+    {
+     "q": "Who sent the wrong file?",
+     "opts": [
+      "Marcus.",
+      "The printer.",
+      "The man Nina is calling.",
+      "Nina."
+     ],
+     "a": 3
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "The marathon",
+   "lines": [
+    [
+     "A",
+     "So you actually finished it! How do you feel?"
+    ],
+    [
+     "B",
+     "Destroyed. I can't walk down stairs. But I'm happy."
+    ],
+    [
+     "A",
+     "Did you get the time you wanted?"
+    ],
+    [
+     "B",
+     "Not quite. I wanted under four hours, and I did four hours and nine minutes. If I hadn't started so fast, I think I would have done it."
+    ],
+    [
+     "A",
+     "Was it hot?"
+    ],
+    [
+     "B",
+     "No, the weather was perfect. The problem was my shoes. I bought new ones on Thursday, which was stupid. If I'd worn the old ones, my feet wouldn't look like this."
+    ],
+    [
+     "A",
+     "Please don't show me. So, will you do another one?"
+    ],
+    [
+     "B",
+     "Ask me next week. If you had asked me at kilometre thirty-five, I would have said never. But my sister wants to run the one in Valencia in December, and she needs company."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "How long did the marathon take?",
+     "opts": [
+      "Less than four hours.",
+      "Exactly four hours.",
+      "A little over four hours.",
+      "Almost five hours."
+     ],
+     "a": 2
+    },
+    {
+     "q": "Why was the runner slower than planned?",
+     "opts": [
+      "The start was too fast.",
+      "It was too hot.",
+      "The route was longer than expected.",
+      "There were too many people."
+     ],
+     "a": 0
+    },
+    {
+     "q": "What was wrong with the shoes?",
+     "opts": [
+      "They were too old.",
+      "They were new.",
+      "They got wet.",
+      "They belonged to someone else."
+     ],
+     "a": 1
+    },
+    {
+     "q": "What about another marathon?",
+     "opts": [
+      "It will never happen.",
+      "It is already booked for next week.",
+      "It depends on the shoes.",
+      "It is possible, with a relative."
+     ],
+     "a": 3
+    }
+   ]
+  }
+ ],
+ "dictation": [
+  {
+   "id": "d1",
+   "text": "If I had left earlier, I would have caught the bus."
+  },
+  {
+   "id": "d2",
+   "text": "She would be here now if you had invited her."
+  },
+  {
+   "id": "d3",
+   "text": "If it hadn't rained, we would have eaten outside."
+  },
+  {
+   "id": "d4",
+   "text": "If he spoke French, he would have understood the menu."
+  },
+  {
+   "id": "d5",
+   "text": "They could have won if they had trained harder."
+  },
+  {
+   "id": "d6",
+   "text": "If I hadn't met you, I wouldn't be living here."
+  },
+  {
+   "id": "d7",
+   "text": "We wouldn't be late now if you had set the alarm."
+  },
+  {
+   "id": "d8",
+   "text": "If I had read the email, I would have known about the change."
+  },
+  {
+   "id": "d9",
+   "text": "He might have passed if he had slept more."
+  },
+  {
+   "id": "d10",
+   "text": "If the lift had worked, we wouldn't have used the stairs."
+  },
+  {
+   "id": "d11",
+   "text": "What would you have said if she had asked you?"
+  },
+  {
+   "id": "d12",
+   "text": "If they weren't so noisy, I would have slept better."
+  }
+ ],
+ "order": [
+  {
+   "id": "o1",
+   "tag": "third",
+   "words": [
+    "if",
+    "I",
+    "had",
+    "seen",
+    "you,",
+    "I",
+    "would",
+    "have",
+    "said",
+    "hello"
+   ],
+   "a": [
+    "If I had seen you, I would have said hello."
+   ],
+   "why": "If + had seen, would have + said."
+  },
+  {
+   "id": "o2",
+   "tag": "mixpast",
+   "words": [
+    "we",
+    "would",
+    "be",
+    "at",
+    "the",
+    "beach",
+    "now",
+    "if",
+    "the",
+    "car",
+    "hadn't",
+    "broken",
+    "down"
+   ],
+   "a": [
+    "We would be at the beach now if the car had not broken down.",
+    "If the car had not broken down, we would be at the beach now."
+   ],
+   "why": "Resultado de ahora (would be) y condición pasada (hadn't broken down)."
+  },
+  {
+   "id": "o3",
+   "tag": "third",
+   "words": [
+    "what",
+    "would",
+    "you",
+    "have",
+    "done",
+    "if",
+    "they",
+    "had",
+    "said",
+    "no"
+   ],
+   "a": [
+    "What would you have done if they had said no?",
+    "If they had said no, what would you have done?"
+   ],
+   "why": "En la pregunta, would va delante de you."
+  },
+  {
+   "id": "o4",
+   "tag": "forms",
+   "words": [
+    "you",
+    "could",
+    "have",
+    "hurt",
+    "yourself",
+    "if",
+    "you",
+    "had",
+    "fallen"
+   ],
+   "a": [
+    "You could have hurt yourself if you had fallen.",
+    "If you had fallen, you could have hurt yourself."
+   ],
+   "why": "Could have + participio: era una posibilidad."
+  },
+  {
+   "id": "o5",
+   "tag": "mixpres",
+   "words": [
+    "if",
+    "he",
+    "weren't",
+    "so",
+    "stubborn",
+    "he",
+    "would",
+    "have",
+    "asked",
+    "for",
+    "help"
+   ],
+   "a": [
+    "If he were not so stubborn, he would have asked for help."
+   ],
+   "why": "Es su carácter (weren't) y el resultado es pasado (would have asked)."
+  },
+  {
+   "id": "o6",
+   "tag": "third",
+   "words": [
+    "they",
+    "wouldn't",
+    "have",
+    "found",
+    "us",
+    "if",
+    "you",
+    "hadn't",
+    "called"
+   ],
+   "a": [
+    "They would not have found us if you had not called.",
+    "If you had not called, they would not have found us."
+   ],
+   "why": "Dos negativos: nos encontraron porque llamaste."
+  },
+  {
+   "id": "o7",
+   "tag": "third",
+   "words": [
+    "if",
+    "the",
+    "shop",
+    "had",
+    "been",
+    "open",
+    "we",
+    "would",
+    "have",
+    "bought",
+    "some",
+    "bread"
+   ],
+   "a": [
+    "If the shop had been open, we would have bought some bread."
+   ],
+   "why": "If + had been, would have + bought."
+  },
+  {
+   "id": "o8",
+   "tag": "mixpast",
+   "words": [
+    "I",
+    "wouldn't",
+    "have",
+    "this",
+    "job",
+    "now",
+    "if",
+    "you",
+    "hadn't",
+    "helped",
+    "me"
+   ],
+   "a": [
+    "I wouldn't have this job now if you hadn't helped me",
+    "If you had not helped me, I would not have this job now."
+   ],
+   "why": "Now: wouldn't have + este trabajo. Aquí have es «tener», no el auxiliar."
+  },
+  {
+   "id": "o9",
+   "tag": "forms",
+   "words": [
+    "they",
+    "might",
+    "have",
+    "stayed",
+    "longer",
+    "if",
+    "the",
+    "music",
+    "had",
+    "been",
+    "better"
+   ],
+   "a": [
+    "they might have stayed longer if the music had been better",
+    "If the music had been better, they might have stayed longer."
+   ],
+   "why": "Might have + participio: quizá se habrían quedado."
+  },
+  {
+   "id": "o10",
+   "tag": "third",
+   "words": [
+    "where",
+    "would",
+    "you",
+    "have",
+    "slept",
+    "if",
+    "the",
+    "hotel",
+    "had",
+    "been",
+    "full"
+   ],
+   "a": [
+    "where would you have slept if the hotel had been full",
+    "If the hotel had been full, where would you have slept?"
+   ],
+   "why": "Pregunta: where + would + you + have + participio."
+  }
+ ],
+ "combine": [
+  {
+   "id": "w1",
+   "tag": "third",
+   "q": "I forgot my umbrella. I got wet.",
+   "a": [
+    "If I had not forgotten my umbrella, I would not have {got|gotten} wet.",
+    "If I had {remembered|taken|brought} my umbrella, I would not have {got|gotten} wet."
+   ],
+   "why": "Forget, forgot, forgotten."
+  },
+  {
+   "id": "w2",
+   "tag": "mixpast",
+   "q": "She didn't charge her phone. It isn't working now.",
+   "a": [
+    "If she had charged her phone, it would be working {now|}.",
+    "If she had charged {her phone|it}, {it|her phone} would {work|be working} {now|}."
+   ],
+   "why": "No cargarlo es pasado y que no funcione es ahora."
+  },
+  {
+   "id": "w3",
+   "tag": "mixpres",
+   "q": "He isn't patient. He left before the end.",
+   "a": [
+    "If he {were|was} {more |}patient, he {would|might} not have left before the end.",
+    "If he {were|was} {more |}patient, he would have {stayed|waited} until the end."
+   ],
+   "why": "Su carácter es permanente (were) y marcharse es pasado (wouldn't have left)."
+  },
+  {
+   "id": "w4",
+   "tag": "third",
+   "q": "We didn't book a table. We couldn't eat there.",
+   "a": [
+    "If we had booked a table, we {could have eaten|would have eaten|would have been able to eat} there."
+   ],
+   "why": "Couldn't eat pasa a could have eaten."
+  },
+  {
+   "id": "w5",
+   "tag": "mixpast",
+   "q": "I spent all my money in Paris. I can't pay the rent now.",
+   "a": [
+    "If I had not spent all my money in Paris, I {could|would be able to} pay the rent {now|}."
+   ],
+   "why": "Gastarlo es pasado y no poder pagar es ahora: could pay."
+  },
+  {
+   "id": "w6",
+   "type": "combine",
+   "tag": "third",
+   "q": "Marta was ill. She didn't come to the meeting.",
+   "a": [
+    "If Marta had not been ill, she would have come to the meeting.",
+    "If she had not been ill, Marta would have come to the meeting."
+   ],
+   "why": "Was ill pasa a hadn't been ill."
+  },
+  {
+   "id": "w7",
+   "type": "combine",
+   "tag": "mixpast",
+   "q": "They didn't fix the roof. There is water in the kitchen now.",
+   "a": [
+    "If they had fixed the roof, there would {not be {any |}|be no }water in the kitchen {now|}."
+   ],
+   "why": "El tejado es pasado y el agua está ahora: there wouldn't be."
+  },
+  {
+   "id": "w8",
+   "type": "combine",
+   "tag": "mixpres",
+   "q": "I don't have a car. I didn't drive you to the airport.",
+   "a": [
+    "If I had a car, I {would|could} have driven you to the airport."
+   ],
+   "why": "No tener coche es general: If I had. Llevarte es pasado: would have driven."
+  },
+  {
+   "id": "w9",
+   "type": "combine",
+   "tag": "third",
+   "q": "The email went to spam. I didn't read it.",
+   "a": [
+    "If the email had not gone to spam, I would have read it."
+   ],
+   "why": "Go, went, gone: hadn't gone."
+  }
+ ],
+ "mini": [
+  {
+   "id": "m1",
+   "title": "A decision I made",
+   "q": "Write 2-4 sentences about a decision in your life. What would be different now if you had chosen something else?",
+   "model": "I studied in my home town. If I had gone to university abroad, I would probably speak better English now. I might have met very different people too, but I wouldn't have seen my family so often."
+  },
+  {
+   "id": "m2",
+   "title": "A trip that went wrong",
+   "q": "Write 2-4 sentences about a trip where something went wrong. What could you have done differently?",
+   "model": "Last summer we arrived in Porto without a hotel reservation. If we had booked a room, we wouldn't have spent three hours looking for one. We could have had dinner by the river instead."
+  },
+  {
+   "id": "m3",
+   "title": "Someone I met",
+   "q": "Write 2-4 sentences about how you met an important person in your life. What would have happened if you hadn't met?",
+   "model": "I met my best friend at a bus stop. If the bus had been on time, we would never have started talking. I wouldn't be so interested in climbing now if I hadn't met him."
+  },
+  {
+   "id": "m4",
+   "title": "A problem at work",
+   "q": "Write 2-4 sentences about a small problem at work or in your studies. How could you have avoided it?",
+   "model": "I sent an email to the wrong person last month. If I had checked the address, I would have noticed the mistake. I wouldn't be so nervous about sending emails now."
+  }
+ ],
+ "email": [
+  {
+   "id": "e1",
+   "title": "Email to a friend: the wedding you missed",
+   "q": "Your friend Sam got married last weekend and you couldn't go. Write an email of 140-190 words. Apologise, explain what happened, say what you would have done if you had been there, and suggest a plan to meet.",
+   "points": [
+    "Pido perdón y explico qué pasó.",
+    "Cuento qué habría hecho si hubiera ido.",
+    "Propongo un plan concreto para vernos."
+   ],
+   "model": "Hi Sam,\n\nCongratulations! I've just seen the photos and you both look so happy. I'm really sorry I missed it.\n\nI was all ready to come. My bag was packed and I had even learnt the words to that terrible song. Then, on Friday night, my car broke down two hours from home. If I had taken the train, I would have arrived with plenty of time. If I weren't so lazy about looking after the car, it probably wouldn't have happened at all. I had to wait for a tow truck until three in the morning, and by then there were no more trains.\n\nIf I'd been there, I would have danced until they turned off the lights, and I might even have given a short speech. You may have been lucky!\n\nLet me make it up to you. Are you free on the last weekend of the month? I could come on Saturday and take you both out to dinner. I want to hear everything, especially what your uncle said to the band.\n\nLots of love,\nAlex"
+  },
+  {
+   "id": "e2",
+   "title": "Essay: is it useful to think about the past?",
+   "q": "Some people say that thinking about what might have been is a waste of time. Write an essay of 140-190 words. Give reasons for and against, include a personal example, and finish with your opinion.",
+   "points": [
+    "Doy razones a favor y en contra.",
+    "Incluyo un ejemplo personal.",
+    "Termino con mi opinión clara."
+   ],
+   "model": "Most of us have asked ourselves what would have happened if we had made a different choice. Some people believe that this is a waste of time, but I am not completely convinced.\n\nIt is true that we cannot change the past. If we spend every evening thinking about our mistakes, we will have less energy for the present. In addition, we often imagine that the other option would have been perfect, when in fact it might have been worse.\n\nOn the other hand, looking back can teach us something. Two years ago I failed an important exam. When I thought about it, I realised that if I had started studying earlier, I would have passed. I changed my habits, and if I hadn't done that, I wouldn't have the job I have now.\n\nIn conclusion, I think that these questions are useful when they help us to make better decisions, but harmful when they only make us feel guilty. The best idea is to ask them once, learn the lesson and move on."
+  }
+ ],
+ "checklist": [
+  "He usado al menos dos condicionales de este tema.",
+  "No hay ningún would detrás de if.",
+  "Después de would, could y might he puesto have + participio si hablo del pasado.",
+  "Lo he leído entero otra vez y he revisado la ortografía."
+ ],
+ "repeat": [
+  {
+   "id": "s1",
+   "text": "If I had known, I would have told you.",
+   "tip": "Prueba a unir: would've told."
+  },
+  {
+   "id": "s2",
+   "text": "We wouldn't have got lost if we'd checked the map.",
+   "tip": "We'd suena casi como «wid». La d apenas se oye."
+  },
+  {
+   "id": "s3",
+   "text": "If I'd taken that job, I'd be living in Dublin now.",
+   "tip": "El primer I'd es had y el segundo es would. Suenan igual."
+  },
+  {
+   "id": "s4",
+   "text": "What would you have done in my position?",
+   "tip": "Would you se une: «wudya»."
+  },
+  {
+   "id": "s5",
+   "text": "You could have told me earlier!",
+   "tip": "Could have suena «couldəv», con la fuerza en told."
+  },
+  {
+   "id": "s6",
+   "text": "If she weren't so busy, she would have come with us.",
+   "tip": "Weren't es una sola sílaba."
+  },
+  {
+   "id": "s7",
+   "text": "I wouldn't have said anything if I'd known you were listening.",
+   "tip": "Wouldn't have suena «wúdntəv»."
+  },
+  {
+   "id": "s8",
+   "text": "If they had told us earlier, we could have changed the date.",
+   "tip": "Carga la voz en told, earlier y date."
+  },
+  {
+   "id": "s9",
+   "text": "If we'd measured it twice, we wouldn't be redoing it now.",
+   "tip": "Measured se pronuncia /méʒəd/, sin decir la u."
+  },
+  {
+   "id": "s10",
+   "text": "If I'd had more time, I would have written a shorter email.",
+   "tip": "I'd had: se oyen las dos d, casi pegadas."
+  },
+  {
+   "id": "s11",
+   "text": "We might have finished on Friday if nobody had been ill.",
+   "tip": "Might have suena «máitəv»."
+  },
+  {
+   "id": "s12",
+   "text": "If I weren't so tired, I would have gone out last night.",
+   "tip": "Tired se dice /táiəd/."
+  },
+  {
+   "id": "s13",
+   "text": "She'd have called if there had been a problem.",
+   "tip": "She'd have es she would have: «shídəv»."
+  },
+  {
+   "id": "s14",
+   "text": "If you'd asked me yesterday, I would have said yes.",
+   "tip": "Asked se dice /ɑːskt/. La k casi no se oye delante de me."
+  },
+  {
+   "id": "s15",
+   "text": "I'd be at home now if the meeting hadn't been so long.",
+   "tip": "Hadn't been: la t de hadn't casi desaparece."
+  },
+  {
+   "id": "s16",
+   "text": "They would have cancelled the order if we'd raised the price.",
+   "tip": "Raised acaba en /zd/: /reizd/."
+  },
+  {
+   "id": "s17",
+   "text": "If I'd brought a coat, I wouldn't be so cold.",
+   "tip": "Brought es /brɔːt/, sin pronunciar gh."
+  },
+  {
+   "id": "s18",
+   "text": "You'd have loved the food if you had come with us.",
+   "tip": "You'd have suena «yúdəv»."
+  },
+  {
+   "id": "s19",
+   "text": "If he'd listened to the mechanic, he would have saved a lot of money.",
+   "tip": "Listened: la t es muda, /lísənd/."
+  },
+  {
+   "id": "s20",
+   "text": "We could have walked if it hadn't been raining.",
+   "tip": "Walked acaba en /kt/ y la l es muda."
+  },
+  {
+   "id": "s21",
+   "text": "If my phone hadn't died, I would have sent you the address.",
+   "tip": "Address en inglés británico lleva la fuerza al final."
+  },
+  {
+   "id": "s22",
+   "text": "I would have bought it if it had been a bit cheaper.",
+   "tip": "Une if it had: «ifitəd»."
+  },
+  {
+   "id": "s23",
+   "text": "If they'd checked the tickets, they would have seen the mistake.",
+   "tip": "Checked acaba en /kt/, sin meter una e en medio."
+  },
+  {
+   "id": "s24",
+   "text": "Would you have done the same if you had been there?",
+   "tip": "Pregunta de sí o no: la voz sube al final."
+  }
+ ],
+ "talk": [
+  {
+   "id": "k1",
+   "q": "Talk about a time you were late for something important. What happened, and how could you have avoided it?",
+   "model": "I was late for a job interview once. I had checked the bus timetable, but it was a holiday, so there were fewer buses. If I had looked at the date, I would have left an hour earlier. They still gave me the interview, but I was so nervous that I didn't answer very well. I might have got the job if I had been calmer."
+  },
+  {
+   "id": "k2",
+   "q": "How would your life be different now if you had studied something else?",
+   "model": "I think I would have enjoyed studying history. If I had chosen it, I would probably be a teacher now, and I'd have longer holidays. But I wouldn't have met most of my friends, because we met at university. So I'm quite happy with my choice."
+  },
+  {
+   "id": "k3",
+   "q": "Think of a purchase you regret. Why did you buy it, and what would you have done with the money?",
+   "model": "I bought an exercise bike two years ago. I've used it about five times. If I'd been honest with myself, I would have known that I prefer going outside. I could have spent the money on a weekend in the mountains, and I would have a bit more space in my living room now."
+  },
+  {
+   "id": "k4",
+   "q": "Talk about some advice you ignored. What would have happened if you had listened?",
+   "model": "My sister told me not to rent my first flat because it was very noisy. I didn't listen. If I had followed her advice, I would have slept much better that year. On the other hand, it was cheap, so I wouldn't have been able to save money in a different place."
+  },
+  {
+   "id": "k5",
+   "q": "Is there a skill you don't have that would have helped you in the past? Explain when.",
+   "model": "I can't cook very well. If I were a better cook, I would have saved a lot of money when I lived alone. I remember inviting some friends for dinner and burning everything. If I had known how to make one simple dish, we wouldn't have ended up ordering pizza."
+  },
+  {
+   "id": "k6",
+   "q": "Describe a lucky moment in your life. What would have happened without that luck?",
+   "model": "I found my flat because I got off the bus at the wrong stop. There was a sign in the window, and I called the number. If I had stayed on the bus, I would never have seen it. I'd probably still be living with two flatmates who never washed the dishes."
+  },
+  {
+   "id": "k7",
+   "q": "A project or task finished late. Why, and what would you have done differently?",
+   "model": "I handed in my final essay a week late. I had saved it on an old laptop, and it stopped working the night before. If I had made a copy, I would have finished on time. I would also have talked to my teacher sooner, because she might have given me a few more days."
+  },
+  {
+   "id": "k8",
+   "q": "Talk about a film or book with an ending you would have changed.",
+   "model": "I love Titanic, but the ending makes me angry. There was space for two people on that door! If she had moved a little, he would have survived. Of course, if he had lived, the film wouldn't be so famous now, so maybe the writers were right."
+  },
+  {
+   "id": "k9",
+   "q": "What would you have done differently at school, knowing what you know now?",
+   "model": "I would have paid more attention in English classes. I thought grammar was boring, so I never practised. If I had learnt more then, I wouldn't be studying conditionals now! I would also have joined the music club, because I've always wanted to play the piano."
+  },
+  {
+   "id": "k10h",
+   "q": "Talk about a day when the weather changed your plans.",
+   "model": "Last spring we planned a day at the beach, but it started to rain on the way. If we had looked at the forecast, we would have stayed at home. In the end we found a tiny restaurant and had one of the best lunches of my life. If it hadn't rained, we would never have gone in."
+  }
+ ],
+ "fixed": [
+  "c1",
+  "g1",
+  "f1",
+  "c3",
+  "g4",
+  "c4",
+  "g6",
+  "t5"
+ ]
+}

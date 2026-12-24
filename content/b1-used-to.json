@@ -1,0 +1,382 @@
+{
+ "id": "b1-used-to",
+ "level": "B1",
+ "title": "Used to",
+ "intro": "Para lo que antes hacías o era así y ya no.",
+ "theory": [
+  {
+   "title": "Costumbres y situaciones de antes",
+   "use": "Es nuestro «solía» o «antes».",
+   "form": "used to + infinitivo",
+   "more": [
+    "I used to play the piano.",
+    "There used to be a cinema here."
+   ]
+  },
+  {
+   "title": "Preguntas y negativas",
+   "use": "Con did, y entonces use pierde la d.",
+   "form": "did + sujeto + use to / didn't use to",
+   "more": [
+    "Did you use to live in Madrid?",
+    "I didn't use to like olives."
+   ]
+  },
+  {
+   "title": "Be used to y get used to",
+   "use": "Es otra cosa: estar acostumbrado o acostumbrarse. Lleva nombre o -ing.",
+   "form": "be / get used to + nombre o -ing",
+   "more": [
+    "I'm used to getting up early.",
+    "She's getting used to the cold."
+   ]
+  },
+  {
+   "title": "Cuándo no vale",
+   "use": "Para algo que pasó una vez, o un número concreto de veces, usa pasado simple. Used to no existe en presente: di usually.",
+   "form": "una vez: pasado simple / ahora: usually",
+   "more": [
+    "I went to Paris twice.",
+    "I usually walk to work."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I use to go to the gym on Mondays.",
+   "good": "I usually go to the gym on Mondays.",
+   "why": "Para una rutina de ahora, usually."
+  },
+  {
+   "bad": "Did you used to smoke?",
+   "good": "Did you use to smoke?",
+   "why": "Con did, use sin d."
+  },
+  {
+   "bad": "I'm used to drive at night.",
+   "good": "I'm used to driving at night.",
+   "why": "Estar acostumbrado a: be used to + -ing."
+  }
+ ],
+ "fixed": [
+  "b1-used-to-8",
+  "b1-used-to-9",
+  "b1-used-to-10",
+  "b1-used-to-11",
+  "b1-used-to-12",
+  "b1-used-to-13",
+  "b1-used-to-14",
+  "b1-used-to-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-used-to-8",
+   "type": "choice",
+   "q": "When I was a child, I ___ afraid of dogs.",
+   "opts": [
+    "used to be",
+    "use to be",
+    "am used to be",
+    "used be"
+   ],
+   "a": 0,
+   "why": "Antes sí, ahora no: used to + verbo."
+  },
+  {
+   "id": "b1-used-to-9",
+   "type": "gap",
+   "q": "We ___ (used to / live) in a small village, but now we live in the city.",
+   "a": [
+    "used to live"
+   ],
+   "why": "Used to + verbo."
+  },
+  {
+   "id": "b1-used-to-10",
+   "type": "choice",
+   "q": "Did you ___ long hair?",
+   "opts": [
+    "use to have",
+    "used to have",
+    "use have",
+    "using to have"
+   ],
+   "a": 0,
+   "why": "Con did, use sin d."
+  },
+  {
+   "id": "b1-used-to-11",
+   "type": "fix",
+   "q": "I didn't used to like fish.",
+   "a": [
+    "I didn't use to like fish."
+   ],
+   "why": "Con didn't, use sin d."
+  },
+  {
+   "id": "b1-used-to-12",
+   "type": "choice",
+   "q": "I ___ go to the gym on Mondays. I love it.",
+   "opts": [
+    "usually",
+    "use to",
+    "used to",
+    "am used to"
+   ],
+   "a": 0,
+   "why": "Rutina de ahora: usually."
+  },
+  {
+   "id": "b1-used-to-13",
+   "type": "choice",
+   "q": "She's a nurse, so she's used to ___ at night.",
+   "opts": [
+    "working",
+    "work",
+    "worked",
+    "to work"
+   ],
+   "a": 0,
+   "why": "Be used to + -ing."
+  },
+  {
+   "id": "b1-used-to-14",
+   "type": "gap",
+   "q": "There ___ (used to / be) a park here before they built the car park.",
+   "a": [
+    "used to be"
+   ],
+   "why": "There used to be: antes había."
+  },
+  {
+   "id": "b1-used-to-15",
+   "type": "transform",
+   "q": "I smoked in the past, but I don't now.",
+   "stem": "I used",
+   "a": [
+    "I used to smoke{| in the past}."
+   ],
+   "why": "Used to ya dice que ahora no."
+  },
+  {
+   "id": "b1-used-to-16",
+   "type": "choice",
+   "q": "I ___ to Rome in 2019.",
+   "opts": [
+    "went",
+    "used to go",
+    "use to go",
+    "was used to go"
+   ],
+   "a": 0,
+   "why": "Una vez y con fecha: pasado simple."
+  },
+  {
+   "id": "b1-used-to-17",
+   "type": "choice",
+   "q": "Don't worry, you'll soon get used to ___ on the left.",
+   "opts": [
+    "driving",
+    "drive",
+    "drove",
+    "be driving"
+   ],
+   "a": 0,
+   "why": "Get used to + -ing."
+  },
+  {
+   "id": "b1-used-to-18",
+   "type": "choice",
+   "q": "He ___ be so quiet. What's happened?",
+   "opts": [
+    "didn't use to",
+    "didn't used",
+    "doesn't use to",
+    "wasn't used"
+   ],
+   "a": 0,
+   "why": "Antes no: didn't use to."
+  },
+  {
+   "id": "b1-used-to-19",
+   "type": "gap",
+   "q": "What music ___ (you / use to / like) when you were 15?",
+   "a": [
+    "did you use to like"
+   ],
+   "why": "Did + sujeto + use to."
+  },
+  {
+   "id": "b1-used-to-20",
+   "type": "gap",
+   "q": "My grandfather ___ (used to / tell) us stories every night.",
+   "a": [
+    "used to tell"
+   ],
+   "why": "Used to + verbo."
+  },
+  {
+   "id": "b1-used-to-21",
+   "type": "gap",
+   "q": "I can't get used to ___ (live) alone.",
+   "a": [
+    "living"
+   ],
+   "why": "Get used to + -ing."
+  },
+  {
+   "id": "b1-used-to-22",
+   "type": "fix",
+   "q": "I am used to get up early.",
+   "a": [
+    "I am used to getting up early.",
+    "I used to get up early."
+   ],
+   "why": "Estar acostumbrado: be used to + -ing."
+  },
+  {
+   "id": "b1-used-to-23",
+   "type": "fix",
+   "q": "She use to be a teacher.",
+   "a": [
+    "She used to be a teacher."
+   ],
+   "why": "En afirmativa, used con d."
+  },
+  {
+   "id": "b1-used-to-24",
+   "type": "transform",
+   "q": "He doesn't play football any more.",
+   "stem": "He used",
+   "a": [
+    "He used to play football."
+   ],
+   "why": "Antes sí, ahora no."
+  },
+  {
+   "id": "b1-used-to-25",
+   "type": "transform",
+   "q": "Now I like coffee, but before I didn't.",
+   "stem": "I didn't",
+   "a": [
+    "I didn't use to like coffee."
+   ],
+   "why": "Antes no: didn't use to."
+  },
+  {
+   "id": "b1-used-to-26",
+   "type": "translate",
+   "q": "Antes vivía en Granada.",
+   "a": [
+    "{I|He|She} used to live in Granada{| before}."
+   ],
+   "why": "Antes + imperfecto: used to."
+  },
+  {
+   "id": "b1-used-to-27",
+   "type": "translate",
+   "q": "¿Antes jugabas al tenis?",
+   "a": [
+    "Did you use to play tennis?"
+   ],
+   "why": "Did you use to, sin d."
+  },
+  {
+   "id": "b1-used-to-28",
+   "type": "translate",
+   "q": "Estoy acostumbrado al ruido.",
+   "a": [
+    "I am used to {the |}noise.",
+    "I am accustomed to {the |}noise."
+   ],
+   "why": "Be used to + nombre."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-used-to-29",
+   "words": [
+    "we",
+    "used",
+    "to",
+    "spend",
+    "every",
+    "summer",
+    "here"
+   ],
+   "a": [
+    "We used to spend every summer here."
+   ],
+   "why": "Used to + verbo."
+  },
+  {
+   "id": "b1-used-to-30",
+   "words": [
+    "there",
+    "didn't",
+    "use",
+    "to",
+    "be",
+    "so",
+    "much",
+    "traffic"
+   ],
+   "a": [
+    "There didn't use to be so much traffic."
+   ],
+   "why": "There didn't use to be: antes no había."
+  },
+  {
+   "id": "b1-used-to-31",
+   "words": [
+    "are",
+    "you",
+    "used",
+    "to",
+    "working",
+    "from",
+    "home"
+   ],
+   "a": [
+    "Are you used to working from home?"
+   ],
+   "why": "Be used to + -ing."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-used-to-32",
+   "text": "I used to walk to school with my brother."
+  },
+  {
+   "id": "b1-used-to-33",
+   "text": "She didn't use to eat vegetables."
+  },
+  {
+   "id": "b1-used-to-34",
+   "text": "I'm not used to this weather."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-used-to-35",
+   "text": "I used to live near here.",
+   "tip": "Used to se une: «yústə»."
+  },
+  {
+   "id": "b1-used-to-36",
+   "text": "Did you use to play an instrument?",
+   "tip": "Use to suena igual que used to: «yústə»."
+  },
+  {
+   "id": "b1-used-to-37",
+   "text": "I'm getting used to it.",
+   "tip": "Used to it: «yústuit»."
+  },
+  {
+   "id": "b1-used-to-38",
+   "text": "We used to be neighbours.",
+   "tip": "La gh de neighbours es muda."
+  }
+ ]
+}

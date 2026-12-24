@@ -1,0 +1,380 @@
+{
+ "id": "b2-phrasal",
+ "level": "B2",
+ "title": "Phrasal verbs: how they work",
+ "intro": "Dónde va el objeto y qué verbos se pueden separar.",
+ "theory": [
+  {
+   "title": "Separables",
+   "use": "El objeto puede ir en medio o al final.",
+   "form": "turn off the light / turn the light off",
+   "more": [
+    "Turn off the light, please.",
+    "Turn the light off, please.",
+    "She put on her coat."
+   ]
+  },
+  {
+   "title": "Con pronombre, en medio",
+   "use": "It, them, him… solo pueden ir en medio.",
+   "form": "verbo + pronombre + partícula",
+   "more": [
+    "Turn it off, please.",
+    "I'll pick you up at six."
+   ]
+  },
+  {
+   "title": "Inseparables",
+   "use": "El objeto va siempre al final, también si es un pronombre.",
+   "form": "look after, look for, run into, get over",
+   "more": [
+    "I'm looking after my nephew.",
+    "I ran into her yesterday."
+   ]
+  },
+  {
+   "title": "De tres partes",
+   "use": "Nunca se separan.",
+   "form": "look forward to, get on with, run out of, put up with",
+   "more": [
+    "We've run out of milk.",
+    "I can't put up with it any more."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "Turn off it.",
+   "good": "Turn it off.",
+   "why": "El pronombre va en medio."
+  },
+  {
+   "bad": "I'm looking my keys for.",
+   "good": "I'm looking for my keys.",
+   "why": "Look for no se separa."
+  },
+  {
+   "bad": "I'm looking after to the dog.",
+   "good": "I'm looking after the dog.",
+   "why": "La partícula ya hace de preposición: no añadas otra."
+  }
+ ],
+ "fixed": [
+  "b2-phrasal-8",
+  "b2-phrasal-9",
+  "b2-phrasal-10",
+  "b2-phrasal-11",
+  "b2-phrasal-12",
+  "b2-phrasal-13",
+  "b2-phrasal-14",
+  "b2-phrasal-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-phrasal-8",
+   "type": "choice",
+   "q": "The music is too loud. Can you ___?",
+   "opts": [
+    "turn it down",
+    "turn down it",
+    "turn down",
+    "down turn it"
+   ],
+   "a": 0,
+   "why": "Pronombre en medio."
+  },
+  {
+   "id": "b2-phrasal-9",
+   "type": "choice",
+   "q": "Who is ___ the children tonight?",
+   "opts": [
+    "looking after",
+    "looking for them",
+    "looking up",
+    "looking the"
+   ],
+   "a": 0,
+   "why": "Look after: cuidar de."
+  },
+  {
+   "id": "b2-phrasal-10",
+   "type": "gap",
+   "q": "We've run ___ of coffee. Can you buy some?",
+   "a": [
+    "out"
+   ],
+   "why": "Run out of: quedarse sin."
+  },
+  {
+   "id": "b2-phrasal-11",
+   "type": "fix",
+   "q": "I'll pick up you at eight.",
+   "a": [
+    "I will pick you up at eight."
+   ],
+   "why": "You es pronombre: en medio."
+  },
+  {
+   "id": "b2-phrasal-12",
+   "type": "choice",
+   "q": "I ___ an old friend at the airport yesterday.",
+   "opts": [
+    "ran into",
+    "ran out of",
+    "ran over to him",
+    "ran him into"
+   ],
+   "a": 0,
+   "why": "Run into: encontrarse por casualidad."
+  },
+  {
+   "id": "b2-phrasal-13",
+   "type": "gap",
+   "q": "This is important. Write it ___ before you forget.",
+   "a": [
+    "down"
+   ],
+   "why": "Write down: apuntar. It va en medio."
+  },
+  {
+   "id": "b2-phrasal-14",
+   "type": "fix",
+   "q": "I'm looking my glasses for.",
+   "a": [
+    "I am looking for my glasses."
+   ],
+   "why": "Look for no se separa."
+  },
+  {
+   "id": "b2-phrasal-15",
+   "type": "transform",
+   "q": "Please complete this form.",
+   "stem": "Please fill",
+   "a": [
+    "Please fill {in this form|this form in|out this form|this form out}."
+   ],
+   "why": "Fill in o fill out: rellenar."
+  },
+  {
+   "id": "b2-phrasal-16",
+   "type": "choice",
+   "q": "Your shoes are dirty. ___, please.",
+   "opts": [
+    "Take them off",
+    "Take off them",
+    "Take off they",
+    "Off take them"
+   ],
+   "a": 0,
+   "why": "Them va en medio."
+  },
+  {
+   "id": "b2-phrasal-17",
+   "type": "choice",
+   "q": "It took him months to ___ the flu.",
+   "opts": [
+    "get over",
+    "get on with",
+    "get it over",
+    "get by"
+   ],
+   "a": 0,
+   "why": "Get over: recuperarse de."
+  },
+  {
+   "id": "b2-phrasal-18",
+   "type": "choice",
+   "q": "The plane ___ at six this morning.",
+   "opts": [
+    "took off",
+    "took it off",
+    "took up",
+    "took over"
+   ],
+   "a": 0,
+   "why": "Take off sin objeto: despegar."
+  },
+  {
+   "id": "b2-phrasal-19",
+   "type": "gap",
+   "q": "I don't know this word. I'll look it ___.",
+   "a": [
+    "up"
+   ],
+   "why": "Look up: buscar en un diccionario o en internet."
+  },
+  {
+   "id": "b2-phrasal-20",
+   "type": "gap",
+   "q": "She grew ___ in a small village.",
+   "a": [
+    "up"
+   ],
+   "why": "Grow up: criarse."
+  },
+  {
+   "id": "b2-phrasal-21",
+   "type": "gap",
+   "q": "Don't throw those boxes ___. I need them.",
+   "a": [
+    "away",
+    "out"
+   ],
+   "why": "Throw away: tirar a la basura."
+  },
+  {
+   "id": "b2-phrasal-22",
+   "type": "fix",
+   "q": "The match was called off it because of the rain.",
+   "a": [
+    "The match was called off because of the rain."
+   ],
+   "why": "Call off: cancelar. En pasiva no lleva objeto."
+  },
+  {
+   "id": "b2-phrasal-23",
+   "type": "fix",
+   "q": "She takes after to her mother.",
+   "a": [
+    "She takes after her mother."
+   ],
+   "why": "Take after: parecerse a. Sin to."
+  },
+  {
+   "id": "b2-phrasal-24",
+   "type": "transform",
+   "q": "They cancelled the concert.",
+   "stem": "They called",
+   "a": [
+    "They called {off the concert|the concert off}."
+   ],
+   "why": "Call off: cancelar."
+  },
+  {
+   "id": "b2-phrasal-25",
+   "type": "transform",
+   "q": "I can't tolerate this noise.",
+   "stem": "I can't put",
+   "a": [
+    "I can't put up with this noise."
+   ],
+   "why": "Put up with: aguantar."
+  },
+  {
+   "id": "b2-phrasal-26",
+   "type": "translate",
+   "q": "Apágalo, por favor.",
+   "a": [
+    "{Turn|Switch} it off, please.",
+    "Please{,|} {turn|switch} it off."
+   ],
+   "why": "It en medio."
+  },
+  {
+   "id": "b2-phrasal-27",
+   "type": "translate",
+   "q": "Estoy buscando mis llaves.",
+   "a": [
+    "I am looking for my keys."
+   ],
+   "why": "Look for: buscar."
+  },
+  {
+   "id": "b2-phrasal-28",
+   "type": "translate",
+   "q": "Me recogió en la estación.",
+   "a": [
+    "{He|She} picked me up {at|from} the station."
+   ],
+   "why": "Me en medio: picked me up."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-phrasal-29",
+   "words": [
+    "can",
+    "you",
+    "turn",
+    "the",
+    "radio",
+    "on"
+   ],
+   "a": [
+    "Can you turn the radio on?",
+    "Can you turn on the radio?"
+   ],
+   "why": "Turn on se puede separar."
+  },
+  {
+   "id": "b2-phrasal-30",
+   "words": [
+    "I",
+    "gave",
+    "it",
+    "back",
+    "to",
+    "him",
+    "yesterday"
+   ],
+   "a": [
+    "I gave it back to him yesterday.",
+    "Yesterday I gave it back to him."
+   ],
+   "why": "Give back: devolver. It en medio."
+  },
+  {
+   "id": "b2-phrasal-31",
+   "words": [
+    "we",
+    "have",
+    "to",
+    "put",
+    "the",
+    "meeting",
+    "off"
+   ],
+   "a": [
+    "We have to put the meeting off.",
+    "We have to put off the meeting."
+   ],
+   "why": "Put off: aplazar. Se puede separar."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-phrasal-32",
+   "text": "Can you turn the radio down a bit?"
+  },
+  {
+   "id": "b2-phrasal-33",
+   "text": "We ran out of petrol on the motorway."
+  },
+  {
+   "id": "b2-phrasal-34",
+   "text": "I'll ring you back in five minutes."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-phrasal-35",
+   "text": "Can you pick me up at seven?",
+   "tip": "Pick me up at: «píkmiápat». La fuerza va en up."
+  },
+  {
+   "id": "b2-phrasal-36",
+   "text": "I'm trying to give up sugar.",
+   "tip": "Give up se une: «guivâp»."
+  },
+  {
+   "id": "b2-phrasal-37",
+   "text": "Take your shoes off, please.",
+   "tip": "La fuerza va en shoes y en off."
+  },
+  {
+   "id": "b2-phrasal-38",
+   "text": "I ran into Laura this morning.",
+   "tip": "Ran into se une: «raníntə»."
+  }
+ ]
+}

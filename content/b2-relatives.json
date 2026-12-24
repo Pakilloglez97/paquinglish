@@ -1,0 +1,386 @@
+{
+ "id": "b2-relatives",
+ "level": "B2",
+ "title": "Relative clauses",
+ "intro": "Para dar datos de alguien o algo, con comas y sin comas.",
+ "theory": [
+  {
+   "title": "Sin comas: dicen cuál",
+   "use": "El dato es necesario para saber de quién o de qué hablas. Who para personas, which para cosas, that para las dos.",
+   "form": "who, which, that + frase",
+   "more": [
+    "The man who lives next door is a doctor.",
+    "This is the phone that I bought."
+   ]
+  },
+  {
+   "title": "Cuándo se puede quitar",
+   "use": "Si detrás viene otro sujeto, who, which y that se pueden omitir.",
+   "form": "nombre + sujeto + verbo",
+   "more": [
+    "The film we saw was great.",
+    "The people I work with are nice."
+   ]
+  },
+  {
+   "title": "Con comas: dato extra",
+   "use": "Ya sabes de quién hablas y añades información. Aquí nunca va that ni se puede omitir.",
+   "form": ", who / which / whose… ,",
+   "more": [
+    "My sister, who lives in Leeds, is a nurse.",
+    "The hotel, which was full, had a pool."
+   ]
+  },
+  {
+   "title": "Whose, where, when y which de toda la frase",
+   "use": "Whose es cuyo. Con coma, which puede referirse a todo lo anterior.",
+   "form": "whose + nombre / , which",
+   "more": [
+    "That's the boy whose bike was stolen.",
+    "The town where I was born is tiny.",
+    "He was late again, which annoyed me."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "The man which called is my boss.",
+   "good": "The man who called is my boss.",
+   "why": "Which es para cosas. Para personas, who o that."
+  },
+  {
+   "bad": "My father, that is 70, still works.",
+   "good": "My father, who is 70, still works.",
+   "why": "Entre comas nunca va that."
+  },
+  {
+   "bad": "It's the book that I read it.",
+   "good": "It's the book that I read.",
+   "why": "El relativo ya hace de objeto: sobra it."
+  }
+ ],
+ "fixed": [
+  "b2-relatives-8",
+  "b2-relatives-9",
+  "b2-relatives-10",
+  "b2-relatives-11",
+  "b2-relatives-12",
+  "b2-relatives-13",
+  "b2-relatives-14",
+  "b2-relatives-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-relatives-8",
+   "type": "choice",
+   "q": "The woman ___ lives upstairs is a pilot.",
+   "opts": [
+    "who",
+    "which",
+    "whose",
+    "where"
+   ],
+   "a": 0,
+   "why": "Persona y sujeto: who."
+  },
+  {
+   "id": "b2-relatives-9",
+   "type": "choice",
+   "q": "I've lost the keys ___ you gave me.",
+   "opts": [
+    "that",
+    "who",
+    "whose",
+    "what"
+   ],
+   "a": 0,
+   "why": "Cosa: that o which. What no es un relativo aquí."
+  },
+  {
+   "id": "b2-relatives-10",
+   "type": "gap",
+   "q": "That's the girl ___ father is a famous actor.",
+   "a": [
+    "whose"
+   ],
+   "why": "Cuyo padre: whose."
+  },
+  {
+   "id": "b2-relatives-11",
+   "type": "fix",
+   "q": "The car that I bought it is red.",
+   "a": [
+    "The car {that |which |}I bought is red."
+   ],
+   "why": "Sobra it: el relativo ya es el objeto."
+  },
+  {
+   "id": "b2-relatives-12",
+   "type": "choice",
+   "q": "My brother, ___ lives in Rome, is getting married.",
+   "opts": [
+    "who",
+    "that",
+    "which",
+    "whom"
+   ],
+   "a": 0,
+   "why": "Entre comas no va that."
+  },
+  {
+   "id": "b2-relatives-13",
+   "type": "gap",
+   "q": "This is the village ___ I grew up.",
+   "a": [
+    "where"
+   ],
+   "why": "Lugar en el que: where."
+  },
+  {
+   "id": "b2-relatives-14",
+   "type": "choice",
+   "q": "She passed all her exams, ___ surprised everyone.",
+   "opts": [
+    "which",
+    "what",
+    "that",
+    "who"
+   ],
+   "a": 0,
+   "why": "Se refiere a toda la frase: coma + which."
+  },
+  {
+   "id": "b2-relatives-15",
+   "type": "transform",
+   "q": "I met a man. His dog can dance.",
+   "stem": "I met a man",
+   "a": [
+    "I met a man whose dog can dance."
+   ],
+   "why": "His pasa a whose."
+  },
+  {
+   "id": "b2-relatives-16",
+   "type": "choice",
+   "q": "The people ___ we met on holiday were lovely.",
+   "opts": [
+    "(nada)",
+    "which",
+    "whose",
+    "where"
+   ],
+   "a": 0,
+   "why": "Hay otro sujeto detrás (we), así que se puede omitir."
+  },
+  {
+   "id": "b2-relatives-17",
+   "type": "choice",
+   "q": "Tower Bridge, ___ opened in 1894, is still used today.",
+   "opts": [
+    "which",
+    "that",
+    "what",
+    "where"
+   ],
+   "a": 0,
+   "why": "Dato extra entre comas: which."
+  },
+  {
+   "id": "b2-relatives-18",
+   "type": "choice",
+   "q": "The hotel ___ we stayed was very noisy.",
+   "opts": [
+    "where",
+    "which",
+    "that",
+    "who"
+   ],
+   "a": 0,
+   "why": "Stayed necesita where, o which… in."
+  },
+  {
+   "id": "b2-relatives-19",
+   "type": "gap",
+   "q": "The company ___ I work for is Swedish.",
+   "a": [
+    "that",
+    "which"
+   ],
+   "why": "Cosa: that o which. También se puede omitir."
+  },
+  {
+   "id": "b2-relatives-20",
+   "type": "gap",
+   "q": "2010 was the year ___ we met.",
+   "a": [
+    "when",
+    "that",
+    "in which"
+   ],
+   "why": "Tiempo: when."
+  },
+  {
+   "id": "b2-relatives-21",
+   "type": "gap",
+   "q": "Anyone ___ wants to come must tell me today.",
+   "a": [
+    "who",
+    "that"
+   ],
+   "why": "Persona y sujeto: who o that. No se puede omitir."
+  },
+  {
+   "id": "b2-relatives-22",
+   "type": "fix",
+   "q": "My mother, that is a teacher, speaks four languages.",
+   "a": [
+    "My mother, who is a teacher, speaks four languages."
+   ],
+   "why": "Entre comas: who."
+  },
+  {
+   "id": "b2-relatives-23",
+   "type": "fix",
+   "q": "The man which phoned didn't leave his name.",
+   "a": [
+    "The man {who|that} phoned did not leave his name."
+   ],
+   "why": "Persona: who."
+  },
+  {
+   "id": "b2-relatives-24",
+   "type": "transform",
+   "q": "I'm reading a book. Ana recommended it.",
+   "stem": "I'm reading the book",
+   "a": [
+    "I'm reading the book {that |which |}Ana recommended."
+   ],
+   "why": "It desaparece."
+  },
+  {
+   "id": "b2-relatives-25",
+   "type": "transform",
+   "q": "The café was full. We wanted to eat there.",
+   "stem": "The café where",
+   "a": [
+    "The café where we wanted to eat was full."
+   ],
+   "why": "There desaparece: ya está en where."
+  },
+  {
+   "id": "b2-relatives-26",
+   "type": "translate",
+   "q": "El hombre que vive aquí es médico.",
+   "a": [
+    "The man {who lives|that lives|living} here is a doctor."
+   ],
+   "why": "Sujeto y persona: who o that."
+  },
+  {
+   "id": "b2-relatives-27",
+   "type": "translate",
+   "q": "La casa que compramos es muy vieja.",
+   "a": [
+    "The house {that |which |}we bought is {very|really} old."
+   ],
+   "why": "Hay otro sujeto (we): that se puede omitir."
+  },
+  {
+   "id": "b2-relatives-28",
+   "type": "translate",
+   "q": "Es la chica cuyo hermano conoces.",
+   "a": [
+    "{She|It|That} is the girl whose brother you know."
+   ],
+   "why": "Cuyo: whose."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-relatives-29",
+   "words": [
+    "the",
+    "film",
+    "we",
+    "saw",
+    "last",
+    "night",
+    "was",
+    "terrible"
+   ],
+   "a": [
+    "The film we saw last night was terrible."
+   ],
+   "why": "Se ha omitido that."
+  },
+  {
+   "id": "b2-relatives-30",
+   "words": [
+    "that",
+    "is",
+    "the",
+    "restaurant",
+    "where",
+    "they",
+    "met"
+   ],
+   "a": [
+    "That is the restaurant where they met."
+   ],
+   "why": "Lugar: where."
+  },
+  {
+   "id": "b2-relatives-31",
+   "words": [
+    "the",
+    "woman",
+    "whose",
+    "car",
+    "I",
+    "hit",
+    "was",
+    "furious"
+   ],
+   "a": [
+    "The woman whose car I hit was furious."
+   ],
+   "why": "Whose + nombre."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-relatives-32",
+   "text": "The people who live next door are very quiet."
+  },
+  {
+   "id": "b2-relatives-33",
+   "text": "That's the reason why I left."
+  },
+  {
+   "id": "b2-relatives-34",
+   "text": "My cousin, who is a dentist, lives in Berlin."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-relatives-35",
+   "text": "The man I spoke to was very helpful.",
+   "tip": "Spoke to: la to queda en «tə»."
+  },
+  {
+   "id": "b2-relatives-36",
+   "text": "My boss, who's from Cork, sings in a choir.",
+   "tip": "Haz una pausa corta en cada coma."
+  },
+  {
+   "id": "b2-relatives-37",
+   "text": "Is that the shop where you bought it?",
+   "tip": "Bought it se une: «bótit»."
+  },
+  {
+   "id": "b2-relatives-38",
+   "text": "He didn't call, which was strange.",
+   "tip": "Baja la voz en la parte de which."
+  }
+ ]
+}

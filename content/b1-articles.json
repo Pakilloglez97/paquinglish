@@ -1,0 +1,392 @@
+{
+ "id": "b1-articles",
+ "level": "B1",
+ "title": "Articles and quantifiers",
+ "intro": "A, the o nada, y cómo decir cuánto.",
+ "theory": [
+  {
+   "title": "A y an",
+   "use": "Una cosa cualquiera, o la primera vez que la nombras. También con profesiones.",
+   "form": "a + sonido de consonante / an + sonido de vocal",
+   "more": [
+    "She's an actress.",
+    "I waited for an hour.",
+    "I need a new bag."
+   ]
+  },
+  {
+   "title": "The y sin artículo",
+   "use": "The si está claro cuál es. Sin artículo si hablas de algo en general.",
+   "form": "the + concreto / nada + general",
+   "more": [
+    "The coffee is cold.",
+    "Coffee keeps me awake.",
+    "I love dogs."
+   ]
+  },
+  {
+   "title": "Some, any, no",
+   "use": "Some en afirmativas y al ofrecer o pedir. Any en negativas y preguntas.",
+   "form": "some / any + nombre",
+   "more": [
+    "There's some milk in the fridge.",
+    "Have you got any questions?",
+    "Would you like some tea?"
+   ]
+  },
+  {
+   "title": "Much, many, a few, a little",
+   "use": "Many y a few con lo que se cuenta. Much y a little con lo que no. A lot of, con todo.",
+   "form": "many, a few + plural / much, a little + incontable",
+   "more": [
+    "How many eggs do we need?",
+    "There isn't much time.",
+    "I've got a few ideas."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I am artist.",
+   "good": "I am an artist.",
+   "why": "Las profesiones llevan a o an."
+  },
+  {
+   "bad": "The life is short.",
+   "good": "Life is short.",
+   "why": "En general, sin the."
+  },
+  {
+   "bad": "I need some informations.",
+   "good": "I need some information.",
+   "why": "Information no tiene plural."
+  }
+ ],
+ "fixed": [
+  "b1-articles-8",
+  "b1-articles-9",
+  "b1-articles-10",
+  "b1-articles-11",
+  "b1-articles-12",
+  "b1-articles-13",
+  "b1-articles-14",
+  "b1-articles-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-articles-8",
+   "type": "choice",
+   "q": "My sister is ___ accountant.",
+   "opts": [
+    "an",
+    "a",
+    "the",
+    "(nada)"
+   ],
+   "a": 0,
+   "why": "Profesión, y empieza por vocal: an."
+  },
+  {
+   "id": "b1-articles-9",
+   "type": "choice",
+   "q": "___ dogs are friendly animals.",
+   "opts": [
+    "(nada)",
+    "The",
+    "A",
+    "Any"
+   ],
+   "a": 0,
+   "why": "Los perros en general: sin artículo."
+  },
+  {
+   "id": "b1-articles-10",
+   "type": "choice",
+   "q": "There isn't ___ sugar left.",
+   "opts": [
+    "any",
+    "some",
+    "no",
+    "many"
+   ],
+   "a": 0,
+   "why": "Negativa: any."
+  },
+  {
+   "id": "b1-articles-11",
+   "type": "fix",
+   "q": "I am teacher in a small school.",
+   "a": [
+    "I am a teacher in a small school."
+   ],
+   "why": "Profesión con a."
+  },
+  {
+   "id": "b1-articles-12",
+   "type": "gap",
+   "q": "How ___ money do you need?",
+   "a": [
+    "much"
+   ],
+   "why": "Money no se cuenta en inglés: how much."
+  },
+  {
+   "id": "b1-articles-13",
+   "type": "choice",
+   "q": "I've only got ___ friends here, but they're great.",
+   "opts": [
+    "a few",
+    "a little",
+    "much",
+    "any"
+   ],
+   "a": 0,
+   "why": "Friends se cuenta: a few."
+  },
+  {
+   "id": "b1-articles-14",
+   "type": "fix",
+   "q": "She gave me a good advice.",
+   "a": [
+    "She gave me {some |}good advice.",
+    "She gave me a good piece of advice.",
+    "She gave me a piece of good advice."
+   ],
+   "why": "Advice no se cuenta: sin a."
+  },
+  {
+   "id": "b1-articles-15",
+   "type": "transform",
+   "q": "There's no milk in the fridge.",
+   "stem": "There isn't",
+   "a": [
+    "There isn't any milk in the fridge."
+   ],
+   "why": "No = not… any."
+  },
+  {
+   "id": "b1-articles-16",
+   "type": "choice",
+   "q": "Can you close ___ door, please?",
+   "opts": [
+    "the",
+    "a",
+    "an",
+    "(nada)"
+   ],
+   "a": 0,
+   "why": "Está claro cuál: the."
+  },
+  {
+   "id": "b1-articles-17",
+   "type": "choice",
+   "q": "We waited for ___ hour.",
+   "opts": [
+    "an",
+    "a",
+    "the",
+    "some"
+   ],
+   "a": 0,
+   "why": "La h de hour no suena: an."
+  },
+  {
+   "id": "b1-articles-18",
+   "type": "choice",
+   "q": "Would you like ___ coffee?",
+   "opts": [
+    "some",
+    "much",
+    "many",
+    "a few"
+   ],
+   "a": 0,
+   "why": "Al ofrecer algo: some."
+  },
+  {
+   "id": "b1-articles-19",
+   "type": "gap",
+   "q": "Hurry up! There's only a ___ time left.",
+   "a": [
+    "little"
+   ],
+   "why": "Time no se cuenta: a little."
+  },
+  {
+   "id": "b1-articles-20",
+   "type": "gap",
+   "q": "There were too ___ people on the bus.",
+   "a": [
+    "many"
+   ],
+   "why": "People se cuenta: many."
+  },
+  {
+   "id": "b1-articles-21",
+   "type": "gap",
+   "q": "She goes to the gym three times ___ week.",
+   "a": [
+    "a",
+    "per",
+    "every",
+    "each"
+   ],
+   "why": "Tres veces por semana: a week."
+  },
+  {
+   "id": "b1-articles-22",
+   "type": "fix",
+   "q": "The money doesn't buy the happiness.",
+   "a": [
+    "Money doesn't buy happiness."
+   ],
+   "why": "En general, sin the."
+  },
+  {
+   "id": "b1-articles-23",
+   "type": "fix",
+   "q": "There is many cars today.",
+   "a": [
+    "There are {many|a lot of|lots of} cars today."
+   ],
+   "why": "Cars es plural: there are."
+  },
+  {
+   "id": "b1-articles-24",
+   "type": "transform",
+   "q": "We have a lot of eggs. (how?)",
+   "stem": "How many",
+   "a": [
+    "How many eggs {do we have|have we got|do you have|have you got}?"
+   ],
+   "why": "Eggs se cuenta: how many."
+  },
+  {
+   "id": "b1-articles-25",
+   "type": "transform",
+   "q": "I don't have any time.",
+   "stem": "I have",
+   "a": [
+    "I have no time."
+   ],
+   "why": "Not any = no."
+  },
+  {
+   "id": "b1-articles-26",
+   "type": "translate",
+   "q": "Me gusta la música.",
+   "a": [
+    "I like music."
+   ],
+   "why": "En general, sin the."
+  },
+  {
+   "id": "b1-articles-27",
+   "type": "translate",
+   "q": "No tengo mucho tiempo.",
+   "a": [
+    "I do not have {much|a lot of} time.",
+    "I have not got {much|a lot of} time."
+   ],
+   "why": "Time no se cuenta: much."
+  },
+  {
+   "id": "b1-articles-28",
+   "type": "translate",
+   "q": "Mi padre es médico.",
+   "a": [
+    "My {father|dad} is a doctor."
+   ],
+   "why": "Profesión con a."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-articles-29",
+   "words": [
+    "there",
+    "are",
+    "a",
+    "few",
+    "chairs",
+    "in",
+    "the",
+    "garden"
+   ],
+   "a": [
+    "There are a few chairs in the garden.",
+    "In the garden there are a few chairs."
+   ],
+   "why": "A few + plural."
+  },
+  {
+   "id": "b1-articles-30",
+   "words": [
+    "do",
+    "you",
+    "have",
+    "any",
+    "brothers",
+    "or",
+    "sisters"
+   ],
+   "a": [
+    "Do you have any brothers or sisters?",
+    "Do you have any sisters or brothers?"
+   ],
+   "why": "Pregunta: any."
+  },
+  {
+   "id": "b1-articles-31",
+   "words": [
+    "I",
+    "would",
+    "like",
+    "some",
+    "information",
+    "about",
+    "flights"
+   ],
+   "a": [
+    "I would like some information about flights."
+   ],
+   "why": "Information, sin plural."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-articles-32",
+   "text": "There's an apple on the table."
+  },
+  {
+   "id": "b1-articles-33",
+   "text": "We don't have much bread left."
+  },
+  {
+   "id": "b1-articles-34",
+   "text": "The people here are very friendly."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-articles-35",
+   "text": "Can I have a glass of water?",
+   "tip": "A glass of: «əglásəv»."
+  },
+  {
+   "id": "b1-articles-36",
+   "text": "There's an hour left.",
+   "tip": "An hour se une: «ənáuə»."
+  },
+  {
+   "id": "b1-articles-37",
+   "text": "I'd like some more, please.",
+   "tip": "Some es débil: «səm»."
+  },
+  {
+   "id": "b1-articles-38",
+   "text": "The end of the film was sad.",
+   "tip": "Ante vocal, the suena «dhi»: dhi end."
+  }
+ ]
+}

@@ -1,0 +1,383 @@
+{
+ "id": "b1-relatives",
+ "level": "B1",
+ "title": "Basic relative clauses",
+ "intro": "Para explicar de qué persona, cosa o lugar hablas.",
+ "theory": [
+  {
+   "title": "Who, para personas",
+   "use": "Une dos frases sobre la misma persona. También vale that.",
+   "form": "persona + who / that + verbo",
+   "more": [
+    "She's the woman who lives upstairs.",
+    "I know a man that speaks six languages."
+   ]
+  },
+  {
+   "title": "Which, para cosas",
+   "use": "También vale that, que es lo más normal al hablar.",
+   "form": "cosa + which / that",
+   "more": [
+    "This is the bus that goes to the airport.",
+    "I bought a lamp which doesn't work."
+   ]
+  },
+  {
+   "title": "Where, para lugares",
+   "use": "El sitio en el que pasa algo.",
+   "form": "lugar + where + sujeto + verbo",
+   "more": [
+    "That's the school where I studied.",
+    "Is there a shop where I can buy stamps?"
+   ]
+  },
+  {
+   "title": "Sin repetir el pronombre",
+   "use": "Who, which y that ya hacen de sujeto o de objeto. No añadas he, she o it. Si detrás viene otro sujeto, puedes quitar that.",
+   "form": "the book (that) I read",
+   "more": [
+    "The book that I read was great.",
+    "The pizza we ordered was cold."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "The people which live here are nice.",
+   "good": "The people who live here are nice.",
+   "why": "Personas: who."
+  },
+  {
+   "bad": "The book that I read it was good.",
+   "good": "The book that I read was good.",
+   "why": "Sobra it."
+  },
+  {
+   "bad": "This is the house where we bought.",
+   "good": "This is the house that we bought.",
+   "why": "Compras la casa, no compras en ella: that."
+  }
+ ],
+ "fixed": [
+  "b1-relatives-8",
+  "b1-relatives-9",
+  "b1-relatives-10",
+  "b1-relatives-11",
+  "b1-relatives-12",
+  "b1-relatives-13",
+  "b1-relatives-14",
+  "b1-relatives-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-relatives-8",
+   "type": "choice",
+   "q": "A vet is a doctor ___ looks after animals.",
+   "opts": [
+    "who",
+    "which",
+    "where",
+    "what"
+   ],
+   "a": 0,
+   "why": "Persona: who."
+  },
+  {
+   "id": "b1-relatives-9",
+   "type": "choice",
+   "q": "A fridge is a machine ___ keeps food cold.",
+   "opts": [
+    "which",
+    "who",
+    "where",
+    "what"
+   ],
+   "a": 0,
+   "why": "Cosa: which o that."
+  },
+  {
+   "id": "b1-relatives-10",
+   "type": "gap",
+   "q": "This is the hotel ___ we stayed last year.",
+   "a": [
+    "where"
+   ],
+   "why": "Lugar en el que: where."
+  },
+  {
+   "id": "b1-relatives-11",
+   "type": "fix",
+   "q": "The man which works here is my uncle.",
+   "a": [
+    "The man {who|that} works here is my uncle."
+   ],
+   "why": "Persona: who o that."
+  },
+  {
+   "id": "b1-relatives-12",
+   "type": "choice",
+   "q": "The film ___ was very sad.",
+   "opts": [
+    "we saw",
+    "who we saw",
+    "we saw it",
+    "what we saw"
+   ],
+   "a": 0,
+   "why": "Se puede omitir that, y sobra it."
+  },
+  {
+   "id": "b1-relatives-13",
+   "type": "gap",
+   "q": "The girl ___ sits next to me is from Poland.",
+   "a": [
+    "who",
+    "that"
+   ],
+   "why": "Persona: who o that."
+  },
+  {
+   "id": "b1-relatives-14",
+   "type": "fix",
+   "q": "The cake that you made it was delicious.",
+   "a": [
+    "The cake {that |which |}you made was delicious."
+   ],
+   "why": "Sobra it."
+  },
+  {
+   "id": "b1-relatives-15",
+   "type": "transform",
+   "q": "I have a friend. She lives in Tokyo.",
+   "stem": "I have a friend",
+   "a": [
+    "I have a friend {who|that} lives in Tokyo."
+   ],
+   "why": "She pasa a who."
+  },
+  {
+   "id": "b1-relatives-16",
+   "type": "choice",
+   "q": "Do you know a place ___ I can park?",
+   "opts": [
+    "where",
+    "which",
+    "that",
+    "who"
+   ],
+   "a": 0,
+   "why": "Lugar en el que: where."
+  },
+  {
+   "id": "b1-relatives-17",
+   "type": "choice",
+   "q": "I don't like people ___ talk during films.",
+   "opts": [
+    "who",
+    "which",
+    "where",
+    "what"
+   ],
+   "a": 0,
+   "why": "Personas: who."
+  },
+  {
+   "id": "b1-relatives-18",
+   "type": "choice",
+   "q": "Is this the train ___ to Bristol?",
+   "opts": [
+    "that goes",
+    "goes",
+    "who goes",
+    "where goes"
+   ],
+   "a": 0,
+   "why": "Train es sujeto: that no se puede quitar."
+  },
+  {
+   "id": "b1-relatives-19",
+   "type": "gap",
+   "q": "A waiter is a person ___ works in a restaurant.",
+   "a": [
+    "who",
+    "that"
+   ],
+   "why": "Persona: who o that."
+  },
+  {
+   "id": "b1-relatives-20",
+   "type": "gap",
+   "q": "The shoes ___ I bought are too small.",
+   "a": [
+    "that",
+    "which"
+   ],
+   "why": "Cosa: that o which. También se puede omitir."
+  },
+  {
+   "id": "b1-relatives-21",
+   "type": "gap",
+   "q": "That's the café ___ we first met.",
+   "a": [
+    "where"
+   ],
+   "why": "Lugar en el que: where."
+  },
+  {
+   "id": "b1-relatives-22",
+   "type": "fix",
+   "q": "She's the teacher what helped me.",
+   "a": [
+    "She is the teacher {who|that} helped me."
+   ],
+   "why": "What no sirve aquí."
+  },
+  {
+   "id": "b1-relatives-23",
+   "type": "fix",
+   "q": "I know a man speaks Chinese.",
+   "a": [
+    "I know a man {who|that} speaks Chinese."
+   ],
+   "why": "Si es el sujeto, who no se puede quitar."
+  },
+  {
+   "id": "b1-relatives-24",
+   "type": "transform",
+   "q": "This is the shop. I buy my bread there.",
+   "stem": "This is the shop",
+   "a": [
+    "This is the shop where I buy my bread."
+   ],
+   "why": "There pasa a where."
+  },
+  {
+   "id": "b1-relatives-25",
+   "type": "transform",
+   "q": "You lent me a book. I've lost it.",
+   "stem": "I've lost the book",
+   "a": [
+    "I've lost the book {that |which |}you lent me."
+   ],
+   "why": "It desaparece."
+  },
+  {
+   "id": "b1-relatives-26",
+   "type": "translate",
+   "q": "La mujer que vive aquí es italiana.",
+   "a": [
+    "The woman {who|that} lives here is Italian."
+   ],
+   "why": "Persona y sujeto: who o that."
+  },
+  {
+   "id": "b1-relatives-27",
+   "type": "translate",
+   "q": "El libro que compré es muy bueno.",
+   "a": [
+    "The book {that |which |}I bought is {very|really} good."
+   ],
+   "why": "Se puede omitir that."
+  },
+  {
+   "id": "b1-relatives-28",
+   "type": "translate",
+   "q": "Este es el bar donde trabajo.",
+   "a": [
+    "This is the {bar|pub} where I work.",
+    "This is the {bar|pub} {that |which |}I work {in|at}."
+   ],
+   "why": "Lugar: where."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-relatives-29",
+   "words": [
+    "the",
+    "woman",
+    "who",
+    "called",
+    "you",
+    "is",
+    "my",
+    "boss"
+   ],
+   "a": [
+    "The woman who called you is my boss.",
+    "The woman who is my boss called you."
+   ],
+   "why": "Who + verbo."
+  },
+  {
+   "id": "b1-relatives-30",
+   "words": [
+    "the",
+    "keys",
+    "you",
+    "lost",
+    "are",
+    "on",
+    "the",
+    "table"
+   ],
+   "a": [
+    "The keys you lost are on the table."
+   ],
+   "why": "Se ha omitido that."
+  },
+  {
+   "id": "b1-relatives-31",
+   "words": [
+    "this",
+    "is",
+    "the",
+    "street",
+    "where",
+    "I",
+    "grew",
+    "up"
+   ],
+   "a": [
+    "This is the street where I grew up."
+   ],
+   "why": "Lugar: where."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-relatives-32",
+   "text": "The man who called was very polite."
+  },
+  {
+   "id": "b1-relatives-33",
+   "text": "I want a phone that takes good photos."
+  },
+  {
+   "id": "b1-relatives-34",
+   "text": "This is the park where we met."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-relatives-35",
+   "text": "She's the one who told me.",
+   "tip": "The one who: «dhəwánhu»."
+  },
+  {
+   "id": "b1-relatives-36",
+   "text": "The food we ate was amazing.",
+   "tip": "Sin that. Haz una pausa mínima antes de was."
+  },
+  {
+   "id": "b1-relatives-37",
+   "text": "That's the place where I work.",
+   "tip": "Place where: sin pausa."
+  },
+  {
+   "id": "b1-relatives-38",
+   "text": "Is this the bag you wanted?",
+   "tip": "Wanted: dos sílabas."
+  }
+ ]
+}

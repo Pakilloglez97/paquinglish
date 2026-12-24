@@ -1,0 +1,410 @@
+{
+ "id": "b2-like-as",
+ "level": "B2",
+ "title": "Like, as, as if",
+ "intro": "Para comparar, decir de qué trabajas y contar qué parece.",
+ "theory": [
+  {
+   "title": "Like, parecido a",
+   "use": "Like compara: es parecido, pero no lo es.",
+   "form": "like + nombre",
+   "more": [
+    "She swims like a fish.",
+    "It's like a dream."
+   ]
+  },
+  {
+   "title": "As, en calidad de",
+   "use": "As dice lo que algo es de verdad: un trabajo o una función.",
+   "form": "as + nombre",
+   "more": [
+    "I worked as a waiter.",
+    "We use this room as an office."
+   ]
+  },
+  {
+   "title": "As, tal como",
+   "use": "Delante de una frase con verbo, as. Like también se oye, pero es informal.",
+   "form": "as + sujeto + verbo",
+   "more": [
+    "Do as I say.",
+    "As you know, we're moving."
+   ]
+  },
+  {
+   "title": "As if y as though",
+   "use": "«Como si». Con pasado, algo que no es real.",
+   "form": "as if / as though + frase",
+   "more": [
+    "It looks as if it's going to rain.",
+    "He acts as if he owned the place."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I work like a teacher.",
+   "good": "I work as a teacher.",
+   "why": "Es tu trabajo de verdad: as."
+  },
+  {
+   "bad": "She looks as her mother.",
+   "good": "She looks like her mother.",
+   "why": "Se parece: like."
+  },
+  {
+   "bad": "How is your new teacher like?",
+   "good": "What is your new teacher like?",
+   "why": "Cómo es: what… like."
+  }
+ ],
+ "fixed": [
+  "b2-like-as-8",
+  "b2-like-as-9",
+  "b2-like-as-10",
+  "b2-like-as-11",
+  "b2-like-as-12",
+  "b2-like-as-13",
+  "b2-like-as-14",
+  "b2-like-as-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-like-as-8",
+   "type": "choice",
+   "q": "He's 40, but he behaves ___ a child.",
+   "opts": [
+    "like",
+    "as",
+    "as if",
+    "how"
+   ],
+   "a": 0,
+   "why": "No es un niño: like."
+  },
+  {
+   "id": "b2-like-as-9",
+   "type": "choice",
+   "q": "She's been working ___ a tour guide since May.",
+   "opts": [
+    "as",
+    "like",
+    "as if",
+    "how"
+   ],
+   "a": 0,
+   "why": "Es su trabajo: as."
+  },
+  {
+   "id": "b2-like-as-10",
+   "type": "gap",
+   "q": "It looks as ___ they've gone out. All the lights are off.",
+   "a": [
+    "if",
+    "though"
+   ],
+   "why": "As if: como si, parece que."
+  },
+  {
+   "id": "b2-like-as-11",
+   "type": "gap",
+   "q": "What's the weather ___ in Dublin?",
+   "a": [
+    "like"
+   ],
+   "why": "Cómo es: what… like."
+  },
+  {
+   "id": "b2-like-as-12",
+   "type": "fix",
+   "q": "He eats as a horse.",
+   "a": [
+    "He eats like a horse."
+   ],
+   "why": "Compara: like."
+  },
+  {
+   "id": "b2-like-as-13",
+   "type": "choice",
+   "q": "We used a box ___ a table.",
+   "opts": [
+    "as",
+    "like",
+    "as if",
+    "so"
+   ],
+   "a": 0,
+   "why": "Hizo de mesa: as."
+  },
+  {
+   "id": "b2-like-as-14",
+   "type": "fix",
+   "q": "She talks as if she would know everything.",
+   "a": [
+    "She talks {as if|as though} she {knew|knows} everything."
+   ],
+   "why": "Detrás de as if, nada de would."
+  },
+  {
+   "id": "b2-like-as-15",
+   "type": "transform",
+   "q": "He seems tired. (look / if)",
+   "stem": "He looks as if",
+   "a": [
+    "He looks as if he is tired.",
+    "He looks as if he were tired.",
+    "He looks as if he was tired."
+   ],
+   "why": "Look as if + frase."
+  },
+  {
+   "id": "b2-like-as-16",
+   "type": "choice",
+   "q": "___ I said before, the shop closes at two.",
+   "opts": [
+    "As",
+    "As if",
+    "Like if",
+    "How"
+   ],
+   "a": 0,
+   "why": "Tal como: as."
+  },
+  {
+   "id": "b2-like-as-17",
+   "type": "choice",
+   "q": "This tastes ___ chicken, but it's tofu.",
+   "opts": [
+    "like",
+    "as",
+    "as if",
+    "how"
+   ],
+   "a": 0,
+   "why": "Se parece: like."
+  },
+  {
+   "id": "b2-like-as-18",
+   "type": "choice",
+   "q": "I like green vegetables, ___ spinach and broccoli.",
+   "opts": [
+    "such as",
+    "as",
+    "so as",
+    "as if"
+   ],
+   "a": 0,
+   "why": "Por ejemplo: such as."
+  },
+  {
+   "id": "b2-like-as-19",
+   "type": "choice",
+   "q": "He spent the money as if he ___ a millionaire.",
+   "opts": [
+    "were",
+    "is being",
+    "would be",
+    "be"
+   ],
+   "a": 0,
+   "why": "No lo es: as if + were o was."
+  },
+  {
+   "id": "b2-like-as-20",
+   "type": "gap",
+   "q": "You look just ___ your brother. Are you twins?",
+   "a": [
+    "like"
+   ],
+   "why": "Se parece: like."
+  },
+  {
+   "id": "b2-like-as-21",
+   "type": "gap",
+   "q": "She got a summer job ___ a lifeguard.",
+   "a": [
+    "as"
+   ],
+   "why": "Es su trabajo: as."
+  },
+  {
+   "id": "b2-like-as-22",
+   "type": "gap",
+   "q": "He looked at me as if I ___ (be) mad.",
+   "a": [
+    "were",
+    "was"
+   ],
+   "why": "No es real: were o was."
+  },
+  {
+   "id": "b2-like-as-23",
+   "type": "fix",
+   "q": "How does your new flat look like?",
+   "a": [
+    "What does your new flat look like?",
+    "How does your new flat look?"
+   ],
+   "why": "What… look like, o how… look."
+  },
+  {
+   "id": "b2-like-as-24",
+   "type": "fix",
+   "q": "It sounds as a good idea.",
+   "a": [
+    "It sounds like a good idea."
+   ],
+   "why": "Delante de nombre, sound like."
+  },
+  {
+   "id": "b2-like-as-25",
+   "type": "fix",
+   "q": "My uncle worked like a pilot for ten years.",
+   "a": [
+    "My uncle worked as a pilot for ten years."
+   ],
+   "why": "Era piloto: as."
+  },
+  {
+   "id": "b2-like-as-26",
+   "type": "transform",
+   "q": "Lucy and her sister are very similar. (look)",
+   "stem": "Lucy looks",
+   "a": [
+    "Lucy looks {just |a lot |very much |}like her sister.",
+    "Lucy looks {exactly |}like her sister.",
+    "Lucy looks {very |}similar to her sister."
+   ],
+   "why": "Look like."
+  },
+  {
+   "id": "b2-like-as-27",
+   "type": "transform",
+   "q": "I think it's going to snow. (look / if)",
+   "stem": "It looks",
+   "a": [
+    "It looks {as if|as though|like} it is going to snow."
+   ],
+   "why": "Look as if + frase."
+  },
+  {
+   "id": "b2-like-as-28",
+   "type": "translate",
+   "q": "¿Cómo es tu hermana?",
+   "a": [
+    "What is your sister like?"
+   ],
+   "why": "Cómo es: what… like."
+  },
+  {
+   "id": "b2-like-as-29",
+   "type": "translate",
+   "q": "Trabajo de camarero.",
+   "a": [
+    "I work as a {waiter|waitress|bartender|barman|barmaid}.",
+    "I am working as a {waiter|waitress|bartender|barman|barmaid}."
+   ],
+   "why": "Tu trabajo: as."
+  },
+  {
+   "id": "b2-like-as-30",
+   "type": "translate",
+   "q": "Parece una buena idea.",
+   "a": [
+    "It {sounds|looks|seems} like a good idea.",
+    "It seems a good idea.",
+    "That {sounds|looks|seems} like a good idea.",
+    "It seems to be a good idea."
+   ],
+   "why": "Delante de nombre, like."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-like-as-31",
+   "words": [
+    "it",
+    "feels",
+    "as",
+    "if",
+    "I",
+    "have",
+    "known",
+    "you",
+    "for",
+    "years"
+   ],
+   "a": [
+    "It feels as if I have known you for years."
+   ],
+   "why": "As if + frase."
+  },
+  {
+   "id": "b2-like-as-32",
+   "words": [
+    "he",
+    "treats",
+    "me",
+    "like",
+    "a",
+    "child"
+   ],
+   "a": [
+    "He treats me like a child."
+   ],
+   "why": "Compara: like."
+  },
+  {
+   "id": "b2-like-as-33",
+   "words": [
+    "there's",
+    "nothing",
+    "like",
+    "a",
+    "cup",
+    "of",
+    "tea"
+   ],
+   "a": [
+    "There's nothing like a cup of tea."
+   ],
+   "why": "Nothing like: nada como."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-like-as-34",
+   "text": "You look as if you've seen a ghost."
+  },
+  {
+   "id": "b2-like-as-35",
+   "text": "As you know, the office is closed on Friday."
+  },
+  {
+   "id": "b2-like-as-36",
+   "text": "What was the food like?"
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-like-as-37",
+   "text": "What's it like?",
+   "tip": "Va todo unido: «uótsit láik»."
+  },
+  {
+   "id": "b2-like-as-38",
+   "text": "You look like your dad.",
+   "tip": "Look like: se oye una sola k."
+  },
+  {
+   "id": "b2-like-as-39",
+   "text": "It looks as if it's going to rain.",
+   "tip": "As if se une: «asíf»."
+  },
+  {
+   "id": "b2-like-as-40",
+   "text": "She works as a nurse.",
+   "tip": "As a es débil: «asa»."
+  }
+ ]
+}

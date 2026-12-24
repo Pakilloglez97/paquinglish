@@ -1,0 +1,226 @@
+/**
+ * Paquinglish: cuentas y progreso.
+ * 1) Ejecuta preparar() una vez. Crea una hoja privada en tu Drive y una clave secreta que solo vive aquí.
+ * 2) Implementa como aplicación web: ejecutar como "Yo", acceso "Cualquier usuario".
+ *
+ * No se guarda ninguna contraseña ni código: solo su huella (HMAC-SHA256 con sal y clave secreta).
+ * La contraseña ni siquiera llega aquí: el móvil envía una clave derivada con PBKDF2.
+ */
+var MAX_CUENTAS = 60;          // tope, para que nadie llene la hoja
+var MAX_FALLOS = 5, BLOQUEO_MIN = 15;
+var CODIGO_MIN = 15, CODIGO_INTENTOS = 5, CORREOS_DIA = 5;
+var AVISOS_DIA = 100, AVISOS_TOTAL = 3000;
+var SESION_DIAS = 180, TROZO = 45000, TROZOS = 12; // una celda no admite más de 50.000 caracteres
+var COLS = ['user', 'salt', 'pass', 'rec', 'email', 'fails', 'lock', 'rcode', 'rexp', 'rtries', 'pmail', 'mcode', 'mexp', 'mtries', 'sday', 'sn', 'created', 'logros', 'cat'].concat(Array.apply(null, Array(TROZOS)).map(function (_, i) { return 'p' + (i + 1); }));
+var GENERICO = 'Usuario, contraseña o código incorrectos.';
+
+function preparar() {
+  var p = PropertiesService.getScriptProperties();
+  if (!p.getProperty('PEPPER')) p.setProperty('PEPPER', azar_() + azar_());
+  if (!p.getProperty('HOJA')) {
+    var ss = SpreadsheetApp.create('Paquinglish - cuentas');
+    var u = ss.getSheets()[0].setName('Usuarios'), s = ss.insertSheet('Sesiones');
+    if (u.getMaxColumns() < COLS.length) u.insertColumnsAfter(u.getMaxColumns(), COLS.length - u.getMaxColumns());
+    u.getRange(1, 1, u.getMaxRows(), COLS.length).setNumberFormat('@'); u.appendRow(COLS);
+    s.getRange(1, 1, s.getMaxRows(), 3).setNumberFormat('@'); s.appendRow(['token', 'user', 'exp']);
+    p.setProperty('HOJA', ss.getId());
+  }
+  MailApp.getRemainingDailyQuota(); // para que Google pida ahora el permiso de correo
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock(), out;
+  try {
+    lock.waitLock(20000);
+    var d = JSON.parse(e.postData.contents), f = Object.prototype.hasOwnProperty.call(ACCIONES, d.action) && ACCIONES[d.action];
+    if (!f) throw fallo_('Acción desconocida.');
+    out = f(d) || {}; out.ok = true;
+  } catch (err) {
+    if (!err.visible) console.error(err);
+    out = { ok: false, error: err.visible ? err.message : 'Algo ha fallado. Prueba otra vez.', code: err.code || '' };
+  } finally { lock.releaseLock(); }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+var ACCIONES = {
+  register: function (d) {
+    var user = usuario_(d.user), t = tabla_('Usuarios');
+    if (buscar_(t, user)) throw fallo_('Ese usuario ya existe. Elige otro.');
+    if (t.rows.length >= MAX_CUENTAS) throw fallo_('No se admiten más cuentas.');
+    var r = { user: user, salt: azar_(), created: new Date().toISOString() }, code = nuevoRec_(r);
+    r.pass = huella_(clave_(d.key), r.salt);
+    t.sheet.appendRow(COLS.map(function (c) { return texto_(r[c]); }));
+    return { token: sesion_(user), user: user, recovery: code };
+  },
+  login: function (d) {
+    var r = comprobar_(d.user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); });
+    return { token: sesion_(r.user), user: r.user };
+  },
+  load: function (d) {
+    var r = conSesion_(d); return { progress: COLS.slice(-TROZOS).map(function (c) { return r[c].slice(1); }).join(''), email: oculto_(r.email) };
+  },
+  save: function (d) {
+    var r = conSesion_(d), s = String(d.progress || '');
+    var p = JSON.parse(s); if (s.length > TROZO * TROZOS) throw fallo_('El progreso ocupa demasiado.');
+    for (var i = 0; i < TROZOS; i++) r['p' + (i + 1)] = '.' + s.slice(i * TROZO, (i + 1) * TROZO); // el punto evita que la hoja quite un apóstrofo inicial
+    r.logros = Math.min(30, Object.keys((p && p.got) || {}).length); r.cat = Math.max(0, Math.min(6, Math.floor(Number(p && p.cat)) || 0));
+    escribir_(r);
+  },
+  // Solo usuario, categoría y número de logros. Nunca correos
+  ranking: function (d) {
+    var yo = conSesion_(d).user, l = tabla_('Usuarios').rows.map(function (r) { return { user: r.user, logros: Number(r.logros) || 0, cat: Number(r.cat) || 0, yo: r.user === yo }; });
+    l.sort(function (a, b) { return b.logros - a.logros || (a.user < b.user ? -1 : 1); });
+    l.forEach(function (x, i) { x.pos = i && l[i - 1].logros === x.logros ? l[i - 1].pos : i + 1; });
+    return { top: l.slice(0, 7), yo: l.filter(function (x) { return x.yo; })[0] };
+  },
+  // «Esto está mal». Van a la pestaña Avisos, que se crea sola con el primero
+  report: function (d) {
+    var user = conSesion_(d).user, t = avisos_(), hoy = new Date().toISOString().slice(0, 10), ya = {}, n = 0;
+    t.rows.forEach(function (r) { ya[r.id] = 1; if (r.user === user && r.fecha.slice(0, 10) === hoy) n++; });
+    var list = (Array.isArray(d.items) ? d.items : []).slice(0, 50).filter(function (x) { return x && /^av[a-z0-9]{6,30}$/.test(String(x.id)) && !ya[x.id]; });
+    if (n + list.length > AVISOS_DIA || t.rows.length + list.length > AVISOS_TOTAL) throw fallo_('Demasiados avisos por hoy.');
+    if (!list.length) return;
+    var v = list.map(function (x) { return [x.id, new Date().toISOString(), user, x.item, x.why, x.q, x.a, x.ok, x.note].map(plano_); });
+    t.sheet.getRange(t.rows.length + 2, 1, v.length, v[0].length).setNumberFormat('@').setValues(v);
+  },
+  // Reto del día. Sin aciertos, solo devuelve la lista. Cuenta el primer intento de cada uno
+  reto: function (d) {
+    var user = conSesion_(d).user, t = retos_(), hoy = Math.floor(Date.now() / 864e5), dia = Math.floor(Number(d.day)), lv = String(d.lv);
+    if (!(Math.abs(dia - hoy) <= 1) || ['B1', 'B2', 'C1'].indexOf(lv) < 0) throw fallo_('Ese reto ya no está abierto.');
+    var l = t.rows.filter(function (r) { return Number(r.dia) === dia && r.nivel === lv; });
+    if (d.n !== undefined && !l.some(function (r) { return r.user === user; })) {
+      var n = Math.floor(Number(d.n)), hits = Math.floor(Number(d.hits));
+      if (!(n >= 1 && n <= 20 && hits >= 0 && hits <= n)) throw fallo_('El resultado no es válido.');
+      t.rows.filter(function (r) { return Number(r.dia) < hoy - 30; }).reverse().forEach(function (r) { t.sheet.deleteRow(r.row); });
+      t.sheet.appendRow([String(dia), lv, user, String(hits), String(n)]); l.push({ user: user, hits: hits, n: n });
+    }
+    l = l.map(function (r) { return { user: r.user, hits: Number(r.hits), n: Number(r.n), yo: r.user === user }; });
+    l.sort(function (a, b) { return b.hits / b.n - a.hits / a.n || (a.user < b.user ? -1 : 1); });
+    l.forEach(function (x, i) { x.pos = i && l[i - 1].hits / l[i - 1].n === x.hits / x.n ? l[i - 1].pos : i + 1; });
+    return { list: l.slice(0, 20) };
+  },
+  logout: function (d) { cerrar_(function (s) { return s.token === huella_(String(d.token), 'sesion'); }); },
+
+  // Recuperar con el código que se dio al crear la cuenta
+  recover: function (d) {
+    var r = comprobar_(d.user, function (r) { return r.rec === huella_(limpio_(d.code), r.salt); });
+    return cambiarClave_(r, d.key);
+  },
+  // Pedir un código por correo. Responde igual exista o no la cuenta o el correo
+  emailCode: function (d) {
+    var r = buscar_(tabla_('Usuarios'), usuario_(d.user));
+    if (r && r.email && Number(r.lock) < Date.now() && cupo_(r)) {
+      var c = seis_(); r.rcode = huella_(c, r.salt); r.rexp = Date.now() + CODIGO_MIN * 6e4; r.rtries = 0; escribir_(r);
+      correo_(r.email, 'Código para recuperar tu cuenta', c);
+    }
+  },
+  recoverEmail: function (d) {
+    var r = buscar_(tabla_('Usuarios'), usuario_(d.user));
+    if (!r || !gastar_(r, 'r', d.code)) throw fallo_('El código no es correcto o ha caducado.');
+    return cambiarClave_(r, d.key);
+  },
+
+  // El correo solo sirve para recuperar cuando se confirma con un código
+  setEmail: function (d) {
+    var s = conSesion_(d), r = comprobar_(s.user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); }), m = String(d.email || '').trim();
+    if (!m) { r.email = r.pmail = r.mcode = r.rcode = ''; escribir_(r); return { email: '' }; }
+    if (m.length > 120 || !/^[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(m)) throw fallo_('Ese correo no parece válido.');
+    if (!cupo_(r)) throw fallo_('Has pedido demasiados códigos hoy. Prueba mañana.');
+    var c = seis_(); r.pmail = m; r.mcode = huella_(c, r.salt); r.mexp = Date.now() + CODIGO_MIN * 6e4; r.mtries = 0; escribir_(r);
+    correo_(m, 'Confirma tu correo', c);
+  },
+  confirmEmail: function (d) {
+    var r = conSesion_(d);
+    if (!gastar_(r, 'm', d.code)) throw fallo_('El código no es correcto o ha caducado.');
+    r.email = r.pmail; r.pmail = ''; escribir_(r); return { email: oculto_(r.email) };
+  },
+  deleteAccount: function (d) {
+    var s = conSesion_(d), r = comprobar_(s.user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); });
+    cerrar_(function (x) { return x.user === r.user; }); retos_().rows.filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); }); r.sheet.deleteRow(r.row);
+  }
+};
+
+/* ---------- seguridad ---------- */
+function comprobar_(user, bien) {
+  var r = buscar_(tabla_('Usuarios'), usuario_(user));
+  if (!r) throw fallo_(GENERICO);
+  if (Number(r.lock) > Date.now()) throw fallo_('Demasiados intentos. Espera ' + BLOQUEO_MIN + ' minutos y prueba otra vez.');
+  if (!bien(r)) {
+    r.fails = Number(r.fails) + 1; if (r.fails >= MAX_FALLOS) { r.fails = 0; r.lock = Date.now() + BLOQUEO_MIN * 6e4; }
+    escribir_(r); throw fallo_(GENERICO);
+  }
+  if (Number(r.fails)) { r.fails = 0; escribir_(r); }
+  return r;
+}
+// Código de 6 cifras: caduca, tiene intentos contados y solo vale una vez. k: 'r' recuperar, 'm' confirmar correo
+function gastar_(r, k, code) {
+  if (!r[k + 'code'] || Number(r[k + 'exp']) < Date.now()) return false;
+  var ok = r[k + 'code'] === huella_(String(code || '').replace(/\D/g, ''), r.salt);
+  r[k + 'tries'] = Number(r[k + 'tries']) + 1;
+  if (ok || r[k + 'tries'] >= CODIGO_INTENTOS) r[k + 'code'] = '';
+  escribir_(r); return ok;
+}
+function cambiarClave_(r, key) {
+  r.pass = huella_(clave_(key), r.salt); r.fails = 0; r.lock = 0; r.rcode = '';
+  var code = nuevoRec_(r); escribir_(r);
+  cerrar_(function (s) { return s.user === r.user; });
+  return { token: sesion_(r.user), user: r.user, recovery: code };
+}
+function cupo_(r) {
+  var hoy = new Date().toISOString().slice(0, 10); if (r.sday !== hoy) { r.sday = hoy; r.sn = 0; }
+  if (Number(r.sn) >= CORREOS_DIA) return false; r.sn = Number(r.sn) + 1; return true;
+}
+function nuevoRec_(r) {
+  var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, azar_() + azar_()), c = '';
+  for (var i = 0; i < 16; i++) c += abc[(b[i] + 256) % 32];
+  r.rec = huella_(c, r.salt); return c.match(/.{4}/g).join('-');
+}
+function seis_() {
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, azar_() + azar_()), n = 0;
+  for (var i = 0; i < 6; i++) n = n * 256 + (b[i] + 256) % 256;
+  return ('00000' + n % 1000000).slice(-6);
+}
+function azar_() { return Utilities.getUuid().replace(/-/g, ''); }
+function huella_(v, salt) {
+  var k = PropertiesService.getScriptProperties().getProperty('PEPPER'); if (!k) throw new Error('Falta ejecutar preparar()');
+  return Utilities.base64Encode(Utilities.computeHmacSha256Signature(salt + ':' + v, k));
+}
+function sesion_(user) {
+  var t = azar_() + azar_(); cerrar_(function (s) { return Number(s.exp) < Date.now(); });
+  tabla_('Sesiones').sheet.appendRow([huella_(t, 'sesion'), user, String(Date.now() + SESION_DIAS * 864e5)]); return t;
+}
+function conSesion_(d) {
+  var h = huella_(String(d.token || ''), 'sesion'), s = tabla_('Sesiones').rows.filter(function (s) { return s.token === h && Number(s.exp) > Date.now(); })[0];
+  var r = s && buscar_(tabla_('Usuarios'), s.user);
+  if (!r) { var e = fallo_('Tu sesión ha caducado. Entra otra vez.'); e.code = 'sesion'; throw e; }
+  return r;
+}
+function cerrar_(cual) { var t = tabla_('Sesiones'); t.rows.filter(cual).reverse().forEach(function (s) { t.sheet.deleteRow(s.row); }); }
+
+/* ---------- datos ---------- */
+function tabla_(name) {
+  var id = PropertiesService.getScriptProperties().getProperty('HOJA'); if (!id) throw new Error('Falta ejecutar preparar()');
+  var sheet = SpreadsheetApp.openById(id).getSheetByName(name), v = sheet.getDataRange().getValues(), h = v[0];
+  return { sheet: sheet, rows: v.slice(1).map(function (x, i) { var o = { row: i + 2, sheet: sheet }; h.forEach(function (c, j) { o[c] = String(x[j]); }); return o; }) };
+}
+function avisos_() {
+  var ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('HOJA'));
+  if (!ss.getSheetByName('Avisos')) ss.insertSheet('Avisos').appendRow(['id', 'fecha', 'user', 'ejercicio', 'motivo', 'frase', 'respuesta', 'correcta', 'nota']);
+  return tabla_('Avisos');
+}
+// Texto corto que la hoja nunca toma por una fórmula
+function plano_(v) { v = texto_(v).slice(0, 400); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }
+function retos_() {
+  var ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('HOJA'));
+  if (!ss.getSheetByName('Retos')) { var s = ss.insertSheet('Retos'); s.getRange(1, 1, s.getMaxRows(), 5).setNumberFormat('@'); s.appendRow(['dia', 'nivel', 'user', 'hits', 'n']); }
+  return tabla_('Retos');
+}
+function buscar_(t, user) { return t.rows.filter(function (r) { return r.user === user; })[0]; }
+function escribir_(r) { r.sheet.getRange(r.row, 1, 1, COLS.length).setNumberFormat('@').setValues([COLS.map(function (c) { return texto_(r[c]); })]); }
+function texto_(v) { return v === undefined || v === null ? '' : String(v); }
+function usuario_(u) { u = String(u || '').trim().toLowerCase(); if (!/^[a-z][a-z0-9._-]{2,19}$/.test(u)) throw fallo_('El usuario debe tener de 3 a 20 letras o números, y empezar por letra.'); return u; }
+function clave_(k) { k = String(k || ''); if (!/^[0-9a-f]{64}$/.test(k)) throw fallo_(GENERICO); return k; }
+function limpio_(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function oculto_(m) { return m ? m.replace(/^(.).*(@.*)$/, '$1•••$2') : ''; }
+function correo_(a, asunto, c) { MailApp.sendEmail(a, 'Paquinglish: ' + asunto.toLowerCase(), 'Tu código es ' + c + '\n\nCaduca en ' + CODIGO_MIN + ' minutos y solo vale una vez. Si no lo has pedido tú, no hagas nada.'); }
+function fallo_(m) { var e = new Error(m); e.visible = true; return e; }

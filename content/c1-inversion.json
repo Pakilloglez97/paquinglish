@@ -1,0 +1,394 @@
+{
+ "id": "c1-inversion",
+ "level": "C1",
+ "title": "Inversion",
+ "intro": "Para dar énfasis empezando por una expresión negativa. Suena formal o muy expresivo.",
+ "theory": [
+  {
+   "title": "Expresiones negativas al principio",
+   "use": "Never, rarely, seldom, not only, under no circumstances… Detrás, el orden es el de una pregunta.",
+   "form": "expresión negativa + auxiliar + sujeto + verbo",
+   "more": [
+    "Never have I seen such a mess.",
+    "Rarely does he make a mistake.",
+    "Under no circumstances should you open this door."
+   ]
+  },
+  {
+   "title": "No sooner y hardly",
+   "use": "Dos cosas casi seguidas. No sooner va con than. Hardly y scarcely, con when.",
+   "form": "no sooner had… than / hardly had… when",
+   "more": [
+    "No sooner had we sat down than the phone rang.",
+    "Hardly had I arrived when it started to rain."
+   ]
+  },
+  {
+   "title": "Only al principio",
+   "use": "Only when, only after y not until invierten la segunda parte, no la primera.",
+   "form": "only when + frase normal + auxiliar + sujeto",
+   "more": [
+    "Only when I got home did I notice the hole.",
+    "Not until midnight did they stop."
+   ]
+  },
+  {
+   "title": "So y such al principio",
+   "use": "Para reforzar el «tan… que».",
+   "form": "so + adjetivo + be + sujeto + that",
+   "more": [
+    "So loud was the music that nobody could talk.",
+    "Such was his anger that he left the room."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "Never I have seen that.",
+   "good": "Never have I seen that.",
+   "why": "Con never delante, auxiliar + sujeto."
+  },
+  {
+   "bad": "No sooner had I left when it rained.",
+   "good": "No sooner had I left than it rained.",
+   "why": "No sooner es comparativo: than."
+  },
+  {
+   "bad": "Only when did I get home I saw it.",
+   "good": "Only when I got home did I see it.",
+   "why": "Se invierte la segunda parte."
+  }
+ ],
+ "fixed": [
+  "c1-inversion-8",
+  "c1-inversion-9",
+  "c1-inversion-10",
+  "c1-inversion-11",
+  "c1-inversion-12",
+  "c1-inversion-13",
+  "c1-inversion-14",
+  "c1-inversion-15"
+ ],
+ "grammar": [
+  {
+   "id": "c1-inversion-8",
+   "type": "choice",
+   "q": "Never ___ such a beautiful place.",
+   "opts": [
+    "have I seen",
+    "I have seen",
+    "I saw",
+    "have seen I"
+   ],
+   "a": 0,
+   "why": "Never delante: auxiliar + sujeto."
+  },
+  {
+   "id": "c1-inversion-9",
+   "type": "choice",
+   "q": "Rarely ___ late for work.",
+   "opts": [
+    "is she",
+    "she is",
+    "does she",
+    "she does"
+   ],
+   "a": 0,
+   "why": "Con be, se invierte el propio be."
+  },
+  {
+   "id": "c1-inversion-10",
+   "type": "gap",
+   "q": "Not only ___ (he / forget) my birthday, but he also forgot our anniversary.",
+   "a": [
+    "did he forget"
+   ],
+   "why": "En pasado simple hace falta did."
+  },
+  {
+   "id": "c1-inversion-11",
+   "type": "fix",
+   "q": "No sooner had we left when it started to snow.",
+   "a": [
+    "No sooner had we left than it started to snow.",
+    "No sooner did we leave than it started to snow.",
+    "Hardly had we left when it started to snow."
+   ],
+   "why": "No sooner… than."
+  },
+  {
+   "id": "c1-inversion-12",
+   "type": "choice",
+   "q": "Only when I got home ___ I had lost my keys.",
+   "opts": [
+    "did I realise",
+    "I realised",
+    "I did realise",
+    "realised I"
+   ],
+   "a": 0,
+   "why": "Only when invierte la segunda parte."
+  },
+  {
+   "id": "c1-inversion-13",
+   "type": "gap",
+   "q": "Under no circumstances ___ (you / should / sign) this contract.",
+   "a": [
+    "should you sign"
+   ],
+   "why": "Modal + sujeto + verbo."
+  },
+  {
+   "id": "c1-inversion-14",
+   "type": "choice",
+   "q": "Hardly had the match begun ___ it was stopped.",
+   "opts": [
+    "when",
+    "than",
+    "that",
+    "then"
+   ],
+   "a": 0,
+   "why": "Hardly… when."
+  },
+  {
+   "id": "c1-inversion-15",
+   "type": "transform",
+   "q": "I have never been so angry.",
+   "stem": "Never",
+   "a": [
+    "Never have I been so angry {|before}.",
+    "Never before have I been so angry."
+   ],
+   "why": "Never + have + I."
+  },
+  {
+   "id": "c1-inversion-16",
+   "type": "choice",
+   "q": "Little ___ what was going to happen.",
+   "opts": [
+    "did we know",
+    "we knew",
+    "we did know",
+    "knew we"
+   ],
+   "a": 0,
+   "why": "Little delante, con sentido negativo: did we know."
+  },
+  {
+   "id": "c1-inversion-17",
+   "type": "choice",
+   "q": "Not until the following day ___ the truth.",
+   "opts": [
+    "did they learn",
+    "they learnt",
+    "they did learn",
+    "learnt they"
+   ],
+   "a": 0,
+   "why": "Not until + momento, y se invierte lo que sigue."
+  },
+  {
+   "id": "c1-inversion-18",
+   "type": "choice",
+   "q": "So difficult ___ that nobody finished it.",
+   "opts": [
+    "was the test",
+    "the test was",
+    "did the test",
+    "the test"
+   ],
+   "a": 0,
+   "why": "So + adjetivo + be + sujeto."
+  },
+  {
+   "id": "c1-inversion-19",
+   "type": "gap",
+   "q": "At no time ___ (they / be) in danger. We were watching them all along.",
+   "a": [
+    "were they"
+   ],
+   "why": "Be se invierte sin did."
+  },
+  {
+   "id": "c1-inversion-20",
+   "type": "gap",
+   "q": "Seldom ___ (one / see) such talent nowadays.",
+   "a": [
+    "does one see"
+   ],
+   "why": "Presente simple: does + sujeto + verbo."
+  },
+  {
+   "id": "c1-inversion-21",
+   "type": "gap",
+   "q": "No sooner ___ (she / close) the door than she remembered her keys.",
+   "a": [
+    "had she closed",
+    "did she close"
+   ],
+   "why": "No sooner + had + sujeto + participio."
+  },
+  {
+   "id": "c1-inversion-22",
+   "type": "fix",
+   "q": "Not only she speaks Russian, but she also writes it.",
+   "a": [
+    "Not only does she speak Russian, {but |}she also writes it.",
+    "Not only does she speak Russian, {but |}she writes it {too|as well}."
+   ],
+   "why": "Not only delante: does she speak."
+  },
+  {
+   "id": "c1-inversion-23",
+   "type": "fix",
+   "q": "Only after did I read it twice I understood it.",
+   "a": [
+    "Only after I read it twice did I understand it.",
+    "Only after reading it twice did I understand it.",
+    "Only after I had read it twice did I understand it."
+   ],
+   "why": "Se invierte la segunda parte."
+  },
+  {
+   "id": "c1-inversion-24",
+   "type": "transform",
+   "q": "As soon as I sat down, the bell rang.",
+   "stem": "No sooner",
+   "a": [
+    "No sooner had I sat down than the bell rang.",
+    "No sooner did I sit down than the bell rang."
+   ],
+   "why": "No sooner had… than."
+  },
+  {
+   "id": "c1-inversion-25",
+   "type": "transform",
+   "q": "You must not leave the building under any circumstances.",
+   "stem": "Under no circumstances",
+   "a": [
+    "Under no circumstances {must|should|may|can} you leave the building."
+   ],
+   "why": "El no pasa delante y el modal se invierte."
+  },
+  {
+   "id": "c1-inversion-26",
+   "type": "translate",
+   "q": "Nunca había visto tanta gente. (Empieza por Never.)",
+   "a": [
+    "Never {before |}had I seen so many people."
+   ],
+   "why": "Never + had + I."
+  },
+  {
+   "id": "c1-inversion-27",
+   "type": "translate",
+   "q": "No solo llegó tarde, sino que también olvidó los documentos. (Él)",
+   "a": [
+    "Not only {did he arrive late|did he get there late|was he late}, {but |}he also forgot {the|his} documents.",
+    "Not only {did he arrive late|did he get there late|was he late}, {but |}he forgot {the|his} documents {too|as well|}."
+   ],
+   "why": "Not only did he arrive."
+  },
+  {
+   "id": "c1-inversion-28",
+   "type": "translate",
+   "q": "Solo entonces entendí el problema. (Empieza por Only.)",
+   "a": [
+    "Only then did I understand the problem."
+   ],
+   "why": "Only then + did + sujeto."
+  }
+ ],
+ "order": [
+  {
+   "id": "c1-inversion-29",
+   "words": [
+    "rarely",
+    "have",
+    "I",
+    "met",
+    "such",
+    "a",
+    "generous",
+    "person"
+   ],
+   "a": [
+    "Rarely have I met such a generous person.",
+    "I have rarely met such a generous person."
+   ],
+   "why": "Rarely + have + I."
+  },
+  {
+   "id": "c1-inversion-30",
+   "words": [
+    "not",
+    "once",
+    "did",
+    "he",
+    "say",
+    "thank",
+    "you"
+   ],
+   "a": [
+    "Not once did he say thank you.",
+    "He did not once say thank you."
+   ],
+   "why": "Not once + did + sujeto."
+  },
+  {
+   "id": "c1-inversion-31",
+   "words": [
+    "on",
+    "no",
+    "account",
+    "should",
+    "you",
+    "touch",
+    "this",
+    "switch"
+   ],
+   "a": [
+    "On no account should you touch this switch.",
+    "You should on no account touch this switch."
+   ],
+   "why": "On no account: bajo ningún concepto."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "c1-inversion-32",
+   "text": "Never have I felt so relieved."
+  },
+  {
+   "id": "c1-inversion-33",
+   "text": "Hardly had we arrived when the lights went out."
+  },
+  {
+   "id": "c1-inversion-34",
+   "text": "Not only is it cheap, but it also works."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "c1-inversion-35",
+   "text": "Never have I heard such nonsense.",
+   "tip": "La fuerza va en never."
+  },
+  {
+   "id": "c1-inversion-36",
+   "text": "No sooner had we sat down than the waiter came.",
+   "tip": "Sooner had we: casi sin pausa hasta than."
+  },
+  {
+   "id": "c1-inversion-37",
+   "text": "Little did I know.",
+   "tip": "Tres golpes: LÍT-tle, did, KNOW."
+  },
+  {
+   "id": "c1-inversion-38",
+   "text": "Under no circumstances should you reply.",
+   "tip": "Marca bien no."
+  }
+ ]
+}

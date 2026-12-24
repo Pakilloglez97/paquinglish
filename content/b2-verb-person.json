@@ -1,0 +1,411 @@
+{
+ "id": "b2-verb-person",
+ "level": "B2",
+ "title": "Want you to, make me, see him leave",
+ "intro": "Para lo que haces hacer a otros y lo que los ves hacer.",
+ "theory": [
+  {
+   "title": "Want you to",
+   "use": "Para querer, pedir o mandar que otro haga algo: want, ask, tell, expect o need, la persona y to. Want nunca lleva that.",
+   "form": "verbo + persona + to + verbo",
+   "more": [
+    "I want you to listen.",
+    "They told us to wait."
+   ]
+  },
+  {
+   "title": "Make y let",
+   "use": "Make es obligar o provocar. Let es dejar. Los dos van sin to.",
+   "form": "make / let + persona + verbo",
+   "more": [
+    "That film made me cry.",
+    "Let me explain."
+   ]
+  },
+  {
+   "title": "Help y allow",
+   "use": "Help va con to o sin él. Allow, siempre con to.",
+   "form": "help + persona + (to) verbo / allow + persona + to",
+   "more": [
+    "Can you help me move?",
+    "They don't allow us to smoke."
+   ]
+  },
+  {
+   "title": "See, hear, watch",
+   "use": "Sin to si lo ves entero. Con -ing si lo pillas a medias.",
+   "form": "see + persona + verbo / -ing",
+   "more": [
+    "I saw him leave.",
+    "I saw him waiting for the bus."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "I want that you come.",
+   "good": "I want you to come.",
+   "why": "Want no lleva that."
+  },
+  {
+   "bad": "My parents didn't let me to go.",
+   "good": "My parents didn't let me go.",
+   "why": "Let va sin to."
+  },
+  {
+   "bad": "She made me to laugh.",
+   "good": "She made me laugh.",
+   "why": "Make va sin to."
+  }
+ ],
+ "fixed": [
+  "b2-verb-person-8",
+  "b2-verb-person-9",
+  "b2-verb-person-10",
+  "b2-verb-person-11",
+  "b2-verb-person-12",
+  "b2-verb-person-13",
+  "b2-verb-person-14",
+  "b2-verb-person-15"
+ ],
+ "grammar": [
+  {
+   "id": "b2-verb-person-8",
+   "type": "choice",
+   "q": "I want ___ happy.",
+   "opts": [
+    "you to be",
+    "that you are",
+    "you be",
+    "that you be"
+   ],
+   "a": 0,
+   "why": "Want + persona + to."
+  },
+  {
+   "id": "b2-verb-person-9",
+   "type": "choice",
+   "q": "The teacher let us ___ early.",
+   "opts": [
+    "leave",
+    "to leave",
+    "leaving",
+    "left"
+   ],
+   "a": 0,
+   "why": "Let + persona + verbo sin to."
+  },
+  {
+   "id": "b2-verb-person-10",
+   "type": "gap",
+   "q": "That song always makes me ___ (cry).",
+   "a": [
+    "cry"
+   ],
+   "why": "Make + persona + verbo sin to."
+  },
+  {
+   "id": "b2-verb-person-11",
+   "type": "gap",
+   "q": "She asked me ___ (help) her with her suitcase.",
+   "a": [
+    "to help"
+   ],
+   "why": "Ask + persona + to."
+  },
+  {
+   "id": "b2-verb-person-12",
+   "type": "fix",
+   "q": "He told me that I wait outside.",
+   "a": [
+    "He told me to wait outside.",
+    "He told me that I had to wait outside.",
+    "He told me that I should wait outside.",
+    "He told me I {had to|should} wait outside.",
+    "He asked me to wait outside."
+   ],
+   "why": "Tell + persona + to."
+  },
+  {
+   "id": "b2-verb-person-13",
+   "type": "choice",
+   "q": "When I looked out, I saw a man ___ up and down the street.",
+   "opts": [
+    "walking",
+    "to walk",
+    "walked",
+    "who walk"
+   ],
+   "a": 0,
+   "why": "Lo pillas a medias: -ing."
+  },
+  {
+   "id": "b2-verb-person-14",
+   "type": "fix",
+   "q": "They don't allow to take photos in here.",
+   "a": [
+    "They don't allow you to take photos in here.",
+    "They don't allow {people|us|visitors} to take photos in here.",
+    "They don't allow taking photos in here.",
+    "They do not allow {anyone|anybody|customers} to take photos in here.",
+    "They do not let {you|us|people} take photos in here.",
+    "You are not allowed to take photos in here.",
+    "They do not allow photos in here."
+   ],
+   "why": "Allow + persona + to."
+  },
+  {
+   "id": "b2-verb-person-15",
+   "type": "transform",
+   "q": "My parents said I couldn't go out. (let)",
+   "stem": "My parents",
+   "a": [
+    "My parents did not let me go out.",
+    "My parents would not let me go out."
+   ],
+   "why": "Let + persona + verbo sin to."
+  },
+  {
+   "id": "b2-verb-person-16",
+   "type": "choice",
+   "q": "I'd like you ___ my friend Rosa.",
+   "opts": [
+    "to meet",
+    "meet",
+    "meeting",
+    "that meet"
+   ],
+   "a": 0,
+   "why": "Would like + persona + to."
+  },
+  {
+   "id": "b2-verb-person-17",
+   "type": "choice",
+   "q": "I was made ___ the whole thing again.",
+   "opts": [
+    "to do",
+    "do",
+    "doing",
+    "done"
+   ],
+   "a": 0,
+   "why": "En pasiva, make sí lleva to."
+  },
+  {
+   "id": "b2-verb-person-18",
+   "type": "choice",
+   "q": "Did you hear someone ___ the door just now?",
+   "opts": [
+    "close",
+    "to close",
+    "closes",
+    "closed it"
+   ],
+   "a": 0,
+   "why": "Hear + persona + verbo sin to."
+  },
+  {
+   "id": "b2-verb-person-19",
+   "type": "choice",
+   "q": "The doctor advised him ___ smoking.",
+   "opts": [
+    "to give up",
+    "give up",
+    "that give up",
+    "gave up"
+   ],
+   "a": 0,
+   "why": "Advise + persona + to."
+  },
+  {
+   "id": "b2-verb-person-20",
+   "type": "gap",
+   "q": "I didn't expect it ___ (be) so expensive.",
+   "a": [
+    "to be"
+   ],
+   "why": "Expect + algo + to."
+  },
+  {
+   "id": "b2-verb-person-21",
+   "type": "gap",
+   "q": "Please let me ___ (know) if you can't come.",
+   "a": [
+    "know"
+   ],
+   "why": "Let me know: avísame."
+  },
+  {
+   "id": "b2-verb-person-22",
+   "type": "gap",
+   "q": "She warned us ___ (not / swim) there.",
+   "a": [
+    "not to swim",
+    "to not swim"
+   ],
+   "why": "La negativa: not to."
+  },
+  {
+   "id": "b2-verb-person-23",
+   "type": "fix",
+   "q": "I'd like that you read this.",
+   "a": [
+    "I would like you to read this."
+   ],
+   "why": "Would like + persona + to."
+  },
+  {
+   "id": "b2-verb-person-24",
+   "type": "fix",
+   "q": "He made me to wait for an hour.",
+   "a": [
+    "He made me wait {for |}an hour."
+   ],
+   "why": "Make va sin to."
+  },
+  {
+   "id": "b2-verb-person-25",
+   "type": "fix",
+   "q": "We saw them to leave the restaurant.",
+   "a": [
+    "We saw them {leave|leaving} the restaurant."
+   ],
+   "why": "See + persona + verbo, o -ing."
+  },
+  {
+   "id": "b2-verb-person-26",
+   "type": "transform",
+   "q": "'Don't be late,' she told me.",
+   "stem": "She told me",
+   "a": [
+    "She told me not to be late.",
+    "She told me to not be late.",
+    "She told me {that |}I should not be late."
+   ],
+   "why": "Tell + persona + not to."
+  },
+  {
+   "id": "b2-verb-person-27",
+   "type": "transform",
+   "q": "I laughed because of his face. (make)",
+   "stem": "His face",
+   "a": [
+    "His face made me laugh."
+   ],
+   "why": "Make + persona + verbo."
+  },
+  {
+   "id": "b2-verb-person-28",
+   "type": "translate",
+   "q": "Quiero que vengas.",
+   "a": [
+    "I {want|would like} you to come."
+   ],
+   "why": "Want + persona + to."
+  },
+  {
+   "id": "b2-verb-person-29",
+   "type": "translate",
+   "q": "Déjame pensar.",
+   "a": [
+    "Let me think{| about it}."
+   ],
+   "why": "Let + persona + verbo."
+  },
+  {
+   "id": "b2-verb-person-30",
+   "type": "translate",
+   "q": "¿Me ayudas a buscar las llaves?",
+   "a": [
+    "{Can|Could|Will|Would} you help me {to |}{find|look for} {my|the} keys?"
+   ],
+   "why": "Help va con to o sin él."
+  }
+ ],
+ "order": [
+  {
+   "id": "b2-verb-person-31",
+   "words": [
+    "do",
+    "you",
+    "want",
+    "me",
+    "to",
+    "wait",
+    "for",
+    "you"
+   ],
+   "a": [
+    "Do you want me to wait for you?"
+   ],
+   "why": "Want + persona + to."
+  },
+  {
+   "id": "b2-verb-person-32",
+   "words": [
+    "this",
+    "photo",
+    "makes",
+    "me",
+    "look",
+    "old"
+   ],
+   "a": [
+    "This photo makes me look old."
+   ],
+   "why": "Make + persona + verbo."
+  },
+  {
+   "id": "b2-verb-person-33",
+   "words": [
+    "I",
+    "heard",
+    "them",
+    "arguing",
+    "last",
+    "night"
+   ],
+   "a": [
+    "I heard them arguing last night.",
+    "Last night I heard them arguing."
+   ],
+   "why": "Lo oyes a medias: -ing."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b2-verb-person-34",
+   "text": "I don't want you to worry about it."
+  },
+  {
+   "id": "b2-verb-person-35",
+   "text": "My brother let me borrow his car."
+  },
+  {
+   "id": "b2-verb-person-36",
+   "text": "I've never heard her sing before."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b2-verb-person-37",
+   "text": "What do you want me to do?",
+   "tip": "Want me to se une: «uóntmitu»."
+  },
+  {
+   "id": "b2-verb-person-38",
+   "text": "Let me know.",
+   "tip": "Let me se junta: «lémi»."
+  },
+  {
+   "id": "b2-verb-person-39",
+   "text": "It made me feel better.",
+   "tip": "Made me: la d casi no suena."
+  },
+  {
+   "id": "b2-verb-person-40",
+   "text": "I saw her crossing the road.",
+   "tip": "Saw her se une: «sóer»."
+  }
+ ]
+}

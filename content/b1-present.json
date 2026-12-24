@@ -1,0 +1,365 @@
+{
+ "id": "b1-present",
+ "level": "B1",
+ "title": "Present simple and continuous",
+ "intro": "Para rutinas y verdades, o para lo que pasa ahora.",
+ "theory": [
+  {
+   "title": "Presente simple",
+   "use": "Rutinas, hábitos y cosas que son siempre así. Con he, she e it, añade -s.",
+   "form": "sujeto + verbo (+ -s)",
+   "more": [
+    "I work in an office.",
+    "She gets up at seven.",
+    "Water boils at 100 degrees."
+   ]
+  },
+  {
+   "title": "Preguntas y negativas",
+   "use": "Con do y does. Si usas does, el verbo pierde la -s.",
+   "form": "do / does + sujeto + verbo",
+   "more": [
+    "Do you live near here?",
+    "Does he play tennis?",
+    "She doesn't eat meat."
+   ]
+  },
+  {
+   "title": "Presente continuo",
+   "use": "Lo que pasa ahora mismo o en esta época.",
+   "form": "am / is / are + -ing",
+   "more": [
+    "I'm cooking dinner.",
+    "He's staying with us this week."
+   ]
+  },
+  {
+   "title": "Verbos sin continuo",
+   "use": "Know, want, need, like, believe o understand van en simple aunque hables de ahora.",
+   "form": "verbo en simple",
+   "more": [
+    "I need some help.",
+    "I don't understand this word."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "She work in a bank.",
+   "good": "She works in a bank.",
+   "why": "Con he, she e it, no olvides la -s."
+  },
+  {
+   "bad": "Does she works here?",
+   "good": "Does she work here?",
+   "why": "La -s ya está en does."
+  },
+  {
+   "bad": "I am agree with you.",
+   "good": "I agree with you.",
+   "why": "Agree es un verbo: no lleva am."
+  }
+ ],
+ "fixed": [
+  "b1-present-8",
+  "b1-present-9",
+  "b1-present-10",
+  "b1-present-11",
+  "b1-present-12",
+  "b1-present-13",
+  "b1-present-14",
+  "b1-present-15"
+ ],
+ "grammar": [
+  {
+   "id": "b1-present-8",
+   "type": "choice",
+   "q": "My sister ___ in a hospital.",
+   "opts": [
+    "works",
+    "work",
+    "is work",
+    "working"
+   ],
+   "a": 0,
+   "why": "She + verbo con -s."
+  },
+  {
+   "id": "b1-present-9",
+   "type": "choice",
+   "q": "Quiet, please. The baby ___.",
+   "opts": [
+    "is sleeping",
+    "sleeps",
+    "sleep",
+    "is sleep"
+   ],
+   "a": 0,
+   "why": "Pasa ahora mismo: is + -ing."
+  },
+  {
+   "id": "b1-present-10",
+   "type": "gap",
+   "q": "What time ___ (she / get up) on weekdays?",
+   "a": [
+    "does she get up"
+   ],
+   "why": "Rutina en pregunta: does + sujeto + verbo sin -s."
+  },
+  {
+   "id": "b1-present-11",
+   "type": "fix",
+   "q": "Does your brother lives in Spain?",
+   "a": [
+    "Does your brother live in Spain?"
+   ],
+   "why": "La -s ya está en does."
+  },
+  {
+   "id": "b1-present-12",
+   "type": "choice",
+   "q": "I ___ what you mean.",
+   "opts": [
+    "don't understand",
+    "am not understanding",
+    "not understand",
+    "doesn't understand"
+   ],
+   "a": 0,
+   "why": "Understand no se usa en continuo."
+  },
+  {
+   "id": "b1-present-13",
+   "type": "gap",
+   "q": "We ___ (not / watch) TV at the moment. You can turn it off.",
+   "a": [
+    "are not watching"
+   ],
+   "why": "At the moment: are not watching."
+  },
+  {
+   "id": "b1-present-14",
+   "type": "fix",
+   "q": "I am agree with you.",
+   "a": [
+    "I agree with you."
+   ],
+   "why": "Agree es un verbo, sin am."
+  },
+  {
+   "id": "b1-present-15",
+   "type": "transform",
+   "q": "My father is a teacher in a school.",
+   "stem": "My father teaches",
+   "a": [
+    "My father teaches {in|at} a school."
+   ],
+   "why": "He + verbo con -s: teaches."
+  },
+  {
+   "id": "b1-present-16",
+   "type": "choice",
+   "q": "How often ___ to the gym?",
+   "opts": [
+    "do you go",
+    "you go",
+    "are you go",
+    "does you go"
+   ],
+   "a": 0,
+   "why": "How often pregunta por una rutina: do you go."
+  },
+  {
+   "id": "b1-present-17",
+   "type": "choice",
+   "q": "Look! It ___.",
+   "opts": [
+    "is snowing",
+    "snows",
+    "snow",
+    "does snow"
+   ],
+   "a": 0,
+   "why": "Look avisa de algo que pasa ahora."
+  },
+  {
+   "id": "b1-present-18",
+   "type": "choice",
+   "q": "He usually ___ coffee, but today he's having tea.",
+   "opts": [
+    "drinks",
+    "is drinking",
+    "drink",
+    "drinking"
+   ],
+   "a": 0,
+   "why": "Usually: rutina."
+  },
+  {
+   "id": "b1-present-19",
+   "type": "gap",
+   "q": "Water ___ (freeze) at zero degrees.",
+   "a": [
+    "freezes"
+   ],
+   "why": "Algo que siempre es así: presente simple."
+  },
+  {
+   "id": "b1-present-20",
+   "type": "gap",
+   "q": "They ___ (stay) in a hotel this week because of the wedding.",
+   "a": [
+    "are staying"
+   ],
+   "why": "This week: situación temporal."
+  },
+  {
+   "id": "b1-present-21",
+   "type": "gap",
+   "q": "My parents ___ (not / speak) English.",
+   "a": [
+    "do not speak"
+   ],
+   "why": "They: do not."
+  },
+  {
+   "id": "b1-present-22",
+   "type": "fix",
+   "q": "She don't like fish.",
+   "a": [
+    "She doesn't like fish."
+   ],
+   "why": "Con she, doesn't."
+  },
+  {
+   "id": "b1-present-23",
+   "type": "fix",
+   "q": "I'm needing a new phone.",
+   "a": [
+    "I need a new phone."
+   ],
+   "why": "Need no se usa en continuo."
+  },
+  {
+   "id": "b1-present-24",
+   "type": "transform",
+   "q": "Where is your office? (work)",
+   "stem": "Where do",
+   "a": [
+    "Where do you work?"
+   ],
+   "why": "Pregunta con do."
+  },
+  {
+   "id": "b1-present-25",
+   "type": "translate",
+   "q": "Mi hermana trabaja los sábados.",
+   "a": [
+    "My sister works {on Saturdays|Saturdays|every Saturday}."
+   ],
+   "why": "Works con -s, y on con los días."
+  },
+  {
+   "id": "b1-present-26",
+   "type": "translate",
+   "q": "¿Qué estás haciendo?",
+   "a": [
+    "What are you doing?"
+   ],
+   "why": "Ahora mismo: are you doing."
+  },
+  {
+   "id": "b1-present-27",
+   "type": "translate",
+   "q": "No sé la respuesta.",
+   "a": [
+    "I do not know the answer."
+   ],
+   "why": "Know siempre en simple."
+  }
+ ],
+ "order": [
+  {
+   "id": "b1-present-28",
+   "words": [
+    "she",
+    "always",
+    "has",
+    "breakfast",
+    "at",
+    "home"
+   ],
+   "a": [
+    "She always has breakfast at home."
+   ],
+   "why": "Always va delante del verbo."
+  },
+  {
+   "id": "b1-present-29",
+   "words": [
+    "why",
+    "are",
+    "you",
+    "wearing",
+    "my",
+    "jacket"
+   ],
+   "a": [
+    "Why are you wearing my jacket?"
+   ],
+   "why": "Why + are + sujeto + -ing."
+  },
+  {
+   "id": "b1-present-30",
+   "words": [
+    "they",
+    "don't",
+    "usually",
+    "work",
+    "on",
+    "Fridays"
+   ],
+   "a": [
+    "They don't usually work on Fridays.",
+    "Usually they don't work on Fridays."
+   ],
+   "why": "Usually va detrás de don't."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "b1-present-31",
+   "text": "He gets up early every day."
+  },
+  {
+   "id": "b1-present-32",
+   "text": "What are you looking for?"
+  },
+  {
+   "id": "b1-present-33",
+   "text": "My sister doesn't drink coffee."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "b1-present-34",
+   "text": "What do you do on Sundays?",
+   "tip": "What do you do: «wódəyədú»."
+  },
+  {
+   "id": "b1-present-35",
+   "text": "She lives with her parents.",
+   "tip": "La -s de lives suena /z/."
+  },
+  {
+   "id": "b1-present-36",
+   "text": "I'm just looking, thanks.",
+   "tip": "Just looking: la t no se oye."
+  },
+  {
+   "id": "b1-present-37",
+   "text": "He watches a film every night.",
+   "tip": "Watches tiene dos sílabas: wótchiz."
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "id": "c1-passives",
+ "level": "C1",
+ "title": "Advanced passives",
+ "intro": "Pasivas con opiniones, con dos objetos y con -ing o to.",
+ "theory": [
+  {
+   "title": "Opiniones e informes",
+   "use": "Think, believe, say, report, expect, know.",
+   "form": "sujeto + be + participio + to + infinitivo",
+   "more": [
+    "She is thought to be in Peru.",
+    "The firm is expected to grow."
+   ]
+  },
+  {
+   "title": "Si lo que se cuenta es anterior",
+   "use": "Usa to have + participio. Si está en marcha, to be + -ing.",
+   "form": "be said to have + participio",
+   "more": [
+    "He is said to have left the country.",
+    "They are believed to be hiding abroad."
+   ]
+  },
+  {
+   "title": "Verbos con dos objetos",
+   "use": "Give, offer, show, send, pay, teach. En inglés lo normal es que empiece la persona.",
+   "form": "persona + be + participio + cosa",
+   "more": [
+    "I was given a second chance.",
+    "We were shown the photos."
+   ]
+  },
+  {
+   "title": "Being done y to be done",
+   "use": "Tras preposición y verbos como enjoy o hate, being. Tras want, hope o expect, to be.",
+   "form": "being + participio / to be + participio",
+   "more": [
+    "I hate being watched.",
+    "She hopes to be promoted."
+   ]
+  }
+ ],
+ "mistakes": [
+  {
+   "bad": "It is said him to be rich.",
+   "good": "He is said to be rich.",
+   "why": "O it is said that he is rich, o he is said to be rich."
+  },
+  {
+   "bad": "I was gave a prize.",
+   "good": "I was given a prize.",
+   "why": "Participio: given."
+  },
+  {
+   "bad": "She is believed that she left.",
+   "good": "She is believed to have left.",
+   "why": "Con la persona de sujeto, to. Si es anterior, to have + participio."
+  }
+ ],
+ "fixed": [
+  "c1-passives-8",
+  "c1-passives-9",
+  "c1-passives-10",
+  "c1-passives-11",
+  "c1-passives-12",
+  "c1-passives-13",
+  "c1-passives-14",
+  "c1-passives-15"
+ ],
+ "grammar": [
+  {
+   "id": "c1-passives-8",
+   "type": "choice",
+   "q": "The suspect ___ to be hiding in France.",
+   "opts": [
+    "is believed",
+    "believes that",
+    "is believe",
+    "it is believed"
+   ],
+   "a": 0,
+   "why": "Sujeto + is believed + to."
+  },
+  {
+   "id": "c1-passives-9",
+   "type": "choice",
+   "q": "He is thought ___ the country last week.",
+   "opts": [
+    "to have left",
+    "to leave",
+    "that he left",
+    "leaving"
+   ],
+   "a": 0,
+   "why": "Es anterior: to have left."
+  },
+  {
+   "id": "c1-passives-10",
+   "type": "gap",
+   "q": "We ___ (give) free tickets yesterday, so we didn't pay.",
+   "a": [
+    "were given"
+   ],
+   "why": "Give con la persona de sujeto: were given."
+  },
+  {
+   "id": "c1-passives-11",
+   "type": "fix",
+   "q": "It is said him to be a genius.",
+   "a": [
+    "He is said to be a genius.",
+    "It is said {that |}he is a genius."
+   ],
+   "why": "Dos opciones: he is said to, o it is said that."
+  },
+  {
+   "id": "c1-passives-12",
+   "type": "choice",
+   "q": "I don't like ___ what to do.",
+   "opts": [
+    "being told",
+    "be told",
+    "to told",
+    "telling me"
+   ],
+   "a": 0,
+   "why": "Like + being + participio."
+  },
+  {
+   "id": "c1-passives-13",
+   "type": "gap",
+   "q": "The new line is expected ___ (open) next year.",
+   "a": [
+    "to open",
+    "to be opened"
+   ],
+   "why": "Is expected + to."
+  },
+  {
+   "id": "c1-passives-14",
+   "type": "choice",
+   "q": "She was made ___ the whole report again.",
+   "opts": [
+    "to write",
+    "write",
+    "writing",
+    "written"
+   ],
+   "a": 0,
+   "why": "Make en pasiva sí lleva to."
+  },
+  {
+   "id": "c1-passives-15",
+   "type": "transform",
+   "q": "People say that the castle is haunted.",
+   "stem": "The castle",
+   "a": [
+    "The castle is said to be haunted."
+   ],
+   "why": "Is said to be."
+  },
+  {
+   "id": "c1-passives-16",
+   "type": "choice",
+   "q": "Several people are reported ___ in the accident.",
+   "opts": [
+    "to have been injured",
+    "to injure",
+    "that were injured",
+    "having injured"
+   ],
+   "a": 0,
+   "why": "Anterior y pasivo: to have been + participio."
+  },
+  {
+   "id": "c1-passives-17",
+   "type": "choice",
+   "q": "She was offered ___.",
+   "opts": [
+    "a job abroad",
+    "to a job abroad",
+    "for a job abroad",
+    "with a job abroad"
+   ],
+   "a": 0,
+   "why": "Persona + was offered + cosa, sin preposición."
+  },
+  {
+   "id": "c1-passives-18",
+   "type": "choice",
+   "q": "The thief is thought ___ now in Portugal.",
+   "opts": [
+    "to be living",
+    "to live been",
+    "living",
+    "that lives"
+   ],
+   "a": 0,
+   "why": "En marcha: to be + -ing."
+  },
+  {
+   "id": "c1-passives-19",
+   "type": "gap",
+   "q": "She hopes ___ (choose) for the team.",
+   "a": [
+    "to be chosen"
+   ],
+   "why": "Hope to + be + participio."
+  },
+  {
+   "id": "c1-passives-20",
+   "type": "gap",
+   "q": "He left the room without ___ (see). Nobody noticed.",
+   "a": [
+    "being seen"
+   ],
+   "why": "Sin que le vieran: without being seen."
+  },
+  {
+   "id": "c1-passives-21",
+   "type": "gap",
+   "q": "It ___ (know) that smoking causes cancer.",
+   "a": [
+    "is known"
+   ],
+   "why": "It is known that."
+  },
+  {
+   "id": "c1-passives-22",
+   "type": "fix",
+   "q": "He was heard shout for help.",
+   "a": [
+    "He was heard shouting for help.",
+    "He was heard to shout for help."
+   ],
+   "why": "Hear en pasiva: -ing o to."
+  },
+  {
+   "id": "c1-passives-23",
+   "type": "fix",
+   "q": "I was gave the wrong key.",
+   "a": [
+    "I was given the wrong key."
+   ],
+   "why": "Give, gave, given."
+  },
+  {
+   "id": "c1-passives-24",
+   "type": "transform",
+   "q": "They think that he stole the painting.",
+   "stem": "He is",
+   "a": [
+    "He is thought to have stolen the painting."
+   ],
+   "why": "Anterior: to have stolen."
+  },
+  {
+   "id": "c1-passives-25",
+   "type": "transform",
+   "q": "Somebody showed us the photos.",
+   "stem": "We were",
+   "a": [
+    "We were shown the photos."
+   ],
+   "why": "Show, showed, shown."
+  },
+  {
+   "id": "c1-passives-26",
+   "type": "translate",
+   "q": "Se cree que está vivo. (Empieza por He.)",
+   "a": [
+    "He is {believed|thought} to be alive."
+   ],
+   "why": "Is believed to be."
+  },
+  {
+   "id": "c1-passives-27",
+   "type": "translate",
+   "q": "Me ofrecieron un trabajo.",
+   "a": [
+    "I {was|got} offered a job.",
+    "They offered me a job."
+   ],
+   "why": "Lo más natural: I was offered."
+  },
+  {
+   "id": "c1-passives-28",
+   "type": "translate",
+   "q": "Odio que me mientan.",
+   "a": [
+    "I hate {being|to be} lied to.",
+    "I hate it when {people|they} lie to me.",
+    "I hate people lying to me."
+   ],
+   "why": "Hate + being + participio, con to al final."
+  }
+ ],
+ "order": [
+  {
+   "id": "c1-passives-29",
+   "words": [
+    "the",
+    "painting",
+    "is",
+    "believed",
+    "to",
+    "be",
+    "a",
+    "fake"
+   ],
+   "a": [
+    "The painting is believed to be a fake."
+   ],
+   "why": "Is believed to be."
+  },
+  {
+   "id": "c1-passives-30",
+   "words": [
+    "he",
+    "is",
+    "known",
+    "to",
+    "have",
+    "worked",
+    "for",
+    "them"
+   ],
+   "a": [
+    "He is known to have worked for them."
+   ],
+   "why": "Known to have + participio."
+  },
+  {
+   "id": "c1-passives-31",
+   "words": [
+    "nobody",
+    "likes",
+    "being",
+    "kept",
+    "waiting"
+   ],
+   "a": [
+    "Nobody likes being kept waiting."
+   ],
+   "why": "Being kept waiting: que te hagan esperar."
+  }
+ ],
+ "dictation": [
+  {
+   "id": "c1-passives-32",
+   "text": "She is said to have been a great dancer."
+  },
+  {
+   "id": "c1-passives-33",
+   "text": "I was promised a pay rise."
+  },
+  {
+   "id": "c1-passives-34",
+   "text": "The talks are expected to last all week."
+  }
+ ],
+ "repeat": [
+  {
+   "id": "c1-passives-35",
+   "text": "He's said to be very difficult.",
+   "tip": "Said to: una sola t."
+  },
+  {
+   "id": "c1-passives-36",
+   "text": "I was given this by a friend.",
+   "tip": "Given this: la n y la th se tocan."
+  },
+  {
+   "id": "c1-passives-37",
+   "text": "They're thought to have escaped.",
+   "tip": "To have: «tuəv»."
+  },
+  {
+   "id": "c1-passives-38",
+   "text": "I don't like being photographed.",
+   "tip": "Photographed: la fuerza va en PHO."
+  }
+ ]
+}

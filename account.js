@@ -54,7 +54,7 @@
   const inp = (n, label, extra = '') => `<label class="field"><span>${label}</span><input name="${n}" id="c-${n}" value="${/pass/.test(n) ? '' : esc(form[n])}" ${extra}></label>`;
   const U = () => inp('user', 'Usuario', 'type="text" required autocomplete="username" autocapitalize="off" spellcheck="false"');
   const P = l => inp('pass', l || 'Contraseña', 'type="password" required autocomplete="current-password"');
-  const P2 = () => inp('pass', 'Contraseña nueva, de 8 caracteres o más', 'type="password" required minlength="8" autocomplete="new-password"') + inp('pass2', 'Repite la contraseña', 'type="password" required autocomplete="new-password"');
+  const P2 = () => '<p class="ojo"><b>Invéntate una contraseña nueva.</b> No pongas ninguna que uses en otro sitio.</p>' + inp('pass', 'Contraseña nueva, de 8 caracteres o más', 'type="password" required minlength="8" autocomplete="new-password"') + inp('pass2', 'Repite la contraseña', 'type="password" required autocomplete="new-password"');
   const C6 = () => inp('code', 'Código de 6 cifras', 'type="text" required inputmode="numeric" autocomplete="one-time-code"');
   const F = (n, body, btn) => `<form data-f="${n}" class="stack">${body}<button class="btn" ${busy ? 'disabled' : ''}>${busy ? 'Un momento…' : btn}</button></form>`;
   const to = (m, t) => `<button class="link" data-k="modo" data-v="${m}">${t}</button>`;

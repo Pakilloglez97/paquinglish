@@ -14,6 +14,8 @@ var SESION_DIAS = 180, TROZO = 45000, TROZOS = 12; // una celda no admite más d
 var COLS = ['user', 'salt', 'pass', 'rec', 'email', 'fails', 'lock', 'rcode', 'rexp', 'rtries', 'pmail', 'mcode', 'mexp', 'mtries', 'sday', 'sn', 'created', 'logros', 'cat'].concat(Array.apply(null, Array(TROZOS)).map(function (_, i) { return 'p' + (i + 1); }));
 var GENERICO = 'Usuario, contraseña o código incorrectos.';
 
+var CARTA = null;
+
 function preparar() {
   var p = PropertiesService.getScriptProperties();
   if (!p.getProperty('PEPPER')) p.setProperty('PEPPER', azar_() + azar_());
@@ -29,23 +31,32 @@ function preparar() {
 }
 
 function doPost(e) {
-  var lock = LockService.getScriptLock(), out;
+  var lock = LockService.getScriptLock(), out; CARTA = null;
   try {
-    lock.waitLock(20000);
-    var d = JSON.parse(e.postData.contents), f = Object.prototype.hasOwnProperty.call(ACCIONES, d.action) && ACCIONES[d.action];
+    var d = JSON.parse(e.postData.contents);
+    // Mirar no espera turno; escribir, sí
+    if (['load', 'ranking'].indexOf(d.action) < 0 && !(d.action === 'reto' && d.n === undefined) && !lock.tryLock(20000)) throw fallo_('Hay cola en el servidor. Espera un poco y prueba otra vez.', 'cola');
+    var f = Object.prototype.hasOwnProperty.call(ACCIONES, d.action) && ACCIONES[d.action];
     if (!f) throw fallo_('Acción desconocida.');
     out = f(d) || {}; out.ok = true;
   } catch (err) {
     if (!err.visible) console.error(err);
     out = { ok: false, error: err.visible ? err.message : 'Algo ha fallado. Prueba otra vez.', code: err.code || '' };
-  } finally { lock.releaseLock(); }
+  } finally { try { SpreadsheetApp.flush(); } catch (x) { console.error(x); if (out && out.ok) out = { ok: false, error: 'Algo ha fallado. Prueba otra vez.', code: '' }; } lock.releaseLock(); }
+  // El correo sale con el turno ya libre, para que no espere nadie más
+  if (out.ok && CARTA) try { MailApp.sendEmail(CARTA.a, CARTA.asunto, CARTA.texto); } catch (x) { console.error(x); if (d.action === 'setEmail') out = { ok: false, error: 'No se ha podido enviar el correo. Prueba más tarde.', code: '' }; }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
 var ACCIONES = {
   register: function (d) {
-    var user = usuario_(d.user), t = tabla_('Usuarios');
-    if (buscar_(t, user)) throw fallo_('Ese usuario ya existe. Elige otro.');
+    var user = usuario_(d.user), t = tabla_('Usuarios'), ya = buscar_(t, user);
+    if (ya) {
+      // Si se acaba de crear y la contraseña es la misma, es un reintento: no se duplica y se da un código nuevo
+      if (!(Date.now() - new Date(ya.created).getTime() < 36e5)) throw fallo_('Ese usuario ya existe. Elige otro.');
+      try { ya = comprobar_(user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); }); } catch (x) { throw fallo_('Ese usuario ya existe. Elige otro.'); }
+      var otro = nuevoRec_(ya); escribir_(ya); return { token: sesion_(user), user: user, recovery: otro };
+    }
     if (t.rows.length >= MAX_CUENTAS) throw fallo_('No se admiten más cuentas.');
     var r = { user: user, salt: azar_(), created: new Date().toISOString() }, code = nuevoRec_(r);
     r.pass = huella_(clave_(d.key), r.salt);
@@ -85,7 +96,7 @@ var ACCIONES = {
   },
   // Reto del día. Sin aciertos, solo devuelve la lista. Cuenta el primer intento de cada uno
   reto: function (d) {
-    var user = conSesion_(d).user, t = retos_(), hoy = Math.floor(Date.now() / 864e5), dia = Math.floor(Number(d.day)), lv = String(d.lv);
+    var user = conSesion_(d).user, t = retos_(d.n !== undefined), hoy = Math.floor(Date.now() / 864e5), dia = Math.floor(Number(d.day)), lv = String(d.lv);
     if (!(Math.abs(dia - hoy) <= 1) || ['B1', 'B2', 'C1'].indexOf(lv) < 0) throw fallo_('Ese reto ya no está abierto.');
     var l = t.rows.filter(function (r) { return Number(r.dia) === dia && r.nivel === lv; });
     if (d.n !== undefined && !l.some(function (r) { return r.user === user; })) {
@@ -98,6 +109,11 @@ var ACCIONES = {
     l.sort(function (a, b) { return b.hits / b.n - a.hits / a.n || (a.user < b.user ? -1 : 1); });
     l.forEach(function (x, i) { x.pos = i && l[i - 1].hits / l[i - 1].n === x.hits / x.n ? l[i - 1].pos : i + 1; });
     return { list: l.filter(function (x, i) { return i < 20 || x.yo; }) }; // los 20 primeros, y tú aunque vayas detrás
+  },
+  // Código de recuperación nuevo, con la contraseña. El anterior deja de valer
+  newCode: function (d) {
+    var s = conSesion_(d), r = comprobar_(s.user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); }), code = nuevoRec_(r);
+    escribir_(r); return { recovery: code };
   },
   logout: function (d) { cerrar_(function (s) { return s.token === huella_(String(d.token), 'sesion'); }); },
 
@@ -136,7 +152,7 @@ var ACCIONES = {
   },
   deleteAccount: function (d) {
     var s = conSesion_(d), r = comprobar_(s.user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); });
-    cerrar_(function (x) { return x.user === r.user; }); retos_().rows.filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); }); r.sheet.deleteRow(r.row);
+    cerrar_(function (x) { return x.user === r.user; }); retos_(true).rows.filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); }); r.sheet.deleteRow(r.row);
   }
 };
 
@@ -210,8 +226,9 @@ function avisos_() {
 }
 // Texto corto que la hoja nunca toma por una fórmula
 function plano_(v) { v = texto_(v).slice(0, 400); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }
-function retos_() {
+function retos_(crear) {
   var ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('HOJA'));
+  if (!ss.getSheetByName('Retos') && !crear) return { rows: [] };
   if (!ss.getSheetByName('Retos')) { var s = ss.insertSheet('Retos'); s.getRange(1, 1, s.getMaxRows(), 5).setNumberFormat('@'); s.appendRow(['dia', 'nivel', 'user', 'hits', 'n']); }
   return tabla_('Retos');
 }
@@ -222,5 +239,5 @@ function usuario_(u) { u = String(u || '').trim().toLowerCase(); if (!/^[a-z][a-
 function clave_(k) { k = String(k || ''); if (!/^[0-9a-f]{64}$/.test(k)) throw fallo_(GENERICO); return k; }
 function limpio_(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 function oculto_(m) { return m ? m.replace(/^(.).*(@.*)$/, '$1•••$2') : ''; }
-function correo_(a, asunto, c) { MailApp.sendEmail(a, 'Paquinglish: ' + asunto.toLowerCase(), 'Tu código es ' + c + '\n\nCaduca en ' + CODIGO_MIN + ' minutos y solo vale una vez. Si no lo has pedido tú, no hagas nada.'); }
-function fallo_(m) { var e = new Error(m); e.visible = true; return e; }
+function correo_(a, asunto, c) { CARTA = { a: a, asunto: 'Paquinglish: ' + asunto.toLowerCase(), texto: 'Tu código es ' + c + '\n\nCaduca en ' + CODIGO_MIN + ' minutos y solo vale una vez. Si no lo has pedido tú, no hagas nada.' }; }
+function fallo_(m, code) { var e = new Error(m); e.visible = true; e.code = code || ''; return e; }

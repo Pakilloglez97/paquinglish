@@ -28,6 +28,7 @@ window.Instalar = (() => {
     puntos: pic(`<rect x="10" y="12" width="50" height="16" rx="8" fill="var(--bg)"/>${L(18, 17, 30)}<circle cx="78" cy="20" r="13" ${HOT}/>${dots(1)}${L(10, 42, 74, .35)}${L(10, 56, 52, .35)}`),
     compartir: pic(`${L(12, 12, 72, .35)}${L(12, 25, 50, .35)}${share(48, 53)}`),
     anadir: pic(`${L(14, 13, 48, .35)}<rect x="8" y="25" width="80" height="28" rx="8" ${HOT}/>${more(15, 30)}<rect x="41" y="36" width="38" height="6" rx="3" fill="#10202f"/>${L(14, 60, 40, .35)}`),
+    activar: pic(`${L(12, 14, 60, .35)}<rect x="8" y="27" width="80" height="26" rx="8" fill="var(--bg)"/>${L(15, 37, 32)}<rect x="54" y="31" width="30" height="18" rx="9" ${HOT}/><circle cx="75" cy="40" r="6.5" fill="#10202f"/>${L(12, 60, 40, .35)}`),
     listo: `<span class="ipic hecho"><img src="icono/192.png" alt="" width="46" height="46"><small>Paquinglish</small></span>`
   };
   const steps = xs => `<ol class="pasos">${xs.map(([p, x]) => `<li><p>${x}</p>${PIC[p]}</li>`).join('')}</ol>`;
@@ -35,21 +36,29 @@ window.Instalar = (() => {
   function view() {
     const iphone = [
       ['abrir', crios ? 'Estás en Chrome y vale, sigue aquí.' : 'La página tiene que estar en <b>Safari</b>. Si vienes de WhatsApp o de otra app, toca la brújula o <b>Abrir en Safari</b>.'],
-      ['compartir', crios ? 'Toca <b>Compartir</b>, arriba, junto a la dirección.' : 'Toca <b>Compartir</b>. Si no lo ves, está dentro de los tres puntos.'],
-      ['anadir', 'Baja y toca <b>Añadir a pantalla de inicio</b>. Puede estar dentro de «Ver más».'],
+      ['compartir', crios ? 'Toca <b>Compartir</b>, arriba, junto a la dirección.' : 'Toca <b>Compartir</b>. Si no lo ves, está dentro del menú, junto a la dirección. En el iPad suele estar arriba a la derecha.'],
+      ['anadir', 'Baja y toca <b>Añadir a pantalla de inicio</b>. Si no está, mira en «Ver más» o en «Editar acciones», al final.'],
+      ['activar', 'Si sale <b>Abrir como app web</b>, déjalo activado.'],
       ['listo', 'Toca <b>Añadir</b> y ya tienes el icono.']];
     const droid = [
-      ...(chrome && !ask ? [['abrir', 'La página tiene que estar en <b>Chrome</b>. Si vienes de WhatsApp o de otra app, toca los tres puntos y <b>Abrir en Chrome</b>.']] : chrome ? [] : [['abrir', 'Abre la página en <b>Chrome</b> con el botón de arriba.']]),
+      ['abrir', android && !chrome ? 'Abre la página en <b>Chrome</b> con el botón de arriba.' : 'La página tiene que estar en <b>Chrome</b>. Si vienes de WhatsApp o de otra app, toca los tres puntos y <b>Abrir en Chrome</b>.'],
       ['puntos', 'Toca los <b>tres puntos</b>, arriba a la derecha.'],
       ['anadir', 'Toca <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>.'],
       ['listo', 'Toca <b>Instalar</b> y ya tienes el icono.']];
     const top = ask ? '<button class="btn" data-a="instalar">Instalar ahora</button>' : android && !chrome ? `<a class="btn" href="intent://${esc(here().replace(/^https?:\/\//, ''))}#Intent;scheme=https;package=com.android.chrome;end">Abrir en Chrome</a>` : '';
+    const ojo = Account.on ? `<p><b>Ojo:</b> en el iPhone, la app instalada no ve lo que has hecho en Safari. ${ios && Account.user ? 'Entra en ella con tu cuenta y lo tendrás todo.' : 'Crea antes una cuenta y entra con ella en la app para no perderlo.'}</p>` : '';
+    // Salen los dos, por si se lo enseñas a alguien con otro móvil. El tuyo, primero y abierto
+    const box = { apple: ['iPhone y iPad', steps(iphone) + ojo], android: ['Android', steps(droid)] };
+    const one = k => `<details data-movil="${k}" ${opened[k] ? 'open' : ''}><summary>${box[k][0]}</summary><div class="stack">${box[k][1]}</div></details>`;
     return `${api.head('Instalar en el móvil', 'Se queda como una app más, con su icono y a pantalla completa.')}<div class="in stack instalar">${top ? `<div class="gap">${top}</div>` : ''}
-<h2 class="${top ? '' : 'gap'}">${ask ? 'O hazlo a mano' : ios ? 'En tu iPhone' : 'En tu Android'}</h2>${steps(ios ? iphone : droid)}
-${ios && Account.on ? `<p><b>Ojo:</b> en el iPhone, la app instalada no ve lo que has hecho en Safari. ${Account.user ? 'Entra en ella con tu cuenta y lo tendrás todo.' : 'Crea antes una cuenta y entra con ella en la app para no perderlo.'}</p>` : ''}
-${ask ? '' : `<button class="btn alt" data-a="icopiar">Copiar el enlace</button>${copied ? `<p role="status">${copied}</p>` : ''}`}
-<button class="link" data-a="instalada">Ya la tengo instalada</button></div>`;
+<section class="gap">${(ios ? ['apple', 'android'] : ['android', 'apple']).map(one).join('')}</section>
+<button class="btn alt" data-a="icopiar">Copiar el enlace</button>${copied ? `<p role="status">${copied}</p>` : ''}
+${show() ? '<button class="link" data-a="instalada">Ya la tengo instalada</button>' : ''}</div>`;
   }
+  const opened = { apple: !android, android: !ios };
+  document.addEventListener('toggle', e => { const k = e.target.dataset?.movil; if (k) opened[k] = e.target.open; }, true);
+  // Para volver a verlo cuando ya está instalada, desde la cuenta
+  const link = () => web ? '<button class="link" data-a="go" data-v="instalar">Cómo instalarla en Android y en iPhone</button>' : '';
   const actions = {
     async instalar() { if (!ask) return api.go('instalar'); const e = ask; ask = null; try { await e.prompt(); await e.userChoice; } catch { api.go('instalar'); } },
     async icopiar() { try { await navigator.clipboard.writeText(here()); copied = 'Copiado. Pégalo en el navegador.'; } catch { copied = esc(here()); } api.refresh(); },
@@ -73,5 +82,5 @@ ${ask ? '' : `<button class="btn alt" data-a="icopiar">Copiar el enlace</button>
     api = a; if (!web) return; look(); setInterval(look, 18e5); document.addEventListener('visibilitychange', look);
     navigator.serviceWorker?.register('sw.js').catch(() => {});
   }
-  return { init, card, enter, actions, views: { instalar: view } };
+  return { init, card, link, enter, actions, views: { instalar: view } };
 })();

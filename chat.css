@@ -20,3 +20,4 @@
 .pasos li:before{content:counter(p);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font:700 18px/34px Overpass,sans-serif;text-align:center}
 .ipic{width:96px;height:76px;display:block}.hecho{display:grid;place-items:center;align-content:center;gap:4px}.hecho img{border-radius:12px}.hecho small{font-size:13px}
 .inst .arr path{stroke:#10202f}
+details .pasos{padding:0;background:none}details .pasos li{padding-inline:0}

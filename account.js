@@ -105,7 +105,7 @@
     ranking, report: items => call('report', { token: me.token, items }),
     reto: d => call('reto', { token: me.token, ...d }),
     on: !!url, get user() { return me?.user; },
-    view(head) { const m = me ? (['email', 'nuevo', 'borrar'].includes(mode) ? mode : 'cuenta') : ['cuenta', 'email', 'nuevo', 'borrar'].includes(mode) ? 'entrar' : mode; const [t, b] = V[m](); return `${head(t)}<div class="in stack gap">${msg ? `<p role="status"><b>${esc(msg)}</b></p>` : ''}${again ? `<button class="btn" data-k="otra" ${busy ? 'disabled' : ''}>${busy ? 'Un momento…' : 'Probar otra vez'}</button>` : ''}${b}</div>`; },
+    view(head) { const m = me ? (['email', 'nuevo', 'borrar'].includes(mode) ? mode : 'cuenta') : ['cuenta', 'email', 'nuevo', 'borrar'].includes(mode) ? 'entrar' : mode; const [t, b] = V[m](); return `${head(t)}<div class="in stack gap">${msg ? `<p role="status"><b>${esc(msg)}</b></p>` : ''}${again ? `<button class="btn" data-k="otra" ${busy ? 'disabled' : ''}>${busy ? 'Un momento…' : 'Probar otra vez'}</button>` : ''}${b}${!recovery && ['cuenta', 'entrar'].includes(m) ? Instalar.link() : ''}</div>`; },
     start(draw, onData) { redraw = draw; if (url && me) pull().then(onData).catch(() => {}); }
   };
 })();

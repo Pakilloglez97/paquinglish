@@ -26,7 +26,14 @@ const st = () => Store.state;
 /* ---------- elegir ejercicios al azar ---------- */
 // Al azar solo salen los temas que ya llevas (con los ejercicios fijos hechos). Si aún no hay ninguno, los de B1 y B2
 const from = (ts, k) => ts.flatMap(t => t[k] || (k === 'talk' || k === 'mini' || k === 'audios' ? [] : null) || t.grammar.filter(q => k.split('|').includes(q.type)));
-function bank(k, topic) {
+function bank(k, topic, lv) {
+  // Con nivel (los 5 minutos), solo cosas de ese nivel. Las palabras de Mi libreta no tienen nivel y entran siempre
+  if (lv) {
+    const V = VOC.filter(t => t.level === lv);
+    if (k === 'scene') return V.flatMap(t => t.scenes || []);
+    if (k === 'vocab') return [...V.flatMap(t => t.items), ...(lv === flevel() ? Libreta.items() : [])];
+    return [...from(TOPICS.filter(t => t.level === lv), k), ...(k === 'dictation' ? EARS.filter(x => x.level === lv && !(x.lines && x.topic)).flatMap(x => x.dictation || []) : [])];
+  }
   if (k === 'scene') return (topic ? (topic.items ? [topic] : VOC.filter(t => t.level === topic.level)) : VOC.filter(t => t.level === vlevel())).flatMap(t => t.scenes || []);
   if (k === 'vocab') {
     // Una ronda puede ser de un tema o de un nivel. Lo demás, de todo tu nivel y de los temas que ya has tocado
@@ -63,6 +70,9 @@ function meanings(x) {
 const vopts = (s, x) => s.v === 'mean' ? s.m : s.v === 'say' ? x.say.opts : x.opts, vsent = (s, x) => s.v === 'again' ? x.again : x;
 const hint = a => Check.expand(a)[0].split(' ').map(w => w[0] + '…').join(' ');
 const learnt = items => items.filter(x => box(x.id) >= 3).length, wordsDue = items => items.filter(x => wordDue(x.id)).length;
+// El nivel de los 5 minutos: el que elijas en el inicio y, si no has elegido, el del test o el último que hayas mirado
+const flevel = () => { const s = st(), l = [s.cinco?.lv, s.nivel?.level === 'A2' ? 'B1' : s.nivel?.level, s.vlevel, s.level].find(x => LEVELS.includes(x)); return l || 'B2'; };
+const fnext = () => LEVELS[LEVELS.indexOf(flevel()) + 1], UPPER = 2; // cuántas preguntas del nivel siguiente salen si se pide
 const vlevel = () => LEVELS.includes(st().vlevel) ? st().vlevel : 'B2';
 // Primero las que tocan, luego nuevas; así una ronda nunca es todo palabras que no has visto si hay repaso pendiente
 function pickWords(items, n) {
@@ -75,8 +85,9 @@ const dueIds = () => Object.keys(st().review).filter(isDue);
 const comesBack = id => isDue(id) && Date.now() - st().review[id].at > DAY / 2; // en las rondas al azar, no el mismo rato
 // Primero los fallos que tocan (como mucho la mitad), luego los menos usados. No se repite hasta agotar el banco.
 // La mitad sale de los temas que ya has hecho, mientras les quede algo sin salir, y el resto de todo tu nivel
-function draw(k, n, topic) {
-  const all = bank(k, topic); if (k === 'vocab') return pickWords(all, n);
+function draw(k, n, topic, lv) {
+  if (!n) return [];
+  const all = bank(k, topic, lv); if (k === 'vocab') return pickWords(all, n);
   if (topic) return pickFrom(all, n);
   const low = Math.min(...all.map(turns)), mine = all.filter(x => x.topic && studied(x.topic) && turns(x) <= low), a = pickFrom(mine, Math.ceil(n / 2));
   return shuffle([...a, ...pickFrom(all.filter(x => !a.includes(x.id)), n - a.length)]);
@@ -127,6 +138,10 @@ function start(mode, blocks, topic) {
   else if (mode === 'oir') [topic, ...(topic.dictation || [])].forEach(x => add('listening', x.id));
   else if (mode === 'clase' || mode === 'lazos') topic.ids.forEach(id => add(mode === 'clase' ? 'grammar' : 'vocab', id));
   else if (mode === 'fijos') topic.fixed.forEach(id => add('grammar', id));
+  else if (mode === 'cinco') {
+    const slots = blocks.flatMap(b => Object.entries(plan[b] || {}).flatMap(([k, n]) => Array(n).fill(b + ':' + k))), up = st().cinco?.up && fnext() ? shuffle(slots.map((_, i) => i)).slice(0, UPPER) : [];
+    for (const s of new Set(slots)) { const b = s.slice(0, s.indexOf(':')), k = s.slice(b.length + 1), all = slots.filter(x => x === s).length, hi = up.filter(i => slots[i] === s).length; for (const id of [...draw(k, all - hi, null, flevel()), ...draw(k, hi, null, fnext())]) add(b, id); }
+  }
   else for (const b of blocks) for (const [k, n] of Object.entries(plan[b])) for (const id of draw(k, n, topic)) add(b, id);
   if (mode === 'vocab') { const ids = pickWords(topic.items || bank('vocab', topic), 10).filter(id => !steps.some(s => s.id === id)); while (steps.length < 10 && ids.length) add('vocab', ids.pop()); steps.splice(0, steps.length, ...shuffle(steps)); }
   if (mode === 'ronda') for (const x of pickFrom(topic.grammar.filter(q => !steps.some(s => s.id === q.id)), 8 - steps.length)) add('grammar', x);
@@ -314,6 +329,13 @@ const some = (v, n) => v > 0 ? Math.max(1, Math.floor(v * n + 1e-9)) : 0;
 const DECO = { gramatica: ['gramatica', () => 1 + some(Progreso.share('grammar', vlevel()), 5)], vocabulario: ['vocabulario', () => 1 + some(Progreso.share('vocab', vlevel()), 3)], fallos: ['fallos', () => Math.min(5, dueIds().length)], examen: ['examen', () => Object.keys(st().exams).length], listening: ['oir'], clase: ['clase'], progreso: ['progreso', () => ['grammar', 'vocab', 'listening', 'writing', 'speaking'].map(k => Progreso.share(k, vlevel()))] };
 const tile = (a, v, t, d, m = v, cls = '') => `<button class="tile t-${m} ${cls}" data-a="${a}" data-v="${v}"><span><b>${t}</b><small>${d}</small></span>${DECO[m] ? Escenas.fondo(DECO[m][0], DECO[m][1]?.()) : Art.motif(m)}</button>`;
 const row = (a, v, t, d, go = '') => `<button class="row" data-a="${a}" data-v="${v}"><span><b>${t}</b><span class="soft">${d}</span></span>${go ? `<span class="go">${go}</span>` : ARROW}</button>`;
+// Qué nivel sale en los 5 minutos. Recogido, para no llenar el inicio
+let fiveOpen = false;
+function fiveLevel() {
+  const lv = flevel(), nx = fnext(), up = nx && st().cinco?.up;
+  return `<details class="fivelv" data-five="1" ${fiveOpen ? 'open' : ''}><summary>Preguntas de ${lv}${up ? ` y alguna de ${nx}` : ''}</summary><div class="stack"><div class="seg three" role="group" aria-label="Nivel de los 5 minutos">${LEVELS.map(l => `<button data-a="flevel" data-v="${l}" aria-pressed="${l === lv}">${l}</button>`).join('')}</div>
+${nx ? `<button class="fiveup" role="switch" aria-checked="${!!up}" data-a="fup"><span>Mezclar alguna de ${nx}</span><i aria-hidden="true"></i></button>` : ''}</div></details>`;
+}
 function inicio() {
   const due = dueIds().length, saved = Store.local.get(SAVED);
   return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on ? `<button data-a="go" data-v="cuenta">${esc(Account.user || 'Entrar')}</button>` : ''}</div></div></header>${Art.bay()}<div class="in">
@@ -322,6 +344,7 @@ ${Logros.card()}
 ${Instalar.card()}
 ${saved ? `<section class="resume stack"><h3>Dejaste algo a medias</h3><button class="btn" data-a="resume">Continuar</button><button class="link" data-a="discard">Descartar</button></section>` : ''}
 <button class="five" data-a="cinco"><span><b>5 minutos</b><small>Lo que dura un café. Un poco de todo.</small></span>${Escenas.fondo('cinco')}</button>
+${fiveLevel()}
 ${Retos.card()}
 ${Chat.card()}
 ${Clase.summary()}
@@ -620,7 +643,7 @@ const playId = async id => { const b = recs.get(id); if (!b) { msg = 'Esa grabac
 
 /* ---------- acciones ---------- */
 const A = {
-  go, level(v) { st().level = v; Store.save(); refresh(); }, cinco() { start('cinco', Object.keys(PLAN.cinco)); }, look(v) { Object.assign(F, { q: '', state: 'todas', theme: v || '', n: 40 }); F.open.clear(); go('ver'); }, more() { F.n += 40; relist(); }, reveal(v) { F.open.add(v); relist(); },
+  go, level(v) { st().level = v; Store.save(); refresh(); }, cinco() { start('cinco', Object.keys(PLAN.cinco)); }, flevel(v) { st().cinco = { ...st().cinco, lv: v }; Store.save(); refresh(); }, fup() { st().cinco = { ...st().cinco, lv: flevel(), up: !st().cinco?.up }; Store.save(); refresh(); }, look(v) { Object.assign(F, { q: '', state: 'todas', theme: v || '', n: 40 }); F.open.clear(); go('ver'); }, more() { F.n += 40; relist(); }, reveal(v) { F.open.add(v); relist(); },
   star(v) { st().stars[v] = starred(v) ? -Date.now() : Date.now(); Store.save(); if (view === 'ver') { relist(); $(`[data-a=star][data-v="${v}"]`)?.focus({ preventScroll: true }); } },
   words(v) { start('vocab', ['vocab'], v === 'pv' ? Phrasal.topic() : v === 'co' ? Conectores.topic() : VOC.find(t => t.id === v) || { level: v }); }, findword() { F.q = themeQ.trim(); F.state = 'todas'; F.n = 40; go('ver'); }, vlevel(v) { st().vlevel = v; themeQ = ''; Store.save(); refresh(); }, fallos() { dueIds().length ? start('fallos', ['fallos']) : go('fallos'); }, bloque(v) { start('bloque', [v]); },
   fijos(v) { start('fijos', ['grammar'], TOPICS.find(t => t.id === v)); }, ronda(v) { start('ronda', ['grammar', 'writing'], TOPICS.find(t => t.id === v)); },
@@ -700,7 +723,7 @@ document.addEventListener('change', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.dataset.i === 'gap') { e.preventDefault(); ($('#gap-' + (+e.target.dataset.n + 1)) || $('#main')).focus(); return; }
   if (e.key === 'Enter' && e.target.id === 'ans' && !e.isComposing && !['mini', 'email', 'escrito'].includes(step().k)) { e.preventDefault(); $('#main').click(); } });
-document.addEventListener('toggle', e => { const d = e.target.dataset?.d, p = e.target.dataset?.p; if (p) papersOpen[e.target.open ? 'add' : 'delete'](p); if (d !== undefined && S) open[e.target.open ? 'add' : 'delete'](S.id + d); }, true);
+document.addEventListener('toggle', e => { if (e.target.dataset?.five) fiveOpen = e.target.open; const d = e.target.dataset?.d, p = e.target.dataset?.p; if (p) papersOpen[e.target.open ? 'add' : 'delete'](p); if (d !== undefined && S) open[e.target.open ? 'add' : 'delete'](S.id + d); }, true);
 
 (async () => {
   try {

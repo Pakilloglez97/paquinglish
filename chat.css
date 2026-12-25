@@ -21,3 +21,4 @@
 .ipic{width:96px;height:76px;display:block}.hecho{display:grid;place-items:center;align-content:center;gap:4px}.hecho img{border-radius:12px}.hecho small{font-size:13px}
 .inst .arr path{stroke:#10202f}
 details .pasos{padding:0;background:none}details .pasos li{padding-inline:0}
+.chrow .peek{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chrow>span{min-width:0}

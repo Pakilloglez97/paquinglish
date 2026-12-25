@@ -6,7 +6,7 @@ window.Chat = (() => {
   const LEVELS = ['B1', 'B2', 'C1'], NAME = { nigel: 'Nigel', loli: 'Loli' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const $ = s => document.querySelector(s), plain = t => t.replace(/\[\[|\]\]/g, '');
-  let api, DAYS = [], word = '', ask = false, msg = '', text = '', fresh = -1, run = 0, kept = '';
+  let api, drawn = 0, DAYS = [], word = '', ask = false, msg = '', text = '', fresh = -1, run = 0, kept = '';
   const C = () => { const c = Store.state.chat ??= {}; c.seen ??= {}; return c; };
   const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
   const of = lv => DAYS.filter(x => x.level === lv);
@@ -15,11 +15,22 @@ window.Chat = (() => {
 
   /* ---------- a quién le toca escribir ---------- */
   // Dos de Nigel y uno de Loli. Van en orden, y los de Loli se adelantan si su tema está en Mis fallos
+  // Cada día uno distinto, aunque el de ayer se quedara sin contestar: ese vuelve cuando se acaban los nuevos.
+  // Los que ya han asomado en este móvil se apuntan aparte: { d: hoy, lv: { B1: el de hoy }, past: { id: día en que asomó } }
+  const KEY = 'paquinglish-chat';
   function choose() {
-    const all = of(level()), seen = C().seen, turn = (C().n || 0) % 3;
+    const lv = level(), all = of(lv), seen = C().seen, m = Store.local.get(KEY) || {}, past = m.past ??= {}, day = C().day;
+    if (m.d !== today()) { m.d = today(); m.lv = {}; }
+    const same = all.find(x => x.id === m.lv[lv]); if (same && !seen[same.id]) return same;
+    if (day && day.d < today() && !day.done) past[day.id] ??= day.d;
+    const left0 = all.filter(x => past[x.id] && past[x.id] < today() && !seen[x.id]), x = pick(all, seen, past, ((C().n || 0) + left0.length) % 3);
+    m.lv[lv] = x.id; past[x.id] = today(); Store.local.set(KEY, m); return x;
+  }
+  function pick(all, seen, past, turn) {
     let left = all.filter(x => !seen[x.id]);
     // Vistos todos, vuelve a empezar por la mitad más antigua
     if (!left.length) left = [...all].sort((a, b) => seen[a.id] - seen[b.id]).slice(0, Math.ceil(all.length / 2));
+    const unseen = left.filter(x => !past[x.id]); left = unseen.length ? unseen : [...left].sort((a, b) => (past[a.id] || 0) - (past[b.id] || 0));
     const mine = left.filter(x => x.who === (turn === 2 ? 'loli' : 'nigel')), from = mine.length ? mine : left, weak = new Set(api.due());
     return from.find(x => x.fixes?.some(f => weak.has(f.topic))) || from[0];
   }
@@ -103,8 +114,8 @@ ${!s.done && !s.a.length && LEVELS.filter(l => of(l).length).length > 1 ? `<div 
   // En Inicio, una sola fila pequeña
   function card() {
     if (!DAYS.length) return '';
-    const x = now(), done = state(x)?.done;
-    return `<button class="chrow ${done ? 'did' : ''}" data-a="go" data-v="chat">${Art.face(x.who)}<span><b>${done ? esc(x.title) : `${NAME[x.who]} te ha escrito`}</b><small>${done ? 'Leído. Mañana, otro mensaje' : x.who === 'nigel' ? 'Se ha metido en otro lío' : '¿Le corriges el inglés?'}</small></span>${done ? '' : '<i aria-hidden="true">1</i>'}</button>`;
+    const x = now(), done = state(x)?.done, first = plain(x.msgs[0]).replace(/[{}]/g, ''); drawn = today();
+    return `<button class="chrow ${done ? 'did' : ''}" data-a="go" data-v="chat">${Art.face(x.who)}<span><b>${done ? esc(x.title) : `${NAME[x.who]} te ha escrito`}</b><small ${done ? '' : 'class="peek" lang="en"'}>${done ? 'Leído. Mañana, otro mensaje' : esc(first)}</small></span>${done ? '' : '<i aria-hidden="true">1</i>'}</button>`;
   }
 
   /* ---------- acciones ---------- */
@@ -132,6 +143,9 @@ ${!s.done && !s.a.length && LEVELS.filter(l => of(l).length).length > 1 ? `<div 
     chkeep() { const x = now(); x.words.forEach((w, i) => { if (!api.noted(w.term)) api.keep(w.term, w.es, plain(x.msgs.find(m => m.includes([...x.msgs.join(' ').matchAll(/\[\[(.+?)\]\]/g)][i][0])))); }); api.refresh(); },
     chlevel(v) { api.setLevel(v); word = text = msg = ''; ask = false; stop(); api.render(true); }
   };
+  // Si la app se quedó abierta de un día para otro, al volver sale el mensaje nuevo
+  const wake = () => { if (!document.hidden && drawn && drawn !== today() && api?.view() === 'inicio') api.refresh(); };
+  document.addEventListener('visibilitychange', wake); setInterval(wake, 6e4);
   document.addEventListener('input', e => { if (e.target.id === 'ch-t') text = e.target.value; });
   document.addEventListener('keydown', e => {
     if (['Enter', ' '].includes(e.key) && e.target.classList?.contains('mk')) { e.preventDefault(); actions.chword(e.target.dataset.v); return; }

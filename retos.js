@@ -188,7 +188,7 @@ ${old.length ? `<section class="gap"><h2>Los últimos</h2><div class="rows">${ol
       return `${by ? '<div class="two"><button class="btn alt" data-a="rplay" data-v="1">Escuchar</button><button class="btn alt" data-a="rplay" data-v="0.75">Más despacio</button></div>' : ''}${q.k === 'oir' && !by ? '<p class="soft">Sin audio, va por escrito.</p>' : ''}${by && !R.shown ? '' : `<p class="q" lang="en">${gap}</p>`}${q.k === 'palabra' || (q.k === 'oir' && !by) ? es : ''}
 <div class="opts">${R.perm.map(n => `<button class="opt ${R.shown ? (n === right ? 'good' : n === R.ans[R.i] ? 'bad' : '') : ''}" lang="en" data-a="ropt" data-v="${n}" aria-pressed="${n === R.ans[R.i]}" ${dis}>${esc(x.opts[n])}</button>`).join('')}</div>${by && !R.shown ? '<button class="link" data-a="rsordo">Ahora no puedo escuchar</button>' : ''}`;
     }
-    if (q.k === 'orden') return `<div class="rline" lang="en" aria-label="Tu frase">${R.put.map((w, i) => `<button class="rchip" data-a="rquita" data-v="${i}" ${dis}>${esc(x.words[w])}</button>`).join('') || '<span class="soft" lang="es">Toca las palabras en orden</span>'}</div>${R.shown ? '' : `<div class="rchips">${R.perm.map(w => `<button class="rchip" lang="en" data-a="rpon" data-v="${w}" ${R.put.includes(w) ? 'disabled' : ''}>${esc(x.words[w])}</button>`).join('')}</div>`}`;
+    if (q.k === 'orden') return `<div class="rline" data-frase lang="en" aria-label="Tu frase">${R.put.map((w, i) => `<button class="rchip" data-a="rquita" data-v="${i}" data-w="${w}" ${dis}>${esc(x.words[w])}</button>`).join('') || '<span class="soft pista" lang="es">Toca las palabras o arrástralas a su sitio</span>'}</div>${R.shown ? '' : `<div class="rchips" data-banco>${R.perm.map(w => `<button class="rchip" lang="en" data-a="rpon" data-v="${w}" data-w="${w}" ${R.put.includes(w) ? 'disabled' : ''}>${esc(x.words[w])}</button>`).join('')}</div>`}`;
     if (q.k === 'escribir') return `<p class="q" lang="en">${gap}</p><p class="soft">${esc(x.es)}. Empieza así: <span lang="en">${esc(Check.expand(x.a[0])[0].split(' ').map(w => w[0] + '…').join(' '))}</span></p>${field}`;
     return `<p class="q" lang="${x.type === 'translate' ? 'es' : 'en'}">${gap}</p>${x.stem ? `<p>Empieza por: <b lang="en">${esc(x.stem)}</b></p>` : ''}${field}`;
   }
@@ -219,6 +219,9 @@ ${qs.length ? `<section class="gap"><h2>Lo que has fallado</h2><p class="soft">V
   const clear = () => { msg = ''; };
   function open(t) { const o = decode(t); if (!o) { msg = 'Ese reto está incompleto. Pide que te lo manden otra vez y copia el mensaje entero.'; invite = null; return false; } invite = o; msg = ''; return true; }
   const fresh = (lv, p) => { let s; const r = crypto.getRandomValues(new Uint32Array(2)); s = 'amigo' + r[0].toString(36) + r[1].toString(36); return pick(lv, p, s); };
+  // Pone una palabra en su sitio de la frase, o la quita. Se corrige al pulsar Comprobar, para poder recolocarlas
+  function put(w, at) { R.put = R.put.filter(x => x !== w); if (at !== null) R.put.splice(at, 0, w); R.empty = false; api.refresh(); }
+  document.addEventListener('soltar', e => { if (api?.view() === 'reto' && R && !R.shown && cur().k === 'orden') put(e.detail.w, e.detail.at); });
   const actions = {
     rlevel(v) { clear(); api.setLevel(v); api.refresh(); }, rplan(v) { plan = v; api.refresh(); },
     rdia(v) { clear(); begin({ d: today(), lv: v, p: 'todo', code: daily(today(), v).map(mark).join('') }); },
@@ -226,8 +229,8 @@ ${qs.length ? `<section class="gap"><h2>Lo que has fallado</h2><p class="soft">V
     rseguir(k) { const h = half()[k]; if (h) begin(h); }, raceptar() { const v = invite; invite = null; begin({ ...v, inv: v }); }, rno() { invite = null; api.refresh(); },
     rpegar() { if (open(paste)) paste = ''; api.render(true); }, rver(k) { clear(); last = null; show(k); },
     ropt(v) { answer(+v); }, rplay(v) { play(+v); }, rsordo() { deaf = true; Sound.stop(); api.refresh(); },
-    rpon(v) { R.put.push(+v); R.empty = false; R.put.length === item(cur()).words.length ? answer([...R.put]) : api.refresh(); }, rquita(v) { R.put.splice(+v, 1); api.refresh(); },
-    rcheck() { if (cur().k === 'orden' || !R.text.trim()) { R.empty = true; return api.refresh(); } answer(R.text); },
+    rpon(v) { put(+v, R.put.length); }, rquita(v) { R.put.splice(+v, 1); api.refresh(); },
+    rcheck() { if (cur().k === 'orden') { if (R.put.length === item(cur()).words.length) return answer([...R.put]); R.empty = true; return api.refresh(); } if (!R.text.trim()) { R.empty = true; return api.refresh(); } answer(R.text); },
     rvale() { R.over[R.i] = 1; store(); api.refresh(); }, rnext: next, rsalir() { api.go('retos'); },
     async rcopiar() { try { await navigator.clipboard.writeText(text(saved()[seen])); manual = false; api.say('Copiado. Pégalo donde quieras.'); } catch { manual = true; api.refresh(); $('#r-text')?.select(); } }
   };

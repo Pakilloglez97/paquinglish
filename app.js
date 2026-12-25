@@ -543,7 +543,7 @@ function body(i) {
     case 'fix': return `<p class="q" lang="en">${esc(x.q)}</p>${area('Escribe la frase corregida')}<button class="link" data-a="copyq" ${dis}>Partir de la frase original</button>`;
     case 'transform': case 'combine': return `<p class="q" lang="en">${esc(x.q)}</p>${x.stem ? `<p class="soft">Empieza por: <b lang="en">${esc(x.stem)}</b></p>` : ''}${area((x.stem || 'If') + '…')}`;
     case 'translate': return `<p class="q">${esc(x.q)}</p>${area('')}`;
-    case 'order': { const u = a || []; return `<div class="chips out" aria-label="Tu frase">${u.map((w, n) => `<button class="chip" data-a="unword" data-v="${n}" ${dis}>${esc(x.words[w])}</button>`).join('')}<b class="end" aria-label="${x.a[0].endsWith('?') ? 'Es una pregunta' : 'Es una afirmación'}">${x.a[0].endsWith('?') ? '?' : '.'}</b></div><div class="chips" aria-label="Palabras">${s.p.filter(w => !u.includes(w)).map(w => `<button class="chip" data-a="word" data-v="${w}" ${dis}>${esc(x.words[w])}</button>`).join('')}</div>`; }
+    case 'order': { const u = a || []; return `<div class="chips out" data-frase aria-label="Tu frase">${u.length ? '' : '<span class="soft pista">Toca las palabras o arrástralas a su sitio</span>'}${u.map((w, n) => `<button class="chip" data-a="unword" data-v="${n}" data-w="${w}" ${dis}>${esc(x.words[w])}</button>`).join('')}<b class="end" aria-label="${x.a[0].endsWith('?') ? 'Es una pregunta' : 'Es una afirmación'}">${x.a[0].endsWith('?') ? '?' : '.'}</b></div><div class="chips" data-banco aria-label="Palabras">${s.p.filter(w => !u.includes(w)).map(w => `<button class="chip" data-a="word" data-v="${w}" data-w="${w}" ${dis}>${esc(x.words[w])}</button>`).join('')}</div>`; }
     case 'audios': return `${x.intro ? `<p>${esc(x.intro)}</p>` : ''}${listenBtns()}${x.qs.map((q, n) => audioQ(q, n, s, a, sh)).join('')}`;
     case 'dictation': return `${listenBtns()}${area('')}`;
     case 'mini': case 'email': return `<p class="q" style="font-size:19px" lang="en">${esc(x.q)}</p>${area('')}<p class="soft"><span id="wc">${Check.wordCount(a)}</span> palabras</p>${sh ? freeReview(i, x) : ''}`;
@@ -708,6 +708,8 @@ const mapApi = { head, arrow: ARROW, mix: shuffle, skills, quiz, go, count, rend
   keep: (t, q, text) => Clase.keepText(t, q, text),
   mark(id, ok) { touch(id); schedule(id, ok); if (byId[id].kind === 'vocab') remember(id, ok); Progreso.answer(byId[id], ok ? 1 : 0); count('ejercicios'); Store.save(); },
   done(v) { Progreso.lio(v); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
+// Una palabra soltada en su sitio (arrastrar.js)
+document.addEventListener('soltar', e => { if (view !== 'practica' || step()?.k !== 'order' || S.shown) return; const { w, at } = e.detail, l = (S.ans[S.i] || []).filter(x => x !== w); if (at !== null) l.splice(at, 0, w); S.ans[S.i] = l; refresh(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b.dataset.v, b.dataset.n); });
 document.addEventListener('input', e => {
   const t = e.target;

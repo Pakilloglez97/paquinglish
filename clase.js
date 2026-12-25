@@ -104,6 +104,22 @@ ${writing === null ? '<button class="link" data-a="twrite">Escribir un texto lib
     return `${api.head('Plan de la semana', all ? 'Hecho. El lunes tienes otro.' : 'Un tema, sus palabras y un listening. Cada lunes se renueva.')}<div class="in stack gap">
 ${r.map(x => `<section class="panel stack dibujo">${Escenas.bit({ topic: 'cafes', theme: 'espeto', listen: 'sombrero' }[x.k])}<div><small class="soft">${x.name}</small><h2 ${x.en ? 'lang="en"' : ''}>${x.v >= 1 ? '✓ ' : ''}${esc(x.title)}</h2></div><div><span class="track"><i style="width:${x.v * 100}%"></i></span><p class="soft">${x.info}</p></div><button class="btn ${x.v >= 1 ? 'alt' : ''}" data-a="${x.go[0]}" data-v="${x.go[1]}">${x.v >= 1 ? 'Seguir practicando' : x.v ? 'Seguir' : 'Empezar'}</button>${x.v < 1 ? `<button class="link" data-a="wswap" data-v="${x.k}">Prefiero otro</button>` : ''}</section>`).join('')}</div>${api.note()}`;
   }
+  // «Prefiero otro»: la lista entera por niveles, siempre en el mismo orden
+  let pick = null;
+  const PICK = { topic: ['Elige la gramática', 'El tema que quieres para esta semana.'], theme: ['Elige el vocabulario', 'Las palabras que quieres para esta semana.'], listen: ['Elige el listening', 'El audio que quieres para esta semana.'] };
+  const time = x => x.secs < 60 ? `${x.secs} segundos` : `${Math.floor(x.secs / 60)} min${x.secs % 60 ? ` ${x.secs % 60} s` : ''}`;
+  function elegir() {
+    pick ??= { k: 'topic', lv: '' }; const w = week(), k = pick.k, all = k === 'topic' ? api.topics() : k === 'theme' ? api.themes() : api.ears(), now = k === 'listen' ? ear(w).id : w[k], lv = pick.lv || all.find(x => x.id === now)?.level || 'B2';
+    const info = x => k === 'topic' ? esc(x.intro) : k === 'theme' ? esc(x.desc) : time(x), done = x => k === 'topic' ? api.complete(x) : k === 'theme' ? api.learnt(x.items) >= x.items.length : x.id in (st().ears || {});
+    return `${api.head(...PICK[k], 'semana', 'Plan de la semana')}<div class="in stack gap"><button class="btn alt" data-a="wany">Que me toque uno al azar</button>
+<div class="seg three" role="group" aria-label="Nivel">${api.levels.map(l => `<button data-a="wlevel" data-v="${l}" aria-pressed="${l === lv}" ${all.some(x => x.level === l) ? '' : 'disabled'}>${l}</button>`).join('')}</div>
+<div class="rows">${all.filter(x => x.level === lv).map(x => `<button class="row" data-a="wpick" data-v="${x.id}" ${x.id === now ? 'aria-current="true"' : ''}><span><b ${k === 'theme' ? '' : 'lang="en"'}>${esc(x.title)}</b><span class="soft">${info(x)}</span></span>${x.id === now ? '<span class="go">Ahora</span>' : done(x) ? '<span class="go">Hecho</span>' : api.arrow}</button>`).join('')}</div></div>`;
+  }
+  function choose(id) {
+    const w = week(), k = pick.k;
+    if (k === 'listen') { if (w.ear !== id) w.listen = 0; w.ear = id; } else { if (k === 'theme' && w.theme !== id) w.words = 0; w[k] = id; }
+    pick = null; Store.save(); api.go('semana');
+  }
   // Cuenta para el plan lo que se hace por cualquier camino, no solo desde aquí
   function did(S) {
     const w = week();
@@ -158,13 +174,15 @@ ${bad.length ? `<section class="gap"><h2>Lo que has fallado</h2>${bad.map(([q, v
     tdel(v) { if (sure !== v) { sure = v; return api.refresh(); } sure = ''; Profe.gone(v); drop('textos', v); Store.save(); api.refresh(); },
     twrite() { writing = ''; api.refresh(); document.querySelector('#t-text').focus(); }, tcancel() { writing = null; api.refresh(); },
     tsave() { if (Check.wordCount(writing) < 25) return api.say('Escribe al menos 25 palabras.'); keepText('Texto libre', '', writing.trim()); writing = null; Store.save(); api.refresh(); },
-    wswap(k) { const w = week(); if (k === 'listen') { w.ear = api.pickEar(topic(w.topic)?.level || 'B2', w.ear); Store.save(); return api.refresh(); }
-      const l = (k === 'topic' ? order() : themes(topic(w.topic)?.level || 'B2')).map(x => x.id), skip = [...(w.skip || []), w[k]], to = l.find(id => !skip.includes(id)); w.skip = to ? skip : [w[k]]; w[k] = to || l.find(id => id !== w[k]) || w[k]; if (k === 'theme') w.words = 0; Store.save(); api.refresh(); },
+    wswap(k) { pick = { k, lv: '' }; api.go('elegir'); }, wlevel(v) { pick.lv = v; api.refresh(); }, wpick: choose,
+    // Sin pensar: otro que no haya salido ya esta semana
+    wany() { const w = week(), k = pick.k; if (k === 'listen') return choose(api.pickEar(topic(w.topic)?.level || 'B2', w.ear));
+      const l = (k === 'topic' ? order() : themes(topic(w.topic)?.level || 'B2')).map(x => x.id), skip = [...(w.skip || []), w[k]], to = l.find(id => !skip.includes(id)); w.skip = to ? skip : [w[k]]; choose(to || l.find(id => id !== w[k]) || w[k]); },
     nstart() { N = { answers: [], said: [] }; ask(); },
     nans(v) { const q = bank.items.find(x => x.id === N.q); N.answers.push(Nivel.answer(q, +v === q.a)); N.said.push(+v); ask(); }
   };
   document.addEventListener('input', e => { const t = e.target; if (t.dataset.i === 'clase') F[t.dataset.k] = t.value; if (t.dataset.i === 'tfree') writing = t.value; });
   document.addEventListener('change', e => { if (e.target.dataset.c === 'ctopic' && e.target.value) { F.topics.push(e.target.value); api.refresh(); document.querySelector('#c-topic').focus({ preventScroll: true }); } });
   document.addEventListener('toggle', e => { const m = e.target.dataset?.m; if (m) opened[e.target.open ? 'add' : 'delete'](m); }, true);
-  return { init: a => { api = a; }, actions, views: { clase, semana, nivel }, textos, register, keepText, did, summary, link, leave() { sure = ''; } };
+  return { init: a => { api = a; }, actions, views: { clase, semana, elegir, nivel }, textos, register, keepText, did, summary, link, leave() { sure = ''; } };
 })();

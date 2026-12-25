@@ -8,32 +8,32 @@
   {
    "name": "Guiri recién aterrizao",
    "line": "Aún buscando la salida del aeropuerto",
-   "need": 5
+   "need": 3
   },
   {
    "name": "Guiri de calcetín y sandalia",
    "line": "Ya vas de uniforme",
-   "need": 12
+   "need": 9
   },
   {
    "name": "Gamba de la Malagueta",
    "line": "Tres horas al sol sin crema",
-   "need": 21
+   "need": 19
   },
   {
    "name": "Míster Espeto",
    "line": "Pide sardinas en El Palo y se come hasta la raspa",
-   "need": 31
+   "need": 34
   },
   {
    "name": "Guiri empadronao",
    "line": "Veinte años aquí y sigue pidiendo en inglés",
-   "need": 42
+   "need": 53
   },
   {
    "name": "God Save the Queen",
    "line": "Ya te saludan desde Buckingham",
-   "need": 54
+   "need": 74
   }
  ],
  "groups": [
@@ -77,6 +77,14 @@
  ],
  "awards": [
   {
+   "id": "ej10",
+   "name": "Rompiendo el hielo",
+   "desc": "Haz 10 ejercicios",
+   "stat": "ejercicios",
+   "goal": 10,
+   "group": "dia"
+  },
+  {
    "id": "km0",
    "name": "Kilómetro cero",
    "desc": "Termina tu primera sesión de 5 minutos",
@@ -85,19 +93,19 @@
    "group": "dia"
   },
   {
-   "id": "cinco20",
-   "name": "Vicio sano",
-   "desc": "Termina 20 sesiones de 5 minutos",
-   "stat": "cinco",
-   "goal": 20,
+   "id": "dias2",
+   "name": "Pues sí que has vuelto",
+   "desc": "Practica dos días distintos",
+   "stat": "dias",
+   "goal": 2,
    "group": "dia"
   },
   {
-   "id": "cinco100",
-   "name": "Cinco minutitos más",
-   "desc": "Termina 100 sesiones de 5 minutos",
+   "id": "cinco5",
+   "name": "Ya te guardan la mesa",
+   "desc": "Termina 5 sesiones de 5 minutos",
    "stat": "cinco",
-   "goal": 100,
+   "goal": 5,
    "group": "dia"
   },
   {
@@ -109,6 +117,14 @@
    "group": "dia"
   },
   {
+   "id": "cinco20",
+   "name": "Vicio sano",
+   "desc": "Termina 20 sesiones de 5 minutos",
+   "stat": "cinco",
+   "goal": 20,
+   "group": "dia"
+  },
+  {
    "id": "racha7",
    "name": "Siete de siete",
    "desc": "Practica 7 días seguidos",
@@ -117,10 +133,34 @@
    "group": "dia"
   },
   {
+   "id": "ej500",
+   "name": "Picando piedra",
+   "desc": "Haz 500 ejercicios",
+   "stat": "ejercicios",
+   "goal": 500,
+   "group": "dia"
+  },
+  {
    "id": "mes",
    "name": "Ni en agosto se cierra",
    "desc": "Practica 30 días",
    "stat": "dias",
+   "goal": 30,
+   "group": "dia"
+  },
+  {
+   "id": "cinco100",
+   "name": "Cinco minutitos más",
+   "desc": "Termina 100 sesiones de 5 minutos",
+   "stat": "cinco",
+   "goal": 100,
+   "group": "dia"
+  },
+  {
+   "id": "racha30",
+   "name": "Ni un lunes libre",
+   "desc": "Practica 30 días seguidos",
+   "stat": "racha",
    "goal": 30,
    "group": "dia"
   },
@@ -133,12 +173,28 @@
    "group": "dia"
   },
   {
-   "id": "ej500",
-   "name": "Picando piedra",
-   "desc": "Haz 500 ejercicios",
-   "stat": "ejercicios",
-   "goal": 500,
+   "id": "dias250",
+   "name": "Más días que un chiringuito",
+   "desc": "Practica 250 días",
+   "stat": "dias",
+   "goal": 250,
    "group": "dia"
+  },
+  {
+   "id": "ej5000",
+   "name": "Cinco mil y subiendo",
+   "desc": "Haz 5.000 ejercicios",
+   "stat": "ejercicios",
+   "goal": 5000,
+   "group": "dia"
+  },
+  {
+   "id": "fallos1",
+   "name": "Rectificar es de sabios",
+   "desc": "Corrige un ejercicio de Mis fallos",
+   "stat": "corregidos",
+   "goal": 1,
+   "group": "gra"
   },
   {
    "id": "tema1",
@@ -146,46 +202,6 @@
    "desc": "Completa un tema: sus ejercicios y 15 al azar",
    "stat": "temas",
    "goal": 1,
-   "group": "gra"
-  },
-  {
-   "id": "temas5",
-   "name": "Cinco de cinco",
-   "desc": "Completa 5 temas",
-   "stat": "temas",
-   "goal": 5,
-   "group": "gra"
-  },
-  {
-   "id": "temasb1",
-   "name": "Por algo se empieza",
-   "desc": "Completa 5 temas de B1",
-   "stat": "temasB1",
-   "goal": 5,
-   "group": "gra"
-  },
-  {
-   "id": "temasb2",
-   "name": "Ya no me engañas",
-   "desc": "Completa 10 temas de B2",
-   "stat": "temasB2",
-   "goal": 10,
-   "group": "gra"
-  },
-  {
-   "id": "temac1",
-   "name": "Had I known…",
-   "desc": "Completa tu primer tema de C1",
-   "stat": "temasC1",
-   "goal": 1,
-   "group": "gra"
-  },
-  {
-   "id": "temasc1",
-   "name": "Me han dado llave de Buckingham",
-   "desc": "Completa 5 temas de C1",
-   "stat": "temasC1",
-   "goal": 5,
    "group": "gra"
   },
   {
@@ -214,6 +230,30 @@
    "group": "gra"
   },
   {
+   "id": "temas5",
+   "name": "Cinco de cinco",
+   "desc": "Completa 5 temas",
+   "stat": "temas",
+   "goal": 5,
+   "group": "gra"
+  },
+  {
+   "id": "temasb1",
+   "name": "Por algo se empieza",
+   "desc": "Completa 5 temas de B1",
+   "stat": "temasB1",
+   "goal": 5,
+   "group": "gra"
+  },
+  {
+   "id": "temac1",
+   "name": "Had I known…",
+   "desc": "Completa tu primer tema de C1",
+   "stat": "temasC1",
+   "goal": 1,
+   "group": "gra"
+  },
+  {
    "id": "fallos100",
    "name": "Tropezar dos veces, no",
    "desc": "Corrige 100 ejercicios de Mis fallos",
@@ -222,35 +262,59 @@
    "group": "gra"
   },
   {
+   "id": "temasb2",
+   "name": "Ya no me engañas",
+   "desc": "Completa 10 temas de B2",
+   "stat": "temasB2",
+   "goal": 10,
+   "group": "gra"
+  },
+  {
+   "id": "temasc1",
+   "name": "Me han dado llave de Buckingham",
+   "desc": "Completa 5 temas de C1",
+   "stat": "temasC1",
+   "goal": 5,
+   "group": "gra"
+  },
+  {
+   "id": "temas20",
+   "name": "Media carrera hecha",
+   "desc": "Completa 20 temas",
+   "stat": "temas",
+   "goal": 20,
+   "group": "gra"
+  },
+  {
+   "id": "temas40",
+   "name": "Catedrático de barra",
+   "desc": "Completa 40 temas",
+   "stat": "temas",
+   "goal": 40,
+   "group": "gra"
+  },
+  {
+   "id": "vocab1",
+   "name": "La primera, en la frente",
+   "desc": "Escribe bien, sin opciones, una expresión de Vocabulario",
+   "stat": "vocab",
+   "goal": 1,
+   "group": "voc"
+  },
+  {
+   "id": "lib1",
+   "name": "En una servilleta",
+   "desc": "Apunta tu primera palabra en Mi libreta",
+   "stat": "libreta",
+   "goal": 1,
+   "group": "voc"
+  },
+  {
    "id": "vocab10",
    "name": "Primeras palabras",
    "desc": "Escribe bien, sin opciones, 10 expresiones distintas de Vocabulario",
    "stat": "vocab",
    "goal": 10,
-   "group": "voc"
-  },
-  {
-   "id": "vocab30",
-   "name": "Diccionario con patas",
-   "desc": "Escribe bien, sin opciones, 30 expresiones distintas de Vocabulario",
-   "stat": "vocab",
-   "goal": 30,
-   "group": "voc"
-  },
-  {
-   "id": "vocab150",
-   "name": "Se me entiende hasta en Glasgow",
-   "desc": "Escribe bien 150 expresiones distintas",
-   "stat": "vocab",
-   "goal": 150,
-   "group": "voc"
-  },
-  {
-   "id": "vocab500",
-   "name": "Habla más que Loli",
-   "desc": "Escribe bien 500 expresiones distintas",
-   "stat": "vocab",
-   "goal": 500,
    "group": "voc"
   },
   {
@@ -262,11 +326,19 @@
    "group": "voc"
   },
   {
-   "id": "pv100",
-   "name": "Get up, stand up",
-   "desc": "Acierta 100 phrasal verbs distintos",
-   "stat": "pv",
-   "goal": 100,
+   "id": "lib10",
+   "name": "Apúntamelo en la cuenta",
+   "desc": "Ten 10 palabras tuyas en Mi libreta",
+   "stat": "libreta",
+   "goal": 10,
+   "group": "voc"
+  },
+  {
+   "id": "vocab30",
+   "name": "Diccionario con patas",
+   "desc": "Escribe bien, sin opciones, 30 expresiones distintas de Vocabulario",
+   "stat": "vocab",
+   "goal": 30,
    "group": "voc"
   },
   {
@@ -286,12 +358,76 @@
    "group": "voc"
   },
   {
-   "id": "lib10",
-   "name": "Apúntamelo en la cuenta",
-   "desc": "Ten 10 palabras tuyas en Mi libreta",
-   "stat": "libreta",
-   "goal": 10,
+   "id": "pv100",
+   "name": "Get up, stand up",
+   "desc": "Acierta 100 phrasal verbs distintos",
+   "stat": "pv",
+   "goal": 100,
    "group": "voc"
+  },
+  {
+   "id": "vocab150",
+   "name": "Se me entiende hasta en Glasgow",
+   "desc": "Escribe bien 150 expresiones distintas",
+   "stat": "vocab",
+   "goal": 150,
+   "group": "voc"
+  },
+  {
+   "id": "vocab500",
+   "name": "Habla más que Loli",
+   "desc": "Escribe bien 500 expresiones distintas",
+   "stat": "vocab",
+   "goal": 500,
+   "group": "voc"
+  },
+  {
+   "id": "pv250",
+   "name": "Ni los de Cambridge",
+   "desc": "Acierta 250 phrasal verbs distintos",
+   "stat": "pv",
+   "goal": 250,
+   "group": "voc"
+  },
+  {
+   "id": "vocab1000",
+   "name": "El diccionario te pregunta a ti",
+   "desc": "Escribe bien 1.000 expresiones distintas",
+   "stat": "vocab",
+   "goal": 1000,
+   "group": "voc"
+  },
+  {
+   "id": "oir1",
+   "name": "Poniendo la oreja",
+   "desc": "Haz un audio de Listening",
+   "stat": "oidos",
+   "goal": 1,
+   "group": "oir"
+  },
+  {
+   "id": "rec1",
+   "name": "Probando, probando",
+   "desc": "Graba tu primera frase en Speaking",
+   "stat": "grabaciones",
+   "goal": 1,
+   "group": "oir"
+  },
+  {
+   "id": "dict1",
+   "name": "Al pie de la letra",
+   "desc": "Haz un dictado perfecto",
+   "stat": "dictados",
+   "goal": 1,
+   "group": "oir"
+  },
+  {
+   "id": "texto1",
+   "name": "Querida Loli",
+   "desc": "Escribe un texto de al menos 25 palabras",
+   "stat": "textos",
+   "goal": 1,
+   "group": "oir"
   },
   {
    "id": "audios10",
@@ -302,11 +438,11 @@
    "group": "oir"
   },
   {
-   "id": "oir20",
-   "name": "La oreja en la ventana",
-   "desc": "Haz 20 audios distintos de Listening",
-   "stat": "oidos",
-   "goal": 20,
+   "id": "textos10",
+   "name": "Cervantes de Oxford",
+   "desc": "Escribe 10 textos de al menos 25 palabras",
+   "stat": "textos",
+   "goal": 10,
    "group": "oir"
   },
   {
@@ -318,11 +454,11 @@
    "group": "oir"
   },
   {
-   "id": "dict50",
-   "name": "Orejas de murciélago",
-   "desc": "Haz 50 dictados perfectos",
-   "stat": "dictados",
-   "goal": 50,
+   "id": "oir20",
+   "name": "La oreja en la ventana",
+   "desc": "Haz 20 audios distintos de Listening",
+   "stat": "oidos",
+   "goal": 20,
    "group": "oir"
   },
   {
@@ -331,22 +467,6 @@
    "desc": "Graba 50 frases o respuestas en Speaking",
    "stat": "grabaciones",
    "goal": 50,
-   "group": "oir"
-  },
-  {
-   "id": "rec200",
-   "name": "No me callan ni debajo del agua",
-   "desc": "Graba 200 frases o respuestas en Speaking",
-   "stat": "grabaciones",
-   "goal": 200,
-   "group": "oir"
-  },
-  {
-   "id": "textos10",
-   "name": "Cervantes de Oxford",
-   "desc": "Escribe 10 textos de al menos 25 palabras",
-   "stat": "textos",
-   "goal": 10,
    "group": "oir"
   },
   {
@@ -359,10 +479,43 @@
    "group": "oir"
   },
   {
+   "id": "dict50",
+   "name": "Orejas de murciélago",
+   "desc": "Haz 50 dictados perfectos",
+   "stat": "dictados",
+   "goal": 50,
+   "group": "oir"
+  },
+  {
+   "id": "rec200",
+   "name": "No me callan ni debajo del agua",
+   "desc": "Graba 200 frases o respuestas en Speaking",
+   "stat": "grabaciones",
+   "goal": 200,
+   "group": "oir"
+  },
+  {
+   "id": "cafes50",
+   "name": "La cafetera echando humo",
+   "desc": "Llega al 50 % en las cinco destrezas de un mismo nivel",
+   "stat": "cafes",
+   "goal": 50,
+   "pct": 1,
+   "group": "oir"
+  },
+  {
    "id": "nivel",
    "name": "¿Y tú de quién eres?",
    "desc": "Haz el test de nivel",
    "stat": "nivel",
+   "goal": 1,
+   "group": "exa"
+  },
+  {
+   "id": "set1",
+   "name": "Con el lápiz afilado",
+   "desc": "Termina uno de los exámenes numerados",
+   "stat": "sets",
    "goal": 1,
    "group": "exa"
   },
@@ -375,20 +528,20 @@
    "group": "exa"
   },
   {
-   "id": "exam10",
-   "name": "Carne de academia",
-   "desc": "Termina 10 exámenes con las 4 partes de Use of English",
-   "stat": "examenes",
-   "goal": 10,
-   "group": "exa"
-  },
-  {
    "id": "exam80",
    "name": "Sin despeinarse",
    "desc": "Saca más de un 80 % en un examen con las 4 partes de Use of English",
    "stat": "examen",
    "goal": 81,
    "pct": 1,
+   "group": "exa"
+  },
+  {
+   "id": "set3",
+   "name": "Uno de cada, para probar",
+   "desc": "Termina un examen numerado de B1, otro de B2 y otro de C1",
+   "stat": "setsNivel",
+   "goal": 3,
    "group": "exa"
   },
   {
@@ -401,27 +554,27 @@
    "group": "exa"
   },
   {
-   "id": "set1",
-   "name": "Con el lápiz afilado",
-   "desc": "Termina uno de los exámenes numerados",
-   "stat": "sets",
-   "goal": 1,
-   "group": "exa"
-  },
-  {
-   "id": "set3",
-   "name": "Uno de cada, para probar",
-   "desc": "Termina un examen numerado de B1, otro de B2 y otro de C1",
-   "stat": "setsNivel",
-   "goal": 3,
-   "group": "exa"
-  },
-  {
    "id": "set6",
    "name": "La media docena",
    "desc": "Termina los seis exámenes de un mismo nivel",
    "stat": "setsTodos",
    "goal": 6,
+   "group": "exa"
+  },
+  {
+   "id": "exam10",
+   "name": "Carne de academia",
+   "desc": "Termina 10 exámenes con las 4 partes de Use of English",
+   "stat": "examenes",
+   "goal": 10,
+   "group": "exa"
+  },
+  {
+   "id": "set18",
+   "name": "Los dieciocho, uno a uno",
+   "desc": "Termina los 18 exámenes numerados",
+   "stat": "sets",
+   "goal": 18,
    "group": "exa"
   },
   {
@@ -433,19 +586,11 @@
    "group": "calle"
   },
   {
-   "id": "lios25",
-   "name": "Consulado británico",
-   "desc": "Termina 25 líos",
-   "stat": "lios",
-   "goal": 25,
-   "group": "calle"
-  },
-  {
-   "id": "sitios8",
-   "name": "De La Rosaleda a El Palo",
-   "desc": "Termina un lío en cada uno de los ocho sitios del mapa",
-   "stat": "sitios",
-   "goal": 8,
+   "id": "rec1c",
+   "name": "El primer imán de nevera",
+   "desc": "Consigue tu primer recuerdo",
+   "stat": "recuerdos",
+   "goal": 1,
    "group": "calle"
   },
   {
@@ -457,12 +602,28 @@
    "group": "calle"
   },
   {
+   "id": "sitios8",
+   "name": "De La Rosaleda a El Palo",
+   "desc": "Termina un lío en cada uno de los ocho sitios del mapa",
+   "stat": "sitios",
+   "goal": 8,
+   "group": "calle"
+  },
+  {
    "id": "sitio",
    "name": "Cliente de la casa",
    "desc": "Consigue todos los recuerdos de un sitio",
    "stat": "sitio",
    "goal": 100,
    "pct": 1,
+   "group": "calle"
+  },
+  {
+   "id": "lios25",
+   "name": "Consulado británico",
+   "desc": "Termina 25 líos",
+   "stat": "lios",
+   "goal": 25,
    "group": "calle"
   },
   {
@@ -479,6 +640,14 @@
    "desc": "Consigue 65 recuerdos distintos",
    "stat": "recuerdos",
    "goal": 65,
+   "group": "calle"
+  },
+  {
+   "id": "lios100",
+   "name": "Cónsul honorario",
+   "desc": "Termina 100 líos",
+   "stat": "lios",
+   "goal": 100,
    "group": "calle"
   },
   {

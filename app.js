@@ -27,12 +27,13 @@ const st = () => Store.state;
 // Al azar solo salen los temas que ya llevas (con los ejercicios fijos hechos). Si aún no hay ninguno, los de B1 y B2
 const from = (ts, k) => ts.flatMap(t => t[k] || (k === 'talk' || k === 'mini' || k === 'audios' ? [] : null) || t.grammar.filter(q => k.split('|').includes(q.type)));
 function bank(k, topic, lv) {
-  // Con nivel (los 5 minutos), solo cosas de ese nivel. Las palabras de Mi libreta no tienen nivel y entran siempre
+  // Con nivel (los 5 minutos y las rondas de una sola cosa), solo cosas de ese nivel. Las palabras de Mi libreta no tienen nivel y entran siempre
   if (lv) {
     const V = VOC.filter(t => t.level === lv);
     if (k === 'scene') return V.flatMap(t => t.scenes || []);
     if (k === 'vocab') return [...V.flatMap(t => t.items), ...(lv === flevel() ? Libreta.items() : [])];
-    return [...from(TOPICS.filter(t => t.level === lv), k), ...(k === 'dictation' ? EARS.filter(x => x.level === lv && !(x.lines && x.topic)).flatMap(x => x.dictation || []) : [])];
+    if (k === 'audios') return EARS.filter(x => x.level === lv);
+    return [...from(TOPICS.filter(t => t.level === lv), k), ...(k === 'talk' || k === 'mini' ? V.flatMap(t => t[k + 's'] || []) : []), ...(k === 'dictation' ? EARS.filter(x => x.level === lv && !(x.lines && x.topic)).flatMap(x => x.dictation || []) : [])];
   }
   if (k === 'scene') return (topic ? (topic.items ? [topic] : VOC.filter(t => t.level === topic.level)) : VOC.filter(t => t.level === vlevel())).flatMap(t => t.scenes || []);
   if (k === 'vocab') {
@@ -82,6 +83,23 @@ function pickWords(items, n) {
 // Cuándo vuelve un fallo: ya mismo en Mis fallos y, al acertarlo, a los 3, 7 y 21 días
 const isDue = id => { const r = st().review[id]; return !!(byId[id] && r?.due && r.due <= Date.now()); };
 const dueIds = () => Object.keys(st().review).filter(isDue);
+// De qué nivel es cada ejercicio. Lo que has escrito tú (la libreta, lo corregido en clase) no tiene, y va con tu nivel
+let levels = null;
+function levelOf(id) {
+  if (!levels) {
+    levels = {}; const put = (l, x) => { if (x) levels[x.id] ??= l; };
+    for (const t of VOC) for (const x of [...t.items, ...(t.scenes || []), ...(t.talks || []), ...(t.minis || [])]) put(t.level, x);
+    for (const e of EXAMS) for (const p of e.parts) for (const x of p.items) put(e.level, x);
+    for (const x of EARS) { put(x.level, x); for (const d of x.dictation || []) put(x.level, d); }
+  }
+  // Lo del chat, del nivel del mensaje, aunque el fallo sea de un tema de otro
+  const chat = /^ch-(b1|b2|c1)-/.exec(id); if (chat) return chat[1].toUpperCase();
+  const x = byId[id], base = id.replace(/-(\d+|r)$/, '');
+  return x?.topic?.level || x?.level || levels[id] || byId[base]?.level || levels[base] || null;
+}
+// Mis fallos va por niveles: sale el tuyo, y se puede mirar otro sin cambiarlo. Al volver al inicio, otra vez el tuyo
+let reviewLv = null;
+const rlevel = () => reviewLv || flevel(), inLevel = (id, lv) => (levelOf(id) || flevel()) === lv, dueOf = lv => dueIds().filter(id => inLevel(id, lv));
 const comesBack = id => isDue(id) && Date.now() - st().review[id].at > DAY / 2; // en las rondas al azar, no el mismo rato
 // Primero los fallos que tocan (como mucho la mitad), luego los menos usados. No se repite hasta agotar el banco.
 // La mitad sale de los temas que ya has hecho, mientras les quede algo sin salir, y el resto de todo tu nivel
@@ -134,7 +152,7 @@ function start(mode, blocks, topic) {
     const ids = topic ? examSet(p, topic) : pickFrom(p.items, p.draw);
     if (Exam.is(p.items[0].kind)) steps.push(...Exam.steps(p, ids, steps).map(s => ({ ...s, b: p.id, k: byId[s.id].kind }))); else ids.forEach(id => add(p.id, id));
   }
-  else if (mode === 'fallos') shuffle(dueIds()).slice(0, 10).forEach(id => add('fallos', id));
+  else if (mode === 'fallos') shuffle(dueOf(rlevel())).slice(0, 10).forEach(id => add('fallos', id));
   else if (mode === 'oir') [topic, ...(topic.dictation || [])].forEach(x => add('listening', x.id));
   else if (['clase', 'lazos', 'verbos'].includes(mode)) topic.ids.forEach(id => add(mode === 'clase' ? 'grammar' : 'vocab', id));
   else if (mode === 'fijos') topic.fixed.forEach(id => add('grammar', id));
@@ -142,7 +160,7 @@ function start(mode, blocks, topic) {
     const slots = blocks.flatMap(b => Object.entries(plan[b] || {}).flatMap(([k, n]) => Array(n).fill(b + ':' + k))), up = st().cinco?.up && fnext() ? shuffle(slots.map((_, i) => i)).slice(0, UPPER) : [];
     for (const s of new Set(slots)) { const b = s.slice(0, s.indexOf(':')), k = s.slice(b.length + 1), all = slots.filter(x => x === s).length, hi = up.filter(i => slots[i] === s).length; for (const id of [...draw(k, all - hi, null, flevel()), ...draw(k, hi, null, fnext())]) add(b, id); }
   }
-  else for (const b of blocks) for (const [k, n] of Object.entries(plan[b])) for (const id of draw(k, n, topic)) add(b, id);
+  else for (const b of blocks) for (const [k, n] of Object.entries(plan[b])) for (const id of draw(k, n, topic, mode === 'bloque' && !topic ? flevel() : undefined)) add(b, id);
   if (mode === 'vocab') { const ids = pickWords(topic.items || bank('vocab', topic), 10).filter(id => !steps.some(s => s.id === id)); while (steps.length < 10 && ids.length) add('vocab', ids.pop()); steps.splice(0, steps.length, ...shuffle(steps)); }
   if (mode === 'ronda') for (const x of pickFrom(topic.grammar.filter(q => !steps.some(s => s.id === q.id)), 8 - steps.length)) add('grammar', x);
   if (['cinco', 'bloque', 'ronda', 'vocab'].includes(mode)) steps.splice(0, steps.length, ...vary(steps));
@@ -326,7 +344,7 @@ const ARROW = '<svg class="arr" viewBox="0 0 12 20" aria-hidden="true"><path d="
 const paso = (k, v, lv) => Escenas.paseo(k, v || 0, v >= 1 ? `${lv} completo` : v > 0 ? `Llevas el ${Math.max(1, Math.floor(v * 100))} % de ${lv}` : `Aquí empieza ${lv}`);
 // El fondo de cada botón del inicio, con el detalle que cambia según lo que llevas
 const some = (v, n) => v > 0 ? Math.max(1, Math.floor(v * n + 1e-9)) : 0;
-const DECO = { gramatica: ['gramatica', () => 1 + some(Progreso.share('grammar', vlevel()), 5)], vocabulario: ['vocabulario', () => 1 + some(Progreso.share('vocab', vlevel()), 3)], fallos: ['fallos', () => Math.min(5, dueIds().length)], examen: ['examen', () => Object.keys(st().exams).length], listening: ['oir'], clase: ['clase'], progreso: ['progreso', () => ['grammar', 'vocab', 'listening', 'writing', 'speaking'].map(k => Progreso.share(k, vlevel()))] };
+const DECO = { gramatica: ['gramatica', () => 1 + some(Progreso.share('grammar', vlevel()), 5)], vocabulario: ['vocabulario', () => 1 + some(Progreso.share('vocab', vlevel()), 3)], fallos: ['fallos', () => Math.min(5, dueOf(flevel()).length)], examen: ['examen', () => Object.keys(st().exams).length], listening: ['oir'], clase: ['clase'], progreso: ['progreso', () => ['grammar', 'vocab', 'listening', 'writing', 'speaking'].map(k => Progreso.share(k, vlevel()))] };
 const tile = (a, v, t, d, m = v, cls = '') => `<button class="tile t-${m} ${cls}" data-a="${a}" data-v="${v}"><span><b>${t}</b><small>${d}</small></span>${DECO[m] ? Escenas.fondo(DECO[m][0], DECO[m][1]?.()) : Art.motif(m)}</button>`;
 const row = (a, v, t, d, go = '') => `<button class="row" data-a="${a}" data-v="${v}"><span><b>${t}</b><span class="soft">${d}</span></span>${go ? `<span class="go">${go}</span>` : ARROW}</button>`;
 // Qué nivel sale en los 5 minutos. Recogido, para no llenar el inicio
@@ -337,7 +355,7 @@ function fiveLevel() {
 ${nx ? `<button class="fiveup" role="switch" aria-checked="${!!up}" data-a="fup"><span>Mezclar alguna de ${nx}</span><i aria-hidden="true"></i></button>` : ''}</div></details>`;
 }
 function inicio() {
-  const due = dueIds().length, saved = Store.local.get(SAVED);
+  const due = dueOf(flevel()).length, saved = Store.local.get(SAVED);
   return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on ? `<button data-a="go" data-v="cuenta">${esc(Account.user || 'Entrar')}</button>` : ''}</div></div></header>${Art.bay()}<div class="in">
 <button class="talk me" data-a="go" data-v="logros">${Art.rank(st().cat)}<span class="bubble"><b>${esc(rank().name)}</b><span>${esc(rank().line)}</span></span></button>
 ${Logros.card()}
@@ -439,10 +457,11 @@ ${t.talk?.length ? `<section class="rule"><h2>Ahora tú</h2><p class="soft">Cont
 }
 const full = x => x.q.replace('___', x.a[0]);
 function fallos() {
-  const now = dueIds(), later = Object.entries(st().review).filter(([id, r]) => byId[id] && r.due > Date.now()).sort((a, b) => a[1].due - b[1].due), days = r => { const n = Math.max(1, Math.round((day(r.due) - day(Date.now())) / DAY)); return n === 1 ? 'mañana' : `en ${n} días`; };
+  const lv = rlevel(), now = dueOf(lv), later = Object.entries(st().review).filter(([id, r]) => byId[id] && r.due > Date.now() && inLevel(id, lv)).sort((a, b) => a[1].due - b[1].due), days = r => { const n = Math.max(1, Math.round((day(r.due) - day(Date.now())) / DAY)); return n === 1 ? 'mañana' : `en ${n} días`; };
   const item = id => { const x = byId[id], q = x.q && !x.title ? x.q : x.title || x.text || Check.expand(x.a[0])[0], ans = x.kind === 'choice' ? x.opts[x.a] : x.a && x.kind !== 'order' ? solution(x) : ''; return `<details><summary>${esc(q)}</summary><div class="stack"><p>${ans ? `Correcta: <b lang="en">${esc(ans)}</b>` : esc(TITLES[x.kind])}</p>${x.why ? `<p class="soft">${esc(x.why)}</p>` : ''}</div></details>`; };
   return `${head('Mis fallos', 'Todo lo que fallas viene aquí. Al acertarlo vuelve a los 3, 7 y 21 días, y luego desaparece.', 'inicio', 'Inicio', Art.motif('fallos'))}<div class="in">
-${now.length ? `<div class="act"><button class="btn" data-a="fallos">Repasar ${now.length > 10 ? '10 de ' + now.length : now.length}</button></div><section class="gap"><h2>Para repasar ahora</h2>${now.map(item).join('')}</section>` : `<div class="vacio">${Escenas.bit('sombrilla')}<p>${later.length ? 'Ahora mismo no te toca repasar nada. A la playa.' : 'Aún no tienes fallos guardados.'}</p></div>`}
+<div class="seg gap" role="group" aria-label="Nivel">${LEVELS.map(l => { const n = dueOf(l).length; return `<button data-a="falevel" data-v="${l}" aria-pressed="${l === lv}"><b>${l}</b><small>${n ? n + ' ahora' : 'Nada ahora'}</small></button>`; }).join('')}</div>
+${now.length ? `<div class="act"><button class="btn" data-a="fallos">Repasar ${now.length > 10 ? '10 de ' + now.length : now.length}</button></div><section class="gap"><h2>Para repasar ahora</h2>${now.map(item).join('')}</section>` : `<div class="vacio">${Escenas.bit('sombrilla')}<p>${later.length ? 'Ahora mismo no te toca repasar nada. A la playa.' : `No tienes fallos de ${lv} guardados.`}</p></div>`}
 ${later.length ? `<section class="gap"><h2>Vuelven más adelante</h2>${later.map(([id, r]) => `<p class="later"><span>${esc(String(byId[id].q || byId[id].title || byId[id].text || Check.expand(byId[id].a[0])[0]))}</span><b>${days(r)}</b></p>`).join('')}</section>` : ''}</div>`;
 }
 const wonBox = () => S.won || S.up ? `<div class="won">${(S.won || []).map(w => `<p>Logro conseguido: <b>${esc(w)}</b></p>`).join('')}${S.up ? `<p>Subes a <b>${esc(rank().name)}</b></p>` : ''}</div>` : '';
@@ -571,7 +590,7 @@ function resultado() {
   return `<header class="top"><div class="in stack"><div class="done"><div class="stack"><h1>${exam ? (S.set ? `Examen ${S.set.split('-')[1]} de ${EX.level}` : 'Resultado del examen') : avg === null ? 'Terminado' : S.topic ? (S.mode === 'fijos' ? 'Ejercicios del tema' : 'Ronda al azar') : `Te ha salido un ${cafe(avg) === 'No me lo ponga' ? '«no me lo ponga»' : cafe(avg).toLowerCase()}`.replace(/un (nube|sombra)/, 'una $1')}</h1><p class="big">${avg === null ? (exam ? 'Sin nota' : 'Sin valorar') : exam ? points().join(' de ') : pct(avg)}</p></div>${avg === null || S.topic ? '' : glassBtn(avg)}</div>${avg === null || exam ? '' : `<p>${SAY.end.find(x => avg >= x[0])[1]}</p>`}${exam ? `<p>${avg === null ? '' : `${pct(avg)}. Nota orientativa. `}${S.blocks.some(b => !part(b).marks) ? 'Writing y Speaking no dan puntos: compara lo tuyo con el modelo.' : ''}</p>` : ''}
 ${exam && S.blocks.length > 1 ? `<div>${S.blocks.filter(b => part(b).marks).map(b => `<p>${PAPER[part(b).paper] || ''}${part(b).title.toLowerCase()}: <b>${points([b]).join(' de ')}</b></p>`).join('')}</div>` : ''}${self ? `<p class="soft">${wait ? 'Falta que valores tus respuestas abiertas, más abajo.' : 'Incluye tu propia valoración de las respuestas abiertas.'}</p>` : ''}</div></header>
 <div class="in">${S.topic ? `<div class="meta">${glass(level(T0()))}<p>${goal(T0())}</p></div>` : ''}${S.kept ? '<p class="meta-note">Lo que has escrito está guardado en Mi clase, en «Tus textos».</p>' : ''}${wonBox()}${exam ? S.blocks.map(b => `<section class="gap"><h2>${PAPER[part(b).paper]}${part(b).title.toLowerCase()}: ${esc(part(b).name)}</h2>${Exam.is(part(b).items[0].kind) ? Exam.result(part(b), S) + wrongBtn(S.steps.findIndex(s => s.b === b)) : part(b).items[0].kind === 'kwt' ? items(b) : S.steps.map((s, i) => s.b === b ? corrected(byId[s.id], S.ans[i] || []) + wrongBtn(i) : '').join('')}</section>`).join('') : `<section class="gap">${items()}</section>`}
-<div class="act"><button class="btn" data-a="again">${{ exam: S.set ? 'Repetir este examen' : 'Otro examen al azar', cinco: 'Otros 5 minutos', bloque: 'Otra vez, con otros ejercicios', vocab: 'Otras 10', lazos: 'Otra ronda', verbos: 'Otra ronda', clase: 'Otro repaso', oir: 'Otro audio al azar', fallos: dueIds().length ? 'Seguir repasando' : 'Ver mis fallos' }[S.mode] || 'Seguir con una ronda al azar'}</button><button class="btn alt" data-a="go" data-v="${tp || 'inicio'}">${tp === 'vocabulario' ? 'Volver a Vocabulario' : tp === 'clase' ? 'Volver a Mi clase' : tp === 'oir' ? 'Volver a Listening' : tp === 'examen' ? 'Ver los exámenes' : tp === 'conectores' ? 'Volver a Conectores' : S.verbo ? 'Volver a los verbos' : tp ? 'Volver al tema' : 'Inicio'}</button></div></div>${note()}`;
+<div class="act"><button class="btn" data-a="again">${{ exam: S.set ? 'Repetir este examen' : 'Otro examen al azar', cinco: 'Otros 5 minutos', bloque: 'Otra vez, con otros ejercicios', vocab: 'Otras 10', lazos: 'Otra ronda', verbos: 'Otra ronda', clase: 'Otro repaso', oir: 'Otro audio al azar', fallos: dueOf(rlevel()).length ? 'Seguir repasando' : 'Ver mis fallos' }[S.mode] || 'Seguir con una ronda al azar'}</button><button class="btn alt" data-a="go" data-v="${tp || 'inicio'}">${tp === 'vocabulario' ? 'Volver a Vocabulario' : tp === 'clase' ? 'Volver a Mi clase' : tp === 'oir' ? 'Volver a Listening' : tp === 'examen' ? 'Ver los exámenes' : tp === 'conectores' ? 'Volver a Conectores' : S.verbo ? 'Volver a los verbos' : tp ? 'Volver al tema' : 'Inicio'}</button></div></div>${note()}`;
 }
 const corrected = (x, a) => `<h3>${esc(x.title)}</h3>${x.gaps.map((g, n) => { const ok = gapOk(g, a[n]), mine = String(a[n] ?? '').trim(); return `<div class="fix ${ok ? 'ok' : ''}"><b>${n + 1}</b><div><p lang="en">${ok ? `<ins>${esc(mine)}</ins>` : `${mine ? `<s>${esc(mine)}</s>` : '<i lang="es">En blanco</i>'} <ins>${esc(g.a[0])}</ins>`}</p><p class="soft">${esc(g.why)}</p></div></div>`; }).join('')}<details><summary>Ver el texto completo</summary><div class="stack" lang="en">${paras(x, n => `<b>${esc(x.gaps[n].a[0])}</b>`)}</div></details>`;
 const open = new Set();
@@ -615,6 +634,7 @@ function route() {
   if (v === 'visita' && !Mapa.active()) return go('bloques');
   if (v !== 'visita') Mapa.stop();
   if (v !== 'practica' && S) { Exam.stop(); Sound.stop(); Sound.stopRecording(); keep(); S = null; }
+  if (v === 'inicio') reviewLv = null;
   clearInterval(tick); view = v; msg = ''; Chat.leave(); Clase.leave(); Profe.leave(v); Practicar.leave(v); Libreta.leave(v); Retos.leave(v); Avisos.leave(); if (['inicio', 'logros', 'ranking'].includes(v)) Logros.tell(award()); render(true); Instalar.enter(v);
 }
 function go(v) { if (location.hash.slice(1) === v) route(); else location.hash = v; }
@@ -644,9 +664,9 @@ const playId = async id => { const b = recs.get(id); if (!b) { msg = 'Esa grabac
 
 /* ---------- acciones ---------- */
 const A = {
-  go, level(v) { st().level = v; Store.save(); refresh(); }, cinco() { start('cinco', Object.keys(PLAN.cinco)); }, flevel(v) { st().cinco = { ...st().cinco, lv: v }; Store.save(); refresh(); }, fup() { st().cinco = { ...st().cinco, lv: flevel(), up: !st().cinco?.up }; Store.save(); refresh(); }, look(v) { Object.assign(F, { q: '', state: 'todas', theme: v || '', n: 40 }); F.open.clear(); go('ver'); }, more() { F.n += 40; relist(); }, reveal(v) { F.open.add(v); relist(); },
+  go, falevel(v) { reviewLv = v; refresh(); }, level(v) { st().level = v; Store.save(); refresh(); }, cinco() { start('cinco', Object.keys(PLAN.cinco)); }, flevel(v) { st().cinco = { ...st().cinco, lv: v }; Store.save(); refresh(); }, fup() { st().cinco = { ...st().cinco, lv: flevel(), up: !st().cinco?.up }; Store.save(); refresh(); }, look(v) { Object.assign(F, { q: '', state: 'todas', theme: v || '', n: 40 }); F.open.clear(); go('ver'); }, more() { F.n += 40; relist(); }, reveal(v) { F.open.add(v); relist(); },
   star(v) { st().stars[v] = starred(v) ? -Date.now() : Date.now(); Store.save(); if (view === 'ver') { relist(); $(`[data-a=star][data-v="${v}"]`)?.focus({ preventScroll: true }); } },
-  words(v) { start('vocab', ['vocab'], v === 'pv' ? Phrasal.topic() : v === 'co' ? Conectores.topic() : VOC.find(t => t.id === v) || { level: v }); }, findword() { F.q = themeQ.trim(); F.state = 'todas'; F.n = 40; go('ver'); }, vlevel(v) { st().vlevel = v; themeQ = ''; Store.save(); refresh(); }, fallos() { dueIds().length ? start('fallos', ['fallos']) : go('fallos'); }, bloque(v) { start('bloque', [v]); },
+  words(v) { start('vocab', ['vocab'], v === 'pv' ? Phrasal.topic() : v === 'co' ? Conectores.topic() : VOC.find(t => t.id === v) || { level: v }); }, findword() { F.q = themeQ.trim(); F.state = 'todas'; F.n = 40; go('ver'); }, vlevel(v) { st().vlevel = v; themeQ = ''; Store.save(); refresh(); }, fallos() { dueOf(rlevel()).length ? start('fallos', ['fallos']) : go('fallos'); }, bloque(v) { start('bloque', [v]); },
   fijos(v) { start('fijos', ['grammar'], TOPICS.find(t => t.id === v)); }, ronda(v) { start('ronda', ['grammar', 'writing'], TOPICS.find(t => t.id === v)); },
   exam() { start('exam', EX.parts.map(p => p.id).filter(b => picked.includes(b))); },
   xfull(v) { start('exam', EX.parts.map(p => p.id), +v); }, xgo(v) { const s = halves()[`${EX.level}-${v}`]; if (s) { take(s); go('practica'); } },

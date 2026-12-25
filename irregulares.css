@@ -1,0 +1,7 @@
+/* Verbos irregulares: una fila por verbo, con las tres formas en columnas */
+.irrs{display:grid;gap:8px;margin-top:14px}
+.irr{background:var(--bg);border-radius:16px;padding:10px 10px 12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.irr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;line-height:1.2;overflow-wrap:anywhere}.irr3.dos{grid-template-columns:1fr 1fr}
+.irr3 .cover{grid-column:2/-1;font-size:15px}
+.irrhead{padding:0 68px 0 14px;font-size:14px;font-weight:700;color:var(--soft)}
+.irres,.irrwhy{grid-column:1/-1;line-height:1.35}.irres .lvl{margin-left:4px}

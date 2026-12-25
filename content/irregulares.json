@@ -1,0 +1,7977 @@
+{
+ "groups": [
+  {
+   "id": "igual",
+   "title": "Las tres iguales",
+   "desc": "cut, cut, cut. No cambian nunca."
+  },
+  {
+   "id": "ought",
+   "title": "Acaban en -ought o -aught",
+   "desc": "buy, bought, bought. Suenan todos parecido."
+  },
+  {
+   "id": "te",
+   "title": "Acaban en -t",
+   "desc": "keep, kept, kept. Pasado y participio, iguales."
+  },
+  {
+   "id": "dos",
+   "title": "Pasado y participio iguales",
+   "desc": "find, found, found. Te aprendes dos y tienes tres."
+  },
+  {
+   "id": "iau",
+   "title": "De i a a, y luego u",
+   "desc": "sing, sang, sung. Van todos con la misma música."
+  },
+  {
+   "id": "o",
+   "title": "Con o en el pasado y -n al final",
+   "desc": "break, broke, broken."
+  },
+  {
+   "id": "ew",
+   "title": "Con -ew en el pasado",
+   "desc": "know, knew, known."
+  },
+  {
+   "id": "en",
+   "title": "Las tres distintas",
+   "desc": "go, went, gone. Aquí toca memoria."
+  },
+  {
+   "id": "vuelve",
+   "title": "El participio vuelve al principio",
+   "desc": "come, came, come."
+  }
+ ],
+ "verbs": [
+  {
+   "id": "irr-arise",
+   "level": "B2",
+   "group": "o",
+   "base": "arise",
+   "past": [
+    "arose"
+   ],
+   "part": [
+    "arisen"
+   ],
+   "es": "surgir",
+   "why": "",
+   "s": "Arise, arose, arisen.",
+   "ex": [
+    {
+     "id": "irr-arise-p",
+     "q": "A problem ___ during the trip last week.",
+     "a": [
+      "arose"
+     ],
+     "opts": [
+      "arose",
+      "arisen",
+      "arised"
+     ],
+     "s": "A problem arose during the trip last week."
+    },
+    {
+     "id": "irr-arise-x",
+     "q": "Several questions have ___ since then.",
+     "a": [
+      "arisen"
+     ],
+     "opts": [
+      "arisen",
+      "arose",
+      "arised"
+     ],
+     "s": "Several questions have arisen since then."
+    }
+   ]
+  },
+  {
+   "id": "irr-awake",
+   "level": "C1",
+   "group": "o",
+   "base": "awake",
+   "past": [
+    "awoke"
+   ],
+   "part": [
+    "awoken"
+   ],
+   "es": "despertarse (literario)",
+   "why": "En el día a día se dice wake up.",
+   "s": "Awake, awoke, awoken.",
+   "ex": [
+    {
+     "id": "irr-awake-p",
+     "q": "He ___ to the sound of the sea.",
+     "a": [
+      "awoke"
+     ],
+     "opts": [
+      "awoke",
+      "awoken",
+      "awaked"
+     ],
+     "s": "He awoke to the sound of the sea."
+    },
+    {
+     "id": "irr-awake-x",
+     "q": "She was ___ by a loud noise.",
+     "a": [
+      "awoken"
+     ],
+     "opts": [
+      "awoken",
+      "awoke",
+      "awaked"
+     ],
+     "s": "She was awoken by a loud noise."
+    }
+   ]
+  },
+  {
+   "id": "irr-be",
+   "level": "B1",
+   "group": "en",
+   "base": "be",
+   "past": [
+    "was",
+    "were"
+   ],
+   "part": [
+    "been"
+   ],
+   "es": "ser, estar",
+   "why": "Was con I, he, she, it; were con you, we, they.",
+   "s": "Be, was, been.",
+   "ex": [
+    {
+     "id": "irr-be-p",
+     "q": "I ___ at home all day yesterday.",
+     "a": [
+      "was"
+     ],
+     "opts": [
+      "was",
+      "were",
+      "been",
+      "beed"
+     ],
+     "s": "I was at home all day yesterday."
+    },
+    {
+     "id": "irr-be-x",
+     "q": "Have you ever ___ to Scotland?",
+     "a": [
+      "been"
+     ],
+     "opts": [
+      "been",
+      "was",
+      "were",
+      "beed"
+     ],
+     "s": "Have you ever been to Scotland?"
+    }
+   ]
+  },
+  {
+   "id": "irr-bear",
+   "level": "B2",
+   "group": "o",
+   "base": "bear",
+   "past": [
+    "bore"
+   ],
+   "part": [
+    "borne",
+    "born"
+   ],
+   "es": "soportar, dar a luz",
+   "why": "Born solo para nacer: I was born in Málaga. Para soportar, borne.",
+   "s": "Bear, bore, borne.",
+   "ex": [
+    {
+     "id": "irr-bear-p",
+     "q": "He ___ the pain without a word.",
+     "a": [
+      "bore"
+     ],
+     "opts": [
+      "bore",
+      "borne",
+      "born",
+      "beared"
+     ],
+     "s": "He bore the pain without a word."
+    },
+    {
+     "id": "irr-bear-x",
+     "q": "The cost was ___ by the airline.",
+     "a": [
+      "borne"
+     ],
+     "opts": [
+      "borne",
+      "born",
+      "bore",
+      "beared"
+     ],
+     "s": "The cost was borne by the airline."
+    }
+   ]
+  },
+  {
+   "id": "irr-beat",
+   "level": "B1",
+   "group": "en",
+   "base": "beat",
+   "past": [
+    "beat"
+   ],
+   "part": [
+    "beaten"
+   ],
+   "es": "ganar a alguien, golpear",
+   "why": "",
+   "s": "Beat, beat, beaten.",
+   "ex": [
+    {
+     "id": "irr-beat-p",
+     "q": "They ___ us three nil last Sunday.",
+     "a": [
+      "beat"
+     ],
+     "opts": [
+      "beat",
+      "beaten",
+      "beated",
+      "bate"
+     ],
+     "s": "They beat us three nil last Sunday."
+    },
+    {
+     "id": "irr-beat-x",
+     "q": "We have never ___ that team.",
+     "a": [
+      "beaten"
+     ],
+     "opts": [
+      "beaten",
+      "beat",
+      "beated",
+      "bate"
+     ],
+     "s": "We have never beaten that team."
+    }
+   ]
+  },
+  {
+   "id": "irr-become",
+   "level": "B1",
+   "group": "vuelve",
+   "base": "become",
+   "past": [
+    "became"
+   ],
+   "part": [
+    "become"
+   ],
+   "es": "llegar a ser, convertirse en",
+   "why": "",
+   "s": "Become, became, become.",
+   "ex": [
+    {
+     "id": "irr-become-p",
+     "q": "She ___ a doctor in 2015.",
+     "a": [
+      "became"
+     ],
+     "opts": [
+      "became",
+      "become",
+      "becomed"
+     ],
+     "s": "She became a doctor in 2015."
+    },
+    {
+     "id": "irr-become-x",
+     "q": "He has ___ very famous.",
+     "a": [
+      "become"
+     ],
+     "opts": [
+      "become",
+      "became",
+      "becomed"
+     ],
+     "s": "He has become very famous."
+    }
+   ]
+  },
+  {
+   "id": "irr-begin",
+   "level": "B1",
+   "group": "iau",
+   "base": "begin",
+   "past": [
+    "began"
+   ],
+   "part": [
+    "begun"
+   ],
+   "es": "empezar",
+   "why": "",
+   "s": "Begin, began, begun.",
+   "ex": [
+    {
+     "id": "irr-begin-p",
+     "q": "The film ___ ten minutes late last night.",
+     "a": [
+      "began"
+     ],
+     "opts": [
+      "began",
+      "begun",
+      "beginned"
+     ],
+     "s": "The film began ten minutes late last night."
+    },
+    {
+     "id": "irr-begin-x",
+     "q": "Hurry up, the show has already ___.",
+     "a": [
+      "begun"
+     ],
+     "opts": [
+      "begun",
+      "began",
+      "beginned"
+     ],
+     "s": "Hurry up, the show has already begun."
+    }
+   ]
+  },
+  {
+   "id": "irr-bend",
+   "level": "B2",
+   "group": "te",
+   "base": "bend",
+   "past": [
+    "bent"
+   ],
+   "part": [
+    "bent"
+   ],
+   "es": "doblar, agacharse",
+   "why": "",
+   "s": "Bend, bent, bent.",
+   "ex": [
+    {
+     "id": "irr-bend-p",
+     "q": "She ___ down and picked up the coin.",
+     "a": [
+      "bent"
+     ],
+     "opts": [
+      "bent",
+      "bended",
+      "benden"
+     ],
+     "s": "She bent down and picked up the coin."
+    },
+    {
+     "id": "irr-bend-x",
+     "q": "Somebody has ___ my key.",
+     "a": [
+      "bent"
+     ],
+     "opts": [
+      "bent",
+      "bended",
+      "benden"
+     ],
+     "s": "Somebody has bent my key."
+    }
+   ]
+  },
+  {
+   "id": "irr-bet",
+   "level": "B1",
+   "group": "igual",
+   "base": "bet",
+   "past": [
+    "bet"
+   ],
+   "part": [
+    "bet"
+   ],
+   "es": "apostar",
+   "why": "",
+   "s": "Bet, bet, bet.",
+   "ex": [
+    {
+     "id": "irr-bet-p",
+     "q": "Last night Loli ___ five euros on the wrong team.",
+     "a": [
+      "bet"
+     ],
+     "opts": [
+      "bet",
+      "bat",
+      "betten"
+     ],
+     "s": "Last night Loli bet five euros on the wrong team."
+    },
+    {
+     "id": "irr-bet-x",
+     "q": "I have never ___ money on a horse.",
+     "a": [
+      "bet"
+     ],
+     "opts": [
+      "bet",
+      "bat",
+      "betten"
+     ],
+     "s": "I have never bet money on a horse."
+    }
+   ]
+  },
+  {
+   "id": "irr-bid",
+   "level": "B2",
+   "group": "igual",
+   "base": "bid",
+   "past": [
+    "bid"
+   ],
+   "part": [
+    "bid"
+   ],
+   "es": "pujar",
+   "why": "",
+   "s": "Bid, bid, bid.",
+   "ex": [
+    {
+     "id": "irr-bid-p",
+     "q": "He ___ fifty pounds for the painting, but he didn't win.",
+     "a": [
+      "bid"
+     ],
+     "opts": [
+      "bid",
+      "bidded",
+      "bidden"
+     ],
+     "s": "He bid fifty pounds for the painting, but he didn't win."
+    },
+    {
+     "id": "irr-bid-x",
+     "q": "Someone has already ___ more than us.",
+     "a": [
+      "bid"
+     ],
+     "opts": [
+      "bid",
+      "bidded",
+      "bidden"
+     ],
+     "s": "Someone has already bid more than us."
+    }
+   ]
+  },
+  {
+   "id": "irr-bind",
+   "level": "C1",
+   "group": "dos",
+   "base": "bind",
+   "past": [
+    "bound"
+   ],
+   "part": [
+    "bound"
+   ],
+   "es": "atar, encuadernar",
+   "why": "",
+   "s": "Bind, bound, bound.",
+   "ex": [
+    {
+     "id": "irr-bind-p",
+     "q": "They ___ the papers together with a red ribbon.",
+     "a": [
+      "bound"
+     ],
+     "opts": [
+      "bound",
+      "binded",
+      "bounden"
+     ],
+     "s": "They bound the papers together with a red ribbon."
+    },
+    {
+     "id": "irr-bind-x",
+     "q": "The book was ___ in leather.",
+     "a": [
+      "bound"
+     ],
+     "opts": [
+      "bound",
+      "binded",
+      "bounden"
+     ],
+     "s": "The book was bound in leather."
+    }
+   ]
+  },
+  {
+   "id": "irr-bite",
+   "level": "B1",
+   "group": "en",
+   "base": "bite",
+   "past": [
+    "bit"
+   ],
+   "part": [
+    "bitten"
+   ],
+   "es": "morder, picar",
+   "why": "",
+   "s": "Bite, bit, bitten.",
+   "ex": [
+    {
+     "id": "irr-bite-p",
+     "q": "The dog ___ the postman yesterday.",
+     "a": [
+      "bit"
+     ],
+     "opts": [
+      "bit",
+      "bitten",
+      "bited"
+     ],
+     "s": "The dog bit the postman yesterday."
+    },
+    {
+     "id": "irr-bite-x",
+     "q": "I have been ___ by mosquitoes all night.",
+     "a": [
+      "bitten"
+     ],
+     "opts": [
+      "bitten",
+      "bit",
+      "bited"
+     ],
+     "s": "I have been bitten by mosquitoes all night."
+    }
+   ]
+  },
+  {
+   "id": "irr-bleed",
+   "level": "B2",
+   "group": "dos",
+   "base": "bleed",
+   "past": [
+    "bled"
+   ],
+   "part": [
+    "bled"
+   ],
+   "es": "sangrar",
+   "why": "",
+   "s": "Bleed, bled, bled.",
+   "ex": [
+    {
+     "id": "irr-bleed-p",
+     "q": "His nose ___ for ten minutes after the match.",
+     "a": [
+      "bled"
+     ],
+     "opts": [
+      "bled",
+      "bleeded",
+      "bledden"
+     ],
+     "s": "His nose bled for ten minutes after the match."
+    },
+    {
+     "id": "irr-bleed-x",
+     "q": "The cut has ___ a lot.",
+     "a": [
+      "bled"
+     ],
+     "opts": [
+      "bled",
+      "bleeded",
+      "bledden"
+     ],
+     "s": "The cut has bled a lot."
+    }
+   ]
+  },
+  {
+   "id": "irr-blow",
+   "level": "B1",
+   "group": "ew",
+   "base": "blow",
+   "past": [
+    "blew"
+   ],
+   "part": [
+    "blown"
+   ],
+   "es": "soplar",
+   "why": "",
+   "s": "Blow, blew, blown.",
+   "ex": [
+    {
+     "id": "irr-blow-p",
+     "q": "The wind ___ all night.",
+     "a": [
+      "blew"
+     ],
+     "opts": [
+      "blew",
+      "blown",
+      "blowed"
+     ],
+     "s": "The wind blew all night."
+    },
+    {
+     "id": "irr-blow-x",
+     "q": "My hat has ___ away.",
+     "a": [
+      "blown"
+     ],
+     "opts": [
+      "blown",
+      "blew",
+      "blowed"
+     ],
+     "s": "My hat has blown away."
+    }
+   ]
+  },
+  {
+   "id": "irr-break",
+   "level": "B1",
+   "group": "o",
+   "base": "break",
+   "past": [
+    "broke"
+   ],
+   "part": [
+    "broken"
+   ],
+   "es": "romper",
+   "why": "",
+   "s": "Break, broke, broken.",
+   "ex": [
+    {
+     "id": "irr-break-p",
+     "q": "I ___ a glass this morning.",
+     "a": [
+      "broke"
+     ],
+     "opts": [
+      "broke",
+      "broken",
+      "breaked"
+     ],
+     "s": "I broke a glass this morning."
+    },
+    {
+     "id": "irr-break-x",
+     "q": "Someone has ___ the window.",
+     "a": [
+      "broken"
+     ],
+     "opts": [
+      "broken",
+      "broke",
+      "breaked"
+     ],
+     "s": "Someone has broken the window."
+    }
+   ]
+  },
+  {
+   "id": "irr-breed",
+   "level": "C1",
+   "group": "dos",
+   "base": "breed",
+   "past": [
+    "bred"
+   ],
+   "part": [
+    "bred"
+   ],
+   "es": "criar animales, engendrar",
+   "why": "",
+   "s": "Breed, bred, bred.",
+   "ex": [
+    {
+     "id": "irr-breed-p",
+     "q": "My uncle ___ horses until he retired.",
+     "a": [
+      "bred"
+     ],
+     "opts": [
+      "bred",
+      "breeded",
+      "bredden"
+     ],
+     "s": "My uncle bred horses until he retired."
+    },
+    {
+     "id": "irr-breed-x",
+     "q": "These dogs were ___ for hunting.",
+     "a": [
+      "bred"
+     ],
+     "opts": [
+      "bred",
+      "breeded",
+      "bredden"
+     ],
+     "s": "These dogs were bred for hunting."
+    }
+   ]
+  },
+  {
+   "id": "irr-bring",
+   "level": "B1",
+   "group": "ought",
+   "base": "bring",
+   "past": [
+    "brought"
+   ],
+   "part": [
+    "brought"
+   ],
+   "es": "traer",
+   "why": "",
+   "s": "Bring, brought, brought.",
+   "ex": [
+    {
+     "id": "irr-bring-p",
+     "q": "Nigel ___ a cake to the party last night.",
+     "a": [
+      "brought"
+     ],
+     "opts": [
+      "brought",
+      "bringed",
+      "brang"
+     ],
+     "s": "Nigel brought a cake to the party last night."
+    },
+    {
+     "id": "irr-bring-x",
+     "q": "I have ___ you a present.",
+     "a": [
+      "brought"
+     ],
+     "opts": [
+      "brought",
+      "bringed",
+      "brang"
+     ],
+     "s": "I have brought you a present."
+    }
+   ]
+  },
+  {
+   "id": "irr-broadcast",
+   "level": "B2",
+   "group": "igual",
+   "base": "broadcast",
+   "past": [
+    "broadcast"
+   ],
+   "part": [
+    "broadcast"
+   ],
+   "es": "emitir, retransmitir",
+   "why": "",
+   "s": "Broadcast, broadcast, broadcast.",
+   "ex": [
+    {
+     "id": "irr-broadcast-p",
+     "q": "They ___ the match live last Sunday.",
+     "a": [
+      "broadcast"
+     ],
+     "opts": [
+      "broadcast",
+      "broadcost",
+      "broadcasten"
+     ],
+     "s": "They broadcast the match live last Sunday."
+    },
+    {
+     "id": "irr-broadcast-x",
+     "q": "The interview was ___ all over the world.",
+     "a": [
+      "broadcast"
+     ],
+     "opts": [
+      "broadcast",
+      "broadcost",
+      "broadcasten"
+     ],
+     "s": "The interview was broadcast all over the world."
+    }
+   ]
+  },
+  {
+   "id": "irr-build",
+   "level": "B1",
+   "group": "te",
+   "base": "build",
+   "past": [
+    "built"
+   ],
+   "part": [
+    "built"
+   ],
+   "es": "construir",
+   "why": "",
+   "s": "Build, built, built.",
+   "ex": [
+    {
+     "id": "irr-build-p",
+     "q": "They ___ a sandcastle on the beach last Sunday.",
+     "a": [
+      "built"
+     ],
+     "opts": [
+      "built",
+      "builded",
+      "builden"
+     ],
+     "s": "They built a sandcastle on the beach last Sunday."
+    },
+    {
+     "id": "irr-build-x",
+     "q": "The castle was ___ in 1450.",
+     "a": [
+      "built"
+     ],
+     "opts": [
+      "built",
+      "builded",
+      "builden"
+     ],
+     "s": "The castle was built in 1450."
+    }
+   ]
+  },
+  {
+   "id": "irr-burn",
+   "level": "B1",
+   "group": "te",
+   "base": "burn",
+   "past": [
+    "burnt",
+    "burned"
+   ],
+   "part": [
+    "burnt",
+    "burned"
+   ],
+   "es": "quemar",
+   "why": "Burnt es más británico; burned, más americano.",
+   "s": "Burn, burnt, burnt.",
+   "ex": [
+    {
+     "id": "irr-burn-p",
+     "q": "I ___ the toast this morning.",
+     "a": [
+      "burnt",
+      "burned"
+     ],
+     "opts": [
+      "burnt",
+      "burn",
+      "burnen"
+     ],
+     "s": "I burnt the toast this morning."
+    },
+    {
+     "id": "irr-burn-x",
+     "q": "The cake is black. You have ___ it!",
+     "a": [
+      "burnt",
+      "burned"
+     ],
+     "opts": [
+      "burnt",
+      "burn",
+      "burnen"
+     ],
+     "s": "The cake is black. You have burnt it!"
+    }
+   ]
+  },
+  {
+   "id": "irr-burst",
+   "level": "B2",
+   "group": "igual",
+   "base": "burst",
+   "past": [
+    "burst"
+   ],
+   "part": [
+    "burst"
+   ],
+   "es": "reventar, estallar",
+   "why": "",
+   "s": "Burst, burst, burst.",
+   "ex": [
+    {
+     "id": "irr-burst-p",
+     "q": "The balloon ___ and the baby started to cry.",
+     "a": [
+      "burst"
+     ],
+     "opts": [
+      "burst",
+      "bursted",
+      "bursten"
+     ],
+     "s": "The balloon burst and the baby started to cry."
+    },
+    {
+     "id": "irr-burst-x",
+     "q": "One of the tyres has ___.",
+     "a": [
+      "burst"
+     ],
+     "opts": [
+      "burst",
+      "bursted",
+      "bursten"
+     ],
+     "s": "One of the tyres has burst."
+    }
+   ]
+  },
+  {
+   "id": "irr-buy",
+   "level": "B1",
+   "group": "ought",
+   "base": "buy",
+   "past": [
+    "bought"
+   ],
+   "part": [
+    "bought"
+   ],
+   "es": "comprar",
+   "why": "",
+   "s": "Buy, bought, bought.",
+   "ex": [
+    {
+     "id": "irr-buy-p",
+     "q": "We ___ the tickets online last week.",
+     "a": [
+      "bought"
+     ],
+     "opts": [
+      "bought",
+      "buyed",
+      "boughten"
+     ],
+     "s": "We bought the tickets online last week."
+    },
+    {
+     "id": "irr-buy-x",
+     "q": "Have you ___ any milk?",
+     "a": [
+      "bought"
+     ],
+     "opts": [
+      "bought",
+      "buyed",
+      "boughten"
+     ],
+     "s": "Have you bought any milk?"
+    }
+   ]
+  },
+  {
+   "id": "irr-cast",
+   "level": "C1",
+   "group": "igual",
+   "base": "cast",
+   "past": [
+    "cast"
+   ],
+   "part": [
+    "cast"
+   ],
+   "es": "arrojar, dar un papel",
+   "why": "",
+   "s": "Cast, cast, cast.",
+   "ex": [
+    {
+     "id": "irr-cast-p",
+     "q": "The tree ___ a long shadow over the garden that evening.",
+     "a": [
+      "cast"
+     ],
+     "opts": [
+      "cast",
+      "casted",
+      "casten"
+     ],
+     "s": "The tree cast a long shadow over the garden that evening."
+    },
+    {
+     "id": "irr-cast-x",
+     "q": "She has been ___ as the villain in the new film.",
+     "a": [
+      "cast"
+     ],
+     "opts": [
+      "cast",
+      "casted",
+      "casten"
+     ],
+     "s": "She has been cast as the villain in the new film."
+    }
+   ]
+  },
+  {
+   "id": "irr-catch",
+   "level": "B1",
+   "group": "ought",
+   "base": "catch",
+   "past": [
+    "caught"
+   ],
+   "part": [
+    "caught"
+   ],
+   "es": "coger, atrapar",
+   "why": "",
+   "s": "Catch, caught, caught.",
+   "ex": [
+    {
+     "id": "irr-catch-p",
+     "q": "I ___ the last bus home yesterday.",
+     "a": [
+      "caught"
+     ],
+     "opts": [
+      "caught",
+      "catched",
+      "caughten"
+     ],
+     "s": "I caught the last bus home yesterday."
+    },
+    {
+     "id": "irr-catch-x",
+     "q": "The police have ___ the thief.",
+     "a": [
+      "caught"
+     ],
+     "opts": [
+      "caught",
+      "catched",
+      "caughten"
+     ],
+     "s": "The police have caught the thief."
+    }
+   ]
+  },
+  {
+   "id": "irr-choose",
+   "level": "B1",
+   "group": "o",
+   "base": "choose",
+   "past": [
+    "chose"
+   ],
+   "part": [
+    "chosen"
+   ],
+   "es": "elegir",
+   "why": "Choose lleva dos oes; chose, una.",
+   "s": "Choose, chose, chosen.",
+   "ex": [
+    {
+     "id": "irr-choose-p",
+     "q": "She ___ the blue dress in the end.",
+     "a": [
+      "chose"
+     ],
+     "opts": [
+      "chose",
+      "chosen",
+      "choosed"
+     ],
+     "s": "She chose the blue dress in the end."
+    },
+    {
+     "id": "irr-choose-x",
+     "q": "Have you ___ a name for the baby?",
+     "a": [
+      "chosen"
+     ],
+     "opts": [
+      "chosen",
+      "chose",
+      "choosed"
+     ],
+     "s": "Have you chosen a name for the baby?"
+    }
+   ]
+  },
+  {
+   "id": "irr-cling",
+   "level": "C1",
+   "group": "dos",
+   "base": "cling",
+   "past": [
+    "clung"
+   ],
+   "part": [
+    "clung"
+   ],
+   "es": "agarrarse, aferrarse",
+   "why": "",
+   "s": "Cling, clung, clung.",
+   "ex": [
+    {
+     "id": "irr-cling-p",
+     "q": "The little girl ___ to her father's leg.",
+     "a": [
+      "clung"
+     ],
+     "opts": [
+      "clung",
+      "clinged",
+      "clang"
+     ],
+     "s": "The little girl clung to her father's leg."
+    },
+    {
+     "id": "irr-cling-x",
+     "q": "He has always ___ to his old habits.",
+     "a": [
+      "clung"
+     ],
+     "opts": [
+      "clung",
+      "clinged",
+      "clang"
+     ],
+     "s": "He has always clung to his old habits."
+    }
+   ]
+  },
+  {
+   "id": "irr-come",
+   "level": "B1",
+   "group": "vuelve",
+   "base": "come",
+   "past": [
+    "came"
+   ],
+   "part": [
+    "come"
+   ],
+   "es": "venir",
+   "why": "",
+   "s": "Come, came, come.",
+   "ex": [
+    {
+     "id": "irr-come-p",
+     "q": "They ___ to see us last weekend.",
+     "a": [
+      "came"
+     ],
+     "opts": [
+      "came",
+      "come",
+      "comed"
+     ],
+     "s": "They came to see us last weekend."
+    },
+    {
+     "id": "irr-come-x",
+     "q": "Your parcel has ___!",
+     "a": [
+      "come"
+     ],
+     "opts": [
+      "come",
+      "came",
+      "comed"
+     ],
+     "s": "Your parcel has come!"
+    }
+   ]
+  },
+  {
+   "id": "irr-cost",
+   "level": "B1",
+   "group": "igual",
+   "base": "cost",
+   "past": [
+    "cost"
+   ],
+   "part": [
+    "cost"
+   ],
+   "es": "costar",
+   "why": "",
+   "s": "Cost, cost, cost.",
+   "ex": [
+    {
+     "id": "irr-cost-p",
+     "q": "Those shoes ___ forty euros last summer.",
+     "a": [
+      "cost"
+     ],
+     "opts": [
+      "cost",
+      "costed",
+      "costen"
+     ],
+     "s": "Those shoes cost forty euros last summer."
+    },
+    {
+     "id": "irr-cost-x",
+     "q": "This holiday has ___ us a lot of money.",
+     "a": [
+      "cost"
+     ],
+     "opts": [
+      "cost",
+      "costed",
+      "costen"
+     ],
+     "s": "This holiday has cost us a lot of money."
+    }
+   ]
+  },
+  {
+   "id": "irr-creep",
+   "level": "B2",
+   "group": "te",
+   "base": "creep",
+   "past": [
+    "crept"
+   ],
+   "part": [
+    "crept"
+   ],
+   "es": "moverse sin hacer ruido",
+   "why": "",
+   "s": "Creep, crept, crept.",
+   "ex": [
+    {
+     "id": "irr-creep-p",
+     "q": "He ___ upstairs so as not to wake anyone.",
+     "a": [
+      "crept"
+     ],
+     "opts": [
+      "crept",
+      "creeped",
+      "crepten"
+     ],
+     "s": "He crept upstairs so as not to wake anyone."
+    },
+    {
+     "id": "irr-creep-x",
+     "q": "A few mistakes have ___ into the text.",
+     "a": [
+      "crept"
+     ],
+     "opts": [
+      "crept",
+      "creeped",
+      "crepten"
+     ],
+     "s": "A few mistakes have crept into the text."
+    }
+   ]
+  },
+  {
+   "id": "irr-cut",
+   "level": "B1",
+   "group": "igual",
+   "base": "cut",
+   "past": [
+    "cut"
+   ],
+   "part": [
+    "cut"
+   ],
+   "es": "cortar",
+   "why": "",
+   "s": "Cut, cut, cut.",
+   "ex": [
+    {
+     "id": "irr-cut-p",
+     "q": "She ___ the cake an hour ago.",
+     "a": [
+      "cut"
+     ],
+     "opts": [
+      "cut",
+      "cutted",
+      "cutten"
+     ],
+     "s": "She cut the cake an hour ago."
+    },
+    {
+     "id": "irr-cut-x",
+     "q": "Have you ___ your hair? It looks great.",
+     "a": [
+      "cut"
+     ],
+     "opts": [
+      "cut",
+      "cutted",
+      "cutten"
+     ],
+     "s": "Have you cut your hair? It looks great."
+    }
+   ]
+  },
+  {
+   "id": "irr-deal",
+   "level": "B2",
+   "group": "te",
+   "base": "deal",
+   "past": [
+    "dealt"
+   ],
+   "part": [
+    "dealt"
+   ],
+   "es": "tratar, ocuparse",
+   "why": "Dealt se dice /delt/.",
+   "s": "Deal, dealt, dealt.",
+   "ex": [
+    {
+     "id": "irr-deal-p",
+     "q": "She ___ with the problem herself last week.",
+     "a": [
+      "dealt"
+     ],
+     "opts": [
+      "dealt",
+      "dealed",
+      "dealen"
+     ],
+     "s": "She dealt with the problem herself last week."
+    },
+    {
+     "id": "irr-deal-x",
+     "q": "The complaint has been ___ with.",
+     "a": [
+      "dealt"
+     ],
+     "opts": [
+      "dealt",
+      "dealed",
+      "dealen"
+     ],
+     "s": "The complaint has been dealt with."
+    }
+   ]
+  },
+  {
+   "id": "irr-dig",
+   "level": "B2",
+   "group": "dos",
+   "base": "dig",
+   "past": [
+    "dug"
+   ],
+   "part": [
+    "dug"
+   ],
+   "es": "cavar",
+   "why": "",
+   "s": "Dig, dug, dug.",
+   "ex": [
+    {
+     "id": "irr-dig-p",
+     "q": "The dog ___ a hole in the garden yesterday.",
+     "a": [
+      "dug"
+     ],
+     "opts": [
+      "dug",
+      "digged",
+      "dag"
+     ],
+     "s": "The dog dug a hole in the garden yesterday."
+    },
+    {
+     "id": "irr-dig-x",
+     "q": "Someone has ___ up the flowers.",
+     "a": [
+      "dug"
+     ],
+     "opts": [
+      "dug",
+      "digged",
+      "dag"
+     ],
+     "s": "Someone has dug up the flowers."
+    }
+   ]
+  },
+  {
+   "id": "irr-do",
+   "level": "B1",
+   "group": "en",
+   "base": "do",
+   "past": [
+    "did"
+   ],
+   "part": [
+    "done"
+   ],
+   "es": "hacer",
+   "why": "",
+   "s": "Do, did, done.",
+   "ex": [
+    {
+     "id": "irr-do-p",
+     "q": "I ___ my homework last night.",
+     "a": [
+      "did"
+     ],
+     "opts": [
+      "did",
+      "done",
+      "doed"
+     ],
+     "s": "I did my homework last night."
+    },
+    {
+     "id": "irr-do-x",
+     "q": "Have you ___ the washing-up?",
+     "a": [
+      "done"
+     ],
+     "opts": [
+      "done",
+      "did",
+      "doed"
+     ],
+     "s": "Have you done the washing-up?"
+    }
+   ]
+  },
+  {
+   "id": "irr-draw",
+   "level": "B1",
+   "group": "ew",
+   "base": "draw",
+   "past": [
+    "drew"
+   ],
+   "part": [
+    "drawn"
+   ],
+   "es": "dibujar",
+   "why": "",
+   "s": "Draw, drew, drawn.",
+   "ex": [
+    {
+     "id": "irr-draw-p",
+     "q": "She ___ a map on a napkin for us.",
+     "a": [
+      "drew"
+     ],
+     "opts": [
+      "drew",
+      "drawn",
+      "drawed"
+     ],
+     "s": "She drew a map on a napkin for us."
+    },
+    {
+     "id": "irr-draw-x",
+     "q": "Who has ___ this picture?",
+     "a": [
+      "drawn"
+     ],
+     "opts": [
+      "drawn",
+      "drew",
+      "drawed"
+     ],
+     "s": "Who has drawn this picture?"
+    }
+   ]
+  },
+  {
+   "id": "irr-dream",
+   "level": "B1",
+   "group": "te",
+   "base": "dream",
+   "past": [
+    "dreamt",
+    "dreamed"
+   ],
+   "part": [
+    "dreamt",
+    "dreamed"
+   ],
+   "es": "soñar",
+   "why": "Dreamt se dice /dremt/.",
+   "s": "Dream, dreamt, dreamt.",
+   "ex": [
+    {
+     "id": "irr-dream-p",
+     "q": "Last night I ___ about the sea.",
+     "a": [
+      "dreamt",
+      "dreamed"
+     ],
+     "opts": [
+      "dreamt",
+      "dreamen",
+      "dramt"
+     ],
+     "s": "Last night I dreamt about the sea."
+    },
+    {
+     "id": "irr-dream-x",
+     "q": "She has always ___ of living in Italy.",
+     "a": [
+      "dreamt",
+      "dreamed"
+     ],
+     "opts": [
+      "dreamt",
+      "dreamen",
+      "dramt"
+     ],
+     "s": "She has always dreamt of living in Italy."
+    }
+   ]
+  },
+  {
+   "id": "irr-drink",
+   "level": "B1",
+   "group": "iau",
+   "base": "drink",
+   "past": [
+    "drank"
+   ],
+   "part": [
+    "drunk"
+   ],
+   "es": "beber",
+   "why": "",
+   "s": "Drink, drank, drunk.",
+   "ex": [
+    {
+     "id": "irr-drink-p",
+     "q": "We ___ too much coffee yesterday.",
+     "a": [
+      "drank"
+     ],
+     "opts": [
+      "drank",
+      "drunk",
+      "drinked"
+     ],
+     "s": "We drank too much coffee yesterday."
+    },
+    {
+     "id": "irr-drink-x",
+     "q": "Who has ___ all the juice?",
+     "a": [
+      "drunk"
+     ],
+     "opts": [
+      "drunk",
+      "drank",
+      "drinked"
+     ],
+     "s": "Who has drunk all the juice?"
+    }
+   ]
+  },
+  {
+   "id": "irr-drive",
+   "level": "B1",
+   "group": "o",
+   "base": "drive",
+   "past": [
+    "drove"
+   ],
+   "part": [
+    "driven"
+   ],
+   "es": "conducir",
+   "why": "",
+   "s": "Drive, drove, driven.",
+   "ex": [
+    {
+     "id": "irr-drive-p",
+     "q": "We ___ to Granada last Saturday.",
+     "a": [
+      "drove"
+     ],
+     "opts": [
+      "drove",
+      "driven",
+      "drived"
+     ],
+     "s": "We drove to Granada last Saturday."
+    },
+    {
+     "id": "irr-drive-x",
+     "q": "I have never ___ on the left.",
+     "a": [
+      "driven"
+     ],
+     "opts": [
+      "driven",
+      "drove",
+      "drived"
+     ],
+     "s": "I have never driven on the left."
+    }
+   ]
+  },
+  {
+   "id": "irr-eat",
+   "level": "B1",
+   "group": "en",
+   "base": "eat",
+   "past": [
+    "ate"
+   ],
+   "part": [
+    "eaten"
+   ],
+   "es": "comer",
+   "why": "",
+   "s": "Eat, ate, eaten.",
+   "ex": [
+    {
+     "id": "irr-eat-p",
+     "q": "We ___ in a chiringuito yesterday.",
+     "a": [
+      "ate"
+     ],
+     "opts": [
+      "ate",
+      "eaten",
+      "eated"
+     ],
+     "s": "We ate in a chiringuito yesterday."
+    },
+    {
+     "id": "irr-eat-x",
+     "q": "Someone has ___ my sandwich!",
+     "a": [
+      "eaten"
+     ],
+     "opts": [
+      "eaten",
+      "ate",
+      "eated"
+     ],
+     "s": "Someone has eaten my sandwich!"
+    }
+   ]
+  },
+  {
+   "id": "irr-fall",
+   "level": "B1",
+   "group": "en",
+   "base": "fall",
+   "past": [
+    "fell"
+   ],
+   "part": [
+    "fallen"
+   ],
+   "es": "caer, caerse",
+   "why": "",
+   "s": "Fall, fell, fallen.",
+   "ex": [
+    {
+     "id": "irr-fall-p",
+     "q": "He ___ off his bike last week.",
+     "a": [
+      "fell"
+     ],
+     "opts": [
+      "fell",
+      "fallen",
+      "falled"
+     ],
+     "s": "He fell off his bike last week."
+    },
+    {
+     "id": "irr-fall-x",
+     "q": "A tree has ___ across the road.",
+     "a": [
+      "fallen"
+     ],
+     "opts": [
+      "fallen",
+      "fell",
+      "falled"
+     ],
+     "s": "A tree has fallen across the road."
+    }
+   ]
+  },
+  {
+   "id": "irr-feed",
+   "level": "B1",
+   "group": "dos",
+   "base": "feed",
+   "past": [
+    "fed"
+   ],
+   "part": [
+    "fed"
+   ],
+   "es": "alimentar, dar de comer",
+   "why": "",
+   "s": "Feed, fed, fed.",
+   "ex": [
+    {
+     "id": "irr-feed-p",
+     "q": "I ___ the cat before I went out.",
+     "a": [
+      "fed"
+     ],
+     "opts": [
+      "fed",
+      "feeded",
+      "fedden"
+     ],
+     "s": "I fed the cat before I went out."
+    },
+    {
+     "id": "irr-feed-x",
+     "q": "Have you ___ the dog?",
+     "a": [
+      "fed"
+     ],
+     "opts": [
+      "fed",
+      "feeded",
+      "fedden"
+     ],
+     "s": "Have you fed the dog?"
+    }
+   ]
+  },
+  {
+   "id": "irr-feel",
+   "level": "B1",
+   "group": "te",
+   "base": "feel",
+   "past": [
+    "felt"
+   ],
+   "part": [
+    "felt"
+   ],
+   "es": "sentir, sentirse",
+   "why": "No lo confundas con fell, que es el pasado de fall.",
+   "s": "Feel, felt, felt.",
+   "ex": [
+    {
+     "id": "irr-feel-p",
+     "q": "I ___ tired after the trip.",
+     "a": [
+      "felt"
+     ],
+     "opts": [
+      "felt",
+      "feeled",
+      "fell"
+     ],
+     "s": "I felt tired after the trip."
+    },
+    {
+     "id": "irr-feel-x",
+     "q": "He hasn't ___ well since Monday.",
+     "a": [
+      "felt"
+     ],
+     "opts": [
+      "felt",
+      "feeled",
+      "fell"
+     ],
+     "s": "He hasn't felt well since Monday."
+    }
+   ]
+  },
+  {
+   "id": "irr-fight",
+   "level": "B1",
+   "group": "ought",
+   "base": "fight",
+   "past": [
+    "fought"
+   ],
+   "part": [
+    "fought"
+   ],
+   "es": "luchar, pelear",
+   "why": "",
+   "s": "Fight, fought, fought.",
+   "ex": [
+    {
+     "id": "irr-fight-p",
+     "q": "The two brothers ___ all the time when they were little.",
+     "a": [
+      "fought"
+     ],
+     "opts": [
+      "fought",
+      "fighted",
+      "foughten"
+     ],
+     "s": "The two brothers fought all the time when they were little."
+    },
+    {
+     "id": "irr-fight-x",
+     "q": "They have ___ for their rights for years.",
+     "a": [
+      "fought"
+     ],
+     "opts": [
+      "fought",
+      "fighted",
+      "foughten"
+     ],
+     "s": "They have fought for their rights for years."
+    }
+   ]
+  },
+  {
+   "id": "irr-find",
+   "level": "B1",
+   "group": "dos",
+   "base": "find",
+   "past": [
+    "found"
+   ],
+   "part": [
+    "found"
+   ],
+   "es": "encontrar",
+   "why": "",
+   "s": "Find, found, found.",
+   "ex": [
+    {
+     "id": "irr-find-p",
+     "q": "I ___ ten euros in the street yesterday.",
+     "a": [
+      "found"
+     ],
+     "opts": [
+      "found",
+      "finded",
+      "founden"
+     ],
+     "s": "I found ten euros in the street yesterday."
+    },
+    {
+     "id": "irr-find-x",
+     "q": "Have you ___ your glasses?",
+     "a": [
+      "found"
+     ],
+     "opts": [
+      "found",
+      "finded",
+      "founden"
+     ],
+     "s": "Have you found your glasses?"
+    }
+   ]
+  },
+  {
+   "id": "irr-fit",
+   "level": "B1",
+   "group": "igual",
+   "base": "fit",
+   "past": [
+    "fit",
+    "fitted"
+   ],
+   "part": [
+    "fit",
+    "fitted"
+   ],
+   "es": "quedar bien de talla, caber",
+   "why": "En británico también se dice fitted.",
+   "s": "Fit, fit, fit.",
+   "ex": [
+    {
+     "id": "irr-fit-p",
+     "q": "Those trousers ___ me perfectly two years ago.",
+     "a": [
+      "fit",
+      "fitted"
+     ],
+     "opts": [
+      "fit",
+      "fat",
+      "fitten"
+     ],
+     "s": "Those trousers fit me perfectly two years ago."
+    },
+    {
+     "id": "irr-fit-x",
+     "q": "These jeans have never ___ me well.",
+     "a": [
+      "fit",
+      "fitted"
+     ],
+     "opts": [
+      "fit",
+      "fat",
+      "fitten"
+     ],
+     "s": "These jeans have never fit me well."
+    }
+   ]
+  },
+  {
+   "id": "irr-flee",
+   "level": "C1",
+   "group": "dos",
+   "base": "flee",
+   "past": [
+    "fled"
+   ],
+   "part": [
+    "fled"
+   ],
+   "es": "huir",
+   "why": "",
+   "s": "Flee, fled, fled.",
+   "ex": [
+    {
+     "id": "irr-flee-p",
+     "q": "They ___ the country during the war.",
+     "a": [
+      "fled"
+     ],
+     "opts": [
+      "fled",
+      "fleed",
+      "fledden"
+     ],
+     "s": "They fled the country during the war."
+    },
+    {
+     "id": "irr-flee-x",
+     "q": "The thieves had ___ before the police came.",
+     "a": [
+      "fled"
+     ],
+     "opts": [
+      "fled",
+      "fleed",
+      "fledden"
+     ],
+     "s": "The thieves had fled before the police came."
+    }
+   ]
+  },
+  {
+   "id": "irr-fling",
+   "level": "C1",
+   "group": "dos",
+   "base": "fling",
+   "past": [
+    "flung"
+   ],
+   "part": [
+    "flung"
+   ],
+   "es": "lanzar con fuerza",
+   "why": "",
+   "s": "Fling, flung, flung.",
+   "ex": [
+    {
+     "id": "irr-fling-p",
+     "q": "She ___ her bag on the sofa and sat down.",
+     "a": [
+      "flung"
+     ],
+     "opts": [
+      "flung",
+      "flinged",
+      "flang"
+     ],
+     "s": "She flung her bag on the sofa and sat down."
+    },
+    {
+     "id": "irr-fling-x",
+     "q": "The windows had been ___ open.",
+     "a": [
+      "flung"
+     ],
+     "opts": [
+      "flung",
+      "flinged",
+      "flang"
+     ],
+     "s": "The windows had been flung open."
+    }
+   ]
+  },
+  {
+   "id": "irr-fly",
+   "level": "B1",
+   "group": "ew",
+   "base": "fly",
+   "past": [
+    "flew"
+   ],
+   "part": [
+    "flown"
+   ],
+   "es": "volar",
+   "why": "",
+   "s": "Fly, flew, flown.",
+   "ex": [
+    {
+     "id": "irr-fly-p",
+     "q": "We ___ to Dublin last month.",
+     "a": [
+      "flew"
+     ],
+     "opts": [
+      "flew",
+      "flown",
+      "flyed"
+     ],
+     "s": "We flew to Dublin last month."
+    },
+    {
+     "id": "irr-fly-x",
+     "q": "I have never ___ in a helicopter.",
+     "a": [
+      "flown"
+     ],
+     "opts": [
+      "flown",
+      "flew",
+      "flyed"
+     ],
+     "s": "I have never flown in a helicopter."
+    }
+   ]
+  },
+  {
+   "id": "irr-forbid",
+   "level": "B2",
+   "group": "en",
+   "base": "forbid",
+   "past": [
+    "forbade"
+   ],
+   "part": [
+    "forbidden"
+   ],
+   "es": "prohibir",
+   "why": "",
+   "s": "Forbid, forbade, forbidden.",
+   "ex": [
+    {
+     "id": "irr-forbid-p",
+     "q": "Her parents ___ her to go out that night.",
+     "a": [
+      "forbade"
+     ],
+     "opts": [
+      "forbade",
+      "forbidden",
+      "forbided"
+     ],
+     "s": "Her parents forbade her to go out that night."
+    },
+    {
+     "id": "irr-forbid-x",
+     "q": "Smoking is ___ here.",
+     "a": [
+      "forbidden"
+     ],
+     "opts": [
+      "forbidden",
+      "forbade",
+      "forbided"
+     ],
+     "s": "Smoking is forbidden here."
+    }
+   ]
+  },
+  {
+   "id": "irr-foresee",
+   "level": "C1",
+   "group": "en",
+   "base": "foresee",
+   "past": [
+    "foresaw"
+   ],
+   "part": [
+    "foreseen"
+   ],
+   "es": "prever",
+   "why": "",
+   "s": "Foresee, foresaw, foreseen.",
+   "ex": [
+    {
+     "id": "irr-foresee-p",
+     "q": "Nobody ___ the problem at the time.",
+     "a": [
+      "foresaw"
+     ],
+     "opts": [
+      "foresaw",
+      "foreseen",
+      "foreseed"
+     ],
+     "s": "Nobody foresaw the problem at the time."
+    },
+    {
+     "id": "irr-foresee-x",
+     "q": "It couldn't have been ___.",
+     "a": [
+      "foreseen"
+     ],
+     "opts": [
+      "foreseen",
+      "foresaw",
+      "foreseed"
+     ],
+     "s": "It couldn't have been foreseen."
+    }
+   ]
+  },
+  {
+   "id": "irr-forget",
+   "level": "B1",
+   "group": "o",
+   "base": "forget",
+   "past": [
+    "forgot"
+   ],
+   "part": [
+    "forgotten"
+   ],
+   "es": "olvidar",
+   "why": "",
+   "s": "Forget, forgot, forgotten.",
+   "ex": [
+    {
+     "id": "irr-forget-p",
+     "q": "I ___ her birthday last week.",
+     "a": [
+      "forgot"
+     ],
+     "opts": [
+      "forgot",
+      "forgotten",
+      "forgetted"
+     ],
+     "s": "I forgot her birthday last week."
+    },
+    {
+     "id": "irr-forget-x",
+     "q": "Sorry, I have ___ your name.",
+     "a": [
+      "forgotten"
+     ],
+     "opts": [
+      "forgotten",
+      "forgot",
+      "forgetted"
+     ],
+     "s": "Sorry, I have forgotten your name."
+    }
+   ]
+  },
+  {
+   "id": "irr-forgive",
+   "level": "B1",
+   "group": "en",
+   "base": "forgive",
+   "past": [
+    "forgave"
+   ],
+   "part": [
+    "forgiven"
+   ],
+   "es": "perdonar",
+   "why": "",
+   "s": "Forgive, forgave, forgiven.",
+   "ex": [
+    {
+     "id": "irr-forgive-p",
+     "q": "She ___ him a long time ago.",
+     "a": [
+      "forgave"
+     ],
+     "opts": [
+      "forgave",
+      "forgiven",
+      "forgived"
+     ],
+     "s": "She forgave him a long time ago."
+    },
+    {
+     "id": "irr-forgive-x",
+     "q": "I have never ___ her for that.",
+     "a": [
+      "forgiven"
+     ],
+     "opts": [
+      "forgiven",
+      "forgave",
+      "forgived"
+     ],
+     "s": "I have never forgiven her for that."
+    }
+   ]
+  },
+  {
+   "id": "irr-freeze",
+   "level": "B1",
+   "group": "o",
+   "base": "freeze",
+   "past": [
+    "froze"
+   ],
+   "part": [
+    "frozen"
+   ],
+   "es": "congelar, helarse",
+   "why": "",
+   "s": "Freeze, froze, frozen.",
+   "ex": [
+    {
+     "id": "irr-freeze-p",
+     "q": "It was so cold that the lake ___.",
+     "a": [
+      "froze"
+     ],
+     "opts": [
+      "froze",
+      "frozen",
+      "freezed"
+     ],
+     "s": "It was so cold that the lake froze."
+    },
+    {
+     "id": "irr-freeze-x",
+     "q": "The peas have been ___.",
+     "a": [
+      "frozen"
+     ],
+     "opts": [
+      "frozen",
+      "froze",
+      "freezed"
+     ],
+     "s": "The peas have been frozen."
+    }
+   ]
+  },
+  {
+   "id": "irr-get",
+   "level": "B1",
+   "group": "dos",
+   "base": "get",
+   "past": [
+    "got"
+   ],
+   "part": [
+    "got",
+    "gotten"
+   ],
+   "es": "conseguir, recibir, llegar a estar",
+   "why": "Gotten es americano; en británico, got.",
+   "s": "Get, got, got.",
+   "ex": [
+    {
+     "id": "irr-get-p",
+     "q": "She ___ a letter from the bank yesterday.",
+     "a": [
+      "got"
+     ],
+     "opts": [
+      "got",
+      "getted",
+      "gat"
+     ],
+     "s": "She got a letter from the bank yesterday."
+    },
+    {
+     "id": "irr-get-x",
+     "q": "It has ___ very cold this week.",
+     "a": [
+      "got",
+      "gotten"
+     ],
+     "opts": [
+      "got",
+      "getted",
+      "gat"
+     ],
+     "s": "It has got very cold this week."
+    }
+   ]
+  },
+  {
+   "id": "irr-give",
+   "level": "B1",
+   "group": "en",
+   "base": "give",
+   "past": [
+    "gave"
+   ],
+   "part": [
+    "given"
+   ],
+   "es": "dar",
+   "why": "",
+   "s": "Give, gave, given.",
+   "ex": [
+    {
+     "id": "irr-give-p",
+     "q": "They ___ me a watch for my last birthday.",
+     "a": [
+      "gave"
+     ],
+     "opts": [
+      "gave",
+      "given",
+      "gived"
+     ],
+     "s": "They gave me a watch for my last birthday."
+    },
+    {
+     "id": "irr-give-x",
+     "q": "Has he ___ you his number?",
+     "a": [
+      "given"
+     ],
+     "opts": [
+      "given",
+      "gave",
+      "gived"
+     ],
+     "s": "Has he given you his number?"
+    }
+   ]
+  },
+  {
+   "id": "irr-go",
+   "level": "B1",
+   "group": "en",
+   "base": "go",
+   "past": [
+    "went"
+   ],
+   "part": [
+    "gone"
+   ],
+   "es": "ir",
+   "why": "She has gone: se ha ido. She has been: ha ido y ha vuelto.",
+   "s": "Go, went, gone.",
+   "ex": [
+    {
+     "id": "irr-go-p",
+     "q": "We ___ to the beach yesterday.",
+     "a": [
+      "went"
+     ],
+     "opts": [
+      "went",
+      "gone",
+      "goed"
+     ],
+     "s": "We went to the beach yesterday."
+    },
+    {
+     "id": "irr-go-x",
+     "q": "She isn't here. She has ___ home.",
+     "a": [
+      "gone"
+     ],
+     "opts": [
+      "gone",
+      "went",
+      "goed"
+     ],
+     "s": "She isn't here. She has gone home."
+    }
+   ]
+  },
+  {
+   "id": "irr-grind",
+   "level": "C1",
+   "group": "dos",
+   "base": "grind",
+   "past": [
+    "ground"
+   ],
+   "part": [
+    "ground"
+   ],
+   "es": "moler",
+   "why": "",
+   "s": "Grind, ground, ground.",
+   "ex": [
+    {
+     "id": "irr-grind-p",
+     "q": "He ___ the coffee beans by hand this morning.",
+     "a": [
+      "ground"
+     ],
+     "opts": [
+      "ground",
+      "grinded",
+      "grounden"
+     ],
+     "s": "He ground the coffee beans by hand this morning."
+    },
+    {
+     "id": "irr-grind-x",
+     "q": "The pepper should be freshly ___.",
+     "a": [
+      "ground"
+     ],
+     "opts": [
+      "ground",
+      "grinded",
+      "grounden"
+     ],
+     "s": "The pepper should be freshly ground."
+    }
+   ]
+  },
+  {
+   "id": "irr-grow",
+   "level": "B1",
+   "group": "ew",
+   "base": "grow",
+   "past": [
+    "grew"
+   ],
+   "part": [
+    "grown"
+   ],
+   "es": "crecer, cultivar",
+   "why": "",
+   "s": "Grow, grew, grown.",
+   "ex": [
+    {
+     "id": "irr-grow-p",
+     "q": "He ___ up in a small village.",
+     "a": [
+      "grew"
+     ],
+     "opts": [
+      "grew",
+      "grown",
+      "growed"
+     ],
+     "s": "He grew up in a small village."
+    },
+    {
+     "id": "irr-grow-x",
+     "q": "You have ___ so much since last year!",
+     "a": [
+      "grown"
+     ],
+     "opts": [
+      "grown",
+      "grew",
+      "growed"
+     ],
+     "s": "You have grown so much since last year!"
+    }
+   ]
+  },
+  {
+   "id": "irr-hang",
+   "level": "B1",
+   "group": "dos",
+   "base": "hang",
+   "past": [
+    "hung"
+   ],
+   "part": [
+    "hung"
+   ],
+   "es": "colgar",
+   "why": "Hanged existe, pero solo para ahorcar.",
+   "s": "Hang, hung, hung.",
+   "ex": [
+    {
+     "id": "irr-hang-p",
+     "q": "She ___ her coat behind the door when she came in.",
+     "a": [
+      "hung"
+     ],
+     "opts": [
+      "hung",
+      "hangen",
+      "hing"
+     ],
+     "s": "She hung her coat behind the door when she came in."
+    },
+    {
+     "id": "irr-hang-x",
+     "q": "We have ___ the picture in the hall.",
+     "a": [
+      "hung"
+     ],
+     "opts": [
+      "hung",
+      "hangen",
+      "hing"
+     ],
+     "s": "We have hung the picture in the hall."
+    }
+   ]
+  },
+  {
+   "id": "irr-have",
+   "level": "B1",
+   "group": "dos",
+   "base": "have",
+   "past": [
+    "had"
+   ],
+   "part": [
+    "had"
+   ],
+   "es": "haber, tener",
+   "why": "",
+   "s": "Have, had, had.",
+   "ex": [
+    {
+     "id": "irr-have-p",
+     "q": "We ___ a great time last night.",
+     "a": [
+      "had"
+     ],
+     "opts": [
+      "had",
+      "haved",
+      "haven"
+     ],
+     "s": "We had a great time last night."
+    },
+    {
+     "id": "irr-have-x",
+     "q": "I have ___ this phone for years.",
+     "a": [
+      "had"
+     ],
+     "opts": [
+      "had",
+      "haved",
+      "haven"
+     ],
+     "s": "I have had this phone for years."
+    }
+   ]
+  },
+  {
+   "id": "irr-hear",
+   "level": "B1",
+   "group": "dos",
+   "base": "hear",
+   "past": [
+    "heard"
+   ],
+   "part": [
+    "heard"
+   ],
+   "es": "oír",
+   "why": "Heard se dice /hɜːd/, como bird.",
+   "s": "Hear, heard, heard.",
+   "ex": [
+    {
+     "id": "irr-hear-p",
+     "q": "I ___ a strange noise last night.",
+     "a": [
+      "heard"
+     ],
+     "opts": [
+      "heard",
+      "heared",
+      "hearen"
+     ],
+     "s": "I heard a strange noise last night."
+    },
+    {
+     "id": "irr-hear-x",
+     "q": "Have you ___ the news?",
+     "a": [
+      "heard"
+     ],
+     "opts": [
+      "heard",
+      "heared",
+      "hearen"
+     ],
+     "s": "Have you heard the news?"
+    }
+   ]
+  },
+  {
+   "id": "irr-hide",
+   "level": "B1",
+   "group": "en",
+   "base": "hide",
+   "past": [
+    "hid"
+   ],
+   "part": [
+    "hidden"
+   ],
+   "es": "esconder",
+   "why": "",
+   "s": "Hide, hid, hidden.",
+   "ex": [
+    {
+     "id": "irr-hide-p",
+     "q": "The cat ___ under the bed during the storm.",
+     "a": [
+      "hid"
+     ],
+     "opts": [
+      "hid",
+      "hidden",
+      "hided"
+     ],
+     "s": "The cat hid under the bed during the storm."
+    },
+    {
+     "id": "irr-hide-x",
+     "q": "Where have you ___ the chocolate?",
+     "a": [
+      "hidden"
+     ],
+     "opts": [
+      "hidden",
+      "hid",
+      "hided"
+     ],
+     "s": "Where have you hidden the chocolate?"
+    }
+   ]
+  },
+  {
+   "id": "irr-hit",
+   "level": "B1",
+   "group": "igual",
+   "base": "hit",
+   "past": [
+    "hit"
+   ],
+   "part": [
+    "hit"
+   ],
+   "es": "golpear, dar",
+   "why": "",
+   "s": "Hit, hit, hit.",
+   "ex": [
+    {
+     "id": "irr-hit-p",
+     "q": "The ball ___ me on the head yesterday.",
+     "a": [
+      "hit"
+     ],
+     "opts": [
+      "hit",
+      "hitted",
+      "hitten"
+     ],
+     "s": "The ball hit me on the head yesterday."
+    },
+    {
+     "id": "irr-hit-x",
+     "q": "The village was ___ by a storm in March.",
+     "a": [
+      "hit"
+     ],
+     "opts": [
+      "hit",
+      "hitted",
+      "hitten"
+     ],
+     "s": "The village was hit by a storm in March."
+    }
+   ]
+  },
+  {
+   "id": "irr-hold",
+   "level": "B1",
+   "group": "dos",
+   "base": "hold",
+   "past": [
+    "held"
+   ],
+   "part": [
+    "held"
+   ],
+   "es": "sujetar, celebrar",
+   "why": "",
+   "s": "Hold, held, held.",
+   "ex": [
+    {
+     "id": "irr-hold-p",
+     "q": "He ___ my hand during the whole film.",
+     "a": [
+      "held"
+     ],
+     "opts": [
+      "held",
+      "holded",
+      "holden"
+     ],
+     "s": "He held my hand during the whole film."
+    },
+    {
+     "id": "irr-hold-x",
+     "q": "The meeting was ___ in Málaga.",
+     "a": [
+      "held"
+     ],
+     "opts": [
+      "held",
+      "holded",
+      "holden"
+     ],
+     "s": "The meeting was held in Málaga."
+    }
+   ]
+  },
+  {
+   "id": "irr-hurt",
+   "level": "B1",
+   "group": "igual",
+   "base": "hurt",
+   "past": [
+    "hurt"
+   ],
+   "part": [
+    "hurt"
+   ],
+   "es": "herir, doler, hacer daño",
+   "why": "",
+   "s": "Hurt, hurt, hurt.",
+   "ex": [
+    {
+     "id": "irr-hurt-p",
+     "q": "He ___ his knee when he fell.",
+     "a": [
+      "hurt"
+     ],
+     "opts": [
+      "hurt",
+      "hurted",
+      "hurten"
+     ],
+     "s": "He hurt his knee when he fell."
+    },
+    {
+     "id": "irr-hurt-x",
+     "q": "Nobody was ___ in the accident.",
+     "a": [
+      "hurt"
+     ],
+     "opts": [
+      "hurt",
+      "hurted",
+      "hurten"
+     ],
+     "s": "Nobody was hurt in the accident."
+    }
+   ]
+  },
+  {
+   "id": "irr-keep",
+   "level": "B1",
+   "group": "te",
+   "base": "keep",
+   "past": [
+    "kept"
+   ],
+   "part": [
+    "kept"
+   ],
+   "es": "guardar, mantener",
+   "why": "",
+   "s": "Keep, kept, kept.",
+   "ex": [
+    {
+     "id": "irr-keep-p",
+     "q": "She ___ all his letters for years.",
+     "a": [
+      "kept"
+     ],
+     "opts": [
+      "kept",
+      "keeped",
+      "kepten"
+     ],
+     "s": "She kept all his letters for years."
+    },
+    {
+     "id": "irr-keep-x",
+     "q": "Have you ___ the receipt?",
+     "a": [
+      "kept"
+     ],
+     "opts": [
+      "kept",
+      "keeped",
+      "kepten"
+     ],
+     "s": "Have you kept the receipt?"
+    }
+   ]
+  },
+  {
+   "id": "irr-kneel",
+   "level": "B2",
+   "group": "te",
+   "base": "kneel",
+   "past": [
+    "knelt",
+    "kneeled"
+   ],
+   "part": [
+    "knelt",
+    "kneeled"
+   ],
+   "es": "arrodillarse",
+   "why": "",
+   "s": "Kneel, knelt, knelt.",
+   "ex": [
+    {
+     "id": "irr-kneel-p",
+     "q": "He ___ down and asked her to marry him.",
+     "a": [
+      "knelt",
+      "kneeled"
+     ],
+     "opts": [
+      "knelt",
+      "knolt",
+      "kneelen"
+     ],
+     "s": "He knelt down and asked her to marry him."
+    },
+    {
+     "id": "irr-kneel-x",
+     "q": "She had ___ beside the bed to look under it.",
+     "a": [
+      "knelt",
+      "kneeled"
+     ],
+     "opts": [
+      "knelt",
+      "knolt",
+      "kneelen"
+     ],
+     "s": "She had knelt beside the bed to look under it."
+    }
+   ]
+  },
+  {
+   "id": "irr-knit",
+   "level": "C1",
+   "group": "igual",
+   "base": "knit",
+   "past": [
+    "knitted",
+    "knit"
+   ],
+   "part": [
+    "knitted",
+    "knit"
+   ],
+   "es": "hacer punto",
+   "why": "Hoy, para la ropa, lo normal es knitted.",
+   "s": "Knit, knitted, knitted.",
+   "ex": [
+    {
+     "id": "irr-knit-p",
+     "q": "My grandmother ___ this scarf last winter.",
+     "a": [
+      "knitted",
+      "knit"
+     ],
+     "opts": [
+      "knitted",
+      "knat",
+      "knitten"
+     ],
+     "s": "My grandmother knitted this scarf last winter."
+    },
+    {
+     "id": "irr-knit-x",
+     "q": "This jumper was ___ by hand.",
+     "a": [
+      "knitted",
+      "knit"
+     ],
+     "opts": [
+      "knitted",
+      "knat",
+      "knitten"
+     ],
+     "s": "This jumper was knitted by hand."
+    }
+   ]
+  },
+  {
+   "id": "irr-know",
+   "level": "B1",
+   "group": "ew",
+   "base": "know",
+   "past": [
+    "knew"
+   ],
+   "part": [
+    "known"
+   ],
+   "es": "saber, conocer",
+   "why": "",
+   "s": "Know, knew, known.",
+   "ex": [
+    {
+     "id": "irr-know-p",
+     "q": "I ___ the answer, but I didn't say anything.",
+     "a": [
+      "knew"
+     ],
+     "opts": [
+      "knew",
+      "known",
+      "knowed"
+     ],
+     "s": "I knew the answer, but I didn't say anything."
+    },
+    {
+     "id": "irr-know-x",
+     "q": "We have ___ each other for ten years.",
+     "a": [
+      "known"
+     ],
+     "opts": [
+      "known",
+      "knew",
+      "knowed"
+     ],
+     "s": "We have known each other for ten years."
+    }
+   ]
+  },
+  {
+   "id": "irr-lay",
+   "level": "B1",
+   "group": "dos",
+   "base": "lay",
+   "past": [
+    "laid"
+   ],
+   "part": [
+    "laid"
+   ],
+   "es": "poner, colocar",
+   "why": "No es lie, lay, lain, que es echarse.",
+   "s": "Lay, laid, laid.",
+   "ex": [
+    {
+     "id": "irr-lay-p",
+     "q": "She ___ the table before dinner.",
+     "a": [
+      "laid"
+     ],
+     "opts": [
+      "laid",
+      "layed",
+      "lain"
+     ],
+     "s": "She laid the table before dinner."
+    },
+    {
+     "id": "irr-lay-x",
+     "q": "The hen has ___ two eggs.",
+     "a": [
+      "laid"
+     ],
+     "opts": [
+      "laid",
+      "layed",
+      "lain"
+     ],
+     "s": "The hen has laid two eggs."
+    }
+   ]
+  },
+  {
+   "id": "irr-lead",
+   "level": "B1",
+   "group": "dos",
+   "base": "lead",
+   "past": [
+    "led"
+   ],
+   "part": [
+    "led"
+   ],
+   "es": "dirigir, llevar a",
+   "why": "",
+   "s": "Lead, led, led.",
+   "ex": [
+    {
+     "id": "irr-lead-p",
+     "q": "The guide ___ us through the old town yesterday.",
+     "a": [
+      "led"
+     ],
+     "opts": [
+      "led",
+      "leaded",
+      "leaden"
+     ],
+     "s": "The guide led us through the old town yesterday."
+    },
+    {
+     "id": "irr-lead-x",
+     "q": "She has ___ the team for two years.",
+     "a": [
+      "led"
+     ],
+     "opts": [
+      "led",
+      "leaded",
+      "leaden"
+     ],
+     "s": "She has led the team for two years."
+    }
+   ]
+  },
+  {
+   "id": "irr-lean",
+   "level": "B2",
+   "group": "te",
+   "base": "lean",
+   "past": [
+    "leant",
+    "leaned"
+   ],
+   "part": [
+    "leant",
+    "leaned"
+   ],
+   "es": "apoyarse, inclinarse",
+   "why": "Leant se dice /lent/.",
+   "s": "Lean, leant, leant.",
+   "ex": [
+    {
+     "id": "irr-lean-p",
+     "q": "He ___ against the wall and waited.",
+     "a": [
+      "leant",
+      "leaned"
+     ],
+     "opts": [
+      "leant",
+      "lean",
+      "leanen"
+     ],
+     "s": "He leant against the wall and waited."
+    },
+    {
+     "id": "irr-lean-x",
+     "q": "Someone has ___ a bike against our door.",
+     "a": [
+      "leant",
+      "leaned"
+     ],
+     "opts": [
+      "leant",
+      "lean",
+      "leanen"
+     ],
+     "s": "Someone has leant a bike against our door."
+    }
+   ]
+  },
+  {
+   "id": "irr-leap",
+   "level": "B2",
+   "group": "te",
+   "base": "leap",
+   "past": [
+    "leapt",
+    "leaped"
+   ],
+   "part": [
+    "leapt",
+    "leaped"
+   ],
+   "es": "saltar, brincar",
+   "why": "Leapt se dice /lept/.",
+   "s": "Leap, leapt, leapt.",
+   "ex": [
+    {
+     "id": "irr-leap-p",
+     "q": "The cat ___ onto the table and stole the fish.",
+     "a": [
+      "leapt",
+      "leaped"
+     ],
+     "opts": [
+      "leapt",
+      "leap",
+      "leapen"
+     ],
+     "s": "The cat leapt onto the table and stole the fish."
+    },
+    {
+     "id": "irr-leap-x",
+     "q": "Prices have ___ since January.",
+     "a": [
+      "leapt",
+      "leaped"
+     ],
+     "opts": [
+      "leapt",
+      "leap",
+      "leapen"
+     ],
+     "s": "Prices have leapt since January."
+    }
+   ]
+  },
+  {
+   "id": "irr-learn",
+   "level": "B1",
+   "group": "te",
+   "base": "learn",
+   "past": [
+    "learnt",
+    "learned"
+   ],
+   "part": [
+    "learnt",
+    "learned"
+   ],
+   "es": "aprender",
+   "why": "Learnt es más británico; learned, más americano.",
+   "s": "Learn, learnt, learnt.",
+   "ex": [
+    {
+     "id": "irr-learn-p",
+     "q": "He ___ to drive when he was thirty.",
+     "a": [
+      "learnt",
+      "learned"
+     ],
+     "opts": [
+      "learnt",
+      "learn",
+      "learnen"
+     ],
+     "s": "He learnt to drive when he was thirty."
+    },
+    {
+     "id": "irr-learn-x",
+     "q": "I have ___ a lot this year.",
+     "a": [
+      "learnt",
+      "learned"
+     ],
+     "opts": [
+      "learnt",
+      "learn",
+      "learnen"
+     ],
+     "s": "I have learnt a lot this year."
+    }
+   ]
+  },
+  {
+   "id": "irr-leave",
+   "level": "B1",
+   "group": "te",
+   "base": "leave",
+   "past": [
+    "left"
+   ],
+   "part": [
+    "left"
+   ],
+   "es": "dejar, irse",
+   "why": "",
+   "s": "Leave, left, left.",
+   "ex": [
+    {
+     "id": "irr-leave-p",
+     "q": "She ___ the party at midnight.",
+     "a": [
+      "left"
+     ],
+     "opts": [
+      "left",
+      "leaved",
+      "leften"
+     ],
+     "s": "She left the party at midnight."
+    },
+    {
+     "id": "irr-leave-x",
+     "q": "The train has already ___.",
+     "a": [
+      "left"
+     ],
+     "opts": [
+      "left",
+      "leaved",
+      "leften"
+     ],
+     "s": "The train has already left."
+    }
+   ]
+  },
+  {
+   "id": "irr-lend",
+   "level": "B1",
+   "group": "te",
+   "base": "lend",
+   "past": [
+    "lent"
+   ],
+   "part": [
+    "lent"
+   ],
+   "es": "prestar",
+   "why": "",
+   "s": "Lend, lent, lent.",
+   "ex": [
+    {
+     "id": "irr-lend-p",
+     "q": "My brother ___ me his car last weekend.",
+     "a": [
+      "lent"
+     ],
+     "opts": [
+      "lent",
+      "lended",
+      "lenden"
+     ],
+     "s": "My brother lent me his car last weekend."
+    },
+    {
+     "id": "irr-lend-x",
+     "q": "I have ___ my umbrella to Loli.",
+     "a": [
+      "lent"
+     ],
+     "opts": [
+      "lent",
+      "lended",
+      "lenden"
+     ],
+     "s": "I have lent my umbrella to Loli."
+    }
+   ]
+  },
+  {
+   "id": "irr-let",
+   "level": "B1",
+   "group": "igual",
+   "base": "let",
+   "past": [
+    "let"
+   ],
+   "part": [
+    "let"
+   ],
+   "es": "permitir, dejar",
+   "why": "",
+   "s": "Let, let, let.",
+   "ex": [
+    {
+     "id": "irr-let-p",
+     "q": "My parents ___ me go to the concert last Friday.",
+     "a": [
+      "let"
+     ],
+     "opts": [
+      "let",
+      "letted",
+      "letten"
+     ],
+     "s": "My parents let me go to the concert last Friday."
+    },
+    {
+     "id": "irr-let-x",
+     "q": "She has always ___ her children stay up late.",
+     "a": [
+      "let"
+     ],
+     "opts": [
+      "let",
+      "letted",
+      "letten"
+     ],
+     "s": "She has always let her children stay up late."
+    }
+   ]
+  },
+  {
+   "id": "irr-lie",
+   "level": "B1",
+   "group": "en",
+   "base": "lie",
+   "past": [
+    "lay"
+   ],
+   "part": [
+    "lain"
+   ],
+   "es": "echarse, estar tumbado",
+   "why": "Lied es el pasado de mentir. No lo confundas con lay, laid, laid: poner.",
+   "s": "Lie, lay, lain.",
+   "ex": [
+    {
+     "id": "irr-lie-p",
+     "q": "She ___ on the sofa all afternoon yesterday.",
+     "a": [
+      "lay"
+     ],
+     "opts": [
+      "lay",
+      "lain",
+      "lained"
+     ],
+     "s": "She lay on the sofa all afternoon yesterday."
+    },
+    {
+     "id": "irr-lie-x",
+     "q": "He has ___ in bed since Monday.",
+     "a": [
+      "lain"
+     ],
+     "opts": [
+      "lain",
+      "lay",
+      "lained"
+     ],
+     "s": "He has lain in bed since Monday."
+    }
+   ]
+  },
+  {
+   "id": "irr-light",
+   "level": "B1",
+   "group": "dos",
+   "base": "light",
+   "past": [
+    "lit",
+    "lighted"
+   ],
+   "part": [
+    "lit",
+    "lighted"
+   ],
+   "es": "encender",
+   "why": "",
+   "s": "Light, lit, lit.",
+   "ex": [
+    {
+     "id": "irr-light-p",
+     "q": "We ___ the candles and sang Happy Birthday.",
+     "a": [
+      "lit",
+      "lighted"
+     ],
+     "opts": [
+      "lit",
+      "lat",
+      "litten"
+     ],
+     "s": "We lit the candles and sang Happy Birthday."
+    },
+    {
+     "id": "irr-light-x",
+     "q": "The street was ___ by one small lamp.",
+     "a": [
+      "lit",
+      "lighted"
+     ],
+     "opts": [
+      "lit",
+      "lat",
+      "litten"
+     ],
+     "s": "The street was lit by one small lamp."
+    }
+   ]
+  },
+  {
+   "id": "irr-lose",
+   "level": "B1",
+   "group": "te",
+   "base": "lose",
+   "past": [
+    "lost"
+   ],
+   "part": [
+    "lost"
+   ],
+   "es": "perder",
+   "why": "",
+   "s": "Lose, lost, lost.",
+   "ex": [
+    {
+     "id": "irr-lose-p",
+     "q": "We ___ the match two nil yesterday.",
+     "a": [
+      "lost"
+     ],
+     "opts": [
+      "lost",
+      "losed",
+      "losten"
+     ],
+     "s": "We lost the match two nil yesterday."
+    },
+    {
+     "id": "irr-lose-x",
+     "q": "I have ___ my passport!",
+     "a": [
+      "lost"
+     ],
+     "opts": [
+      "lost",
+      "losed",
+      "losten"
+     ],
+     "s": "I have lost my passport!"
+    }
+   ]
+  },
+  {
+   "id": "irr-make",
+   "level": "B1",
+   "group": "dos",
+   "base": "make",
+   "past": [
+    "made"
+   ],
+   "part": [
+    "made"
+   ],
+   "es": "hacer, fabricar",
+   "why": "",
+   "s": "Make, made, made.",
+   "ex": [
+    {
+     "id": "irr-make-p",
+     "q": "I ___ a mistake in the exam yesterday.",
+     "a": [
+      "made"
+     ],
+     "opts": [
+      "made",
+      "maked",
+      "maden"
+     ],
+     "s": "I made a mistake in the exam yesterday."
+    },
+    {
+     "id": "irr-make-x",
+     "q": "This cheese is ___ in Ronda.",
+     "a": [
+      "made"
+     ],
+     "opts": [
+      "made",
+      "maked",
+      "maden"
+     ],
+     "s": "This cheese is made in Ronda."
+    }
+   ]
+  },
+  {
+   "id": "irr-mean",
+   "level": "B1",
+   "group": "te",
+   "base": "mean",
+   "past": [
+    "meant"
+   ],
+   "part": [
+    "meant"
+   ],
+   "es": "significar, querer decir",
+   "why": "Meant se dice /ment/.",
+   "s": "Mean, meant, meant.",
+   "ex": [
+    {
+     "id": "irr-mean-p",
+     "q": "Sorry, that's not what I ___ yesterday.",
+     "a": [
+      "meant"
+     ],
+     "opts": [
+      "meant",
+      "meaned",
+      "meanen"
+     ],
+     "s": "Sorry, that's not what I meant yesterday."
+    },
+    {
+     "id": "irr-mean-x",
+     "q": "I have ___ to call you all week.",
+     "a": [
+      "meant"
+     ],
+     "opts": [
+      "meant",
+      "meaned",
+      "meanen"
+     ],
+     "s": "I have meant to call you all week."
+    }
+   ]
+  },
+  {
+   "id": "irr-meet",
+   "level": "B1",
+   "group": "dos",
+   "base": "meet",
+   "past": [
+    "met"
+   ],
+   "part": [
+    "met"
+   ],
+   "es": "conocer, quedar con",
+   "why": "",
+   "s": "Meet, met, met.",
+   "ex": [
+    {
+     "id": "irr-meet-p",
+     "q": "I ___ my best friend at school.",
+     "a": [
+      "met"
+     ],
+     "opts": [
+      "met",
+      "meeted",
+      "metten"
+     ],
+     "s": "I met my best friend at school."
+    },
+    {
+     "id": "irr-meet-x",
+     "q": "Have you two ___ before?",
+     "a": [
+      "met"
+     ],
+     "opts": [
+      "met",
+      "meeted",
+      "metten"
+     ],
+     "s": "Have you two met before?"
+    }
+   ]
+  },
+  {
+   "id": "irr-mislead",
+   "level": "B2",
+   "group": "dos",
+   "base": "mislead",
+   "past": [
+    "misled"
+   ],
+   "part": [
+    "misled"
+   ],
+   "es": "engañar, inducir a error",
+   "why": "Misled se dice mis-led.",
+   "s": "Mislead, misled, misled.",
+   "ex": [
+    {
+     "id": "irr-mislead-p",
+     "q": "The advert ___ a lot of customers last year.",
+     "a": [
+      "misled"
+     ],
+     "opts": [
+      "misled",
+      "misleaded",
+      "misleden"
+     ],
+     "s": "The advert misled a lot of customers last year."
+    },
+    {
+     "id": "irr-mislead-x",
+     "q": "We were ___ by the photos on the website.",
+     "a": [
+      "misled"
+     ],
+     "opts": [
+      "misled",
+      "misleaded",
+      "misleden"
+     ],
+     "s": "We were misled by the photos on the website."
+    }
+   ]
+  },
+  {
+   "id": "irr-mistake",
+   "level": "B2",
+   "group": "en",
+   "base": "mistake",
+   "past": [
+    "mistook"
+   ],
+   "part": [
+    "mistaken"
+   ],
+   "es": "confundir, equivocarse",
+   "why": "",
+   "s": "Mistake, mistook, mistaken.",
+   "ex": [
+    {
+     "id": "irr-mistake-p",
+     "q": "I ___ her for her sister at the party.",
+     "a": [
+      "mistook"
+     ],
+     "opts": [
+      "mistook",
+      "mistaken",
+      "mistaked"
+     ],
+     "s": "I mistook her for her sister at the party."
+    },
+    {
+     "id": "irr-mistake-x",
+     "q": "People have often ___ him for an actor.",
+     "a": [
+      "mistaken"
+     ],
+     "opts": [
+      "mistaken",
+      "mistook",
+      "mistaked"
+     ],
+     "s": "People have often mistaken him for an actor."
+    }
+   ]
+  },
+  {
+   "id": "irr-misunderstand",
+   "level": "B2",
+   "group": "dos",
+   "base": "misunderstand",
+   "past": [
+    "misunderstood"
+   ],
+   "part": [
+    "misunderstood"
+   ],
+   "es": "entender mal",
+   "why": "",
+   "s": "Misunderstand, misunderstood, misunderstood.",
+   "ex": [
+    {
+     "id": "irr-misunderstand-p",
+     "q": "Sorry, I ___ your message yesterday.",
+     "a": [
+      "misunderstood"
+     ],
+     "opts": [
+      "misunderstood",
+      "misunderstanded",
+      "misunderstooden"
+     ],
+     "s": "Sorry, I misunderstood your message yesterday."
+    },
+    {
+     "id": "irr-misunderstand-x",
+     "q": "I think you have ___ me.",
+     "a": [
+      "misunderstood"
+     ],
+     "opts": [
+      "misunderstood",
+      "misunderstanded",
+      "misunderstooden"
+     ],
+     "s": "I think you have misunderstood me."
+    }
+   ]
+  },
+  {
+   "id": "irr-overcome",
+   "level": "B2",
+   "group": "vuelve",
+   "base": "overcome",
+   "past": [
+    "overcame"
+   ],
+   "part": [
+    "overcome"
+   ],
+   "es": "superar, vencer",
+   "why": "",
+   "s": "Overcome, overcame, overcome.",
+   "ex": [
+    {
+     "id": "irr-overcome-p",
+     "q": "He ___ his fear of flying last year.",
+     "a": [
+      "overcame"
+     ],
+     "opts": [
+      "overcame",
+      "overcome",
+      "overcomed"
+     ],
+     "s": "He overcame his fear of flying last year."
+    },
+    {
+     "id": "irr-overcome-x",
+     "q": "She has ___ many difficulties.",
+     "a": [
+      "overcome"
+     ],
+     "opts": [
+      "overcome",
+      "overcame",
+      "overcomed"
+     ],
+     "s": "She has overcome many difficulties."
+    }
+   ]
+  },
+  {
+   "id": "irr-overhear",
+   "level": "B2",
+   "group": "dos",
+   "base": "overhear",
+   "past": [
+    "overheard"
+   ],
+   "part": [
+    "overheard"
+   ],
+   "es": "oír por casualidad",
+   "why": "",
+   "s": "Overhear, overheard, overheard.",
+   "ex": [
+    {
+     "id": "irr-overhear-p",
+     "q": "I ___ them talking about me in the lift.",
+     "a": [
+      "overheard"
+     ],
+     "opts": [
+      "overheard",
+      "overheared",
+      "overhearen"
+     ],
+     "s": "I overheard them talking about me in the lift."
+    },
+    {
+     "id": "irr-overhear-x",
+     "q": "She was ___ complaining about the food.",
+     "a": [
+      "overheard"
+     ],
+     "opts": [
+      "overheard",
+      "overheared",
+      "overhearen"
+     ],
+     "s": "She was overheard complaining about the food."
+    }
+   ]
+  },
+  {
+   "id": "irr-oversee",
+   "level": "C1",
+   "group": "en",
+   "base": "oversee",
+   "past": [
+    "oversaw"
+   ],
+   "part": [
+    "overseen"
+   ],
+   "es": "supervisar",
+   "why": "",
+   "s": "Oversee, oversaw, overseen.",
+   "ex": [
+    {
+     "id": "irr-oversee-p",
+     "q": "She ___ the whole event last year.",
+     "a": [
+      "oversaw"
+     ],
+     "opts": [
+      "oversaw",
+      "overseen",
+      "overseed"
+     ],
+     "s": "She oversaw the whole event last year."
+    },
+    {
+     "id": "irr-oversee-x",
+     "q": "The election was ___ by observers.",
+     "a": [
+      "overseen"
+     ],
+     "opts": [
+      "overseen",
+      "oversaw",
+      "overseed"
+     ],
+     "s": "The election was overseen by observers."
+    }
+   ]
+  },
+  {
+   "id": "irr-overtake",
+   "level": "B2",
+   "group": "en",
+   "base": "overtake",
+   "past": [
+    "overtook"
+   ],
+   "part": [
+    "overtaken"
+   ],
+   "es": "adelantar",
+   "why": "",
+   "s": "Overtake, overtook, overtaken.",
+   "ex": [
+    {
+     "id": "irr-overtake-p",
+     "q": "A lorry ___ us on the motorway this morning.",
+     "a": [
+      "overtook"
+     ],
+     "opts": [
+      "overtook",
+      "overtaken",
+      "overtaked"
+     ],
+     "s": "A lorry overtook us on the motorway this morning."
+    },
+    {
+     "id": "irr-overtake-x",
+     "q": "We have been ___ by a tractor!",
+     "a": [
+      "overtaken"
+     ],
+     "opts": [
+      "overtaken",
+      "overtook",
+      "overtaked"
+     ],
+     "s": "We have been overtaken by a tractor!"
+    }
+   ]
+  },
+  {
+   "id": "irr-overthrow",
+   "level": "B2",
+   "group": "ew",
+   "base": "overthrow",
+   "past": [
+    "overthrew"
+   ],
+   "part": [
+    "overthrown"
+   ],
+   "es": "derrocar",
+   "why": "",
+   "s": "Overthrow, overthrew, overthrown.",
+   "ex": [
+    {
+     "id": "irr-overthrow-p",
+     "q": "The army ___ the king in 1952.",
+     "a": [
+      "overthrew"
+     ],
+     "opts": [
+      "overthrew",
+      "overthrown",
+      "overthrowed"
+     ],
+     "s": "The army overthrew the king in 1952."
+    },
+    {
+     "id": "irr-overthrow-x",
+     "q": "The government was ___ last year.",
+     "a": [
+      "overthrown"
+     ],
+     "opts": [
+      "overthrown",
+      "overthrew",
+      "overthrowed"
+     ],
+     "s": "The government was overthrown last year."
+    }
+   ]
+  },
+  {
+   "id": "irr-pay",
+   "level": "B1",
+   "group": "dos",
+   "base": "pay",
+   "past": [
+    "paid"
+   ],
+   "part": [
+    "paid"
+   ],
+   "es": "pagar",
+   "why": "",
+   "s": "Pay, paid, paid.",
+   "ex": [
+    {
+     "id": "irr-pay-p",
+     "q": "She ___ for the drinks last time.",
+     "a": [
+      "paid"
+     ],
+     "opts": [
+      "paid",
+      "payed",
+      "paiden"
+     ],
+     "s": "She paid for the drinks last time."
+    },
+    {
+     "id": "irr-pay-x",
+     "q": "Have you ___ the rent?",
+     "a": [
+      "paid"
+     ],
+     "opts": [
+      "paid",
+      "payed",
+      "paiden"
+     ],
+     "s": "Have you paid the rent?"
+    }
+   ]
+  },
+  {
+   "id": "irr-prove",
+   "level": "B2",
+   "group": "en",
+   "base": "prove",
+   "past": [
+    "proved"
+   ],
+   "part": [
+    "proved",
+    "proven"
+   ],
+   "es": "demostrar",
+   "why": "",
+   "s": "Prove, proved, proved.",
+   "ex": [
+    {
+     "id": "irr-prove-p",
+     "q": "The test ___ that he was right.",
+     "a": [
+      "proved"
+     ],
+     "opts": [
+      "proved",
+      "proven",
+      "prove",
+      "provan"
+     ],
+     "s": "The test proved that he was right."
+    },
+    {
+     "id": "irr-prove-x",
+     "q": "It has never been ___.",
+     "a": [
+      "proved",
+      "proven"
+     ],
+     "opts": [
+      "proved",
+      "prove",
+      "provan"
+     ],
+     "s": "It has never been proved."
+    }
+   ]
+  },
+  {
+   "id": "irr-put",
+   "level": "B1",
+   "group": "igual",
+   "base": "put",
+   "past": [
+    "put"
+   ],
+   "part": [
+    "put"
+   ],
+   "es": "poner",
+   "why": "",
+   "s": "Put, put, put.",
+   "ex": [
+    {
+     "id": "irr-put-p",
+     "q": "I ___ the keys on the table five minutes ago.",
+     "a": [
+      "put"
+     ],
+     "opts": [
+      "put",
+      "putted",
+      "putten"
+     ],
+     "s": "I put the keys on the table five minutes ago."
+    },
+    {
+     "id": "irr-put-x",
+     "q": "Where have you ___ my phone?",
+     "a": [
+      "put"
+     ],
+     "opts": [
+      "put",
+      "putted",
+      "putten"
+     ],
+     "s": "Where have you put my phone?"
+    }
+   ]
+  },
+  {
+   "id": "irr-quit",
+   "level": "B2",
+   "group": "igual",
+   "base": "quit",
+   "past": [
+    "quit"
+   ],
+   "part": [
+    "quit"
+   ],
+   "es": "dejar, abandonar",
+   "why": "",
+   "s": "Quit, quit, quit.",
+   "ex": [
+    {
+     "id": "irr-quit-p",
+     "q": "He ___ his job last month to travel.",
+     "a": [
+      "quit"
+     ],
+     "opts": [
+      "quit",
+      "quat",
+      "quitten"
+     ],
+     "s": "He quit his job last month to travel."
+    },
+    {
+     "id": "irr-quit-x",
+     "q": "She has finally ___ smoking.",
+     "a": [
+      "quit"
+     ],
+     "opts": [
+      "quit",
+      "quat",
+      "quitten"
+     ],
+     "s": "She has finally quit smoking."
+    }
+   ]
+  },
+  {
+   "id": "irr-read",
+   "level": "B1",
+   "group": "dos",
+   "base": "read",
+   "past": [
+    "read"
+   ],
+   "part": [
+    "read"
+   ],
+   "es": "leer",
+   "why": "Se escribe igual, pero el pasado y el participio se dicen /red/.",
+   "s": "Read, read, read.",
+   "ex": [
+    {
+     "id": "irr-read-p",
+     "q": "She ___ the whole book in one day last week.",
+     "a": [
+      "read"
+     ],
+     "opts": [
+      "read",
+      "readed",
+      "readen"
+     ],
+     "s": "She read the whole book in one day last week."
+    },
+    {
+     "id": "irr-read-x",
+     "q": "I have never ___ that novel.",
+     "a": [
+      "read"
+     ],
+     "opts": [
+      "read",
+      "readed",
+      "readen"
+     ],
+     "s": "I have never read that novel."
+    }
+   ]
+  },
+  {
+   "id": "irr-ride",
+   "level": "B1",
+   "group": "o",
+   "base": "ride",
+   "past": [
+    "rode"
+   ],
+   "part": [
+    "ridden"
+   ],
+   "es": "montar (a caballo, en bici)",
+   "why": "",
+   "s": "Ride, rode, ridden.",
+   "ex": [
+    {
+     "id": "irr-ride-p",
+     "q": "She ___ her bike to work yesterday.",
+     "a": [
+      "rode"
+     ],
+     "opts": [
+      "rode",
+      "ridden",
+      "rided"
+     ],
+     "s": "She rode her bike to work yesterday."
+    },
+    {
+     "id": "irr-ride-x",
+     "q": "Have you ever ___ a horse?",
+     "a": [
+      "ridden"
+     ],
+     "opts": [
+      "ridden",
+      "rode",
+      "rided"
+     ],
+     "s": "Have you ever ridden a horse?"
+    }
+   ]
+  },
+  {
+   "id": "irr-ring",
+   "level": "B1",
+   "group": "iau",
+   "base": "ring",
+   "past": [
+    "rang"
+   ],
+   "part": [
+    "rung"
+   ],
+   "es": "sonar, llamar por teléfono",
+   "why": "",
+   "s": "Ring, rang, rung.",
+   "ex": [
+    {
+     "id": "irr-ring-p",
+     "q": "My phone ___ in the middle of the class.",
+     "a": [
+      "rang"
+     ],
+     "opts": [
+      "rang",
+      "rung",
+      "ringed"
+     ],
+     "s": "My phone rang in the middle of the class."
+    },
+    {
+     "id": "irr-ring-x",
+     "q": "The bell has already ___.",
+     "a": [
+      "rung"
+     ],
+     "opts": [
+      "rung",
+      "rang",
+      "ringed"
+     ],
+     "s": "The bell has already rung."
+    }
+   ]
+  },
+  {
+   "id": "irr-rise",
+   "level": "B1",
+   "group": "o",
+   "base": "rise",
+   "past": [
+    "rose"
+   ],
+   "part": [
+    "risen"
+   ],
+   "es": "subir, salir (el sol)",
+   "why": "Rise es subir uno mismo; raise, regular, es subir algo.",
+   "s": "Rise, rose, risen.",
+   "ex": [
+    {
+     "id": "irr-rise-p",
+     "q": "The sun ___ at seven this morning.",
+     "a": [
+      "rose"
+     ],
+     "opts": [
+      "rose",
+      "risen",
+      "rised"
+     ],
+     "s": "The sun rose at seven this morning."
+    },
+    {
+     "id": "irr-rise-x",
+     "q": "Prices have ___ a lot this year.",
+     "a": [
+      "risen"
+     ],
+     "opts": [
+      "risen",
+      "rose",
+      "rised"
+     ],
+     "s": "Prices have risen a lot this year."
+    }
+   ]
+  },
+  {
+   "id": "irr-run",
+   "level": "B1",
+   "group": "vuelve",
+   "base": "run",
+   "past": [
+    "ran"
+   ],
+   "part": [
+    "run"
+   ],
+   "es": "correr",
+   "why": "",
+   "s": "Run, ran, run.",
+   "ex": [
+    {
+     "id": "irr-run-p",
+     "q": "I ___ five kilometres this morning before breakfast.",
+     "a": [
+      "ran"
+     ],
+     "opts": [
+      "ran",
+      "run",
+      "runned"
+     ],
+     "s": "I ran five kilometres this morning before breakfast."
+    },
+    {
+     "id": "irr-run-x",
+     "q": "She has ___ two marathons.",
+     "a": [
+      "run"
+     ],
+     "opts": [
+      "run",
+      "ran",
+      "runned"
+     ],
+     "s": "She has run two marathons."
+    }
+   ]
+  },
+  {
+   "id": "irr-say",
+   "level": "B1",
+   "group": "dos",
+   "base": "say",
+   "past": [
+    "said"
+   ],
+   "part": [
+    "said"
+   ],
+   "es": "decir",
+   "why": "Said se dice /sed/.",
+   "s": "Say, said, said.",
+   "ex": [
+    {
+     "id": "irr-say-p",
+     "q": "He ___ goodbye and closed the door.",
+     "a": [
+      "said"
+     ],
+     "opts": [
+      "said",
+      "sayed",
+      "saiden"
+     ],
+     "s": "He said goodbye and closed the door."
+    },
+    {
+     "id": "irr-say-x",
+     "q": "She has never ___ thank you.",
+     "a": [
+      "said"
+     ],
+     "opts": [
+      "said",
+      "sayed",
+      "saiden"
+     ],
+     "s": "She has never said thank you."
+    }
+   ]
+  },
+  {
+   "id": "irr-see",
+   "level": "B1",
+   "group": "en",
+   "base": "see",
+   "past": [
+    "saw"
+   ],
+   "part": [
+    "seen"
+   ],
+   "es": "ver",
+   "why": "",
+   "s": "See, saw, seen.",
+   "ex": [
+    {
+     "id": "irr-see-p",
+     "q": "I ___ Loli in the market yesterday.",
+     "a": [
+      "saw"
+     ],
+     "opts": [
+      "saw",
+      "seen",
+      "seed"
+     ],
+     "s": "I saw Loli in the market yesterday."
+    },
+    {
+     "id": "irr-see-x",
+     "q": "Have you ___ my keys?",
+     "a": [
+      "seen"
+     ],
+     "opts": [
+      "seen",
+      "saw",
+      "seed"
+     ],
+     "s": "Have you seen my keys?"
+    }
+   ]
+  },
+  {
+   "id": "irr-seek",
+   "level": "C1",
+   "group": "ought",
+   "base": "seek",
+   "past": [
+    "sought"
+   ],
+   "part": [
+    "sought"
+   ],
+   "es": "buscar (formal)",
+   "why": "",
+   "s": "Seek, sought, sought.",
+   "ex": [
+    {
+     "id": "irr-seek-p",
+     "q": "The company ___ legal advice last year.",
+     "a": [
+      "sought"
+     ],
+     "opts": [
+      "sought",
+      "seeked",
+      "soughten"
+     ],
+     "s": "The company sought legal advice last year."
+    },
+    {
+     "id": "irr-seek-x",
+     "q": "Help was ___ from several charities.",
+     "a": [
+      "sought"
+     ],
+     "opts": [
+      "sought",
+      "seeked",
+      "soughten"
+     ],
+     "s": "Help was sought from several charities."
+    }
+   ]
+  },
+  {
+   "id": "irr-sell",
+   "level": "B1",
+   "group": "dos",
+   "base": "sell",
+   "past": [
+    "sold"
+   ],
+   "part": [
+    "sold"
+   ],
+   "es": "vender",
+   "why": "",
+   "s": "Sell, sold, sold.",
+   "ex": [
+    {
+     "id": "irr-sell-p",
+     "q": "They ___ their old car last month.",
+     "a": [
+      "sold"
+     ],
+     "opts": [
+      "sold",
+      "selled",
+      "solden"
+     ],
+     "s": "They sold their old car last month."
+    },
+    {
+     "id": "irr-sell-x",
+     "q": "All the tickets have been ___.",
+     "a": [
+      "sold"
+     ],
+     "opts": [
+      "sold",
+      "selled",
+      "solden"
+     ],
+     "s": "All the tickets have been sold."
+    }
+   ]
+  },
+  {
+   "id": "irr-send",
+   "level": "B1",
+   "group": "te",
+   "base": "send",
+   "past": [
+    "sent"
+   ],
+   "part": [
+    "sent"
+   ],
+   "es": "enviar",
+   "why": "",
+   "s": "Send, sent, sent.",
+   "ex": [
+    {
+     "id": "irr-send-p",
+     "q": "I ___ you a message an hour ago.",
+     "a": [
+      "sent"
+     ],
+     "opts": [
+      "sent",
+      "sended",
+      "senden"
+     ],
+     "s": "I sent you a message an hour ago."
+    },
+    {
+     "id": "irr-send-x",
+     "q": "The parcel was ___ to the wrong address.",
+     "a": [
+      "sent"
+     ],
+     "opts": [
+      "sent",
+      "sended",
+      "senden"
+     ],
+     "s": "The parcel was sent to the wrong address."
+    }
+   ]
+  },
+  {
+   "id": "irr-set",
+   "level": "B1",
+   "group": "igual",
+   "base": "set",
+   "past": [
+    "set"
+   ],
+   "part": [
+    "set"
+   ],
+   "es": "poner, fijar",
+   "why": "",
+   "s": "Set, set, set.",
+   "ex": [
+    {
+     "id": "irr-set-p",
+     "q": "We ___ the alarm for six, but nobody heard it.",
+     "a": [
+      "set"
+     ],
+     "opts": [
+      "set",
+      "setted",
+      "setten"
+     ],
+     "s": "We set the alarm for six, but nobody heard it."
+    },
+    {
+     "id": "irr-set-x",
+     "q": "Have you ___ a date for the wedding?",
+     "a": [
+      "set"
+     ],
+     "opts": [
+      "set",
+      "setted",
+      "setten"
+     ],
+     "s": "Have you set a date for the wedding?"
+    }
+   ]
+  },
+  {
+   "id": "irr-sew",
+   "level": "B2",
+   "group": "en",
+   "base": "sew",
+   "past": [
+    "sewed"
+   ],
+   "part": [
+    "sewn",
+    "sewed"
+   ],
+   "es": "coser",
+   "why": "Sew suena como so, no como new.",
+   "s": "Sew, sewed, sewn.",
+   "ex": [
+    {
+     "id": "irr-sew-p",
+     "q": "She ___ the button back on last night.",
+     "a": [
+      "sewed"
+     ],
+     "opts": [
+      "sewed",
+      "sewn",
+      "sew",
+      "sewen"
+     ],
+     "s": "She sewed the button back on last night."
+    },
+    {
+     "id": "irr-sew-x",
+     "q": "The buttons were ___ on by hand.",
+     "a": [
+      "sewn",
+      "sewed"
+     ],
+     "opts": [
+      "sewn",
+      "sew",
+      "sewen"
+     ],
+     "s": "The buttons were sewn on by hand."
+    }
+   ]
+  },
+  {
+   "id": "irr-shake",
+   "level": "B1",
+   "group": "en",
+   "base": "shake",
+   "past": [
+    "shook"
+   ],
+   "part": [
+    "shaken"
+   ],
+   "es": "agitar, sacudir",
+   "why": "",
+   "s": "Shake, shook, shaken.",
+   "ex": [
+    {
+     "id": "irr-shake-p",
+     "q": "They ___ hands and said goodbye.",
+     "a": [
+      "shook"
+     ],
+     "opts": [
+      "shook",
+      "shaken",
+      "shaked"
+     ],
+     "s": "They shook hands and said goodbye."
+    },
+    {
+     "id": "irr-shake-x",
+     "q": "The bottle must be ___ before you open it.",
+     "a": [
+      "shaken"
+     ],
+     "opts": [
+      "shaken",
+      "shook",
+      "shaked"
+     ],
+     "s": "The bottle must be shaken before you open it."
+    }
+   ]
+  },
+  {
+   "id": "irr-shear",
+   "level": "C1",
+   "group": "en",
+   "base": "shear",
+   "past": [
+    "sheared",
+    "shore"
+   ],
+   "part": [
+    "shorn",
+    "sheared"
+   ],
+   "es": "esquilar",
+   "why": "Shore es antiguo: hoy se dice sheared.",
+   "s": "Shear, sheared, shorn.",
+   "ex": [
+    {
+     "id": "irr-shear-p",
+     "q": "The farmer ___ fifty sheep last Monday.",
+     "a": [
+      "sheared",
+      "shore"
+     ],
+     "opts": [
+      "sheared",
+      "shorn",
+      "shear",
+      "shearen"
+     ],
+     "s": "The farmer sheared fifty sheep last Monday."
+    },
+    {
+     "id": "irr-shear-x",
+     "q": "The sheep have just been ___.",
+     "a": [
+      "shorn",
+      "sheared"
+     ],
+     "opts": [
+      "shorn",
+      "shore",
+      "shear",
+      "shearen"
+     ],
+     "s": "The sheep have just been shorn."
+    }
+   ]
+  },
+  {
+   "id": "irr-shine",
+   "level": "B1",
+   "group": "dos",
+   "base": "shine",
+   "past": [
+    "shone"
+   ],
+   "part": [
+    "shone"
+   ],
+   "es": "brillar",
+   "why": "Shined existe, pero para sacar brillo a algo.",
+   "s": "Shine, shone, shone.",
+   "ex": [
+    {
+     "id": "irr-shine-p",
+     "q": "The sun ___ all day yesterday.",
+     "a": [
+      "shone"
+     ],
+     "opts": [
+      "shone",
+      "shane",
+      "shinen"
+     ],
+     "s": "The sun shone all day yesterday."
+    },
+    {
+     "id": "irr-shine-x",
+     "q": "The sun hasn't ___ all week.",
+     "a": [
+      "shone"
+     ],
+     "opts": [
+      "shone",
+      "shane",
+      "shinen"
+     ],
+     "s": "The sun hasn't shone all week."
+    }
+   ]
+  },
+  {
+   "id": "irr-shoot",
+   "level": "B1",
+   "group": "dos",
+   "base": "shoot",
+   "past": [
+    "shot"
+   ],
+   "part": [
+    "shot"
+   ],
+   "es": "disparar, tirar a puerta, rodar",
+   "why": "",
+   "s": "Shoot, shot, shot.",
+   "ex": [
+    {
+     "id": "irr-shoot-p",
+     "q": "He ___ from outside the box and scored.",
+     "a": [
+      "shot"
+     ],
+     "opts": [
+      "shot",
+      "shooted",
+      "shotten"
+     ],
+     "s": "He shot from outside the box and scored."
+    },
+    {
+     "id": "irr-shoot-x",
+     "q": "The film was ___ in Almería.",
+     "a": [
+      "shot"
+     ],
+     "opts": [
+      "shot",
+      "shooted",
+      "shotten"
+     ],
+     "s": "The film was shot in Almería."
+    }
+   ]
+  },
+  {
+   "id": "irr-show",
+   "level": "B1",
+   "group": "en",
+   "base": "show",
+   "past": [
+    "showed"
+   ],
+   "part": [
+    "shown",
+    "showed"
+   ],
+   "es": "enseñar, mostrar",
+   "why": "",
+   "s": "Show, showed, shown.",
+   "ex": [
+    {
+     "id": "irr-show-p",
+     "q": "He ___ me his holiday photos last night.",
+     "a": [
+      "showed"
+     ],
+     "opts": [
+      "showed",
+      "shown",
+      "showen",
+      "shoun"
+     ],
+     "s": "He showed me his holiday photos last night."
+    },
+    {
+     "id": "irr-show-x",
+     "q": "She has ___ me how to do it.",
+     "a": [
+      "shown",
+      "showed"
+     ],
+     "opts": [
+      "shown",
+      "showen",
+      "shoun"
+     ],
+     "s": "She has shown me how to do it."
+    }
+   ]
+  },
+  {
+   "id": "irr-shrink",
+   "level": "B2",
+   "group": "iau",
+   "base": "shrink",
+   "past": [
+    "shrank",
+    "shrunk"
+   ],
+   "part": [
+    "shrunk"
+   ],
+   "es": "encoger",
+   "why": "En americano se oye también shrunk como pasado.",
+   "s": "Shrink, shrank, shrunk.",
+   "ex": [
+    {
+     "id": "irr-shrink-p",
+     "q": "My favourite jumper ___ in the wash last week.",
+     "a": [
+      "shrank",
+      "shrunk"
+     ],
+     "opts": [
+      "shrank",
+      "shrinked",
+      "shranken"
+     ],
+     "s": "My favourite jumper shrank in the wash last week."
+    },
+    {
+     "id": "irr-shrink-x",
+     "q": "Oh no, my jeans have ___!",
+     "a": [
+      "shrunk"
+     ],
+     "opts": [
+      "shrunk",
+      "shrank",
+      "shrinked",
+      "shranken"
+     ],
+     "s": "Oh no, my jeans have shrunk!"
+    }
+   ]
+  },
+  {
+   "id": "irr-shut",
+   "level": "B1",
+   "group": "igual",
+   "base": "shut",
+   "past": [
+    "shut"
+   ],
+   "part": [
+    "shut"
+   ],
+   "es": "cerrar",
+   "why": "",
+   "s": "Shut, shut, shut.",
+   "ex": [
+    {
+     "id": "irr-shut-p",
+     "q": "He ___ the window because it was cold.",
+     "a": [
+      "shut"
+     ],
+     "opts": [
+      "shut",
+      "shutted",
+      "shutten"
+     ],
+     "s": "He shut the window because it was cold."
+    },
+    {
+     "id": "irr-shut-x",
+     "q": "The shop has ___ for the holidays.",
+     "a": [
+      "shut"
+     ],
+     "opts": [
+      "shut",
+      "shutted",
+      "shutten"
+     ],
+     "s": "The shop has shut for the holidays."
+    }
+   ]
+  },
+  {
+   "id": "irr-sing",
+   "level": "B1",
+   "group": "iau",
+   "base": "sing",
+   "past": [
+    "sang"
+   ],
+   "part": [
+    "sung"
+   ],
+   "es": "cantar",
+   "why": "",
+   "s": "Sing, sang, sung.",
+   "ex": [
+    {
+     "id": "irr-sing-p",
+     "q": "They ___ all night at the wedding.",
+     "a": [
+      "sang"
+     ],
+     "opts": [
+      "sang",
+      "sung",
+      "singed"
+     ],
+     "s": "They sang all night at the wedding."
+    },
+    {
+     "id": "irr-sing-x",
+     "q": "I have never ___ in public.",
+     "a": [
+      "sung"
+     ],
+     "opts": [
+      "sung",
+      "sang",
+      "singed"
+     ],
+     "s": "I have never sung in public."
+    }
+   ]
+  },
+  {
+   "id": "irr-sink",
+   "level": "B2",
+   "group": "iau",
+   "base": "sink",
+   "past": [
+    "sank"
+   ],
+   "part": [
+    "sunk"
+   ],
+   "es": "hundir, hundirse",
+   "why": "",
+   "s": "Sink, sank, sunk.",
+   "ex": [
+    {
+     "id": "irr-sink-p",
+     "q": "The ship ___ in 1912.",
+     "a": [
+      "sank"
+     ],
+     "opts": [
+      "sank",
+      "sunk",
+      "sinked"
+     ],
+     "s": "The ship sank in 1912."
+    },
+    {
+     "id": "irr-sink-x",
+     "q": "The boat had ___ before help arrived.",
+     "a": [
+      "sunk"
+     ],
+     "opts": [
+      "sunk",
+      "sank",
+      "sinked"
+     ],
+     "s": "The boat had sunk before help arrived."
+    }
+   ]
+  },
+  {
+   "id": "irr-sit",
+   "level": "B1",
+   "group": "dos",
+   "base": "sit",
+   "past": [
+    "sat"
+   ],
+   "part": [
+    "sat"
+   ],
+   "es": "sentarse",
+   "why": "",
+   "s": "Sit, sat, sat.",
+   "ex": [
+    {
+     "id": "irr-sit-p",
+     "q": "We ___ outside and had a coffee.",
+     "a": [
+      "sat"
+     ],
+     "opts": [
+      "sat",
+      "sitted",
+      "sitten"
+     ],
+     "s": "We sat outside and had a coffee."
+    },
+    {
+     "id": "irr-sit-x",
+     "q": "I have ___ here for an hour and nobody has come.",
+     "a": [
+      "sat"
+     ],
+     "opts": [
+      "sat",
+      "sitted",
+      "sitten"
+     ],
+     "s": "I have sat here for an hour and nobody has come."
+    }
+   ]
+  },
+  {
+   "id": "irr-sleep",
+   "level": "B1",
+   "group": "te",
+   "base": "sleep",
+   "past": [
+    "slept"
+   ],
+   "part": [
+    "slept"
+   ],
+   "es": "dormir",
+   "why": "",
+   "s": "Sleep, slept, slept.",
+   "ex": [
+    {
+     "id": "irr-sleep-p",
+     "q": "I ___ for ten hours last night.",
+     "a": [
+      "slept"
+     ],
+     "opts": [
+      "slept",
+      "sleeped",
+      "slepten"
+     ],
+     "s": "I slept for ten hours last night."
+    },
+    {
+     "id": "irr-sleep-x",
+     "q": "The baby has ___ all afternoon.",
+     "a": [
+      "slept"
+     ],
+     "opts": [
+      "slept",
+      "sleeped",
+      "slepten"
+     ],
+     "s": "The baby has slept all afternoon."
+    }
+   ]
+  },
+  {
+   "id": "irr-slide",
+   "level": "B2",
+   "group": "dos",
+   "base": "slide",
+   "past": [
+    "slid"
+   ],
+   "part": [
+    "slid"
+   ],
+   "es": "deslizarse, resbalar",
+   "why": "",
+   "s": "Slide, slid, slid.",
+   "ex": [
+    {
+     "id": "irr-slide-p",
+     "q": "The children ___ down the hill on a tray.",
+     "a": [
+      "slid"
+     ],
+     "opts": [
+      "slid",
+      "slided",
+      "slidden"
+     ],
+     "s": "The children slid down the hill on a tray."
+    },
+    {
+     "id": "irr-slide-x",
+     "q": "The book had ___ under the bed.",
+     "a": [
+      "slid"
+     ],
+     "opts": [
+      "slid",
+      "slided",
+      "slidden"
+     ],
+     "s": "The book had slid under the bed."
+    }
+   ]
+  },
+  {
+   "id": "irr-smell",
+   "level": "B1",
+   "group": "te",
+   "base": "smell",
+   "past": [
+    "smelt",
+    "smelled"
+   ],
+   "part": [
+    "smelt",
+    "smelled"
+   ],
+   "es": "oler",
+   "why": "",
+   "s": "Smell, smelt, smelt.",
+   "ex": [
+    {
+     "id": "irr-smell-p",
+     "q": "The kitchen ___ of garlic when I came in.",
+     "a": [
+      "smelt",
+      "smelled"
+     ],
+     "opts": [
+      "smelt",
+      "smell",
+      "smellen"
+     ],
+     "s": "The kitchen smelt of garlic when I came in."
+    },
+    {
+     "id": "irr-smell-x",
+     "q": "I have never ___ anything so bad.",
+     "a": [
+      "smelt",
+      "smelled"
+     ],
+     "opts": [
+      "smelt",
+      "smell",
+      "smellen"
+     ],
+     "s": "I have never smelt anything so bad."
+    }
+   ]
+  },
+  {
+   "id": "irr-sow",
+   "level": "C1",
+   "group": "en",
+   "base": "sow",
+   "past": [
+    "sowed"
+   ],
+   "part": [
+    "sown",
+    "sowed"
+   ],
+   "es": "sembrar",
+   "why": "Sow suena como so.",
+   "s": "Sow, sowed, sown.",
+   "ex": [
+    {
+     "id": "irr-sow-p",
+     "q": "He ___ the seeds in spring last year.",
+     "a": [
+      "sowed"
+     ],
+     "opts": [
+      "sowed",
+      "sown",
+      "sow",
+      "sowen"
+     ],
+     "s": "He sowed the seeds in spring last year."
+    },
+    {
+     "id": "irr-sow-x",
+     "q": "The seeds have been ___ already.",
+     "a": [
+      "sown",
+      "sowed"
+     ],
+     "opts": [
+      "sown",
+      "sow",
+      "sowen"
+     ],
+     "s": "The seeds have been sown already."
+    }
+   ]
+  },
+  {
+   "id": "irr-speak",
+   "level": "B1",
+   "group": "o",
+   "base": "speak",
+   "past": [
+    "spoke"
+   ],
+   "part": [
+    "spoken"
+   ],
+   "es": "hablar",
+   "why": "",
+   "s": "Speak, spoke, spoken.",
+   "ex": [
+    {
+     "id": "irr-speak-p",
+     "q": "I ___ to the manager yesterday.",
+     "a": [
+      "spoke"
+     ],
+     "opts": [
+      "spoke",
+      "spoken",
+      "speaked"
+     ],
+     "s": "I spoke to the manager yesterday."
+    },
+    {
+     "id": "irr-speak-x",
+     "q": "English is ___ all over the world.",
+     "a": [
+      "spoken"
+     ],
+     "opts": [
+      "spoken",
+      "spoke",
+      "speaked"
+     ],
+     "s": "English is spoken all over the world."
+    }
+   ]
+  },
+  {
+   "id": "irr-speed",
+   "level": "B2",
+   "group": "dos",
+   "base": "speed",
+   "past": [
+    "sped",
+    "speeded"
+   ],
+   "part": [
+    "sped",
+    "speeded"
+   ],
+   "es": "ir deprisa",
+   "why": "Con up, acelerar, se usa speeded.",
+   "s": "Speed, sped, sped.",
+   "ex": [
+    {
+     "id": "irr-speed-p",
+     "q": "The car ___ past us and disappeared.",
+     "a": [
+      "sped",
+      "speeded"
+     ],
+     "opts": [
+      "sped",
+      "spode",
+      "spedden"
+     ],
+     "s": "The car sped past us and disappeared."
+    },
+    {
+     "id": "irr-speed-x",
+     "q": "The ambulance had ___ away before we arrived.",
+     "a": [
+      "sped",
+      "speeded"
+     ],
+     "opts": [
+      "sped",
+      "spode",
+      "spedden"
+     ],
+     "s": "The ambulance had sped away before we arrived."
+    }
+   ]
+  },
+  {
+   "id": "irr-spell",
+   "level": "B1",
+   "group": "te",
+   "base": "spell",
+   "past": [
+    "spelt",
+    "spelled"
+   ],
+   "part": [
+    "spelt",
+    "spelled"
+   ],
+   "es": "deletrear, escribir bien",
+   "why": "",
+   "s": "Spell, spelt, spelt.",
+   "ex": [
+    {
+     "id": "irr-spell-p",
+     "q": "She ___ my surname wrong on the first form.",
+     "a": [
+      "spelt",
+      "spelled"
+     ],
+     "opts": [
+      "spelt",
+      "spell",
+      "spellen"
+     ],
+     "s": "She spelt my surname wrong on the first form."
+    },
+    {
+     "id": "irr-spell-x",
+     "q": "Your name is ___ with two Ls.",
+     "a": [
+      "spelt",
+      "spelled"
+     ],
+     "opts": [
+      "spelt",
+      "spell",
+      "spellen"
+     ],
+     "s": "Your name is spelt with two Ls."
+    }
+   ]
+  },
+  {
+   "id": "irr-spend",
+   "level": "B1",
+   "group": "te",
+   "base": "spend",
+   "past": [
+    "spent"
+   ],
+   "part": [
+    "spent"
+   ],
+   "es": "gastar, pasar tiempo",
+   "why": "",
+   "s": "Spend, spent, spent.",
+   "ex": [
+    {
+     "id": "irr-spend-p",
+     "q": "We ___ two weeks in Ireland last year.",
+     "a": [
+      "spent"
+     ],
+     "opts": [
+      "spent",
+      "spended",
+      "spenden"
+     ],
+     "s": "We spent two weeks in Ireland last year."
+    },
+    {
+     "id": "irr-spend-x",
+     "q": "I have ___ all my money.",
+     "a": [
+      "spent"
+     ],
+     "opts": [
+      "spent",
+      "spended",
+      "spenden"
+     ],
+     "s": "I have spent all my money."
+    }
+   ]
+  },
+  {
+   "id": "irr-spill",
+   "level": "B1",
+   "group": "te",
+   "base": "spill",
+   "past": [
+    "spilt",
+    "spilled"
+   ],
+   "part": [
+    "spilt",
+    "spilled"
+   ],
+   "es": "derramar",
+   "why": "",
+   "s": "Spill, spilt, spilt.",
+   "ex": [
+    {
+     "id": "irr-spill-p",
+     "q": "He ___ coffee all over his shirt this morning.",
+     "a": [
+      "spilt",
+      "spilled"
+     ],
+     "opts": [
+      "spilt",
+      "spill",
+      "spillen"
+     ],
+     "s": "He spilt coffee all over his shirt this morning."
+    },
+    {
+     "id": "irr-spill-x",
+     "q": "Someone has ___ water on the floor.",
+     "a": [
+      "spilt",
+      "spilled"
+     ],
+     "opts": [
+      "spilt",
+      "spill",
+      "spillen"
+     ],
+     "s": "Someone has spilt water on the floor."
+    }
+   ]
+  },
+  {
+   "id": "irr-spin",
+   "level": "B2",
+   "group": "dos",
+   "base": "spin",
+   "past": [
+    "spun"
+   ],
+   "part": [
+    "spun"
+   ],
+   "es": "girar, dar vueltas",
+   "why": "",
+   "s": "Spin, spun, spun.",
+   "ex": [
+    {
+     "id": "irr-spin-p",
+     "q": "The dancer ___ round three times and bowed.",
+     "a": [
+      "spun"
+     ],
+     "opts": [
+      "spun",
+      "spinned",
+      "spinnen"
+     ],
+     "s": "The dancer spun round three times and bowed."
+    },
+    {
+     "id": "irr-spin-x",
+     "q": "My head has ___ all morning.",
+     "a": [
+      "spun"
+     ],
+     "opts": [
+      "spun",
+      "spinned",
+      "spinnen"
+     ],
+     "s": "My head has spun all morning."
+    }
+   ]
+  },
+  {
+   "id": "irr-spit",
+   "level": "B2",
+   "group": "dos",
+   "base": "spit",
+   "past": [
+    "spat"
+   ],
+   "part": [
+    "spat"
+   ],
+   "es": "escupir",
+   "why": "En americano también se dice spit.",
+   "s": "Spit, spat, spat.",
+   "ex": [
+    {
+     "id": "irr-spit-p",
+     "q": "The baby ___ out the soup.",
+     "a": [
+      "spat"
+     ],
+     "opts": [
+      "spat",
+      "spitted",
+      "spitten"
+     ],
+     "s": "The baby spat out the soup."
+    },
+    {
+     "id": "irr-spit-x",
+     "q": "The camel has ___ at Nigel again.",
+     "a": [
+      "spat"
+     ],
+     "opts": [
+      "spat",
+      "spitted",
+      "spitten"
+     ],
+     "s": "The camel has spat at Nigel again."
+    }
+   ]
+  },
+  {
+   "id": "irr-split",
+   "level": "B2",
+   "group": "igual",
+   "base": "split",
+   "past": [
+    "split"
+   ],
+   "part": [
+    "split"
+   ],
+   "es": "partir, dividir",
+   "why": "",
+   "s": "Split, split, split.",
+   "ex": [
+    {
+     "id": "irr-split-p",
+     "q": "We ___ the bill last time.",
+     "a": [
+      "split"
+     ],
+     "opts": [
+      "split",
+      "splitted",
+      "splitten"
+     ],
+     "s": "We split the bill last time."
+    },
+    {
+     "id": "irr-split-x",
+     "q": "The class has been ___ into two groups.",
+     "a": [
+      "split"
+     ],
+     "opts": [
+      "split",
+      "splitted",
+      "splitten"
+     ],
+     "s": "The class has been split into two groups."
+    }
+   ]
+  },
+  {
+   "id": "irr-spoil",
+   "level": "B2",
+   "group": "te",
+   "base": "spoil",
+   "past": [
+    "spoilt",
+    "spoiled"
+   ],
+   "part": [
+    "spoilt",
+    "spoiled"
+   ],
+   "es": "estropear, mimar",
+   "why": "",
+   "s": "Spoil, spoilt, spoilt.",
+   "ex": [
+    {
+     "id": "irr-spoil-p",
+     "q": "The rain ___ our picnic last Saturday.",
+     "a": [
+      "spoilt",
+      "spoiled"
+     ],
+     "opts": [
+      "spoilt",
+      "spoil",
+      "spoilen"
+     ],
+     "s": "The rain spoilt our picnic last Saturday."
+    },
+    {
+     "id": "irr-spoil-x",
+     "q": "Don't tell me the ending. You have ___ it!",
+     "a": [
+      "spoilt",
+      "spoiled"
+     ],
+     "opts": [
+      "spoilt",
+      "spoil",
+      "spoilen"
+     ],
+     "s": "Don't tell me the ending. You have spoilt it!"
+    }
+   ]
+  },
+  {
+   "id": "irr-spread",
+   "level": "B2",
+   "group": "igual",
+   "base": "spread",
+   "past": [
+    "spread"
+   ],
+   "part": [
+    "spread"
+   ],
+   "es": "extender, propagarse",
+   "why": "",
+   "s": "Spread, spread, spread.",
+   "ex": [
+    {
+     "id": "irr-spread-p",
+     "q": "The news ___ very quickly last night.",
+     "a": [
+      "spread"
+     ],
+     "opts": [
+      "spread",
+      "spreaded",
+      "spreaden"
+     ],
+     "s": "The news spread very quickly last night."
+    },
+    {
+     "id": "irr-spread-x",
+     "q": "The fire has ___ to the next street.",
+     "a": [
+      "spread"
+     ],
+     "opts": [
+      "spread",
+      "spreaded",
+      "spreaden"
+     ],
+     "s": "The fire has spread to the next street."
+    }
+   ]
+  },
+  {
+   "id": "irr-spring",
+   "level": "C1",
+   "group": "iau",
+   "base": "spring",
+   "past": [
+    "sprang",
+    "sprung"
+   ],
+   "part": [
+    "sprung"
+   ],
+   "es": "saltar, surgir",
+   "why": "En americano se oye también sprung como pasado.",
+   "s": "Spring, sprang, sprung.",
+   "ex": [
+    {
+     "id": "irr-spring-p",
+     "q": "He ___ out of bed when he heard the alarm.",
+     "a": [
+      "sprang",
+      "sprung"
+     ],
+     "opts": [
+      "sprang",
+      "springed",
+      "sprangen"
+     ],
+     "s": "He sprang out of bed when he heard the alarm."
+    },
+    {
+     "id": "irr-spring-x",
+     "q": "New cafés have ___ up all over the city.",
+     "a": [
+      "sprung"
+     ],
+     "opts": [
+      "sprung",
+      "sprang",
+      "springed",
+      "sprangen"
+     ],
+     "s": "New cafés have sprung up all over the city."
+    }
+   ]
+  },
+  {
+   "id": "irr-stand",
+   "level": "B1",
+   "group": "dos",
+   "base": "stand",
+   "past": [
+    "stood"
+   ],
+   "part": [
+    "stood"
+   ],
+   "es": "estar de pie, soportar",
+   "why": "",
+   "s": "Stand, stood, stood.",
+   "ex": [
+    {
+     "id": "irr-stand-p",
+     "q": "I ___ in the queue for an hour yesterday.",
+     "a": [
+      "stood"
+     ],
+     "opts": [
+      "stood",
+      "standed",
+      "standen"
+     ],
+     "s": "I stood in the queue for an hour yesterday."
+    },
+    {
+     "id": "irr-stand-x",
+     "q": "That tree has ___ there for centuries.",
+     "a": [
+      "stood"
+     ],
+     "opts": [
+      "stood",
+      "standed",
+      "standen"
+     ],
+     "s": "That tree has stood there for centuries."
+    }
+   ]
+  },
+  {
+   "id": "irr-steal",
+   "level": "B1",
+   "group": "o",
+   "base": "steal",
+   "past": [
+    "stole"
+   ],
+   "part": [
+    "stolen"
+   ],
+   "es": "robar",
+   "why": "",
+   "s": "Steal, stole, stolen.",
+   "ex": [
+    {
+     "id": "irr-steal-p",
+     "q": "Someone ___ my wallet last night.",
+     "a": [
+      "stole"
+     ],
+     "opts": [
+      "stole",
+      "stolen",
+      "stealed"
+     ],
+     "s": "Someone stole my wallet last night."
+    },
+    {
+     "id": "irr-steal-x",
+     "q": "My bike has been ___!",
+     "a": [
+      "stolen"
+     ],
+     "opts": [
+      "stolen",
+      "stole",
+      "stealed"
+     ],
+     "s": "My bike has been stolen!"
+    }
+   ]
+  },
+  {
+   "id": "irr-stick",
+   "level": "B1",
+   "group": "dos",
+   "base": "stick",
+   "past": [
+    "stuck"
+   ],
+   "part": [
+    "stuck"
+   ],
+   "es": "pegar, atascarse",
+   "why": "",
+   "s": "Stick, stuck, stuck.",
+   "ex": [
+    {
+     "id": "irr-stick-p",
+     "q": "She ___ a note on the fridge this morning.",
+     "a": [
+      "stuck"
+     ],
+     "opts": [
+      "stuck",
+      "sticked",
+      "stack"
+     ],
+     "s": "She stuck a note on the fridge this morning."
+    },
+    {
+     "id": "irr-stick-x",
+     "q": "We have been ___ in traffic for an hour.",
+     "a": [
+      "stuck"
+     ],
+     "opts": [
+      "stuck",
+      "sticked",
+      "stack"
+     ],
+     "s": "We have been stuck in traffic for an hour."
+    }
+   ]
+  },
+  {
+   "id": "irr-sting",
+   "level": "B2",
+   "group": "dos",
+   "base": "sting",
+   "past": [
+    "stung"
+   ],
+   "part": [
+    "stung"
+   ],
+   "es": "picar (un insecto), escocer",
+   "why": "",
+   "s": "Sting, stung, stung.",
+   "ex": [
+    {
+     "id": "irr-sting-p",
+     "q": "A jellyfish ___ me last summer.",
+     "a": [
+      "stung"
+     ],
+     "opts": [
+      "stung",
+      "stinged",
+      "stang"
+     ],
+     "s": "A jellyfish stung me last summer."
+    },
+    {
+     "id": "irr-sting-x",
+     "q": "He has been ___ by a wasp.",
+     "a": [
+      "stung"
+     ],
+     "opts": [
+      "stung",
+      "stinged",
+      "stang"
+     ],
+     "s": "He has been stung by a wasp."
+    }
+   ]
+  },
+  {
+   "id": "irr-stink",
+   "level": "C1",
+   "group": "iau",
+   "base": "stink",
+   "past": [
+    "stank",
+    "stunk"
+   ],
+   "part": [
+    "stunk"
+   ],
+   "es": "apestar",
+   "why": "",
+   "s": "Stink, stank, stunk.",
+   "ex": [
+    {
+     "id": "irr-stink-p",
+     "q": "The fridge ___ when we got back from holiday.",
+     "a": [
+      "stank",
+      "stunk"
+     ],
+     "opts": [
+      "stank",
+      "stinked",
+      "stanken"
+     ],
+     "s": "The fridge stank when we got back from holiday."
+    },
+    {
+     "id": "irr-stink-x",
+     "q": "This room has ___ of fish for days.",
+     "a": [
+      "stunk"
+     ],
+     "opts": [
+      "stunk",
+      "stank",
+      "stinked",
+      "stanken"
+     ],
+     "s": "This room has stunk of fish for days."
+    }
+   ]
+  },
+  {
+   "id": "irr-stride",
+   "level": "C1",
+   "group": "o",
+   "base": "stride",
+   "past": [
+    "strode"
+   ],
+   "part": [
+    "stridden"
+   ],
+   "es": "andar a zancadas",
+   "why": "El participio casi no se usa.",
+   "s": "Stride, strode, stridden.",
+   "ex": [
+    {
+     "id": "irr-stride-p",
+     "q": "She ___ into the room and sat down.",
+     "a": [
+      "strode"
+     ],
+     "opts": [
+      "strode",
+      "stridden",
+      "strided"
+     ],
+     "s": "She strode into the room and sat down."
+    },
+    {
+     "id": "irr-stride-x",
+     "q": "He had ___ off before I could answer.",
+     "a": [
+      "stridden"
+     ],
+     "opts": [
+      "stridden",
+      "strode",
+      "strided"
+     ],
+     "s": "He had stridden off before I could answer."
+    }
+   ]
+  },
+  {
+   "id": "irr-strike",
+   "level": "B2",
+   "group": "dos",
+   "base": "strike",
+   "past": [
+    "struck"
+   ],
+   "part": [
+    "struck"
+   ],
+   "es": "golpear",
+   "why": "",
+   "s": "Strike, struck, struck.",
+   "ex": [
+    {
+     "id": "irr-strike-p",
+     "q": "Lightning ___ the church last night.",
+     "a": [
+      "struck"
+     ],
+     "opts": [
+      "struck",
+      "striked",
+      "stroke"
+     ],
+     "s": "Lightning struck the church last night."
+    },
+    {
+     "id": "irr-strike-x",
+     "q": "The tower was ___ by lightning.",
+     "a": [
+      "struck"
+     ],
+     "opts": [
+      "struck",
+      "striked",
+      "stroke"
+     ],
+     "s": "The tower was struck by lightning."
+    }
+   ]
+  },
+  {
+   "id": "irr-swear",
+   "level": "B2",
+   "group": "o",
+   "base": "swear",
+   "past": [
+    "swore"
+   ],
+   "part": [
+    "sworn"
+   ],
+   "es": "jurar, decir palabrotas",
+   "why": "",
+   "s": "Swear, swore, sworn.",
+   "ex": [
+    {
+     "id": "irr-swear-p",
+     "q": "She ___ she didn't know anything about it.",
+     "a": [
+      "swore"
+     ],
+     "opts": [
+      "swore",
+      "sworn",
+      "sweared"
+     ],
+     "s": "She swore she didn't know anything about it."
+    },
+    {
+     "id": "irr-swear-x",
+     "q": "He has ___ to tell the truth.",
+     "a": [
+      "sworn"
+     ],
+     "opts": [
+      "sworn",
+      "swore",
+      "sweared"
+     ],
+     "s": "He has sworn to tell the truth."
+    }
+   ]
+  },
+  {
+   "id": "irr-sweat",
+   "level": "C1",
+   "group": "igual",
+   "base": "sweat",
+   "past": [
+    "sweated",
+    "sweat"
+   ],
+   "part": [
+    "sweated",
+    "sweat"
+   ],
+   "es": "sudar",
+   "why": "Lo más normal hoy es sweated.",
+   "s": "Sweat, sweated, sweated.",
+   "ex": [
+    {
+     "id": "irr-sweat-p",
+     "q": "I ___ a lot in the gym yesterday.",
+     "a": [
+      "sweated",
+      "sweat"
+     ],
+     "opts": [
+      "sweated",
+      "swet",
+      "sweaten"
+     ],
+     "s": "I sweated a lot in the gym yesterday."
+    },
+    {
+     "id": "irr-sweat-x",
+     "q": "He has ___ through his shirt.",
+     "a": [
+      "sweated",
+      "sweat"
+     ],
+     "opts": [
+      "sweated",
+      "swet",
+      "sweaten"
+     ],
+     "s": "He has sweated through his shirt."
+    }
+   ]
+  },
+  {
+   "id": "irr-sweep",
+   "level": "B2",
+   "group": "te",
+   "base": "sweep",
+   "past": [
+    "swept"
+   ],
+   "part": [
+    "swept"
+   ],
+   "es": "barrer",
+   "why": "",
+   "s": "Sweep, swept, swept.",
+   "ex": [
+    {
+     "id": "irr-sweep-p",
+     "q": "I ___ the kitchen floor this morning.",
+     "a": [
+      "swept"
+     ],
+     "opts": [
+      "swept",
+      "sweeped",
+      "swepten"
+     ],
+     "s": "I swept the kitchen floor this morning."
+    },
+    {
+     "id": "irr-sweep-x",
+     "q": "The leaves have been ___ away.",
+     "a": [
+      "swept"
+     ],
+     "opts": [
+      "swept",
+      "sweeped",
+      "swepten"
+     ],
+     "s": "The leaves have been swept away."
+    }
+   ]
+  },
+  {
+   "id": "irr-swell",
+   "level": "B2",
+   "group": "en",
+   "base": "swell",
+   "past": [
+    "swelled"
+   ],
+   "part": [
+    "swollen",
+    "swelled"
+   ],
+   "es": "hincharse",
+   "why": "",
+   "s": "Swell, swelled, swollen.",
+   "ex": [
+    {
+     "id": "irr-swell-p",
+     "q": "My ankle ___ up after the fall.",
+     "a": [
+      "swelled"
+     ],
+     "opts": [
+      "swelled",
+      "swollen",
+      "swoll",
+      "swellen"
+     ],
+     "s": "My ankle swelled up after the fall."
+    },
+    {
+     "id": "irr-swell-x",
+     "q": "His face has ___ up like a balloon.",
+     "a": [
+      "swollen",
+      "swelled"
+     ],
+     "opts": [
+      "swollen",
+      "swoll",
+      "swellen"
+     ],
+     "s": "His face has swollen up like a balloon."
+    }
+   ]
+  },
+  {
+   "id": "irr-swim",
+   "level": "B1",
+   "group": "iau",
+   "base": "swim",
+   "past": [
+    "swam"
+   ],
+   "part": [
+    "swum"
+   ],
+   "es": "nadar",
+   "why": "",
+   "s": "Swim, swam, swum.",
+   "ex": [
+    {
+     "id": "irr-swim-p",
+     "q": "He ___ to the boat and back this morning.",
+     "a": [
+      "swam"
+     ],
+     "opts": [
+      "swam",
+      "swum",
+      "swimmed"
+     ],
+     "s": "He swam to the boat and back this morning."
+    },
+    {
+     "id": "irr-swim-x",
+     "q": "Have you ever ___ with dolphins?",
+     "a": [
+      "swum"
+     ],
+     "opts": [
+      "swum",
+      "swam",
+      "swimmed"
+     ],
+     "s": "Have you ever swum with dolphins?"
+    }
+   ]
+  },
+  {
+   "id": "irr-swing",
+   "level": "B2",
+   "group": "dos",
+   "base": "swing",
+   "past": [
+    "swung"
+   ],
+   "part": [
+    "swung"
+   ],
+   "es": "columpiarse, balancearse",
+   "why": "",
+   "s": "Swing, swung, swung.",
+   "ex": [
+    {
+     "id": "irr-swing-p",
+     "q": "The door ___ open and a cat came in.",
+     "a": [
+      "swung"
+     ],
+     "opts": [
+      "swung",
+      "swinged",
+      "swang"
+     ],
+     "s": "The door swung open and a cat came in."
+    },
+    {
+     "id": "irr-swing-x",
+     "q": "The vote has ___ in our favour.",
+     "a": [
+      "swung"
+     ],
+     "opts": [
+      "swung",
+      "swinged",
+      "swang"
+     ],
+     "s": "The vote has swung in our favour."
+    }
+   ]
+  },
+  {
+   "id": "irr-take",
+   "level": "B1",
+   "group": "en",
+   "base": "take",
+   "past": [
+    "took"
+   ],
+   "part": [
+    "taken"
+   ],
+   "es": "coger, llevar, tardar",
+   "why": "",
+   "s": "Take, took, taken.",
+   "ex": [
+    {
+     "id": "irr-take-p",
+     "q": "I ___ the wrong bus yesterday.",
+     "a": [
+      "took"
+     ],
+     "opts": [
+      "took",
+      "taken",
+      "taked"
+     ],
+     "s": "I took the wrong bus yesterday."
+    },
+    {
+     "id": "irr-take-x",
+     "q": "Somebody has ___ my umbrella.",
+     "a": [
+      "taken"
+     ],
+     "opts": [
+      "taken",
+      "took",
+      "taked"
+     ],
+     "s": "Somebody has taken my umbrella."
+    }
+   ]
+  },
+  {
+   "id": "irr-teach",
+   "level": "B1",
+   "group": "ought",
+   "base": "teach",
+   "past": [
+    "taught"
+   ],
+   "part": [
+    "taught"
+   ],
+   "es": "enseñar",
+   "why": "",
+   "s": "Teach, taught, taught.",
+   "ex": [
+    {
+     "id": "irr-teach-p",
+     "q": "My aunt ___ me to swim when I was five.",
+     "a": [
+      "taught"
+     ],
+     "opts": [
+      "taught",
+      "teached",
+      "taughten"
+     ],
+     "s": "My aunt taught me to swim when I was five."
+    },
+    {
+     "id": "irr-teach-x",
+     "q": "She has ___ English since 2010.",
+     "a": [
+      "taught"
+     ],
+     "opts": [
+      "taught",
+      "teached",
+      "taughten"
+     ],
+     "s": "She has taught English since 2010."
+    }
+   ]
+  },
+  {
+   "id": "irr-tear",
+   "level": "B1",
+   "group": "o",
+   "base": "tear",
+   "past": [
+    "tore"
+   ],
+   "part": [
+    "torn"
+   ],
+   "es": "rasgar, romper",
+   "why": "Tear de rasgar rima con hair; el de lágrima, con here.",
+   "s": "Tear, tore, torn.",
+   "ex": [
+    {
+     "id": "irr-tear-p",
+     "q": "She ___ the letter into small pieces.",
+     "a": [
+      "tore"
+     ],
+     "opts": [
+      "tore",
+      "torn",
+      "teared"
+     ],
+     "s": "She tore the letter into small pieces."
+    },
+    {
+     "id": "irr-tear-x",
+     "q": "I have ___ my jeans.",
+     "a": [
+      "torn"
+     ],
+     "opts": [
+      "torn",
+      "tore",
+      "teared"
+     ],
+     "s": "I have torn my jeans."
+    }
+   ]
+  },
+  {
+   "id": "irr-tell",
+   "level": "B1",
+   "group": "dos",
+   "base": "tell",
+   "past": [
+    "told"
+   ],
+   "part": [
+    "told"
+   ],
+   "es": "decir, contar",
+   "why": "",
+   "s": "Tell, told, told.",
+   "ex": [
+    {
+     "id": "irr-tell-p",
+     "q": "He ___ me a secret last night.",
+     "a": [
+      "told"
+     ],
+     "opts": [
+      "told",
+      "telled",
+      "tolden"
+     ],
+     "s": "He told me a secret last night."
+    },
+    {
+     "id": "irr-tell-x",
+     "q": "I have ___ you three times already.",
+     "a": [
+      "told"
+     ],
+     "opts": [
+      "told",
+      "telled",
+      "tolden"
+     ],
+     "s": "I have told you three times already."
+    }
+   ]
+  },
+  {
+   "id": "irr-think",
+   "level": "B1",
+   "group": "ought",
+   "base": "think",
+   "past": [
+    "thought"
+   ],
+   "part": [
+    "thought"
+   ],
+   "es": "pensar",
+   "why": "",
+   "s": "Think, thought, thought.",
+   "ex": [
+    {
+     "id": "irr-think-p",
+     "q": "I ___ you were at home last night.",
+     "a": [
+      "thought"
+     ],
+     "opts": [
+      "thought",
+      "thinked",
+      "thank"
+     ],
+     "s": "I thought you were at home last night."
+    },
+    {
+     "id": "irr-think-x",
+     "q": "Have you ever ___ about moving abroad?",
+     "a": [
+      "thought"
+     ],
+     "opts": [
+      "thought",
+      "thinked",
+      "thank"
+     ],
+     "s": "Have you ever thought about moving abroad?"
+    }
+   ]
+  },
+  {
+   "id": "irr-throw",
+   "level": "B1",
+   "group": "ew",
+   "base": "throw",
+   "past": [
+    "threw"
+   ],
+   "part": [
+    "thrown"
+   ],
+   "es": "lanzar, tirar",
+   "why": "",
+   "s": "Throw, threw, thrown.",
+   "ex": [
+    {
+     "id": "irr-throw-p",
+     "q": "He ___ the ball to me and I missed it.",
+     "a": [
+      "threw"
+     ],
+     "opts": [
+      "threw",
+      "thrown",
+      "throwed"
+     ],
+     "s": "He threw the ball to me and I missed it."
+    },
+    {
+     "id": "irr-throw-x",
+     "q": "Have you ___ away the newspaper?",
+     "a": [
+      "thrown"
+     ],
+     "opts": [
+      "thrown",
+      "threw",
+      "throwed"
+     ],
+     "s": "Have you thrown away the newspaper?"
+    }
+   ]
+  },
+  {
+   "id": "irr-thrust",
+   "level": "C1",
+   "group": "igual",
+   "base": "thrust",
+   "past": [
+    "thrust"
+   ],
+   "part": [
+    "thrust"
+   ],
+   "es": "empujar con fuerza, meter",
+   "why": "",
+   "s": "Thrust, thrust, thrust.",
+   "ex": [
+    {
+     "id": "irr-thrust-p",
+     "q": "She ___ the letter into my hand and left.",
+     "a": [
+      "thrust"
+     ],
+     "opts": [
+      "thrust",
+      "thrusted",
+      "thrusten"
+     ],
+     "s": "She thrust the letter into my hand and left."
+    },
+    {
+     "id": "irr-thrust-x",
+     "q": "He was ___ into the spotlight by accident.",
+     "a": [
+      "thrust"
+     ],
+     "opts": [
+      "thrust",
+      "thrusted",
+      "thrusten"
+     ],
+     "s": "He was thrust into the spotlight by accident."
+    }
+   ]
+  },
+  {
+   "id": "irr-tread",
+   "level": "C1",
+   "group": "o",
+   "base": "tread",
+   "past": [
+    "trod"
+   ],
+   "part": [
+    "trodden",
+    "trod"
+   ],
+   "es": "pisar",
+   "why": "",
+   "s": "Tread, trod, trodden.",
+   "ex": [
+    {
+     "id": "irr-tread-p",
+     "q": "I'm sorry, I ___ on your foot in the lift.",
+     "a": [
+      "trod"
+     ],
+     "opts": [
+      "trod",
+      "trodden",
+      "treaded",
+      "troden"
+     ],
+     "s": "I'm sorry, I trod on your foot in the lift."
+    },
+    {
+     "id": "irr-tread-x",
+     "q": "The grass had been ___ flat by the crowd.",
+     "a": [
+      "trodden",
+      "trod"
+     ],
+     "opts": [
+      "trodden",
+      "treaded",
+      "troden"
+     ],
+     "s": "The grass had been trodden flat by the crowd."
+    }
+   ]
+  },
+  {
+   "id": "irr-undergo",
+   "level": "C1",
+   "group": "en",
+   "base": "undergo",
+   "past": [
+    "underwent"
+   ],
+   "part": [
+    "undergone"
+   ],
+   "es": "someterse a, sufrir (un cambio)",
+   "why": "",
+   "s": "Undergo, underwent, undergone.",
+   "ex": [
+    {
+     "id": "irr-undergo-p",
+     "q": "He ___ an operation last month.",
+     "a": [
+      "underwent"
+     ],
+     "opts": [
+      "underwent",
+      "undergone",
+      "undergoed"
+     ],
+     "s": "He underwent an operation last month."
+    },
+    {
+     "id": "irr-undergo-x",
+     "q": "The city has ___ many changes.",
+     "a": [
+      "undergone"
+     ],
+     "opts": [
+      "undergone",
+      "underwent",
+      "undergoed"
+     ],
+     "s": "The city has undergone many changes."
+    }
+   ]
+  },
+  {
+   "id": "irr-understand",
+   "level": "B1",
+   "group": "dos",
+   "base": "understand",
+   "past": [
+    "understood"
+   ],
+   "part": [
+    "understood"
+   ],
+   "es": "entender",
+   "why": "",
+   "s": "Understand, understood, understood.",
+   "ex": [
+    {
+     "id": "irr-understand-p",
+     "q": "I ___ everything the teacher said yesterday.",
+     "a": [
+      "understood"
+     ],
+     "opts": [
+      "understood",
+      "understanded",
+      "understooden"
+     ],
+     "s": "I understood everything the teacher said yesterday."
+    },
+    {
+     "id": "irr-understand-x",
+     "q": "She has never ___ my jokes.",
+     "a": [
+      "understood"
+     ],
+     "opts": [
+      "understood",
+      "understanded",
+      "understooden"
+     ],
+     "s": "She has never understood my jokes."
+    }
+   ]
+  },
+  {
+   "id": "irr-undertake",
+   "level": "C1",
+   "group": "en",
+   "base": "undertake",
+   "past": [
+    "undertook"
+   ],
+   "part": [
+    "undertaken"
+   ],
+   "es": "emprender, comprometerse a",
+   "why": "",
+   "s": "Undertake, undertook, undertaken.",
+   "ex": [
+    {
+     "id": "irr-undertake-p",
+     "q": "They ___ a long journey in 1910.",
+     "a": [
+      "undertook"
+     ],
+     "opts": [
+      "undertook",
+      "undertaken",
+      "undertaked"
+     ],
+     "s": "They undertook a long journey in 1910."
+    },
+    {
+     "id": "irr-undertake-x",
+     "q": "The research was ___ by two students.",
+     "a": [
+      "undertaken"
+     ],
+     "opts": [
+      "undertaken",
+      "undertook",
+      "undertaked"
+     ],
+     "s": "The research was undertaken by two students."
+    }
+   ]
+  },
+  {
+   "id": "irr-undo",
+   "level": "B2",
+   "group": "en",
+   "base": "undo",
+   "past": [
+    "undid"
+   ],
+   "part": [
+    "undone"
+   ],
+   "es": "deshacer, desabrochar",
+   "why": "",
+   "s": "Undo, undid, undone.",
+   "ex": [
+    {
+     "id": "irr-undo-p",
+     "q": "He ___ his jacket and sat down.",
+     "a": [
+      "undid"
+     ],
+     "opts": [
+      "undid",
+      "undone",
+      "undoed"
+     ],
+     "s": "He undid his jacket and sat down."
+    },
+    {
+     "id": "irr-undo-x",
+     "q": "The damage can't be ___.",
+     "a": [
+      "undone"
+     ],
+     "opts": [
+      "undone",
+      "undid",
+      "undoed"
+     ],
+     "s": "The damage can't be undone."
+    }
+   ]
+  },
+  {
+   "id": "irr-uphold",
+   "level": "C1",
+   "group": "dos",
+   "base": "uphold",
+   "past": [
+    "upheld"
+   ],
+   "part": [
+    "upheld"
+   ],
+   "es": "defender, confirmar (una decisión)",
+   "why": "",
+   "s": "Uphold, upheld, upheld.",
+   "ex": [
+    {
+     "id": "irr-uphold-p",
+     "q": "The judge ___ the decision last week.",
+     "a": [
+      "upheld"
+     ],
+     "opts": [
+      "upheld",
+      "upholded",
+      "upholden"
+     ],
+     "s": "The judge upheld the decision last week."
+    },
+    {
+     "id": "irr-uphold-x",
+     "q": "The complaint was ___ by the committee.",
+     "a": [
+      "upheld"
+     ],
+     "opts": [
+      "upheld",
+      "upholded",
+      "upholden"
+     ],
+     "s": "The complaint was upheld by the committee."
+    }
+   ]
+  },
+  {
+   "id": "irr-upset",
+   "level": "B2",
+   "group": "igual",
+   "base": "upset",
+   "past": [
+    "upset"
+   ],
+   "part": [
+    "upset"
+   ],
+   "es": "disgustar",
+   "why": "",
+   "s": "Upset, upset, upset.",
+   "ex": [
+    {
+     "id": "irr-upset-p",
+     "q": "His comment ___ her a lot yesterday.",
+     "a": [
+      "upset"
+     ],
+     "opts": [
+      "upset",
+      "upsetted",
+      "upsat"
+     ],
+     "s": "His comment upset her a lot yesterday."
+    },
+    {
+     "id": "irr-upset-x",
+     "q": "I'm sorry, I have ___ your mother again.",
+     "a": [
+      "upset"
+     ],
+     "opts": [
+      "upset",
+      "upsetted",
+      "upsat"
+     ],
+     "s": "I'm sorry, I have upset your mother again."
+    }
+   ]
+  },
+  {
+   "id": "irr-wake",
+   "level": "B1",
+   "group": "o",
+   "base": "wake",
+   "past": [
+    "woke"
+   ],
+   "part": [
+    "woken"
+   ],
+   "es": "despertar, despertarse",
+   "why": "",
+   "s": "Wake, woke, woken.",
+   "ex": [
+    {
+     "id": "irr-wake-p",
+     "q": "I ___ up at five this morning.",
+     "a": [
+      "woke"
+     ],
+     "opts": [
+      "woke",
+      "woken",
+      "waken"
+     ],
+     "s": "I woke up at five this morning."
+    },
+    {
+     "id": "irr-wake-x",
+     "q": "The noise has ___ the baby.",
+     "a": [
+      "woken"
+     ],
+     "opts": [
+      "woken",
+      "woke",
+      "waken"
+     ],
+     "s": "The noise has woken the baby."
+    }
+   ]
+  },
+  {
+   "id": "irr-wear",
+   "level": "B1",
+   "group": "o",
+   "base": "wear",
+   "past": [
+    "wore"
+   ],
+   "part": [
+    "worn"
+   ],
+   "es": "llevar puesto",
+   "why": "",
+   "s": "Wear, wore, worn.",
+   "ex": [
+    {
+     "id": "irr-wear-p",
+     "q": "He ___ a suit to the wedding last week.",
+     "a": [
+      "wore"
+     ],
+     "opts": [
+      "wore",
+      "worn",
+      "weared"
+     ],
+     "s": "He wore a suit to the wedding last week."
+    },
+    {
+     "id": "irr-wear-x",
+     "q": "I have never ___ these shoes.",
+     "a": [
+      "worn"
+     ],
+     "opts": [
+      "worn",
+      "wore",
+      "weared"
+     ],
+     "s": "I have never worn these shoes."
+    }
+   ]
+  },
+  {
+   "id": "irr-weave",
+   "level": "C1",
+   "group": "o",
+   "base": "weave",
+   "past": [
+    "wove"
+   ],
+   "part": [
+    "woven"
+   ],
+   "es": "tejer",
+   "why": "Weaved existe, pero para ir haciendo eses.",
+   "s": "Weave, wove, woven.",
+   "ex": [
+    {
+     "id": "irr-weave-p",
+     "q": "They ___ baskets by hand in the old days.",
+     "a": [
+      "wove"
+     ],
+     "opts": [
+      "wove",
+      "woven",
+      "weaven"
+     ],
+     "s": "They wove baskets by hand in the old days."
+    },
+    {
+     "id": "irr-weave-x",
+     "q": "This rug was ___ in Morocco.",
+     "a": [
+      "woven"
+     ],
+     "opts": [
+      "woven",
+      "wove",
+      "weaven"
+     ],
+     "s": "This rug was woven in Morocco."
+    }
+   ]
+  },
+  {
+   "id": "irr-weep",
+   "level": "C1",
+   "group": "te",
+   "base": "weep",
+   "past": [
+    "wept"
+   ],
+   "part": [
+    "wept"
+   ],
+   "es": "llorar (literario)",
+   "why": "",
+   "s": "Weep, wept, wept.",
+   "ex": [
+    {
+     "id": "irr-weep-p",
+     "q": "She ___ when she heard the news.",
+     "a": [
+      "wept"
+     ],
+     "opts": [
+      "wept",
+      "weeped",
+      "wepten"
+     ],
+     "s": "She wept when she heard the news."
+    },
+    {
+     "id": "irr-weep-x",
+     "q": "He had ___ all night.",
+     "a": [
+      "wept"
+     ],
+     "opts": [
+      "wept",
+      "weeped",
+      "wepten"
+     ],
+     "s": "He had wept all night."
+    }
+   ]
+  },
+  {
+   "id": "irr-wet",
+   "level": "C1",
+   "group": "igual",
+   "base": "wet",
+   "past": [
+    "wet",
+    "wetted"
+   ],
+   "part": [
+    "wet",
+    "wetted"
+   ],
+   "es": "mojar",
+   "why": "Con el pelo o una esponja, wet y wetted valen los dos.",
+   "s": "Wet, wet, wet.",
+   "ex": [
+    {
+     "id": "irr-wet-p",
+     "q": "He ___ his hair before combing it this morning.",
+     "a": [
+      "wet",
+      "wetted"
+     ],
+     "opts": [
+      "wet",
+      "wat",
+      "wetten"
+     ],
+     "s": "He wet his hair before combing it this morning."
+    },
+    {
+     "id": "irr-wet-x",
+     "q": "She has ___ the sponge.",
+     "a": [
+      "wet",
+      "wetted"
+     ],
+     "opts": [
+      "wet",
+      "wat",
+      "wetten"
+     ],
+     "s": "She has wet the sponge."
+    }
+   ]
+  },
+  {
+   "id": "irr-win",
+   "level": "B1",
+   "group": "dos",
+   "base": "win",
+   "past": [
+    "won"
+   ],
+   "part": [
+    "won"
+   ],
+   "es": "ganar",
+   "why": "Won se dice /wʌn/, como one.",
+   "s": "Win, won, won.",
+   "ex": [
+    {
+     "id": "irr-win-p",
+     "q": "We ___ the match three one last night.",
+     "a": [
+      "won"
+     ],
+     "opts": [
+      "won",
+      "winned",
+      "wan"
+     ],
+     "s": "We won the match three one last night."
+    },
+    {
+     "id": "irr-win-x",
+     "q": "She has ___ two prizes this year.",
+     "a": [
+      "won"
+     ],
+     "opts": [
+      "won",
+      "winned",
+      "wan"
+     ],
+     "s": "She has won two prizes this year."
+    }
+   ]
+  },
+  {
+   "id": "irr-wind",
+   "level": "C1",
+   "group": "dos",
+   "base": "wind",
+   "past": [
+    "wound"
+   ],
+   "part": [
+    "wound"
+   ],
+   "es": "enrollar, dar cuerda",
+   "why": "Wind rima con find, y wound con found.",
+   "s": "Wind, wound, wound.",
+   "ex": [
+    {
+     "id": "irr-wind-p",
+     "q": "She ___ the scarf round her neck and went out.",
+     "a": [
+      "wound"
+     ],
+     "opts": [
+      "wound",
+      "winded",
+      "wounden"
+     ],
+     "s": "She wound the scarf round her neck and went out."
+    },
+    {
+     "id": "irr-wind-x",
+     "q": "The clock hasn't been ___ for days.",
+     "a": [
+      "wound"
+     ],
+     "opts": [
+      "wound",
+      "winded",
+      "wounden"
+     ],
+     "s": "The clock hasn't been wound for days."
+    }
+   ]
+  },
+  {
+   "id": "irr-withdraw",
+   "level": "C1",
+   "group": "ew",
+   "base": "withdraw",
+   "past": [
+    "withdrew"
+   ],
+   "part": [
+    "withdrawn"
+   ],
+   "es": "retirar, retirarse, sacar dinero",
+   "why": "",
+   "s": "Withdraw, withdrew, withdrawn.",
+   "ex": [
+    {
+     "id": "irr-withdraw-p",
+     "q": "She ___ two hundred euros yesterday.",
+     "a": [
+      "withdrew"
+     ],
+     "opts": [
+      "withdrew",
+      "withdrawn",
+      "withdrawed"
+     ],
+     "s": "She withdrew two hundred euros yesterday."
+    },
+    {
+     "id": "irr-withdraw-x",
+     "q": "The offer has been ___.",
+     "a": [
+      "withdrawn"
+     ],
+     "opts": [
+      "withdrawn",
+      "withdrew",
+      "withdrawed"
+     ],
+     "s": "The offer has been withdrawn."
+    }
+   ]
+  },
+  {
+   "id": "irr-withstand",
+   "level": "C1",
+   "group": "dos",
+   "base": "withstand",
+   "past": [
+    "withstood"
+   ],
+   "part": [
+    "withstood"
+   ],
+   "es": "resistir, aguantar",
+   "why": "",
+   "s": "Withstand, withstood, withstood.",
+   "ex": [
+    {
+     "id": "irr-withstand-p",
+     "q": "The old bridge ___ the flood last winter.",
+     "a": [
+      "withstood"
+     ],
+     "opts": [
+      "withstood",
+      "withstanded",
+      "withstanden"
+     ],
+     "s": "The old bridge withstood the flood last winter."
+    },
+    {
+     "id": "irr-withstand-x",
+     "q": "The castle has ___ many attacks.",
+     "a": [
+      "withstood"
+     ],
+     "opts": [
+      "withstood",
+      "withstanded",
+      "withstanden"
+     ],
+     "s": "The castle has withstood many attacks."
+    }
+   ]
+  },
+  {
+   "id": "irr-wring",
+   "level": "C1",
+   "group": "dos",
+   "base": "wring",
+   "past": [
+    "wrung"
+   ],
+   "part": [
+    "wrung"
+   ],
+   "es": "escurrir, retorcer",
+   "why": "",
+   "s": "Wring, wrung, wrung.",
+   "ex": [
+    {
+     "id": "irr-wring-p",
+     "q": "He ___ out the wet towel and hung it up.",
+     "a": [
+      "wrung"
+     ],
+     "opts": [
+      "wrung",
+      "wringed",
+      "wrang"
+     ],
+     "s": "He wrung out the wet towel and hung it up."
+    },
+    {
+     "id": "irr-wring-x",
+     "q": "The clothes had been ___ out by hand.",
+     "a": [
+      "wrung"
+     ],
+     "opts": [
+      "wrung",
+      "wringed",
+      "wrang"
+     ],
+     "s": "The clothes had been wrung out by hand."
+    }
+   ]
+  },
+  {
+   "id": "irr-write",
+   "level": "B1",
+   "group": "o",
+   "base": "write",
+   "past": [
+    "wrote"
+   ],
+   "part": [
+    "written"
+   ],
+   "es": "escribir",
+   "why": "Written lleva dos tes; writing, una.",
+   "s": "Write, wrote, written.",
+   "ex": [
+    {
+     "id": "irr-write-p",
+     "q": "She ___ me a long email last night.",
+     "a": [
+      "wrote"
+     ],
+     "opts": [
+      "wrote",
+      "written",
+      "writed"
+     ],
+     "s": "She wrote me a long email last night."
+    },
+    {
+     "id": "irr-write-x",
+     "q": "This book was ___ by a friend of mine.",
+     "a": [
+      "written"
+     ],
+     "opts": [
+      "written",
+      "wrote",
+      "writed"
+     ],
+     "s": "This book was written by a friend of mine."
+    }
+   ]
+  }
+ ],
+ "regular": [
+  {
+   "id": "ed-accept",
+   "base": "accept",
+   "past": "accepted",
+   "es": "aceptar",
+   "snd": "id",
+   "s": "Accept, accepted."
+  },
+  {
+   "id": "ed-count",
+   "base": "count",
+   "past": "counted",
+   "es": "contar",
+   "snd": "id",
+   "s": "Count, counted."
+  },
+  {
+   "id": "ed-date",
+   "base": "date",
+   "past": "dated",
+   "es": "salir con alguien, fechar",
+   "snd": "id",
+   "s": "Date, dated."
+  },
+  {
+   "id": "ed-end",
+   "base": "end",
+   "past": "ended",
+   "es": "terminar",
+   "snd": "id",
+   "s": "End, ended."
+  },
+  {
+   "id": "ed-expect",
+   "base": "expect",
+   "past": "expected",
+   "es": "esperar (que pase algo)",
+   "snd": "id",
+   "s": "Expect, expected."
+  },
+  {
+   "id": "ed-intend",
+   "base": "intend",
+   "past": "intended",
+   "es": "tener la intención de",
+   "snd": "id",
+   "s": "Intend, intended."
+  },
+  {
+   "id": "ed-need",
+   "base": "need",
+   "past": "needed",
+   "es": "necesitar",
+   "snd": "id",
+   "s": "Need, needed."
+  },
+  {
+   "id": "ed-plant",
+   "base": "plant",
+   "past": "planted",
+   "es": "plantar",
+   "snd": "id",
+   "s": "Plant, planted."
+  },
+  {
+   "id": "ed-point",
+   "base": "point",
+   "past": "pointed",
+   "es": "señalar",
+   "snd": "id",
+   "s": "Point, pointed."
+  },
+  {
+   "id": "ed-rent",
+   "base": "rent",
+   "past": "rented",
+   "es": "alquilar",
+   "snd": "id",
+   "s": "Rent, rented."
+  },
+  {
+   "id": "ed-repeat",
+   "base": "repeat",
+   "past": "repeated",
+   "es": "repetir",
+   "snd": "id",
+   "s": "Repeat, repeated."
+  },
+  {
+   "id": "ed-resist",
+   "base": "resist",
+   "past": "resisted",
+   "es": "resistir",
+   "snd": "id",
+   "s": "Resist, resisted."
+  },
+  {
+   "id": "ed-start",
+   "base": "start",
+   "past": "started",
+   "es": "empezar",
+   "snd": "id",
+   "s": "Start, started."
+  },
+  {
+   "id": "ed-visit",
+   "base": "visit",
+   "past": "visited",
+   "es": "visitar",
+   "snd": "id",
+   "s": "Visit, visited."
+  },
+  {
+   "id": "ed-wait",
+   "base": "wait",
+   "past": "waited",
+   "es": "esperar (un rato)",
+   "snd": "id",
+   "s": "Wait, waited."
+  },
+  {
+   "id": "ed-want",
+   "base": "want",
+   "past": "wanted",
+   "es": "querer",
+   "snd": "id",
+   "s": "Want, wanted."
+  },
+  {
+   "id": "ed-ask",
+   "base": "ask",
+   "past": "asked",
+   "es": "preguntar, pedir",
+   "snd": "t",
+   "s": "Ask, asked."
+  },
+  {
+   "id": "ed-cook",
+   "base": "cook",
+   "past": "cooked",
+   "es": "cocinar",
+   "snd": "t",
+   "s": "Cook, cooked."
+  },
+  {
+   "id": "ed-dance",
+   "base": "dance",
+   "past": "danced",
+   "es": "bailar",
+   "snd": "t",
+   "s": "Dance, danced."
+  },
+  {
+   "id": "ed-dress",
+   "base": "dress",
+   "past": "dressed",
+   "es": "vestir",
+   "snd": "t",
+   "s": "Dress, dressed."
+  },
+  {
+   "id": "ed-finish",
+   "base": "finish",
+   "past": "finished",
+   "es": "terminar",
+   "snd": "t",
+   "s": "Finish, finished."
+  },
+  {
+   "id": "ed-help",
+   "base": "help",
+   "past": "helped",
+   "es": "ayudar",
+   "snd": "t",
+   "s": "Help, helped."
+  },
+  {
+   "id": "ed-jump",
+   "base": "jump",
+   "past": "jumped",
+   "es": "saltar",
+   "snd": "t",
+   "s": "Jump, jumped."
+  },
+  {
+   "id": "ed-like",
+   "base": "like",
+   "past": "liked",
+   "es": "gustar",
+   "snd": "t",
+   "s": "Like, liked."
+  },
+  {
+   "id": "ed-look",
+   "base": "look",
+   "past": "looked",
+   "es": "mirar",
+   "snd": "t",
+   "s": "Look, looked."
+  },
+  {
+   "id": "ed-miss",
+   "base": "miss",
+   "past": "missed",
+   "es": "echar de menos, perder (el bus)",
+   "snd": "t",
+   "s": "Miss, missed."
+  },
+  {
+   "id": "ed-practise",
+   "base": "practise",
+   "past": "practised",
+   "es": "practicar",
+   "snd": "t",
+   "s": "Practise, practised."
+  },
+  {
+   "id": "ed-push",
+   "base": "push",
+   "past": "pushed",
+   "es": "empujar",
+   "snd": "t",
+   "s": "Push, pushed."
+  },
+  {
+   "id": "ed-shop",
+   "base": "shop",
+   "past": "shopped",
+   "es": "ir de compras",
+   "snd": "t",
+   "s": "Shop, shopped."
+  },
+  {
+   "id": "ed-smoke",
+   "base": "smoke",
+   "past": "smoked",
+   "es": "fumar",
+   "snd": "t",
+   "s": "Smoke, smoked."
+  },
+  {
+   "id": "ed-stop",
+   "base": "stop",
+   "past": "stopped",
+   "es": "parar",
+   "snd": "t",
+   "s": "Stop, stopped."
+  },
+  {
+   "id": "ed-talk",
+   "base": "talk",
+   "past": "talked",
+   "es": "hablar",
+   "snd": "t",
+   "s": "Talk, talked."
+  },
+  {
+   "id": "ed-walk",
+   "base": "walk",
+   "past": "walked",
+   "es": "andar",
+   "snd": "t",
+   "s": "Walk, walked."
+  },
+  {
+   "id": "ed-wash",
+   "base": "wash",
+   "past": "washed",
+   "es": "lavar",
+   "snd": "t",
+   "s": "Wash, washed."
+  },
+  {
+   "id": "ed-wish",
+   "base": "wish",
+   "past": "wished",
+   "es": "desear",
+   "snd": "t",
+   "s": "Wish, wished."
+  },
+  {
+   "id": "ed-work",
+   "base": "work",
+   "past": "worked",
+   "es": "trabajar, funcionar",
+   "snd": "t",
+   "s": "Work, worked."
+  },
+  {
+   "id": "ed-answer",
+   "base": "answer",
+   "past": "answered",
+   "es": "responder",
+   "snd": "d",
+   "s": "Answer, answered."
+  },
+  {
+   "id": "ed-arrive",
+   "base": "arrive",
+   "past": "arrived",
+   "es": "llegar",
+   "snd": "d",
+   "s": "Arrive, arrived."
+  },
+  {
+   "id": "ed-belong",
+   "base": "belong",
+   "past": "belonged",
+   "es": "pertenecer",
+   "snd": "d",
+   "s": "Belong, belonged."
+  },
+  {
+   "id": "ed-change",
+   "base": "change",
+   "past": "changed",
+   "es": "cambiar",
+   "snd": "d",
+   "s": "Change, changed."
+  },
+  {
+   "id": "ed-clean",
+   "base": "clean",
+   "past": "cleaned",
+   "es": "limpiar",
+   "snd": "d",
+   "s": "Clean, cleaned."
+  },
+  {
+   "id": "ed-climb",
+   "base": "climb",
+   "past": "climbed",
+   "es": "escalar, subir",
+   "snd": "d",
+   "s": "Climb, climbed."
+  },
+  {
+   "id": "ed-close",
+   "base": "close",
+   "past": "closed",
+   "es": "cerrar",
+   "snd": "d",
+   "s": "Close, closed."
+  },
+  {
+   "id": "ed-consider",
+   "base": "consider",
+   "past": "considered",
+   "es": "considerar",
+   "snd": "d",
+   "s": "Consider, considered."
+  },
+  {
+   "id": "ed-dare",
+   "base": "dare",
+   "past": "dared",
+   "es": "atreverse",
+   "snd": "d",
+   "s": "Dare, dared."
+  },
+  {
+   "id": "ed-deliver",
+   "base": "deliver",
+   "past": "delivered",
+   "es": "entregar",
+   "snd": "d",
+   "s": "Deliver, delivered."
+  },
+  {
+   "id": "ed-enjoy",
+   "base": "enjoy",
+   "past": "enjoyed",
+   "es": "disfrutar",
+   "snd": "d",
+   "s": "Enjoy, enjoyed."
+  },
+  {
+   "id": "ed-erase",
+   "base": "erase",
+   "past": "erased",
+   "es": "borrar",
+   "snd": "d",
+   "s": "Erase, erased."
+  },
+  {
+   "id": "ed-fill",
+   "base": "fill",
+   "past": "filled",
+   "es": "llenar",
+   "snd": "d",
+   "s": "Fill, filled."
+  },
+  {
+   "id": "ed-follow",
+   "base": "follow",
+   "past": "followed",
+   "es": "seguir",
+   "snd": "d",
+   "s": "Follow, followed."
+  },
+  {
+   "id": "ed-hurry",
+   "base": "hurry",
+   "past": "hurried",
+   "es": "darse prisa",
+   "snd": "d",
+   "s": "Hurry, hurried."
+  },
+  {
+   "id": "ed-listen",
+   "base": "listen",
+   "past": "listened",
+   "es": "escuchar",
+   "snd": "d",
+   "s": "Listen, listened."
+  },
+  {
+   "id": "ed-live",
+   "base": "live",
+   "past": "lived",
+   "es": "vivir",
+   "snd": "d",
+   "s": "Live, lived."
+  },
+  {
+   "id": "ed-love",
+   "base": "love",
+   "past": "loved",
+   "es": "amar, encantar",
+   "snd": "d",
+   "s": "Love, loved."
+  },
+  {
+   "id": "ed-name",
+   "base": "name",
+   "past": "named",
+   "es": "poner nombre",
+   "snd": "d",
+   "s": "Name, named."
+  },
+  {
+   "id": "ed-open",
+   "base": "open",
+   "past": "opened",
+   "es": "abrir",
+   "snd": "d",
+   "s": "Open, opened."
+  },
+  {
+   "id": "ed-order",
+   "base": "order",
+   "past": "ordered",
+   "es": "pedir, ordenar",
+   "snd": "d",
+   "s": "Order, ordered."
+  },
+  {
+   "id": "ed-plan",
+   "base": "plan",
+   "past": "planned",
+   "es": "planear",
+   "snd": "d",
+   "s": "Plan, planned."
+  },
+  {
+   "id": "ed-play",
+   "base": "play",
+   "past": "played",
+   "es": "jugar, tocar (un instrumento)",
+   "snd": "d",
+   "s": "Play, played."
+  },
+  {
+   "id": "ed-rain",
+   "base": "rain",
+   "past": "rained",
+   "es": "llover",
+   "snd": "d",
+   "s": "Rain, rained."
+  },
+  {
+   "id": "ed-remember",
+   "base": "remember",
+   "past": "remembered",
+   "es": "recordar",
+   "snd": "d",
+   "s": "Remember, remembered."
+  },
+  {
+   "id": "ed-stay",
+   "base": "stay",
+   "past": "stayed",
+   "es": "quedarse",
+   "snd": "d",
+   "s": "Stay, stayed."
+  },
+  {
+   "id": "ed-study",
+   "base": "study",
+   "past": "studied",
+   "es": "estudiar",
+   "snd": "d",
+   "s": "Study, studied."
+  },
+  {
+   "id": "ed-travel",
+   "base": "travel",
+   "past": "travelled",
+   "es": "viajar",
+   "snd": "d",
+   "s": "Travel, travelled."
+  },
+  {
+   "id": "ed-try",
+   "base": "try",
+   "past": "tried",
+   "es": "intentar, probar",
+   "snd": "d",
+   "s": "Try, tried."
+  },
+  {
+   "id": "ed-turn",
+   "base": "turn",
+   "past": "turned",
+   "es": "girar",
+   "snd": "d",
+   "s": "Turn, turned."
+  },
+  {
+   "id": "ed-use",
+   "base": "use",
+   "past": "used",
+   "es": "usar",
+   "snd": "d",
+   "s": "Use, used."
+  }
+ ],
+ "ed": {
+  "t": [
+   "/t/, como en «cat»",
+   "Detrás de un sonido sordo (p, k, f, s, sh, ch), la -ed suena /t/ y no añade sílaba"
+  ],
+  "d": [
+   "/d/, como en «bed»",
+   "Detrás de vocal o de un sonido sonoro (b, g, l, m, n, r, v, z), la -ed suena /d/ y no añade sílaba"
+  ],
+  "id": [
+   "/ɪd/, con una sílaba más",
+   "Solo si el verbo acaba en sonido t o d, la -ed suena /ɪd/"
+  ]
+ }
+}

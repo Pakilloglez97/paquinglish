@@ -15,7 +15,7 @@ const PLAN = {
   bloque: { grammar: { choice: 3, gap: 3, fix: 1, 'transform|translate': 1 }, listening: { audios: 1, dictation: 1 }, writing: { order: 2, 'transform|translate': 2, mini: 1 }, speaking: { repeat: 4, talk: 1 } },
   ronda: { grammar: { choice: 2, gap: 2, fix: 1, 'transform|translate': 1 }, writing: { order: 1, combine: 1 } }
 };
-const MODE = { cinco: '5 minutos', bloque: '', fijos: 'Ejercicios del tema', ronda: 'Ronda al azar', exam: 'Examen', vocab: 'Vocabulario', clase: 'Repaso de mi clase', oir: 'Listening', fallos: 'Mis fallos', lazos: 'Conectores' };
+const MODE = { cinco: '5 minutos', bloque: '', fijos: 'Ejercicios del tema', ronda: 'Ronda al azar', exam: 'Examen', vocab: 'Vocabulario', clase: 'Repaso de mi clase', oir: 'Listening', fallos: 'Mis fallos', lazos: 'Conectores', verbos: 'Verbos' };
 const INFO = { grammar: '8 preguntas mezcladas', listening: 'Audios con preguntas y dictado', writing: 'Ordenar, unir frases y un texto breve', speaking: '4 frases y una respuesta de un minuto' };
 
 let TOPICS = [], EXAMS = [], EX = null, LOG = null, VOC = [], EARS = [], PLACES = [], byId = {}, view = 'inicio', S = null, tick, recState = null, msg = '', picked = [];
@@ -136,7 +136,7 @@ function start(mode, blocks, topic) {
   }
   else if (mode === 'fallos') shuffle(dueIds()).slice(0, 10).forEach(id => add('fallos', id));
   else if (mode === 'oir') [topic, ...(topic.dictation || [])].forEach(x => add('listening', x.id));
-  else if (mode === 'clase' || mode === 'lazos') topic.ids.forEach(id => add(mode === 'clase' ? 'grammar' : 'vocab', id));
+  else if (['clase', 'lazos', 'verbos'].includes(mode)) topic.ids.forEach(id => add(mode === 'clase' ? 'grammar' : 'vocab', id));
   else if (mode === 'fijos') topic.fixed.forEach(id => add('grammar', id));
   else if (mode === 'cinco') {
     const slots = blocks.flatMap(b => Object.entries(plan[b] || {}).flatMap(([k, n]) => Array(n).fill(b + ':' + k))), up = st().cinco?.up && fnext() ? shuffle(slots.map((_, i) => i)).slice(0, UPPER) : [];
@@ -146,7 +146,7 @@ function start(mode, blocks, topic) {
   if (mode === 'vocab') { const ids = pickWords(topic.items || bank('vocab', topic), 10).filter(id => !steps.some(s => s.id === id)); while (steps.length < 10 && ids.length) add('vocab', ids.pop()); steps.splice(0, steps.length, ...shuffle(steps)); }
   if (mode === 'ronda') for (const x of pickFrom(topic.grammar.filter(q => !steps.some(s => s.id === q.id)), 8 - steps.length)) add('grammar', x);
   if (['cinco', 'bloque', 'ronda', 'vocab'].includes(mode)) steps.splice(0, steps.length, ...vary(steps));
-  S = { id: uid(), mode, exam: EX.id, set: mode === 'exam' && topic ? EX.level + '-' + topic : undefined, blocks, topic: TOPICS.includes(topic) ? topic.id : undefined, lazo: mode === 'lazos' ? topic.id : undefined, words: mode === 'vocab' && topic ? topic.id || topic.level : undefined, steps, i: 0, ans: {}, pick: {}, self: {}, over: {}, plays: {}, shown: false, intro: mode === 'exam', left: mode === 'exam' ? part(blocks[0]).min * 60 : 0, at: Date.now() };
+  S = { id: uid(), mode, exam: EX.id, set: mode === 'exam' && topic ? EX.level + '-' + topic : undefined, blocks, topic: TOPICS.includes(topic) ? topic.id : undefined, lazo: mode === 'lazos' ? topic.id : undefined, verbo: mode === 'verbos' ? topic.id : undefined, words: mode === 'vocab' && topic ? topic.id || topic.level : undefined, steps, i: 0, ans: {}, pick: {}, self: {}, over: {}, plays: {}, shown: false, intro: mode === 'exam', left: mode === 'exam' ? part(blocks[0]).min * 60 : 0, at: Date.now() };
   packsFor(); msg = ''; Sound.stop(); go('practica');
 }
 function split(x) {
@@ -399,7 +399,8 @@ function vocabulario() {
 ${all.length ? `<button class="btn" data-a="words" data-v="${lv}">${due ? `Repasar y aprender, ${due} ${due === 1 ? 'pendiente' : 'pendientes'}` : `10 al azar de ${lv}`}</button><div class="two look"><button class="btn alt" data-a="prac" data-v="${lv}">Practicar</button><button class="btn alt" data-a="look">Ver palabras</button></div>
 <div class="rows gap"><button class="row theme" data-a="go" data-v="libreta"><span><b>Mi libreta</b><span class="soft">${mine ? `${mine} ${mine === 1 ? 'palabra tuya' : 'palabras tuyas'}` : 'Apunta tus palabras y lo que significan'}</span></span>${ARROW}</button>
 <button class="row theme" data-a="go" data-v="phrasal"><span><b lang="en">Phrasal verbs</b><span class="soft">${Phrasal.count()}, por partícula, por verbo y al azar</span></span>${ARROW}</button>
-<button class="row theme" data-a="go" data-v="conectores"><span><b>Conectores</b><span class="soft">${Conectores.count()}, para unir ideas, por lo que quieres decir</span></span>${ARROW}</button></div>
+<button class="row theme" data-a="go" data-v="conectores"><span><b>Conectores</b><span class="soft">${Conectores.count()}, para unir ideas, por lo que quieres decir</span></span>${ARROW}</button>
+<button class="row theme" data-a="go" data-v="irregulares"><span><b>Verbos irregulares</b><span class="soft">${Irregulares.count()}, con sus tres formas y lo que significan</span></span>${ARROW}</button></div>
 <label class="field gap"><span>Buscar una situación</span><input type="search" id="tq" data-i="tq" value="${esc(themeQ)}" placeholder="Hotel, médico, una palabra…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
 <div id="themes">${themeList()}</div>` : '<p class="gap">Las palabras de este nivel están en camino.</p>'}</div>`;
 }
@@ -565,12 +566,12 @@ ${S.shown && !free ? feedback(S.i) : ''}${msg ? `<p role="status"><b>${esc(msg)}
 }
 const T0 = () => TOPICS.find(t => t.id === S.topic);
 function resultado() {
-  const exam = S.mode === 'exam', avg = total(), tp = S.topic || (S.mode === 'vocab' ? (S.words === 'pv' ? 'phrasal' : S.words === 'co' ? 'conectores' : VOC.some(t => t.id === S.words) ? S.words : 'vocabulario') : S.mode === 'clase' ? 'clase' : S.mode === 'oir' ? 'oir' : exam ? 'examen' : S.lazo ? 'conectores' : ''), items = b => S.steps.map((s, i) => b && s.b !== b ? '' : detail(s, i)).join('');
+  const exam = S.mode === 'exam', avg = total(), tp = S.topic || (S.mode === 'vocab' ? (S.words === 'pv' ? 'phrasal' : S.words === 'co' ? 'conectores' : VOC.some(t => t.id === S.words) ? S.words : 'vocabulario') : S.mode === 'clase' ? 'clase' : S.mode === 'oir' ? 'oir' : exam ? 'examen' : S.lazo ? 'conectores' : S.verbo ? Irregulares.back(S.verbo) : ''), items = b => S.steps.map((s, i) => b && s.b !== b ? '' : detail(s, i)).join('');
   const wait = S.steps.some((s, i) => !Exam.is(s.k) && score(i) === null), self = S.steps.some(s => isSelf(s.k));
   return `<header class="top"><div class="in stack"><div class="done"><div class="stack"><h1>${exam ? (S.set ? `Examen ${S.set.split('-')[1]} de ${EX.level}` : 'Resultado del examen') : avg === null ? 'Terminado' : S.topic ? (S.mode === 'fijos' ? 'Ejercicios del tema' : 'Ronda al azar') : `Te ha salido un ${cafe(avg) === 'No me lo ponga' ? '«no me lo ponga»' : cafe(avg).toLowerCase()}`.replace(/un (nube|sombra)/, 'una $1')}</h1><p class="big">${avg === null ? (exam ? 'Sin nota' : 'Sin valorar') : exam ? points().join(' de ') : pct(avg)}</p></div>${avg === null || S.topic ? '' : glassBtn(avg)}</div>${avg === null || exam ? '' : `<p>${SAY.end.find(x => avg >= x[0])[1]}</p>`}${exam ? `<p>${avg === null ? '' : `${pct(avg)}. Nota orientativa. `}${S.blocks.some(b => !part(b).marks) ? 'Writing y Speaking no dan puntos: compara lo tuyo con el modelo.' : ''}</p>` : ''}
 ${exam && S.blocks.length > 1 ? `<div>${S.blocks.filter(b => part(b).marks).map(b => `<p>${PAPER[part(b).paper] || ''}${part(b).title.toLowerCase()}: <b>${points([b]).join(' de ')}</b></p>`).join('')}</div>` : ''}${self ? `<p class="soft">${wait ? 'Falta que valores tus respuestas abiertas, más abajo.' : 'Incluye tu propia valoración de las respuestas abiertas.'}</p>` : ''}</div></header>
 <div class="in">${S.topic ? `<div class="meta">${glass(level(T0()))}<p>${goal(T0())}</p></div>` : ''}${S.kept ? '<p class="meta-note">Lo que has escrito está guardado en Mi clase, en «Tus textos».</p>' : ''}${wonBox()}${exam ? S.blocks.map(b => `<section class="gap"><h2>${PAPER[part(b).paper]}${part(b).title.toLowerCase()}: ${esc(part(b).name)}</h2>${Exam.is(part(b).items[0].kind) ? Exam.result(part(b), S) + wrongBtn(S.steps.findIndex(s => s.b === b)) : part(b).items[0].kind === 'kwt' ? items(b) : S.steps.map((s, i) => s.b === b ? corrected(byId[s.id], S.ans[i] || []) + wrongBtn(i) : '').join('')}</section>`).join('') : `<section class="gap">${items()}</section>`}
-<div class="act"><button class="btn" data-a="again">${{ exam: S.set ? 'Repetir este examen' : 'Otro examen al azar', cinco: 'Otros 5 minutos', bloque: 'Otra vez, con otros ejercicios', vocab: 'Otras 10', lazos: 'Otra ronda', clase: 'Otro repaso', oir: 'Otro audio al azar', fallos: dueIds().length ? 'Seguir repasando' : 'Ver mis fallos' }[S.mode] || 'Seguir con una ronda al azar'}</button><button class="btn alt" data-a="go" data-v="${tp || 'inicio'}">${tp === 'vocabulario' ? 'Volver a Vocabulario' : tp === 'clase' ? 'Volver a Mi clase' : tp === 'oir' ? 'Volver a Listening' : tp === 'examen' ? 'Ver los exámenes' : tp === 'conectores' ? 'Volver a Conectores' : tp ? 'Volver al tema' : 'Inicio'}</button></div></div>${note()}`;
+<div class="act"><button class="btn" data-a="again">${{ exam: S.set ? 'Repetir este examen' : 'Otro examen al azar', cinco: 'Otros 5 minutos', bloque: 'Otra vez, con otros ejercicios', vocab: 'Otras 10', lazos: 'Otra ronda', verbos: 'Otra ronda', clase: 'Otro repaso', oir: 'Otro audio al azar', fallos: dueIds().length ? 'Seguir repasando' : 'Ver mis fallos' }[S.mode] || 'Seguir con una ronda al azar'}</button><button class="btn alt" data-a="go" data-v="${tp || 'inicio'}">${tp === 'vocabulario' ? 'Volver a Vocabulario' : tp === 'clase' ? 'Volver a Mi clase' : tp === 'oir' ? 'Volver a Listening' : tp === 'examen' ? 'Ver los exámenes' : tp === 'conectores' ? 'Volver a Conectores' : S.verbo ? 'Volver a los verbos' : tp ? 'Volver al tema' : 'Inicio'}</button></div></div>${note()}`;
 }
 const corrected = (x, a) => `<h3>${esc(x.title)}</h3>${x.gaps.map((g, n) => { const ok = gapOk(g, a[n]), mine = String(a[n] ?? '').trim(); return `<div class="fix ${ok ? 'ok' : ''}"><b>${n + 1}</b><div><p lang="en">${ok ? `<ins>${esc(mine)}</ins>` : `${mine ? `<s>${esc(mine)}</s>` : '<i lang="es">En blanco</i>'} <ins>${esc(g.a[0])}</ins>`}</p><p class="soft">${esc(g.why)}</p></div></div>`; }).join('')}<details><summary>Ver el texto completo</summary><div class="stack" lang="en">${paras(x, n => `<b>${esc(x.gaps[n].a[0])}</b>`)}</div></details>`;
 const open = new Set();
@@ -588,9 +589,9 @@ function detail(s, i) {
   return `<details data-d="${i}" ${open.has(S.id + i) ? 'open' : ''}><summary><span class="pill ${v === null ? '' : v >= .75 ? 'g' : 'b'}">${v === null ? 'Por valorar' : v === 1 ? 'Bien' : v === 0 ? 'Mal' : pct(v)}</span> ${esc(name)}</summary><div class="stack">${h}${wrongBtn(i)}</div></details>`;
 }
 
-const VIEWS = { inicio, cafes, ver, logros: () => Logros.view(), ranking: () => Logros.ranking(), gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
+const VIEWS = { inicio, cafes, ver, logros: () => Logros.view(), ranking: () => Logros.ranking(), gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), irregulares: () => Irregulares.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
 // Cada sección tiene su color, en la cabecera y en los botones
-const SEC = { ranking: 'logros', chat: 'chat', semana: 'semana', elegir: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', examen: 'examen', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
+const SEC = { ranking: 'logros', chat: 'chat', semana: 'semana', elegir: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', irregulares: 'vocabulario', verbos: 'vocabulario', examen: 'examen', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
 function render(top) {
   document.documentElement.dataset.sec = (view === 'practica' ? SEC[S?.mode] : TOPICS.some(t => t.id === view) ? 'gramatica' : VOC.some(t => t.id === view) ? 'vocabulario' : SEC[view]) || '';
   const t = TOPICS.find(t => t.id === view);
@@ -609,7 +610,7 @@ function render(top) {
 // Cada pantalla tiene su #nombre: así funciona el botón Atrás del móvil
 function route() {
   Retos.link();
-  const h = decodeURIComponent(location.hash.slice(1)), v = Phrasal.match(h) ? 'phrasal' : Conectores.match(h) ? 'conectores' : VIEWS[h] || [...TOPICS, ...VOC].some(t => t.id === h) ? h : 'inicio';
+  const h = decodeURIComponent(location.hash.slice(1)), v = Phrasal.match(h) ? 'phrasal' : Conectores.match(h) ? 'conectores' : Irregulares.match(h) ? 'irregulares' : VIEWS[h] || [...TOPICS, ...VOC].some(t => t.id === h) ? h : 'inicio';
   if (v === 'practica' && !S) return go('inicio');
   if (v === 'visita' && !Mapa.active()) return go('bloques');
   if (v !== 'visita') Mapa.stop();
@@ -649,13 +650,13 @@ const A = {
   fijos(v) { start('fijos', ['grammar'], TOPICS.find(t => t.id === v)); }, ronda(v) { start('ronda', ['grammar', 'writing'], TOPICS.find(t => t.id === v)); },
   exam() { start('exam', EX.parts.map(p => p.id).filter(b => picked.includes(b))); },
   xfull(v) { start('exam', EX.parts.map(p => p.id), +v); }, xgo(v) { const s = halves()[`${EX.level}-${v}`]; if (s) { take(s); go('practica'); } },
-  again() { if (S.lazo) return A.lazos(S.lazo); if (S.set) return A.xfull(S.set.split('-')[1]); if (S.mode === 'fallos') return A.fallos(); if (S.mode === 'clase') return A.creview(); if (S.mode === 'oir') return A.oirazar(); if (S.words) return A.words(S.words); const t = TOPICS.find(t => t.id === S.topic); t ? A.ronda(t.id) : start(S.mode, S.blocks); },
+  again() { if (S.lazo) return A.lazos(S.lazo); if (S.verbo) return A.verbos(S.verbo); if (S.set) return A.xfull(S.set.split('-')[1]); if (S.mode === 'fallos') return A.fallos(); if (S.mode === 'clase') return A.creview(); if (S.mode === 'oir') return A.oirazar(); if (S.words) return A.words(S.words); const t = TOPICS.find(t => t.id === S.topic); t ? A.ronda(t.id) : start(S.mode, S.blocks); },
   elevel(v) { st().elevel = v; Store.save(); refresh(); }, oir1(v) { start('oir', ['listening'], byId[v]); },
   oirazar() { A.oir1(pickFrom(EARS.filter(x => x.level === elevel() && x.id !== S?.steps[0].id), 1)[0]); },
   xset(v) { picked = v === 'all' ? EX.parts.map(p => p.id) : v === 'use' ? first() : []; refresh(); }, xlevel(v) { EX = EXAMS.find(e => e.level === v); st().exlevel = v; Store.save(); picked = first(); refresh(); },
   resume() { const s = Store.local.get(SAVED); if (s) { take(s); go('practica'); } },
   discard() { Store.local.set(SAVED, null); refresh(); },
-  leave() { go(S.topic || (S.words === 'pv' ? 'phrasal' : S.words === 'co' || S.lazo ? 'conectores' : S.words ? 'vocabulario' : S.mode === 'exam' ? 'examen' : 'inicio')); },
+  leave() { go(S.topic || (S.verbo && Irregulares.back(S.verbo)) || (S.words === 'pv' ? 'phrasal' : S.words === 'co' || S.lazo ? 'conectores' : S.words ? 'vocabulario' : S.mode === 'exam' ? 'examen' : 'inicio')); },
   begin() { S.intro = false; render(true); },
   next, prev() { if (S.i && S.steps[S.i - 1].b === step().b) { Exam.stop(); Sound.stop(); Sound.stopRecording(); S.i--; msg = ''; render(true); } },
   check() {
@@ -674,13 +675,14 @@ const A = {
   over(v, n) { S.over[n] = true; if (S.done) { st().review[S.steps[n].id] = { step: 0, due: null, at: Date.now() }; saveMarks(); } refresh(); },
   async copy(v) { try { await navigator.clipboard.writeText(S.ans[v]); msg = 'Texto copiado.'; } catch { msg = 'No he podido copiar. Selecciona el texto a mano.'; } refresh(); }
 };
-Object.assign(A, Exam.actions, Clase.actions, Profe.actions, Chat.actions, Practicar.actions, Libreta.actions, Retos.actions, Avisos.actions, Instalar.actions, Mapa.actions, Phrasal.actions, Conectores.actions);
+Object.assign(A, Exam.actions, Clase.actions, Profe.actions, Chat.actions, Practicar.actions, Libreta.actions, Retos.actions, Avisos.actions, Instalar.actions, Mapa.actions, Phrasal.actions, Conectores.actions, Irregulares.actions);
 Clase.init({ head, glass, mix: shuffle, levels: LEVELS, arrow: ARROW, level, complete, goal, learnt, render, refresh, note, topics: () => TOPICS, themes: () => VOC.filter(t => !t.pv), add: x => { byId[x.id] = x; },
   draw: (items, n) => pickFrom(items, n), start: ids => start('clase', ['grammar'], { ids }), go, ears: () => EARS, say(t) { msg = t; refresh(); }, ear: id => byId[id], pickEar: (lv, not) => pickFrom(EARS.filter(x => x.level === lv && x.id !== not), 1)[0] || pickFrom(EARS.filter(x => x.id !== not), 1)[0] });
 Profe.init({ head, mix: shuffle, arrow: ARROW, render, refresh, go, note, view: () => view, say(t) { msg = t; refresh(); }, item: id => byId[id], add: x => { byId[x.id] = x; }, theme: id => VOC.find(t => t.id === id),
   topics: () => TOPICS, themes: () => VOC.filter(t => !t.pv), level: () => st().nivel?.level || TOPICS.find(t => t.id === st().week?.topic)?.level || st().level || 'B2' });
 Logros.init({ head, stat, box, places: () => PLACES, face: i => Art.rank(i) });
 Phrasal.init({ head, sayBtn, levels: LEVELS, refresh, route });
+Irregulares.init({ head, sayBtn, split, go, arrow: ARROW, levels: LEVELS, refresh, pick: (ids, n) => pickFrom(ids.map(id => byId[id]), n), start: (key, ids) => start('verbos', ['vocab'], { id: key, ids }) });
 Conectores.init({ head, row, sayBtn, split, arrow: ARROW, levels: LEVELS, refresh, route, topicOf: id => TOPICS.find(t => t.id === id), start: (k, items) => start('lazos', ['vocab'], { id: k, ids: pickFrom(items, k === 'textos' ? 1 : 8) }) });
 // Practicar y Mi libreta: palabras, memoria y pantallas de siempre
 const words = {
@@ -732,7 +734,8 @@ document.addEventListener('toggle', e => { if (e.target.dataset?.five) fiveOpen 
     Sound.groups(ix.packs);
     // Todo a la vez, para que abra igual de rápido aunque crezca el contenido
     const many = fs => Promise.all((fs || []).map(get)), one = async f => f && get(f);
-    const [topics, exams, chat, voc, log, ears, places, phrasal, linkers] = await Promise.all([many(ix.topics), many(ix.exams), one(ix.chat), many(ix.vocabulary), one(ix.awards), one(ix.listening), one(ix.places), one(ix.phrasal), one(ix.linkers)]);
+    const [topics, exams, chat, voc, log, ears, places, phrasal, linkers, verbs] = await Promise.all([many(ix.topics), many(ix.exams), one(ix.chat), many(ix.vocabulary), one(ix.awards), one(ix.listening), one(ix.places), one(ix.phrasal), one(ix.linkers), one(ix.irregular)]);
+    if (verbs) Irregulares.load(verbs);
     TOPICS = topics; Chat.load(chat); LOG = log; Logros.load(log); EARS = ears.items; PLACES = places?.places || []; VOC = voc.flatMap(v => v.themes);
     // Un nivel puede venir en varios archivos: se juntan sus partes por id
     for (const e of exams) { const was = EXAMS.find(x => x.level === e.level); if (!was) EXAMS.push(e); else for (const p of e.parts) { const q = was.parts.find(x => x.id === p.id); if (q) { q.items.push(...p.items); q.min = Math.max(q.min, p.min); } else was.parts.push(p); } }
@@ -758,7 +761,7 @@ document.addEventListener('toggle', e => { if (e.target.dataset?.five) fiveOpen 
   // Las preguntas abiertas de los temas de vocabulario sirven para hablar y para escribir
   for (const t of VOC) for (const [k, end, extra] of [['talk', 't', {}], ['mini', 'm', { title: 'Contesta por escrito' }]]) t[k + 's'] = (t.talk || []).map((y, i) => byId[`${t.id}-${end}${i + 1}`] = { ...y, ...extra, id: `${t.id}-${end}${i + 1}`, kind: k, pack: 'v-' + t.id, topic: { title: t.title, checklist: ['He usado al menos dos palabras de «' + t.title + '».', 'He repasado los tiempos verbales y la -s de la tercera persona.'] } });
   recent = new Set(st().recent || []);
-  Phrasal.register(byId); Conectores.register(byId);
+  Phrasal.register(byId); Conectores.register(byId); Irregulares.register(byId);
   Clase.register(); Profe.register(); Libreta.register();
   // El chat: lo que se corrige a Loli entra en Mis fallos y en el progreso como cualquier frase de gramática
   const flatTerm = t => flat(t).replace(/^to /, '').trim(), noted = t => (st().libreta || []).some(w => !w.del && flatTerm(w.term) === flatTerm(t));

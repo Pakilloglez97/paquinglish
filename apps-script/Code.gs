@@ -72,7 +72,7 @@ var ACCIONES = {
   },
   load: function (d) {
     var r = conSesion_(d), out = { progress: COLS.slice(-TROZOS).map(function (c) { return r[c].slice(1); }).join(''), email: oculto_(r.email) };
-    if (r.user === DEV) out.dev = siHay_('Sugerencias').filter(function (x) { return !x.vista; }).length;
+    if (r.user === DEV) { var m = marcas_(); out.dev = siHay_('Sugerencias').concat(siHay_('Avisos')).filter(function (x) { return !m(x); }).length; }
     return out;
   },
   save: function (d) {
@@ -131,17 +131,21 @@ var ACCIONES = {
   panel: function (d) {
     soloDev_(d);
     var hoy = Math.floor(Date.now() / 864e5), sem = Math.floor((hoy + 3) / 7);
-    var l = tabla_('Usuarios').rows.map(function (r) { return { r: r, user: r.user, p: leer_(r) }; });
+    var m = marcas_(), l = tabla_('Usuarios').rows.map(function (r) { return { r: r, user: r.user, p: leer_(r) }; });
     return {
-      v: 2, users: l.map(function (x) { return resumen_(x.r, x.p, hoy, sem); }), fallos: fallos_(l), horas: horas_(l, hoy, sem), siempre: siempre_(l),
-      sug: siHay_('Sugerencias').slice(-300).reverse().map(function (x) { return { id: x.id, fecha: x.fecha, user: x.user, texto: x.texto, vista: x.vista ? 1 : 0 }; }),
-      avisos: siHay_('Avisos').slice(-50).reverse().map(function (x) { return { fecha: x.fecha, user: x.user, ejercicio: x.ejercicio, motivo: x.motivo, frase: x.frase, respuesta: x.respuesta, correcta: x.correcta, nota: x.nota }; })
+      v: 3, users: l.map(function (x) { return resumen_(x.r, x.p, hoy, sem); }), fallos: fallos_(l), horas: horas_(l, hoy, sem), siempre: siempre_(l),
+      sug: siHay_('Sugerencias').slice(-300).reverse().map(function (x) { return { id: x.id, fecha: x.fecha, user: x.user, texto: x.texto, estado: m(x), vista: m(x) ? 1 : 0 }; }),
+      avisos: siHay_('Avisos').slice(-300).reverse().map(function (x) { return { id: x.id, estado: m(x), fecha: x.fecha, user: x.user, ejercicio: x.ejercicio, motivo: x.motivo, frase: x.frase, respuesta: x.respuesta, correcta: x.correcta, nota: x.nota }; })
     };
   },
-  sugVista: function (d) {
-    soloDev_(d); var x = siHay_('Sugerencias').filter(function (r) { return r.id === String(d.id); })[0]; if (!x) throw fallo_('Esa sugerencia ya no está.');
-    x.sheet.getRange(x.row, 1, 1, SUG_COLS.length).setNumberFormat('@').setValues([[x.id, x.fecha, x.user, plano_(x.texto), Number(d.v) ? '1' : '']]);
+  // Hecho, descartado o pendiente (''). Sirve para sugerencias y para avisos. No se borra nada
+  marcar: function (d) {
+    soloDev_(d); var id = String(d.id), e = String(d.estado || ''); if (['', 'hecho', 'descartado'].indexOf(e) < 0) throw fallo_('Esa marca no existe.');
+    if (!siHay_('Sugerencias').concat(siHay_('Avisos')).some(function (r) { return r.id === id; })) throw fallo_('Ese mensaje ya no está.');
+    var t = pestana_('Marcas', ['id', 'estado']), x = t.rows.filter(function (r) { return r.id === id; })[0];
+    t.sheet.getRange(x ? x.row : t.rows.length + 2, 1, 1, 2).setNumberFormat('@').setValues([[id, e]]);
   },
+  sugVista: function (d) { ACCIONES.marcar({ token: d.token, id: d.id, estado: Number(d.v) ? 'hecho' : '' }); }, // la usa la web de antes
   // Amigos. Las tres devuelven tu código y tu lista. El código se crea la primera vez que se mira
   amigos: function (d) { return amigosDe_(conSesion_(d).user); },
   amigoNuevo: function (d) {
@@ -269,6 +273,8 @@ function cerrar_(cual) { var t = tabla_('Sesiones'); t.rows.filter(cual).reverse
 
 /* ---------- panel ---------- */
 function soloDev_(d) { if (conSesion_(d).user !== DEV) throw fallo_('Esto no es para tu cuenta.'); }
+// Cómo está cada mensaje del buzón: '', 'hecho' o 'descartado'. Las sugerencias leídas antes de haber marcas cuentan como hechas
+function marcas_() { var o = {}; siHay_('Marcas').forEach(function (r) { o['_' + r.id] = r.estado; }); return function (x) { var e = o['_' + x.id]; return e === undefined ? (x.vista ? 'hecho' : '') : e; }; }
 // Filas de una pestaña que quizá no exista todavía. No la crea
 function siHay_(name) { var ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('HOJA')); return ss.getSheetByName(name) ? tabla_(name).rows : []; }
 // El progreso guardado de una persona, o vacío si no se entiende

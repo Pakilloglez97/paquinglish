@@ -330,7 +330,11 @@ const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4
 
 /* ---------- pantallas ---------- */
 const back = (to, t) => { if (to === 'inicio') { to = tabOf(); t = tabName(to); } return `<button class="back" data-a="go" data-v="${to}">${t}</button>`; }; // «inicio» quiere decir su pestaña
-const head = (h, p = '', to = 'inicio', t = 'Inicio', art = '') => `<header class="top ${art ? 'art' : ''}"><div class="in ${art ? 'withart' : 'stack'}">${back(to, t)}<div class="stack"><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</div>${art}</div></header>`;
+// Títulos como los rótulos de las calles: inicial roja y más grande, menos en las palabras cortas. Un título que empieza por <span> se queda con la letra normal
+const CORTAS = new Set('a al de del el la las los lo y e o u en con por para tu tus su sus mi mis un una and or the of to in for'.split(' '));
+const rotulo = h => { if (h.startsWith('<span')) return `<h1>${h}</h1>`; let n = 0;
+  return `<h1 class="placa${TOPICS.some(t => t.id === view) ? ' chica' : ''}" aria-label="${h.replace(/"/g, '&quot;')}">${h.split(/(\s+)/).map(w => !w.trim() || (n++ && CORTAS.has(w.toLowerCase().replace(/[.,:;!?]+$/, ''))) ? w : w.replace(/^((?:&#?\w+;|[^\p{L}&])*)(\p{L})/u, '$1<i>$2</i>')).join('')}</h1>`; };
+const head = (h, p = '', to = 'inicio', t = 'Inicio', art = '') => `<header class="top ${art ? 'art' : ''}"><div class="in ${art ? 'withart' : 'stack'}">${back(to, t)}<div class="stack">${rotulo(h)}${p ? `<p>${p}</p>` : ''}</div>${art}</div></header>`;
 const ARROW = '<svg class="arr" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>';
 const paso = (k, v, lv) => Escenas.paseo(k, v || 0, v >= 1 ? `${lv} completo` : v > 0 ? `Llevas el ${Math.max(1, Math.floor(v * 100))} % de ${lv}` : `Aquí empieza ${lv}`);
 // El fondo de cada botón del inicio, con el detalle que cambia según lo que llevas
@@ -376,11 +380,11 @@ const tabName = k => TABS.find(t => t[0] === k)[1];
 const tabBar = () => { const on = tabOf(); return `<nav class="barra" aria-label="Pestañas"><div>${TABS.map(([k, t, d]) => `<button data-a="go" data-v="${k}" ${k === on ? `aria-current="${k === view ? 'page' : 'true'}"` : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${t}</span></button>`).join('')}</div></nav>`; };
 // Durante un ejercicio no hay barra, para no salirse sin querer
 const busy = () => (view === 'practica' && !S?.done) || view === 'visita' || !!$('.bar, [data-a=nans]');
-const tabHead = (h, p) => `<header class="top"><div class="in stack"><h1>${h}</h1><p>${p}</p></div></header>`;
+const tabHead = (h, p) => `<header class="top"><div class="in stack">${rotulo(h)}<p>${p}</p></div></header>`;
 const skillTile = (a, v, t, d, f, sec, wide = '') => `<button class="tile ${wide}" data-a="${a}" data-v="${v}" style="background:var(--c-${sec})"><span><b>${t}</b><small>${d}</small></span>${Escenas.fondo(f)}</button>`;
 function inicio() {
   const saved = Store.local.get(SAVED);
-  return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on && !Account.user ? '<button data-a="go" data-v="cuenta">Entrar</button>' : ''}</div></div></header><div class="bahia" style="${Art.reloj()}">${Art.bay()}${Art.nieve()}</div><div class="in hoy">
+  return `<header class="top home"><div class="in"><div class="brand">${rotulo('Paquinglish')}${Account.on && !Account.user ? '<button data-a="go" data-v="cuenta">Entrar</button>' : ''}</div></div></header><div class="bahia" style="${Art.reloj()}">${Art.bay()}${Art.nieve()}</div><div class="in hoy">
 <button class="five" data-a="cinco"><span><b>5 minutos</b><small>Lo que dura un café. Un poco de todo.</small></span>${Escenas.fondo('cinco')}</button>
 ${fiveLevel()}
 ${saved ? `<section class="resume sigue"><div><h3>Dejaste algo a medias</h3><button class="link" data-a="discard">Descartar</button></div><button class="btn" data-a="resume">Continuar</button></section>` : ''}
@@ -497,7 +501,7 @@ const relist = () => { $('#words').innerHTML = wordList(); };
 const BOXES = ['Fallada', 'Empezada', 'Te suena', 'Aprendida', 'Aprendida', 'De memoria'];
 function palabras(t) {
   Sound.load(t.pack); const due = wordsDue(t.items), n = learnt(t.items);
-  return `${head(esc(t.title), `${n} de ${t.items.length} aprendidas. Una palabra cuenta como aprendida cuando la aciertas tres días distintos.`, 'vocabulario', 'Vocabulario')}<div class="in"><div class="act"><button class="btn" data-a="words" data-v="${t.id}">${due ? `Repasar ${due > 7 ? 'y aprender' : due + ' y aprender'}` : '10 al azar'}</button><div class="two"><button class="btn alt" data-a="prac" data-v="${t.id}">Practicar</button><button class="btn alt" data-a="look" data-v="${t.id}">Ver palabras</button></div></div>
+  return `${head(`<span>${esc(t.title)}</span>`, `${n} de ${t.items.length} aprendidas. Una palabra cuenta como aprendida cuando la aciertas tres días distintos.`, 'vocabulario', 'Vocabulario')}<div class="in"><div class="act"><button class="btn" data-a="words" data-v="${t.id}">${due ? `Repasar ${due > 7 ? 'y aprender' : due + ' y aprender'}` : '10 al azar'}</button><div class="two"><button class="btn alt" data-a="prac" data-v="${t.id}">Practicar</button><button class="btn alt" data-a="look" data-v="${t.id}">Ver palabras</button></div></div>
 <section class="rule"><div>${t.items.map(x => `<details><summary><span class="word"><b lang="en">${esc(x.term)}</b><span class="soft">${esc(x.es)}</span></span>${box(x.id) >= 0 ? `<small class="box b${box(x.id)}">${BOXES[box(x.id)]}</small>` : ''}</summary><div class="stack"><div class="ex"><p lang="en">${esc(x.q).replace('___', `<b>${esc(x.a[0])}</b>`)}</p>${sayBtn(full(x), t.pack)}</div>${x.with?.length ? `<p class="soft">Se usa con: <span lang="en">${esc([].concat(x.with).join(', '))}</span></p>` : ''}${x.why ? `<p class="soft">${esc(x.why)}</p>` : ''}${x.oops ? `<p class="soft">Ojo: <s lang="en">${esc(x.oops.bad)}</s> <b lang="en">${esc(x.oops.good)}</b>. ${esc(x.oops.why)}</p>` : ''}</div></details>`).join('')}</div></section>
 ${t.talk?.length ? `<section class="rule"><h2>Ahora tú</h2><p class="soft">Contesta en voz alta o por escrito con palabras del tema.</p><div>${t.talk.map(k => `<details><summary lang="en">${esc(k.q)}</summary><div class="ex"><p class="model" lang="en">${esc(k.model)}</p>${sayBtn(k.model, t.pack)}</div></details>`).join('')}</div></section>` : ''}</div>${note()}`;
 }

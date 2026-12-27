@@ -107,7 +107,7 @@ ${pick ? `<div class="opts" lang="en">${order.map(i => `<button class="opt" data
 
   function view() {
     const x = now(), s = open(x), lv = level(); Sound.load(x.id);
-    return `${api.head(s.done ? esc(x.title) : `${NAME[x.who]} te ha escrito`, x.who === 'nigel' ? (s.done ? 'El último lío de Nigel' : 'Toca lo marcado para ver qué significa.') : (s.done ? 'Corregido por ti' : 'Loli está aprendiendo, como tú. Échale una mano con lo marcado.'))}
+    return `${api.head(s.done ? `<span>${esc(x.title)}</span>` : `${NAME[x.who]} te ha escrito`, x.who === 'nigel' ? (s.done ? 'El último lío de Nigel' : 'Toca lo marcado para ver qué significa.') : (s.done ? 'Corregido por ti' : 'Loli está aprendiendo, como tú. Échale una mano con lo marcado.'))}
 <div class="in chatday">${x.who === 'nigel' ? nigel(x, s) : loli(x, s)}
 ${!s.done && !s.a.length && LEVELS.filter(l => of(l).length).length > 1 ? `<div class="seg three gap" role="group" aria-label="Nivel">${LEVELS.filter(l => of(l).length).map(l => `<button data-a="chlevel" data-v="${l}" aria-pressed="${l === lv}">${l}</button>`).join('')}</div>` : ''}</div>${api.note()}`;
   }

@@ -306,3 +306,8 @@ a[href].out{display:inline-block;padding:10px 0}
 .lpal{background:var(--bg);border-radius:18px;padding:14px 16px 6px}.lpal dl{margin:8px 0 0}.lpal dl>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.lpal dt{font-weight:700}.lpal dd{margin:0}
 @media(min-width:900px){.lee .ira{display:none}.in:has(>.lee[data-tab="0"])>.act>#main[data-a=check]{display:block}}
 .lnum{counter-reset:p}.lnum .q::before{counter-increment:p;content:counter(p) ". "}.lee mark,.lnum+details mark{background:light-dark(#ffe98a,#5c4a00);color:inherit;border-radius:3px;padding:1px 0}
+/* títulos como rótulos de calle (modulo-rotulos). La letra solo tiene mayúsculas */
+@font-face{font-family:Rotulo;src:url(rotulo.woff2) format("woff2");font-display:swap}
+h1.placa,.top.home h1.placa{position:relative;display:inline-block;justify-self:start;background:#faf8f1;color:#1a1714;border-radius:5px;padding:15px 20px 12px;box-shadow:0 2px 5px #0005;font:400 31px/1.2 Rotulo,"Lilita One",sans-serif;letter-spacing:0}
+h1.placa.chica{font-size:min(24px,6.7vw);padding:12px 14px 9px}
+.placa::after{content:"";position:absolute;inset:5px;border:1.5px solid #a59d90;border-radius:6px;pointer-events:none}.placa i{font-style:normal;color:#c4161c;font-size:1.13em;line-height:0}

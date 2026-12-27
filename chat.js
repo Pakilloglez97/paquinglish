@@ -17,13 +17,15 @@ window.Chat = (() => {
   // Dos de William y uno de Loli. Van en orden, y los de Loli se adelantan si su tema está en Mis fallos
   // Cada día uno distinto, aunque el de ayer se quedara sin contestar: ese vuelve cuando se acaban los nuevos.
   // Los que ya han asomado en este móvil se apuntan aparte: { d: hoy, lv: { B1: el de hoy }, past: { id: día en que asomó } }
+  // Los domingos, si el nivel los tiene, toca partido: William desde la grada. Esos días no cuentan para el turno de Loli
+  const sunday = () => (today() + 4) % 7 === 0, games = () => DAYS.filter(x => x.match && C().seen[x.id]).length;
   const KEY = 'paquinglish-chat';
   function choose() {
-    const lv = level(), all = of(lv), seen = C().seen, m = Store.local.get(KEY) || {}, past = m.past ??= {}, day = C().day;
+    const lv = level(), game = sunday() && of(lv).some(x => x.match), all = of(lv).filter(x => !!x.match === game), seen = C().seen, m = Store.local.get(KEY) || {}, past = m.past ??= {}, day = C().day;
     if (m.d !== today()) { m.d = today(); m.lv = {}; }
     const same = all.find(x => x.id === m.lv[lv]); if (same && !seen[same.id]) return same;
     if (day && day.d < today() && !day.done) past[day.id] ??= day.d;
-    const left0 = all.filter(x => past[x.id] && past[x.id] < today() && !seen[x.id]), x = pick(all, seen, past, ((C().n || 0) + left0.length) % 3);
+    const left0 = all.filter(x => past[x.id] && past[x.id] < today() && !seen[x.id]), x = pick(all, seen, past, (Math.max(0, (C().n || 0) - games()) + left0.length) % 3);
     m.lv[lv] = x.id; past[x.id] = today(); Store.local.set(KEY, m); return x;
   }
   function pick(all, seen, past, turn) {
@@ -107,7 +109,7 @@ ${pick ? `<div class="opts" lang="en">${order.map(i => `<button class="opt" data
 
   function view() {
     const x = now(), s = open(x), lv = level(); Sound.load(x.id);
-    return `${api.head(s.done ? `<span>${esc(x.title)}</span>` : `${NAME[x.who]} te ha escrito`, x.who === 'nigel' ? (s.done ? 'El último lío de William' : 'Toca lo marcado para ver qué significa.') : (s.done ? 'Corregido por ti' : 'Loli está aprendiendo, como tú. Échale una mano con lo marcado.'))}
+    return `${api.head(s.done ? `<span>${esc(x.title)}</span>` : `${NAME[x.who]} te ha escrito`, x.who === 'nigel' ? (s.done ? (x.match ? 'Domingo de partido' : 'El último lío de William') : `${x.match ? 'Está en la grada de La Rosaleda. ' : ''}Toca lo marcado para ver qué significa.`) : (s.done ? 'Corregido por ti' : 'Loli está aprendiendo, como tú. Échale una mano con lo marcado.'))}
 <div class="in chatday">${x.who === 'nigel' ? nigel(x, s) : loli(x, s)}
 ${!s.done && !s.a.length && LEVELS.filter(l => of(l).length).length > 1 ? `<div class="seg three gap" role="group" aria-label="Nivel">${LEVELS.filter(l => of(l).length).map(l => `<button data-a="chlevel" data-v="${l}" aria-pressed="${l === lv}">${l}</button>`).join('')}</div>` : ''}</div>${api.note()}`;
   }

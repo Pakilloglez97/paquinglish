@@ -1876,6 +1876,382 @@
    ]
   },
   {
+   "id": "ch-b1-p01",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El abono del vecino",
+   "msgs": [
+    "My neighbour has lent me his [[season ticket]] for La Rosaleda. I'm in my seat, and I'm clapping a lot.",
+    "The lady next to me says it [[kicks off]] in ten minutes. So who are those men? They're watering the grass beautifully."
+   ],
+   "close": [
+    [
+     "loli",
+     "He took a cushion, a blanket and a book. To a football match."
+    ]
+   ],
+   "words": [
+    {
+     "term": "season ticket",
+     "es": "abono de temporada"
+    },
+    {
+     "term": "kick off",
+     "es": "empezar un partido"
+    }
+   ],
+   "replies": [
+    {
+     "t": "They're just the ground staff, William. Save your voice!",
+     "ok": 2,
+     "back": "Too late. I've already asked one for a photo.",
+     "note": "Ground staff: los que cuidan el césped. Save your voice: guárdate la voz."
+    },
+    {
+     "t": "You should wait for the start of the match.",
+     "ok": 1,
+     "back": "I'm good at waiting. I've been to the bank here.",
+     "note": "Correcto, pero algo tieso. Más natural: wait until it kicks off."
+    },
+    {
+     "t": "They're the ground staff. The match doesn't have started.",
+     "ok": 0,
+     "back": "It doesn't have what? A roof?",
+     "note": "Lo que aún no ha pasado: the match hasn't started yet."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b1-p02",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El gol del otro equipo",
+   "msgs": [
+    "Somebody scored, so I jumped up and shouted \"Goal!\" [[at the top of my voice]]. Nobody else did.",
+    "It was the other team. We're losing [[one nil]], and I'm hiding behind a very large man."
+   ],
+   "close": [
+    [
+     "loli",
+     "I heard that silence from the beach."
+    ]
+   ],
+   "words": [
+    {
+     "term": "at the top of your voice",
+     "es": "a voz en grito"
+    },
+    {
+     "term": "one nil",
+     "es": "uno a cero"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Oh no! Which team did you think was ours?",
+     "ok": 2,
+     "back": "The one with the nicer shorts.",
+     "note": "Which team did you think was ours?: cuál creías que era el nuestro. Y which, porque solo hay dos para elegir."
+    },
+    {
+     "t": "You must learn the colours of your team.",
+     "ok": 1,
+     "back": "I know the colours. I just forget who's wearing them.",
+     "note": "Correcto, pero must suena a orden. Entre amigos, you should learn your team's colours."
+    },
+    {
+     "t": "We lose one zero for your fault?",
+     "ok": 0,
+     "back": "My fault? I only shouted. I didn't kick anything!",
+     "note": "En fútbol, cero es nil. Y por tu culpa: because of you."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b1-p03",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Qué partido más corto",
+   "msgs": [
+    "What a quick match! Forty-five minutes, no goals, and then everybody got up. So I [[headed home]].",
+    "I'm on the bus, and the driver says it was only [[half-time]]. Why didn't anyone tell me?"
+   ],
+   "close": [
+    [
+     "loli",
+     "My uncle leaves at half-time too, but he does it on purpose."
+    ]
+   ],
+   "words": [
+    {
+     "term": "head home",
+     "es": "irse para casa"
+    },
+    {
+     "term": "half-time",
+     "es": "el descanso de un partido"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Get off and run! You'll miss the second half!",
+     "ok": 2,
+     "back": "I'm running. It's a long way when you've had two ice creams.",
+     "note": "Get off: bajarse del autobús. Miss algo: perdérselo."
+    },
+    {
+     "t": "You can go back and see the other half.",
+     "ok": 1,
+     "back": "The other half of the bus?",
+     "note": "Correcto, pero en un partido se llama the second half."
+    },
+    {
+     "t": "Come back! It lacks the second part.",
+     "ok": 0,
+     "back": "What does it lack? Goals?",
+     "note": "Falta el segundo tiempo: there's still the second half."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b1-p04",
+   "level": "B1",
+   "who": "nigel",
+   "title": "Encarni",
+   "msgs": [
+    "The lady next to me is called Encarni. She watches the match and listens to it on the radio [[at the same time]].",
+    "She's given me one of her earphones. Now, when she [[jumps up]], I have to jump up too."
+   ],
+   "close": [
+    [
+     "loli",
+     "Encarni has had that seat since before I was born. Do everything she says."
+    ]
+   ],
+   "words": [
+    {
+     "term": "at the same time",
+     "es": "a la vez"
+    },
+    {
+     "term": "jump up",
+     "es": "levantarse de un salto"
+    }
+   ],
+   "replies": [
+    {
+     "t": "It sounds like you've got the best seat there!",
+     "ok": 2,
+     "back": "I have. She's also got crisps.",
+     "note": "It sounds like + frase: parece que, por lo que me cuentas."
+    },
+    {
+     "t": "She is a very kind woman, I think.",
+     "ok": 1,
+     "back": "She is. She shouts like a lion, but she's kind.",
+     "note": "Correcto. Suele ir delante: I think she's very kind."
+    },
+    {
+     "t": "How is she? Nice or serious?",
+     "ok": 0,
+     "back": "She's fine, thank you. Her knee hurts a bit.",
+     "note": "Cómo es alguien: what's she like? How is she? pregunta qué tal está."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b1-p05",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El portero",
+   "msgs": [
+    "Our goalkeeper looked lonely, so I [[waved at]] him. He waved back!",
+    "Then he [[let in]] a goal. The whole stand is looking at me now."
+   ],
+   "close": [
+    [
+     "loli",
+     "I know his mother. She'd like to have a word with you."
+    ]
+   ],
+   "words": [
+    {
+     "term": "wave at somebody",
+     "es": "saludar a alguien con la mano"
+    },
+    {
+     "term": "let in a goal",
+     "es": "encajar un gol"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Maybe don't wave at anybody until the end.",
+     "ok": 2,
+     "back": "I'm sitting on my hands. It's an order from the lady next to me.",
+     "note": "Maybe don't + verbo: una forma suave y con guasa de decir no lo hagas."
+    },
+    {
+     "t": "You mustn't distract the goalkeeper when there is a match.",
+     "ok": 1,
+     "back": "He started it! He's got a very friendly face.",
+     "note": "Correcto, aunque suena a cartel. Más corto: during a match."
+    },
+    {
+     "t": "Don't distract the doorman!",
+     "ok": 0,
+     "back": "The doorman? He's outside, checking tickets.",
+     "note": "El portero de un equipo es the goalkeeper. Doorman es el de un edificio."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b1-p06",
+   "level": "B1",
+   "who": "nigel",
+   "title": "El penalti",
+   "msgs": [
+    "We've got a [[penalty]]! Everyone around me is too nervous to look. They've all covered their eyes.",
+    "They asked me to tell them what happens. He's [[missed]]. How do I say it?"
+   ],
+   "close": [
+    [
+     "loli",
+     "My whole bar went quiet. Even the seagull."
+    ]
+   ],
+   "words": [
+    {
+     "term": "penalty",
+     "es": "penalti"
+    },
+    {
+     "term": "miss",
+     "es": "fallar un tiro"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Just say it quickly. They'll find out anyway!",
+     "ok": 2,
+     "back": "I said the ball was having a rest behind the goal. They understood.",
+     "note": "Find out: enterarse. Anyway, al final: de todas formas."
+    },
+    {
+     "t": "You have to tell the truth to them.",
+     "ok": 1,
+     "back": "I'm trying. The lady next to me has an umbrella.",
+     "note": "Correcto. Más normal con la persona delante: tell them the truth."
+    },
+    {
+     "t": "He has failed the penalty? What bad leg!",
+     "ok": 0,
+     "back": "His leg's fine. It was the ball that went wrong.",
+     "note": "Fallar un tiro es miss, no fail. Y qué mala pata: what bad luck!"
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b1-p07",
+   "level": "B1",
+   "who": "nigel",
+   "title": "La ola",
+   "msgs": [
+    "The whole stadium is doing a Mexican wave! People [[stand up]] and sit down, one after another.",
+    "It has gone round four times. It always stops when it [[gets to]] me."
+   ],
+   "close": [
+    [
+     "loli",
+     "We have waves here all day, and he's late for those too."
+    ]
+   ],
+   "words": [
+    {
+     "term": "stand up",
+     "es": "ponerse de pie"
+    },
+    {
+     "term": "get to",
+     "es": "llegar a"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Watch the person next to you and copy them.",
+     "ok": 2,
+     "back": "I did. She was only looking for her glasses.",
+     "note": "Copy them: them sirve para una persona sin decir si es él o ella."
+    },
+    {
+     "t": "You need to be faster the next time.",
+     "ok": 1,
+     "back": "My knees said the same thing.",
+     "note": "Se puede decir, pero lo normal es next time, sin the."
+    },
+    {
+     "t": "You must to raise you before.",
+     "ok": 0,
+     "back": "Before what? Before breakfast?",
+     "note": "Ponerse de pie es stand up, y must va sin to: you must stand up sooner."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b1-p08",
+   "level": "B1",
+   "who": "nigel",
+   "title": "En el último minuto",
+   "msgs": [
+    "We've won! We scored [[in the last minute]]! A man I don't know picked me up and kissed my head.",
+    "I've [[lost my voice]] and one shoe. When's the next match?"
+   ],
+   "close": [
+    [
+     "loli",
+     "The shoe is here. Don't ask me how."
+    ]
+   ],
+   "words": [
+    {
+     "term": "in the last minute",
+     "es": "en el último minuto"
+    },
+    {
+     "term": "lose your voice",
+     "es": "quedarse afónico"
+    }
+   ],
+   "replies": [
+    {
+     "t": "See? You're one of us now!",
+     "ok": 2,
+     "back": "I am! I still don't know who scored.",
+     "note": "One of us: uno de los nuestros."
+    },
+    {
+     "t": "I'm glad that the match was good for you.",
+     "ok": 1,
+     "back": "Good? I'm ten years older!",
+     "note": "Correcto, pero más natural: I'm glad you enjoyed the match."
+    },
+    {
+     "t": "We have gained! What emotion!",
+     "ok": 0,
+     "back": "Gained what? Weight? It was only one sandwich.",
+     "note": "Ganar un partido es win: we've won! Y qué emoción: how exciting!"
+    }
+   ],
+   "match": 1
+  },
+  {
    "id": "ch-b2-n01",
    "level": "B2",
    "who": "nigel",
@@ -3774,6 +4150,382 @@
      "wrong": "to give"
     }
    ]
+  },
+  {
+   "id": "ch-b2-p01",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El experto de la radio",
+   "msgs": [
+    "A radio reporter at the stadium asked me to [[sum up]] the first half. I'd spent it looking for my glasses.",
+    "I said it was \"[[a game of two halves]]\". They want me back next week."
+   ],
+   "close": [
+    [
+     "loli",
+     "My father turned the radio up. Then he turned it off."
+    ]
+   ],
+   "words": [
+    {
+     "term": "sum up",
+     "es": "resumir"
+    },
+    {
+     "term": "a game of two halves",
+     "es": "un partido con dos partes muy distintas (frase muy de comentarista)"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You do realise everybody says that?",
+     "ok": 2,
+     "back": "Exactly. I fitted in perfectly.",
+     "note": "You do realise: ese do refuerza. Eres consciente de que…, ¿no?"
+    },
+    {
+     "t": "That is a very typical phrase in football.",
+     "ok": 1,
+     "back": "Typical? I thought I'd invented it.",
+     "note": "Correcto. Para una frase tan gastada hay palabra: that's such a cliché."
+    },
+    {
+     "t": "You have a lot of face, William!",
+     "ok": 0,
+     "back": "Nobody saw my face. It was radio.",
+     "note": "Tener mucha cara es have a nerve: you've got a nerve!"
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b2-p02",
+   "level": "B2",
+   "who": "nigel",
+   "title": "De cabeza",
+   "msgs": [
+    "One of our defenders has just scored with his head. What a goal! I was [[over the moon]].",
+    "The lady next to me says it was an [[own goal]]. Whose own goal?"
+   ],
+   "close": [
+    [
+     "loli",
+     "Poor man. I'm going to send him some sardines."
+    ]
+   ],
+   "words": [
+    {
+     "term": "over the moon",
+     "es": "loco de contento"
+    },
+    {
+     "term": "own goal",
+     "es": "gol en propia puerta"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Ours, William. He put it in the wrong net!",
+     "ok": 2,
+     "back": "Ah. That explains why nobody hugged him.",
+     "note": "The wrong net: la portería que no era. Wrong + nombre vale para casi todo."
+    },
+    {
+     "t": "He scored a goal against his own team.",
+     "ok": 1,
+     "back": "Is that allowed?",
+     "note": "Correcto y muy claro. Más corto: he scored an own goal."
+    },
+    {
+     "t": "He has marked in his own door.",
+     "ok": 0,
+     "back": "He wrote on a door? During the match?",
+     "note": "Marcar un gol es score, y la portería, the goal o the net: he's put it in his own net."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b2-p03",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El abrazo",
+   "msgs": [
+    "We scored! I hugged a complete stranger. Then the referee went to look at a little screen.",
+    "Six minutes later, they've [[ruled it out]]. Do I have to [[take back]] the hug?"
+   ],
+   "close": [
+    [
+     "loli",
+     "That's my cousin Manolo. He hugs people when we lose as well."
+    ]
+   ],
+   "words": [
+    {
+     "term": "rule something out",
+     "es": "anular, descartar algo"
+    },
+    {
+     "term": "take something back",
+     "es": "retirar algo, echarse atrás"
+    }
+   ],
+   "replies": [
+    {
+     "t": "No, the goal doesn't count, but the hug does.",
+     "ok": 2,
+     "back": "Good, because he's still holding on.",
+     "note": "Count: valer, contar. Y does evita repetir el verbo."
+    },
+    {
+     "t": "It isn't necessary to cancel the hug.",
+     "ok": 1,
+     "back": "I'll let him know. He's crying on my jacket.",
+     "note": "Correcto, pero suena a oficina. Hablando: you don't have to take it back."
+    },
+    {
+     "t": "They have cancelled us the goal!",
+     "ok": 0,
+     "back": "Cancelled? Like a flight?",
+     "note": "Anular un gol es rule it out o disallow it: they've disallowed our goal!"
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b2-p04",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El cambio",
+   "msgs": [
+    "When a player [[comes off]], he waves and everyone claps. What a lovely custom!",
+    "So I waved when I got up to go to the toilet. The whole row [[gave me a round of applause]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "They clapped because he'd stopped asking questions."
+    ]
+   ],
+   "words": [
+    {
+     "term": "come off",
+     "es": "salir del campo, ser sustituido"
+    },
+    {
+     "term": "give somebody a round of applause",
+     "es": "darle un aplauso a alguien"
+    }
+   ],
+   "replies": [
+    {
+     "t": "And who came on for you?",
+     "ok": 2,
+     "back": "A boy called Dani. He's got better knees than me.",
+     "note": "Come on, en un partido: salir al campo. For you: en tu lugar."
+    },
+    {
+     "t": "Did another person sit in your place?",
+     "ok": 1,
+     "back": "Yes, and he finished my crisps.",
+     "note": "Correcto. En fútbol tendría más gracia: who came on for you?"
+    },
+    {
+     "t": "And by who did they change you?",
+     "ok": 0,
+     "back": "By the toilets, more or less.",
+     "note": "Cambiar a uno por otro es replace with: who did they replace you with?"
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b2-p05",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El tambor",
+   "msgs": [
+    "The man with the drum went to get a drink and asked me to [[stand in for]] him.",
+    "That was an hour ago. I've [[got the hang of it]], but if I stop, the whole stand goes quiet."
+   ],
+   "close": [
+    [
+     "loli",
+     "So that was him. My grandmother rang from Australia to ask about the noise."
+    ]
+   ],
+   "words": [
+    {
+     "term": "stand in for somebody",
+     "es": "sustituir a alguien un rato"
+    },
+    {
+     "term": "get the hang of something",
+     "es": "cogerle el truco a algo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Whatever you do, don't speed up!",
+     "ok": 2,
+     "back": "Too late. They've sung everything they know.",
+     "note": "Whatever you do: hagas lo que hagas. Speed up: acelerar."
+    },
+    {
+     "t": "You mustn't stop playing the drum.",
+     "ok": 1,
+     "back": "My arms don't agree with you.",
+     "note": "Correcto. Con más vida: whatever you do, don't stop!"
+    },
+    {
+     "t": "You have to follow playing!",
+     "ok": 0,
+     "back": "Follow whom? They're all following me!",
+     "note": "Seguir haciendo algo es keep + -ing: you have to keep playing!"
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b2-p06",
+   "level": "B2",
+   "who": "nigel",
+   "title": "La quiniela",
+   "msgs": [
+    "I [[filled in]] a football coupon. I didn't know any of the teams, so I picked the ones with nice names.",
+    "I only [[got one wrong]], and it was ours. I'd bet against us. The lady next to me has just seen it."
+   ],
+   "close": [
+    [
+     "loli",
+     "Never leave a piece of paper near Encarni. She reads everything."
+    ]
+   ],
+   "words": [
+    {
+     "term": "fill in",
+     "es": "rellenar un impreso"
+    },
+    {
+     "term": "get something wrong",
+     "es": "equivocarse en algo, fallarlo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You'd better buy her a drink at half-time.",
+     "ok": 2,
+     "back": "I've bought her three. She still won't look at me.",
+     "note": "You'd better + verbo sin to: más te vale. Lleva un aviso dentro."
+    },
+    {
+     "t": "I would hide that paper if I were you.",
+     "ok": 1,
+     "back": "I ate it. It seemed the safest thing.",
+     "note": "Correcto, pero ya es tarde: lo ha visto. If I were you pega para dar consejos."
+    },
+    {
+     "t": "How have you bet in our against?",
+     "ok": 0,
+     "back": "Our against? Where's that?",
+     "note": "En nuestra contra es against us: how could you bet against us?"
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b2-p07",
+   "level": "B2",
+   "who": "nigel",
+   "title": "El delantero",
+   "msgs": [
+    "I said, rather loudly, that our striker looked [[out of shape]]. And that his haircut was silly.",
+    "The lady in front [[turned round]]. She's his mother. She cuts his hair."
+   ],
+   "close": [
+    [
+     "loli",
+     "She comes here on Fridays. The haircut really is silly."
+    ]
+   ],
+   "words": [
+    {
+     "term": "out of shape",
+     "es": "en baja forma"
+    },
+    {
+     "term": "turn round",
+     "es": "darse la vuelta, volverse"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Quick, say something nice about him!",
+     "ok": 2,
+     "back": "I said he had a lovely name. Then I got it wrong.",
+     "note": "Quick, para meter prisa, así, sin más. Y something nice, sin of."
+    },
+    {
+     "t": "You have to ask her for forgiveness.",
+     "ok": 1,
+     "back": "On my knees? There's no room between the seats.",
+     "note": "Correcto, pero muy solemne. Lo normal: you should apologise to her."
+    },
+    {
+     "t": "You want that the earth swallows you, no?",
+     "ok": 0,
+     "back": "It wouldn't want me. I'm full of crisps.",
+     "note": "Want va con to: you want the ground to swallow you up, don't you?"
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-b2-p08",
+   "level": "B2",
+   "who": "nigel",
+   "title": "Salir antes de tiempo",
+   "msgs": [
+    "We were losing two nil with five minutes to go, so I left early to [[beat the traffic]].",
+    "I heard three huge cheers from the car park. We've [[come from behind]] to win, and I was looking at a wall."
+   ],
+   "close": [
+    [
+     "loli",
+     "And there was no traffic. Everybody else was inside."
+    ]
+   ],
+   "words": [
+    {
+     "term": "beat the traffic",
+     "es": "evitar el atasco saliendo antes"
+    },
+    {
+     "term": "come from behind",
+     "es": "remontar"
+    }
+   ],
+   "replies": [
+    {
+     "t": "That'll teach you to leave early!",
+     "ok": 2,
+     "back": "Never again. I'm going to sleep here.",
+     "note": "That'll teach you to…: así aprenderás a no… Ojo, que en inglés va sin not."
+    },
+    {
+     "t": "It's a pity that you didn't see the goals.",
+     "ok": 1,
+     "back": "I could describe the wall, if you like.",
+     "note": "Correcto. Más hablado: what a shame you missed the goals!"
+    },
+    {
+     "t": "This passes you for going before.",
+     "ok": 0,
+     "back": "What passed me? The traffic?",
+     "note": "Eso te pasa por irte antes: that's what you get for leaving early."
+    }
+   ],
+   "match": 1
   },
   {
    "id": "ch-c1-n01",
@@ -5683,6 +6435,382 @@
      "wrong": "You must to know"
     }
    ]
+  },
+  {
+   "id": "ch-c1-p01",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El intérprete",
+   "msgs": [
+    "I've been interpreting between Encarni, who sits next to me, and an away fan. I may have [[toned it down]] a little.",
+    "She said something about his grandmother's goat. I translated it as \"have a safe journey\". They've really [[hit it off]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "I know exactly what she said about the goat. He'd better be sitting down when he finds out."
+    ]
+   ],
+   "words": [
+    {
+     "term": "tone something down",
+     "es": "suavizar, rebajar el tono de algo"
+    },
+    {
+     "term": "hit it off",
+     "es": "caerse bien desde el principio"
+    }
+   ],
+   "replies": [
+    {
+     "t": "You've missed your calling. You should have been a diplomat.",
+     "ok": 2,
+     "back": "I'd have started a war by Tuesday.",
+     "note": "Miss your calling: equivocarse de profesión. Lo tuyo era otra cosa."
+    },
+    {
+     "t": "You have invented the whole translation.",
+     "ok": 1,
+     "back": "I prefer the word \"enriched\".",
+     "note": "Correcto. Inventarse algo que no es verdad, mejor make up: you've made the whole thing up."
+    },
+    {
+     "t": "What left hand you have with the people!",
+     "ok": 0,
+     "back": "My left hand's holding the crisps.",
+     "note": "Tener mano izquierda es be tactful, o have a way with people: you've got a way with people."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-c1-p02",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El palco",
+   "msgs": [
+    "I took a wrong turn and found myself in the directors' box. There were prawns, so I did my best to [[blend in]].",
+    "Someone asked me to [[weigh in]] on a new player. I said he had kind eyes. They're signing him tomorrow."
+   ],
+   "close": [
+    [
+     "loli",
+     "He brought me back a prawn in a napkin. I've had worse Sundays."
+    ]
+   ],
+   "words": [
+    {
+     "term": "blend in",
+     "es": "pasar desapercibido, mimetizarse"
+    },
+    {
+     "term": "weigh in (on something)",
+     "es": "dar tu opinión en una discusión"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Get out while the going's good!",
+     "ok": 2,
+     "back": "I can't possibly. They're bringing pudding.",
+     "note": "While the going's good: mientras las cosas van bien, antes de que se tuerzan."
+    },
+    {
+     "t": "You should leave before they discover you.",
+     "ok": 1,
+     "back": "They've already given me a badge. I'm \"Mr Williams\".",
+     "note": "Correcto. Más natural, before they find you out o before you get caught."
+    },
+    {
+     "t": "You have entered by the face!",
+     "ok": 0,
+     "back": "By the side door, actually.",
+     "note": "Entrar por la cara es blag your way in: you've blagged your way in!"
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-c1-p03",
+   "level": "C1",
+   "who": "nigel",
+   "title": "La mascota",
+   "msgs": [
+    "The person inside the mascot has flu, and apparently I'm the right height. I've been [[roped into]] it.",
+    "[[To make matters worse]], I can't see a thing. I've just hugged the corner flag. For quite a while."
+   ],
+   "close": [
+    [
+     "loli",
+     "The children say he's the best one they've ever had. He fell over four times."
+    ]
+   ],
+   "words": [
+    {
+     "term": "be roped into something",
+     "es": "que te líen para hacer algo"
+    },
+    {
+     "term": "to make matters worse",
+     "es": "para colmo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "I'd pay good money to see that.",
+     "ok": 2,
+     "back": "You can see it for free. It's on the big screen, on a loop.",
+     "note": "Pay good money: pagar lo que haga falta. Se dice sobre todo con guasa."
+    },
+    {
+     "t": "It must be very hot inside of the costume.",
+     "ok": 1,
+     "back": "I've lost two kilos and a contact lens.",
+     "note": "Correcto, aunque aquí basta con inside. Y con más fuerza: it must be boiling in there."
+    },
+    {
+     "t": "Of what are you disguised?",
+     "ok": 0,
+     "back": "Of wool, mostly.",
+     "note": "De qué vas vestido, en una fiesta o así: what are you dressed up as?"
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-c1-p04",
+   "level": "C1",
+   "who": "nigel",
+   "title": "Una frase para todo",
+   "msgs": [
+    "Nil nil, so I'm answering work emails from my seat. I'm afraid the players' interviews have [[rubbed off on]] me.",
+    "My boss asked about the report. I wrote that the lads had [[given it their all]] and we'd learn from it."
+   ],
+   "close": [
+    [
+     "loli",
+     "I asked him to pay his bill. He said he'd have to watch the replay first."
+    ]
+   ],
+   "words": [
+    {
+     "term": "rub off on somebody",
+     "es": "pegársele a alguien, una costumbre"
+    },
+    {
+     "term": "give it your all",
+     "es": "darlo todo, dejarse la piel"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Well, at the end of the day, it's results that count.",
+     "ok": 2,
+     "back": "Funny. That's word for word what my boss said.",
+     "note": "At the end of the day: a fin de cuentas. Y it's… that, para poner el foco en los resultados."
+    },
+    {
+     "t": "The most important thing is that you have tried.",
+     "ok": 1,
+     "back": "That's not what it says in my contract.",
+     "note": "Correcto, pero el tópico inglés es otro: it's the taking part that counts."
+    },
+    {
+     "t": "At the final, the important is to participate.",
+     "ok": 0,
+     "back": "Which final? Are we in it?",
+     "note": "Al final es in the end, y lo importante, the important thing. The important, a secas, no existe."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-c1-p05",
+   "level": "C1",
+   "who": "nigel",
+   "title": "La lista de Encarni",
+   "msgs": [
+    "Encarni's at a wedding, so I'm to shout at the referee [[on her behalf]]. Every ten minutes. She's left me a list.",
+    "I've got as far as number three. Number four is a bit [[below the belt]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "Number four is mine. I'm rather proud of it."
+    ]
+   ],
+   "words": [
+    {
+     "term": "on somebody's behalf",
+     "es": "en nombre de alguien"
+    },
+    {
+     "term": "below the belt",
+     "es": "de mal gusto, que es un golpe bajo"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Go on, then. I'm all ears.",
+     "ok": 2,
+     "back": "I can't. There's a small boy behind me, taking notes.",
+     "note": "I'm all ears: soy todo oídos. Go on, then: venga, suéltalo."
+    },
+    {
+     "t": "I would like to know what number four says.",
+     "ok": 1,
+     "back": "So would the referee. He's come over to ask.",
+     "note": "Correcto y muy formal. Entre amigos: go on, what's number four?"
+    },
+    {
+     "t": "Don't leave me with the honey in the lips!",
+     "ok": 0,
+     "back": "Honey? No, no, it's much worse than honey.",
+     "note": "Dejar con la miel en los labios: don't leave me hanging!"
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-c1-p06",
+   "level": "C1",
+   "who": "nigel",
+   "title": "La paloma",
+   "msgs": [
+    "Nil nil. It was [[excruciating]]. Then a pigeon landed on the pitch and got the biggest cheer of the day.",
+    "By the end, we were all [[rooting for]] the pigeon. It saw more of the ball than our midfield."
+   ],
+   "close": [
+    [
+     "loli",
+     "That pigeon comes here too. It doesn't pay either."
+    ]
+   ],
+   "words": [
+    {
+     "term": "excruciating",
+     "es": "insufrible"
+    },
+    {
+     "term": "root for somebody",
+     "es": "animar a alguien, ir con él"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Sounds as if they should sign the pigeon.",
+     "ok": 2,
+     "back": "The lady next to me has already written to the club.",
+     "note": "Sounds as if, sin it: así se habla. Sign: fichar."
+    },
+    {
+     "t": "It seems that the pigeon was the best player.",
+     "ok": 1,
+     "back": "It never stopped running. I can't say that about the others.",
+     "note": "Correcto. En fútbol hay fórmula: the pigeon was man of the match."
+    },
+    {
+     "t": "What a roll of match!",
+     "ok": 0,
+     "back": "A roll? Cheese, please, if you're going.",
+     "note": "Qué rollo es what a bore! Roll, en un campo de fútbol, es un bocadillo."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-c1-p07",
+   "level": "C1",
+   "who": "nigel",
+   "title": "Atención, por favor",
+   "msgs": [
+    "They read out a number plate over the tannoy. Someone had blocked the exit. We all [[tutted]]. I tutted loudest.",
+    "It was the car I'd borrowed. I've just walked down ninety steps to a [[slow handclap]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "It was my car. He'd told me it was for \"something cultural\"."
+    ]
+   ],
+   "words": [
+    {
+     "term": "tut",
+     "es": "chasquear la lengua en señal de desaprobación"
+    },
+    {
+     "term": "slow handclap",
+     "es": "palmas lentas, de guasa o de protesta"
+    }
+   ],
+   "replies": [
+    {
+     "t": "There's nothing like a discreet exit, is there?",
+     "ok": 2,
+     "back": "Someone asked me to sign their ticket.",
+     "note": "There's nothing like…: no hay nada como… Ironía fina, y la coletilla la remata."
+    },
+    {
+     "t": "You had to go down in front of everybody? How horrible.",
+     "ok": 1,
+     "back": "Ninety steps. I counted them. So did they.",
+     "note": "Correcto. Con más empatía: I'd have died of embarrassment."
+    },
+    {
+     "t": "What alien shame!",
+     "ok": 0,
+     "back": "Aliens would have parked better.",
+     "note": "Vergüenza ajena es second-hand embarrassment. Para decir que la sientes: I'm cringing for you."
+    }
+   ],
+   "match": 1
+  },
+  {
+   "id": "ch-c1-p08",
+   "level": "C1",
+   "who": "nigel",
+   "title": "El asiento",
+   "msgs": [
+    "My neighbour wants his season ticket back. I've grown rather [[attached to]] that seat.",
+    "And to Encarni, who sits next to me. If she knew, I'd [[never hear the end of it]]."
+   ],
+   "close": [
+    [
+     "loli",
+     "Encarni rang to ask if he was coming back. She said it was about the crisps."
+    ]
+   ],
+   "words": [
+    {
+     "term": "be attached to something",
+     "es": "tenerle cariño a algo"
+    },
+    {
+     "term": "never hear the end of it",
+     "es": "que te lo recuerden toda la vida"
+    }
+   ],
+   "replies": [
+    {
+     "t": "Have you thought about getting one of your own?",
+     "ok": 2,
+     "back": "Encarni has. She's been in the queue since six. The seat next to hers.",
+     "note": "Have you thought about + -ing: sugerir con tacto. One of your own: uno tuyo."
+    },
+    {
+     "t": "You could buy your own season ticket.",
+     "ok": 1,
+     "back": "I looked at the price, and I had to sit down. In the seat.",
+     "note": "Correcto y directo. Con más tacto: have you thought about getting your own?"
+    },
+    {
+     "t": "Buy you one for the next season.",
+     "ok": 0,
+     "back": "You'd buy me one? How generous!",
+     "note": "Buy you one es comprarte uno yo a ti. Cómprate uno: buy yourself one."
+    }
+   ],
+   "match": 1
   }
  ]
 }

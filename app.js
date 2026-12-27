@@ -403,6 +403,7 @@ ${fiveLevel()}
 ${saved ? `<section class="resume sigue"><div><h3>Dejaste algo a medias</h3><button class="link" data-a="discard">Descartar</button></div><button class="btn" data-a="resume">Continuar</button></section>` : ''}
 ${Retos.card()}
 ${Chat.card()}
+${Encuesta.gift()}
 ${Clase.summary()}
 ${Encuesta.card()}
 ${Instalar.card()}</div>`;

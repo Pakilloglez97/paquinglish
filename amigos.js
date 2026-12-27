@@ -25,9 +25,9 @@ window.Amigos = (() => {
   const CAJA = `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="184" rx="70" ry="8" fill="#0003"/><g class="gbox"><path d="M36 92h128v84a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z" fill="#e5322d"/><path d="M36 92h128v14H36z" fill="#b3221f"/><path d="M88 92h24v92H88z" fill="#ffd21f"/></g><g class="glid"><path d="M28 64h144a6 6 0 0 1 6 6v24H22V70a6 6 0 0 1 6-6z" fill="#f0453f"/><path d="M86 64h28v30H86z" fill="#ffd21f"/><path d="M100 62C70 58 48 44 56 28s36 4 44 34zM100 62c30-4 52-18 44-34s-36 4-44 34z" fill="#ffd21f"/><path d="M100 62C82 56 66 46 69 37s22 6 31 25zM100 62c18-6 34-16 31-25s-22 6-31 25z" fill="#d9a500"/><circle cx="100" cy="60" r="9" fill="#ffe36b"/></g></svg>`;
   function regalo() {
     if (!gift || later || Store.state.n.developer || !Account.user || !PLACES.includes(api.view()) || document.querySelector('dialog[open]') || document.activeElement?.matches('input,textarea')) return;
-    window.regaloVisto = true; const d = document.createElement('dialog'), own = Account.user === DEV; d.className = 'regalo'; d.setAttribute('aria-labelledby', 'rg-t');
+    window.regaloVisto = true; const d = document.createElement('dialog'), own = Account.user === DEV; d.className = 'rgdia'; d.setAttribute('aria-labelledby', 'rg-t');
     d.innerHTML = `<div class="stack"><h2 id="rg-t" tabindex="-1">Tienes un regalo</h2><p>${own ? 'Por tu primer amigo en la app.' : 'De quien hace la app, porque ya sois amigos.'}</p><button class="rgcaja" aria-label="Abrir el regalo">${CAJA}</button><p><b>Tócalo para abrirlo</b></p></div><button class="link rgno">Ahora no</button>`;
-    d.querySelector('.rgno').onclick = () => d.close(); d.onclose = () => { later = true; d.remove(); }; d.querySelector('.rgcaja').onclick = () => abre(d); document.body.append(d); d.showModal(); d.querySelector('h2').focus();
+    d.querySelector('.rgno').onclick = () => d.close(); d.onclose = () => { later = true; d.remove(); if (PLACES.includes(api.view())) api.refresh(); }; d.querySelector('.rgcaja').onclick = () => abre(d); document.body.append(d); d.showModal(); d.querySelector('h2').focus();
   }
   function abre(d) {
     if (d.classList.contains('open')) return; d.classList.add('open'); gift = false;
@@ -35,7 +35,7 @@ window.Amigos = (() => {
     const mine = won.find(a => a.id === 'developer'), more = won.filter(a => a !== mine).map(a => a.name);
     setTimeout(() => {
       d.querySelector('.stack').innerHTML = `<p class="rgsec">Logro secreto</p><h2 id="rg-t" tabindex="-1">${esc(mine?.name || 'Agrega al developer')}</h2>${Art.rank(Store.state.cat || 0)}<p>${Account.user === DEV ? 'Ya tienes a tu primer amigo en Paquinglish.' : 'Quien hace la app y tú ya sois amigos.'}</p>${more.length ? `<p>También has conseguido: <b>${more.map(esc).join(', ')}</b></p>` : ''}${up ? `<p>Subes a <b>${esc(api.cats()[Store.state.cat].name)}</b></p>` : ''}<button class="btn">¡Toma ya!</button>${Logros.confeti()}`;
-      d.querySelector('.rgno').remove(); d.querySelector('.btn').onclick = () => { d.close(); if (PLACES.includes(api.view())) api.refresh(); }; d.querySelector('h2').focus();
+      d.querySelector('.rgno').remove(); d.querySelector('.btn').onclick = () => { d.close(); }; d.querySelector('h2').focus();
     }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 750);
   }
   // Se mira al abrir la app, cuando ya ha llegado el progreso de la cuenta, y al volver a ella pasado un rato

@@ -24,6 +24,13 @@
     p('M-60 0h200v-12H-46z', 'var(--quay)') + r(-28, -34, 56, 22, 'var(--white)') + r(-28, -34, 15, 22, 'var(--white2)') + r(-30, -37, 60, 4, 'var(--coral)') + r(-18, -54, 36, 17, 'var(--white)') + r(-18, -54, 10, 17, 'var(--white2)') + r(-20, -57, 40, 4, 'var(--coral)') +
     p('M-11-57-7-112H7L11-57z', 'var(--white)') + p('M-11-57-7-112H-2L-4-57z', 'var(--white2)') + r(-11, -116, 22, 5, 'var(--stone3)') + r(-5, -128, 10, 12, 'var(--lamp)') + p('M-7-128Q0-139 7-128z', 'var(--coral)') + r(-2, -30, 6, 18, 'var(--hole)', 'rx="3"') + each([-20, 14], x => r(x, -28, 5, 8, 'var(--win)')) + r(-2, -80, 4, 7, 'var(--win)') + r(-2, -100, 4, 6, 'var(--win)'));
   const jabega = s => g(0, 0, s, p('M-46-14C-40-2-30 4-14 5H18C34 4 44-6 50-24 40-14 32-11 20-11H-22C-34-11-40-12-46-14z', '#fff') + p('M-46-14C-42-6-36-1-28 2H28C38-1 46-11 50-24 40-14 32-11 20-11H-22C-34-11-40-12-46-14z', '#1c6fb8') + p('M-42-9C-32-6-26-6-18-6H22C32-7 40-11 47-18L45-13C38-5 30-3 20-3H-20C-30-3-36-4-42-9z', '#e8503a') + c(37, -11, 3.4, '#fff') + c(37.6, -11, 1.6, '#10202f') + each([-18, -4, 10], x => l(`M${x}-12 ${x - 14} 12`, 'var(--oar,#8a5a33)', 2.4) + c(x + 1, -21, 4, '#c98d62') + p(`M${x - 5}-11Q${x + 1}-22 ${x + 7}-11z`, '#fff')));
+  // En Navidad nieva sobre la bahía, solo en el inicio: del 1 de diciembre al 6 de enero, y vuelve cada año
+  const navidad = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+  function nieve() {
+    if (!navidad()) return ''; const s = Date.now() / 1000, r = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+    // El retraso sale de la hora: si el inicio se vuelve a pintar, cada copo sigue por donde iba
+    return `<div class="nieve" aria-hidden="true">${Array.from({ length: 110 }, (_, i) => { const z = r(i, 1), t = 13 - z * 7 + r(i, 2) * 2; return `<i style="left:${(r(i, 3) * 100).toFixed(1)}%;--y:${(r(i, 6) * 100).toFixed(0)}%;width:${(3.5 + z * 4.5).toFixed(1)}px;opacity:${(.6 + z * .4).toFixed(2)};--x:${((r(i, 4) - .5) * 60).toFixed(0)}px;animation-duration:${t.toFixed(2)}s;animation-delay:${(-((s + r(i, 5) * t) % t)).toFixed(2)}s"></i>`; }).join('')}</div>`;
+  }
   const bay = () => `<svg class="bay" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Dibujo de la bahía de Málaga: Gibralfaro, la Alcazaba, la catedral con una sola torre y La Farola">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset=".5" stop-color="var(--skym)"/><stop offset=".85" stop-color="var(--sky2)"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient></defs>
 ${r(0, 0, 1200, 164, 'url(#sky)')}${c(690, 56, 19, 'var(--sun)')}
@@ -112,7 +119,7 @@ ${r(8, 334, 82, 9, 'var(--road)', 'rx="4" transform="rotate(-9 49 338)"')}<g tra
 ${each([[262, 296], [298, 290], [344, 292], [20, 358], [128, 336]], ([x, y]) => palm(x, y, .42))}<g transform="translate(300 350) scale(.5)">${jabega(1)}</g><g transform="translate(120 382) scale(.42)">${jabega(1)}</g>
 ${each([[30, 392, 26], [186, 362, 30], [250, 346, 22], [252, 384, 34], [336, 372, 16], [200, 390, 20]], ([x, y, w]) => l(`M${x} ${y}h${w}`, 'var(--glint)', 2))}</svg>`;
   window.Art = { kit: { svg, p, r, c, l, g, each, palm, houses, cathedral, castle, farola, jabega, sardine, wheel }, glass, boat, face, person, city,
-    bay, motif: k => MOTIF[k] ? `<span class="motif">${MOTIF[k]()}</span>` : '',
+    bay, nieve, navidad, motif: k => MOTIF[k] ? `<span class="motif">${MOTIF[k]()}</span>` : '',
     // Dibujo del rango dentro de un azulejo redondo
     rank: i => { const [bg, b] = RANK[i] || RANK[0]; return svg(100, 100, `<clipPath id="ra${i}"><circle cx="50" cy="50" r="50"/></clipPath><circle cx="50" cy="50" r="50" fill="${bg}"/><g clip-path="url(#ra${i})"><g transform="translate(8 8) scale(.84)">${b}</g></g>`, 'rk'); }
   };

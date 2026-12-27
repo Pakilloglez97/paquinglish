@@ -356,7 +356,7 @@ ${nx ? `<button class="fiveup" role="switch" aria-checked="${!!up}" data-a="fup"
 }
 function inicio() {
   const due = dueOf(flevel()).length, saved = Store.local.get(SAVED);
-  return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on ? `<button data-a="go" data-v="cuenta">${esc(Account.user || 'Entrar')}</button>` : ''}</div></div></header>${Art.bay()}<div class="in">
+  return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on ? `<button data-a="go" data-v="cuenta">${esc(Account.user || 'Entrar')}</button>` : ''}</div></div></header><div class="bahia">${Art.bay()}${Art.nieve()}</div><div class="in">
 <button class="talk me" data-a="go" data-v="logros">${Art.rank(st().cat)}<span class="bubble"><b>${esc(rank().name)}</b><span>${esc(rank().line)}</span></span></button>
 ${Logros.card()}
 ${Instalar.card()}

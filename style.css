@@ -252,3 +252,11 @@ a[href].out{display:inline-block;padding:10px 0}
 [data-w]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.pista{align-self:center;font-weight:400}
 .vuela{position:fixed;left:0;top:0;z-index:60;margin:0;pointer-events:none;box-shadow:0 8px 20px #0006;cursor:grabbing}.chip.vuela{background:var(--blue);border-color:var(--blue);color:#fff}.coge{opacity:.3}
 .marca{flex:none;border:2px dashed var(--soft);border-radius:10px;box-sizing:border-box}
+
+/* Nieve de Navidad, solo sobre el dibujo del inicio (Art.nieve) */
+.bahia{position:relative;z-index:0}.bahia+.in{position:relative;z-index:1}
+.nieve{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.nieve i{position:absolute;top:0;height:auto;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 2px #0a1a3066;transform:translateY(-12px);animation:nieva linear infinite;will-change:transform}
+@keyframes nieva{0%{transform:translate(0,-12px)}50%{transform:translate(var(--x),150px)}100%{transform:translate(0,312px)}}
+@media(prefers-reduced-motion:reduce){.nieve i{top:var(--y);transform:none}}
+@media(max-width:599px){.nieve i:nth-child(n+51){display:none}}

@@ -10,6 +10,8 @@ var MAX_CUENTAS = 60;          // tope, para que nadie llene la hoja
 var MAX_FALLOS = 5, BLOQUEO_MIN = 15;
 var CODIGO_MIN = 15, CODIGO_INTENTOS = 5, CORREOS_DIA = 5;
 var AVISOS_DIA = 100, AVISOS_TOTAL = 3000;
+var DEV = 'pakilloglez97'; // la única cuenta que ve el panel. No se puede crear desde la app: tiene que existir ya
+var SUG_DIA = 5, SUG_TOTAL = 2000, SUG_LETRAS = 400, SUG_COLS = ['id', 'fecha', 'user', 'texto', 'vista'];
 var SESION_DIAS = 180, TROZO = 45000, TROZOS = 12; // una celda no admite más de 50.000 caracteres
 var COLS = ['user', 'salt', 'pass', 'rec', 'email', 'fails', 'lock', 'rcode', 'rexp', 'rtries', 'pmail', 'mcode', 'mexp', 'mtries', 'sday', 'sn', 'created', 'logros', 'cat'].concat(Array.apply(null, Array(TROZOS)).map(function (_, i) { return 'p' + (i + 1); }));
 var GENERICO = 'Usuario, contraseña o código incorrectos.';
@@ -35,7 +37,7 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
     // Mirar no espera turno; escribir, sí
-    if (['load', 'ranking'].indexOf(d.action) < 0 && !(d.action === 'reto' && d.n === undefined) && !lock.tryLock(20000)) throw fallo_('Hay cola en el servidor. Espera un poco y prueba otra vez.', 'cola');
+    if (['load', 'ranking', 'panel'].indexOf(d.action) < 0 && !(d.action === 'reto' && d.n === undefined) && !lock.tryLock(20000)) throw fallo_('Hay cola en el servidor. Espera un poco y prueba otra vez.', 'cola');
     var f = Object.prototype.hasOwnProperty.call(ACCIONES, d.action) && ACCIONES[d.action];
     if (!f) throw fallo_('Acción desconocida.');
     out = f(d) || {}; out.ok = true;
@@ -57,6 +59,7 @@ var ACCIONES = {
       try { ya = comprobar_(user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); }); } catch (x) { throw fallo_('Ese usuario ya existe. Elige otro.'); }
       var otro = nuevoRec_(ya); escribir_(ya); return { token: sesion_(user), user: user, recovery: otro };
     }
+    if (user === DEV) throw fallo_('Ese usuario ya existe. Elige otro.'); // si se borrara, que no la coja otro
     if (t.rows.length >= MAX_CUENTAS) throw fallo_('No se admiten más cuentas.');
     var r = { user: user, salt: azar_(), created: new Date().toISOString() }, code = nuevoRec_(r);
     r.pass = huella_(clave_(d.key), r.salt);
@@ -68,7 +71,9 @@ var ACCIONES = {
     return { token: sesion_(r.user), user: r.user };
   },
   load: function (d) {
-    var r = conSesion_(d); return { progress: COLS.slice(-TROZOS).map(function (c) { return r[c].slice(1); }).join(''), email: oculto_(r.email) };
+    var r = conSesion_(d), out = { progress: COLS.slice(-TROZOS).map(function (c) { return r[c].slice(1); }).join(''), email: oculto_(r.email) };
+    if (r.user === DEV) out.dev = siHay_('Sugerencias').filter(function (x) { return !x.vista; }).length;
+    return out;
   },
   save: function (d) {
     var r = conSesion_(d), s = String(d.progress || '');
@@ -113,6 +118,28 @@ var ACCIONES = {
     l.sort(function (a, b) { return b.hits / b.n - a.hits / a.n || (a.user < b.user ? -1 : 1); });
     l.forEach(function (x, i) { x.pos = i && l[i - 1].hits / l[i - 1].n === x.hits / x.n ? l[i - 1].pos : i + 1; });
     return { list: l.filter(function (x, i) { return i < 20 || x.yo; }) }; // los 20 primeros, y tú aunque vayas detrás
+  },
+  // Sugerencias, con el usuario. El id evita que un reintento la apunte dos veces
+  sugerir: function (d) {
+    var user = conSesion_(d).user, id = String(d.id), s = String(d.text || '').trim().slice(0, SUG_LETRAS), hoy = new Date().toISOString().slice(0, 10);
+    if (!/^sg[a-z0-9]{6,30}$/.test(id) || s.length < 3) throw fallo_('Escribe primero tu sugerencia.');
+    var t = pestana_('Sugerencias', SUG_COLS); if (t.rows.some(function (r) { return r.id === id; })) return;
+    if (t.rows.length >= SUG_TOTAL || t.rows.filter(function (r) { return r.user === user && r.fecha.slice(0, 10) === hoy; }).length >= SUG_DIA) throw fallo_('Ya has mandado muchas sugerencias hoy. Prueba mañana.');
+    t.sheet.getRange(t.rows.length + 2, 1, 1, SUG_COLS.length).setNumberFormat('@').setValues([[id, new Date().toISOString(), user, plano_(s), '']]);
+  },
+  // Panel: solo para la cuenta DEV, y se mira en cada petición. Nunca manda correos, claves ni textos de ejercicios
+  panel: function (d) {
+    soloDev_(d);
+    var hoy = Math.floor(Date.now() / 864e5), sem = Math.floor((hoy + 3) / 7);
+    return {
+      users: tabla_('Usuarios').rows.map(function (r) { return resumen_(r, hoy, sem); }),
+      sug: siHay_('Sugerencias').slice(-300).reverse().map(function (x) { return { id: x.id, fecha: x.fecha, user: x.user, texto: x.texto, vista: x.vista ? 1 : 0 }; }),
+      avisos: siHay_('Avisos').slice(-50).reverse().map(function (x) { return { fecha: x.fecha, user: x.user, ejercicio: x.ejercicio, motivo: x.motivo, frase: x.frase, respuesta: x.respuesta, correcta: x.correcta, nota: x.nota }; })
+    };
+  },
+  sugVista: function (d) {
+    soloDev_(d); var x = siHay_('Sugerencias').filter(function (r) { return r.id === String(d.id); })[0]; if (!x) throw fallo_('Esa sugerencia ya no está.');
+    x.sheet.getRange(x.row, 1, 1, SUG_COLS.length).setNumberFormat('@').setValues([[x.id, x.fecha, x.user, plano_(x.texto), Number(d.v) ? '1' : '']]);
   },
   // Amigos. Las tres devuelven tu código y tu lista. El código se crea la primera vez que se mira
   amigos: function (d) { return amigosDe_(conSesion_(d).user); },
@@ -173,7 +200,7 @@ var ACCIONES = {
   deleteAccount: function (d) {
     var s = conSesion_(d), r = comprobar_(s.user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); });
     cerrar_(function (x) { return x.user === r.user; }); retos_(true).rows.filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); });
-    borrar_(parejas_(), function (x) { return x.a === r.user || x.b === r.user; }); borrar_(codigos_(), function (x) { return x.user === r.user; }); r.sheet.deleteRow(r.row);
+    borrar_(parejas_(), function (x) { return x.a === r.user || x.b === r.user; }); borrar_(codigos_(), function (x) { return x.user === r.user; }); siHay_('Sugerencias').filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); }); r.sheet.deleteRow(r.row);
   }
 };
 
@@ -238,6 +265,26 @@ function conSesion_(d) {
   return r;
 }
 function cerrar_(cual) { var t = tabla_('Sesiones'); t.rows.filter(cual).reverse().forEach(function (s) { t.sheet.deleteRow(s.row); }); }
+
+/* ---------- panel ---------- */
+function soloDev_(d) { if (conSesion_(d).user !== DEV) throw fallo_('Esto no es para tu cuenta.'); }
+// Filas de una pestaña que quizá no exista todavía. No la crea
+function siHay_(name) { var ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('HOJA')); return ss.getSheetByName(name) ? tabla_(name).rows : []; }
+// De todo el progreso de una persona, solo cuentas: días, secciones y ejercicios por destreza. Lo que llega del móvil se comprueba
+function resumen_(r, hoy, sem) {
+  var p = {}, n = function (v) { return Math.max(0, Math.min(99999, Math.floor(Number(v)) || 0)); }, obj = function (v) { return v && typeof v === 'object' ? v : {}; };
+  try { p = obj(JSON.parse(COLS.slice(-TROZOS).map(function (c) { return r[c].slice(1); }).join('') || '{}')); } catch (e) { console.error(e); }
+  var dias = Object.keys(obj(p.days)).map(function (k) { var x = k.split('-'); return Math.floor(Date.UTC(x[0], x[1] - 1, x[2]) / 864e5); }).filter(function (x) { return x > 0 && x <= hoy + 1; });
+  var uso = {}, dest = {};
+  Object.keys(obj(p.uso)).forEach(function (w) {
+    if (!(Number(w) > sem - 12 && Number(w) <= sem + 1)) return; var o = {};
+    Object.keys(obj(p.uso[w])).slice(0, 80).forEach(function (k) { var v = p.uso[w][k]; if (/^[a-z]{2,12}(\.(B1|B2|C1))?$/.test(k) && Array.isArray(v)) o[k] = v.slice(0, 2).map(n); });
+    uso[Number(w)] = o;
+  });
+  ['grammar', 'vocab', 'reading', 'listening', 'writing', 'speaking'].forEach(function (k) { var v = n(obj(obj(p.dest)[k]).n); if (v) dest[k] = v; });
+  var lv = [obj(p.nivel).level, obj(p.cinco).lv, p.vlevel].filter(function (x) { return ['A2', 'B1', 'B2', 'C1'].indexOf(x) >= 0; })[0] || '';
+  return { user: r.user, alta: new Date(r.created).getTime() || 0, t: Math.min(Date.now(), Math.max(0, Number(p.t) || 0)), total: dias.length, dias: dias.filter(function (x) { return x > hoy - 84; }), logros: Number(r.logros) || 0, nivel: lv, uso: uso, dest: dest };
+}
 
 /* ---------- datos ---------- */
 function tabla_(name) {

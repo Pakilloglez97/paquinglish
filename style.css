@@ -207,9 +207,9 @@ mark sup{font-size:.65em;margin-left:2px;font-weight:700}
 .pin[data-v="rosaleda"]{gap:calc(min(100vw,720px)*.07)}
 .hit{position:absolute;border:0;background:none;padding:0;cursor:pointer}
 .pin{cursor:pointer;position:absolute;transform:translate(-50%,-44px);display:grid;justify-items:center;border:0;background:none;padding:0;color:#10202f;gap:3px;}
-.pin i{width:32px;height:44px;background:#e8503a;clip-path:path('M16 44C8 30 0 24 0 15a16 16 0 0 1 32 0c0 9-8 15-16 29z');position:relative}.pin i::after{content:"";position:absolute;inset:9px 10px auto;height:12px;border-radius:50%;background:#fff}
+.pin>i{width:32px;height:44px;background:#e8503a;clip-path:path('M16 44C8 30 0 24 0 15a16 16 0 0 1 32 0c0 9-8 15-16 29z');position:relative}.pin>i::after{content:"";position:absolute;inset:9px 10px auto;height:12px;border-radius:50%;background:#fff}
 .pin span{white-space:nowrap;background:#fff;border-radius:10px;padding:4px 9px;font-size:14px;line-height:1.2;font-weight:700;text-align:center}
-.pin:hover i,.pin:focus-visible i{background:#0a4f9e}
+.pin:hover>i,.pin:focus-visible>i{background:#0a4f9e}
 .city+.in{padding-top:18px}.city+.in .rows{margin-top:16px}
 .steps.five5{grid-template-columns:repeat(5,1fr);font-size:13px}
 .shelf{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}.shelf li{aspect-ratio:1;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:27px}.shelf .no{background:none;border:2px dashed var(--line);color:var(--soft);font-size:18px}
@@ -308,6 +308,7 @@ a[href].out{display:inline-block;padding:10px 0}
 .lnum{counter-reset:p}.lnum .q::before{counter-increment:p;content:counter(p) ". "}.lee mark,.lnum+details mark{background:light-dark(#ffe98a,#5c4a00);color:inherit;border-radius:3px;padding:1px 0}
 /* títulos como rótulos de calle (modulo-rotulos). La letra solo tiene mayúsculas */
 @font-face{font-family:Rotulo;src:url(rotulo.woff2) format("woff2");font-display:swap}
-h1.placa,.top.home h1.placa{position:relative;display:inline-block;justify-self:start;background:#faf8f1;color:#1a1714;border-radius:5px;padding:15px 20px 12px;box-shadow:0 2px 5px #0005;font:400 31px/1.2 Rotulo,"Lilita One",sans-serif;letter-spacing:0}
-h1.placa.chica{font-size:min(24px,6.7vw);padding:12px 14px 9px}
+.placa,h1.placa,.top.home h1.placa{position:relative;display:inline-block;justify-self:start;background:#faf8f1;color:#1a1714;border-radius:5px;padding:15px 20px 12px;box-shadow:0 2px 5px #0005;font:400 31px/1.2 Rotulo,"Lilita One",sans-serif;letter-spacing:0}
+.placa.chica,h1.placa.chica{font-size:min(24px,6.7vw);padding:12px 14px 9px}
 .placa::after{content:"";position:absolute;inset:5px;border:1.5px solid #a59d90;border-radius:6px;pointer-events:none}.placa i{font-style:normal;color:#c4161c;font-size:1.13em;line-height:0}
+.pin span.placa{justify-self:center;position:relative;font:400 min(15.5px,4.3vw)/1.1 Rotulo,"Lilita One",sans-serif;padding:min(6px,1.4vw) min(8px,1.9vw) min(4px,.9vw);border-radius:4px;background:#faf8f1;color:#1a1714;box-shadow:0 1px 3px #0006}.pin .placa::after{inset:2px;border-width:1px;border-radius:3px}

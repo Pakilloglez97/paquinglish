@@ -28,7 +28,7 @@ window.Conectores = (() => {
     const g = D.groups.find(x => x.id === open), n = l => l.length === 1 ? '1 conector' : l.length + ' conectores';
     if (g) {
       const l = here(), own = l.filter(x => !x.link), old = l.filter(x => x.link), ts = g.topics.map(api.topicOf).filter(Boolean);
-      return `${api.head(`<span>${esc(g.title)}</span>`, esc(g.desc), 'conectores', 'Conectores')}<div class="in"><div class="act"><button class="btn" data-a="words" data-v="co" ${l.length ? '' : 'disabled'}>Practicar estos</button></div>
+      return `${api.head(`<small>${esc(g.title)}</small>`, esc(g.desc), 'conectores', 'Conectores')}<div class="in"><div class="act"><button class="btn" data-a="words" data-v="co" ${l.length ? '' : 'disabled'}>Practicar estos</button></div>
 ${l.length ? '' : `<p class="gap">En ${level} no hay ninguno de estos.</p>`}<div class="cards gap">${own.map(card).join('')}</div>
 ${old.length ? `<section class="gap"><h2>También en las situaciones</h2><div class="cards">${old.map(card).join('')}</div></section>` : ''}
 ${ts.length ? `<section class="gap"><h2>La gramática que va con esto</h2><div class="rows">${ts.map(t => api.row('go', t.id, `<span lang="en">${esc(t.title)}</span>`, esc(t.intro))).join('')}</div></section>` : ''}</div>`;

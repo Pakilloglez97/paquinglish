@@ -52,7 +52,7 @@ ${Object.entries(D.ed).map(([k, [t, why]]) => `<section class="gap"><h2>${esc(t)
     const g = D.groups.find(x => x.id === open), all = open === 'lista';
     if (g || all) {
       const l = from(open, level);
-      return `${api.head(all ? 'De la A a la Z' : `<span>${esc(g.title)}</span>`, all ? 'Todos los irregulares, con lo que significan.' : esc(g.desc), 'irregulares', 'Verbos irregulares')}<div class="in">${seg()}
+      return `${api.head(all ? 'De la A a la Z' : `<small>${esc(g.title)}</small>`, all ? 'Todos los irregulares, con lo que significan.' : esc(g.desc), 'irregulares', 'Verbos irregulares')}<div class="in">${seg()}
 <div class="act"><button class="btn" data-a="verbos" data-v="mezcla" ${l.length ? '' : 'disabled'}>Practicar estos</button></div>
 ${all ? `<label class="field gap"><span>Buscar un verbo</span><input type="search" id="irrq" value="${esc(q)}" placeholder="went, romper…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>` : ''}<div class="gap">${sw()}</div><div class="irrs" id="irrs">${list()}</div></div>`;
     }

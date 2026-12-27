@@ -332,8 +332,10 @@ const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4
 const back = (to, t) => { if (to === 'inicio') { to = tabOf(); t = tabName(to); } return `<button class="back" data-a="go" data-v="${to}">${t}</button>`; }; // «inicio» quiere decir su pestaña
 // Títulos como los rótulos de las calles: inicial roja y más grande, menos en las palabras cortas. Un título que empieza por <span> se queda con la letra normal
 const CORTAS = new Set('a al de del el la las los lo y e o u en con por para tu tus su sus mi mis un una and or the of to in for'.split(' '));
-const rotulo = h => { if (h.startsWith('<span')) return `<h1>${h}</h1>`; let n = 0;
-  return `<h1 class="placa${TOPICS.some(t => t.id === view) ? ' chica' : ''}" aria-label="${h.replace(/"/g, '&quot;')}">${h.split(/(\s+)/).map(w => !w.trim() || (n++ && CORTAS.has(w.toLowerCase().replace(/[.,:;!?]+$/, ''))) ? w : w.replace(/^((?:&#?\w+;|[^\p{L}&])*)(\p{L})/u, '$1<i>$2</i>')).join('')}</h1>`; };
+const letras = (h, n = 0) => h.split(/(\s+)/).map(w => !w.trim() || (n++ && CORTAS.has(w.toLowerCase().replace(/[.,:;!?]+$/, ''))) ? w : w.replace(/^((?:&#?\w+;|[^\p{L}&])*)(\p{L})/u, '$1<i>$2</i>')).join('');
+// <small>título</small>: rótulo con la letra más pequeña. lang="en" se conserva
+const rotulo = h => { if (h.startsWith('<span>')) return `<h1>${h}</h1>`; const m = h.match(/^<(small|span lang="en")>(.*)<\/\w+>$/), t = m ? m[2] : h;
+  return `<h1 class="placa${m || TOPICS.some(t => t.id === view) ? ' chica' : ''}"${m?.[1].endsWith('"en"') ? ' lang="en"' : ''} aria-label="${t.replace(/"/g, '&quot;')}">${letras(t)}</h1>`; };
 const head = (h, p = '', to = 'inicio', t = 'Inicio', art = '') => `<header class="top ${art ? 'art' : ''}"><div class="in ${art ? 'withart' : 'stack'}">${back(to, t)}<div class="stack">${rotulo(h)}${p ? `<p>${p}</p>` : ''}</div>${art}</div></header>`;
 const ARROW = '<svg class="arr" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>';
 const paso = (k, v, lv) => Escenas.paseo(k, v || 0, v >= 1 ? `${lv} completo` : v > 0 ? `Llevas el ${Math.max(1, Math.floor(v * 100))} % de ${lv}` : `Aquí empieza ${lv}`);
@@ -501,7 +503,7 @@ const relist = () => { $('#words').innerHTML = wordList(); };
 const BOXES = ['Fallada', 'Empezada', 'Te suena', 'Aprendida', 'Aprendida', 'De memoria'];
 function palabras(t) {
   Sound.load(t.pack); const due = wordsDue(t.items), n = learnt(t.items);
-  return `${head(`<span>${esc(t.title)}</span>`, `${n} de ${t.items.length} aprendidas. Una palabra cuenta como aprendida cuando la aciertas tres días distintos.`, 'vocabulario', 'Vocabulario')}<div class="in"><div class="act"><button class="btn" data-a="words" data-v="${t.id}">${due ? `Repasar ${due > 7 ? 'y aprender' : due + ' y aprender'}` : '10 al azar'}</button><div class="two"><button class="btn alt" data-a="prac" data-v="${t.id}">Practicar</button><button class="btn alt" data-a="look" data-v="${t.id}">Ver palabras</button></div></div>
+  return `${head(`<small>${esc(t.title)}</small>`, `${n} de ${t.items.length} aprendidas. Una palabra cuenta como aprendida cuando la aciertas tres días distintos.`, 'vocabulario', 'Vocabulario')}<div class="in"><div class="act"><button class="btn" data-a="words" data-v="${t.id}">${due ? `Repasar ${due > 7 ? 'y aprender' : due + ' y aprender'}` : '10 al azar'}</button><div class="two"><button class="btn alt" data-a="prac" data-v="${t.id}">Practicar</button><button class="btn alt" data-a="look" data-v="${t.id}">Ver palabras</button></div></div>
 <section class="rule"><div>${t.items.map(x => `<details><summary><span class="word"><b lang="en">${esc(x.term)}</b><span class="soft">${esc(x.es)}</span></span>${box(x.id) >= 0 ? `<small class="box b${box(x.id)}">${BOXES[box(x.id)]}</small>` : ''}</summary><div class="stack"><div class="ex"><p lang="en">${esc(x.q).replace('___', `<b>${esc(x.a[0])}</b>`)}</p>${sayBtn(full(x), t.pack)}</div>${x.with?.length ? `<p class="soft">Se usa con: <span lang="en">${esc([].concat(x.with).join(', '))}</span></p>` : ''}${x.why ? `<p class="soft">${esc(x.why)}</p>` : ''}${x.oops ? `<p class="soft">Ojo: <s lang="en">${esc(x.oops.bad)}</s> <b lang="en">${esc(x.oops.good)}</b>. ${esc(x.oops.why)}</p>` : ''}</div></details>`).join('')}</div></section>
 ${t.talk?.length ? `<section class="rule"><h2>Ahora tú</h2><p class="soft">Contesta en voz alta o por escrito con palabras del tema.</p><div>${t.talk.map(k => `<details><summary lang="en">${esc(k.q)}</summary><div class="ex"><p class="model" lang="en">${esc(k.model)}</p>${sayBtn(k.model, t.pack)}</div></details>`).join('')}</div></section>` : ''}</div>${note()}`;
 }
@@ -783,7 +785,7 @@ Avisos.init({ head, refresh, view: () => view }); Instalar.init({ head, refresh,
   items: (k, lv) => [...TOPICS.filter(t => t.level === lv).flatMap(t => t[k] || []), ...(k === 'lectura' ? READS.filter(x => x.level === lv) : k === 'audios' ? EARS.filter(x => x.level === lv) : k === 'dictation' ? EARS.filter(x => x.level === lv).flatMap(x => x.dictation || []) : k === 'talk' || k === 'mini' ? VOC.filter(t => t.level === lv).flatMap(t => t[k + 's'] || []) : [])],
   lios: () => PLACES.flatMap(p => p.what.map(w => p.id + '.' + w.id)) });
 Exam.init({ shuffle, opts, recorder, refresh, say, item: id => byId[id], play: () => Exam.play(S, S.i), pick(v) { (S.pick ??= {})[S.i] = v; refresh(); } });
-const mapApi = { head, arrow: ARROW, mix: shuffle, skills, quiz, go, count, render: top => { if (view === 'visita') render(top); },
+const mapApi = { head, letras, arrow: ARROW, mix: shuffle, skills, quiz, go, count, render: top => { if (view === 'visita') render(top); },
   keep: (t, q, text) => Clase.keepText(t, q, text),
   mark(id, ok) { touch(id); schedule(id, ok); if (byId[id].kind === 'vocab') remember(id, ok); Progreso.answer(byId[id], ok ? 1 : 0); count('ejercicios'); Store.save(); },
   done(v) { Progreso.lio(v); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };

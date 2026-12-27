@@ -107,13 +107,13 @@ window.Retos = (() => {
     if (h && h.code !== R.code) { R.ans = {}; R.over = {}; } // la app ha cambiado a mitad
     while (R.i < qs.length - 1 && R.ans[R.i] !== undefined) R.i++;
     if (R.ans[R.i] !== undefined) return end();
-    if (!h) Uso.start(o.d ? 'retos' : 'amigo', o.lv);
+    R.uso = Uso.token(o.d ? 'retos' : 'amigo', o.lv, '', k); if (!h) Uso.start(o.d ? 'retos' : 'amigo', o.lv, '', qs.length, k);
     setup(); [...new Set(qs.map(q => api.item(q.id).pack).filter(Boolean))].forEach(Sound.load);
     api.go('reto'); hear();
   }
   const cur = () => R.qs[R.i], item = q => api.item(q.id);
   const store = () => keepHalf(R.key, { d: R.d, lv: R.lv, p: R.p, code: R.code, ans: R.ans, over: R.over, inv: R.inv });
-  function setup() { Object.assign(R, { text: '', a: null, shown: false, empty: false, mute: false, put: [] }); const q = cur(), x = item(q); const n = q.k === 'orden' ? x.words : x.opts || []; R.perm = mix(n.map((_, i) => i), R.seed + q.id); if (q.k === 'orden' && R.perm.every((v, i) => v === i)) R.perm.reverse(); }
+  function setup() { Uso.at(R.uso, R.i + 1, R.qs.length); Object.assign(R, { text: '', a: null, shown: false, empty: false, mute: false, put: [] }); const q = cur(), x = item(q); const n = q.k === 'orden' ? x.words : x.opts || []; R.perm = mix(n.map((_, i) => i), R.seed + q.id); if (q.k === 'orden' && R.perm.every((v, i) => v === i)) R.perm.reverse(); }
   const picks = q => ['elegir', 'palabra', 'oir'].includes(q.k);
   function good(i) {
     if (R.over[i]) return true; const q = R.qs[i], x = item(q), a = R.ans[i];
@@ -128,7 +128,7 @@ window.Retos = (() => {
   function commit() { if (R?.shown && !R.told) { R.told = true; const q = cur(); api.mark(q.id, good(R.i), q.k === 'escribir'); store(); } }
   function next() { if (!R) return; commit(); R.told = false; if (R.i + 1 >= R.qs.length) return end(); R.i++; setup(); api.render(true); hear(); }
   function end() {
-    Uso.end((R.d ? 'retos.' : 'amigo.') + R.lv); Sound.stop(); const k = R.key, marks = R.qs.map((_, i) => good(i) ? '1' : '0').join('');
+    Uso.end(R.uso || (R.d ? 'retos.' : 'amigo.') + R.lv); Sound.stop(); const k = R.key, marks = R.qs.map((_, i) => good(i) ? '1' : '0').join('');
     saved()[k] = { t: Date.now(), d: R.d, lv: R.lv, p: R.p, code: R.code, marks }; prune(); rival(k, R.inv); keepHalf(k, null);
     const won = api.done(); R = null; askedKey = '';
     last = { k, won }; show(k);

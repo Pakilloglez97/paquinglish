@@ -21,6 +21,7 @@
   }
   /* ---------- progreso ---------- */
   // base: fecha de lo último que sabemos que hay en la cuenta. Si otro móvil ha guardado entre medias, el servidor lo devuelve, se junta y se guarda otra vez
+  let nueva = false; // recién dada de alta en este móvil
   let base = 0, line = Promise.resolve();
   function join(saved) { Store.adopt(me.user, saved); base = saved?.t || 0; Store.state.t = Math.max(Date.now(), base + 1); }
   async function send(n = 0) {
@@ -33,7 +34,7 @@
   const sync = () => ready ? push() : pull(), soft = () => { if (!document.activeElement?.matches('input')) redraw(); };
   async function pull() {
     const r = await call('load', { token: me.token }); email = r.email; if (me) setMe({ user: me.user, token: me.token, dev: r.dev }); // dev: solo en la cuenta del panel
-    join(r.progress ? JSON.parse(r.progress) : null); ready = true; push().catch(() => {});
+    join(r.progress ? JSON.parse(r.progress) : null); ready = true; push().catch(() => {}); Amigos.mira();
   }
   function enter(r) { ready = false; clearTimeout(timer); setMe({ user: r.user, token: r.token }); rank = null; asked = 0; if (r.recovery) recovery = r.recovery; }
   // El progreso llega después: la pantalla no lo espera
@@ -45,7 +46,7 @@
   const DO = {
     async entrar(f) { await signed(await call('login', { user: f.user, key: await derive(f.user, f.pass) })); mode = 'cuenta'; },
     async crear(f) {
-      checkPass(f); const key = await derive(f.user, f.pass); enter(await call('register', { user: f.user, key })); mode = 'cuenta';
+      checkPass(f); const key = await derive(f.user, f.pass); enter(await call('register', { user: f.user, key })); nueva = true; mode = 'cuenta';
       // La cuenta ya está y el código sale en pantalla. El progreso y el correo van por detrás
       const mail = f.email.trim(), token = me.token; if (mail) sending = true;
       pull().catch(() => {}).then(async () => { if (!mail) return soft(); try { await call('setEmail', { token, key, email: mail }); pend = true; } catch (e) { msg = 'La cuenta está creada, pero el correo no se ha guardado: ' + e.message; } sending = false; soft(); });
@@ -62,7 +63,7 @@
     async salir() { await sync(); await call('logout', { token: me.token }).catch(() => {}); setMe(null); Store.reset(); email = ''; pend = false; mode = 'entrar'; },
     async copiar() { try { await navigator.clipboard.writeText(recovery); msg = 'Código copiado.'; } catch { msg = 'No he podido copiarlo. Apúntalo a mano.'; } },
     async otra() { const f = again; again = null; if (f) await f(); },
-    async guardado() { recovery = ''; msg = ''; }
+    async guardado() { recovery = ''; msg = ''; const alta = nueva; nueva = false; if (alta && Encuesta.pending() && !sending && !pend && !Store.local.get('paquinglish-amigo')) location.hash = 'perfil'; } // al darse de alta, las tres preguntas, salvo que falte confirmar el correo o usar el código de un amigo
   };
   async function run(f) {
     if (busy) return; busy = true; msg = ''; const redo = f === CLICK.otra ? again : f; redraw();
@@ -83,7 +84,7 @@
   const to = (m, t) => `<button class="link" data-k="modo" data-v="${m}">${t}</button>`;
   const V = {
     entrar: () => ['Entrar', F('entrar', U() + P(), 'Entrar') + to('crear', 'Crear una cuenta') + to('codigo', 'He olvidado la contraseña')],
-    crear: () => ['Crear cuenta', F('crear', U() + '<p class="soft">El usuario se verá en el ranking. La app cuenta qué secciones usas y cuándo, con tu usuario. Lo mira quien la hace, para mejorarla.</p>' + P2() + inp('email', 'Correo, opcional. Solo para recuperar la cuenta', 'type="email" autocomplete="email"'), 'Crear cuenta') + to('entrar', 'Ya tengo cuenta')],
+    crear: () => ['Crear cuenta', F('crear', U() + '<p class="soft">El usuario se verá en el ranking. La app cuenta qué usas, cuándo, a qué hora y cuánto rato, dónde lo dejas y qué preguntas fallas, y tus votos. Quien la hace lo ve con tu usuario, para mejorarla. Lo que escribes en los ejercicios no sale ahí.</p>' + P2() + inp('email', 'Correo, opcional. Solo para recuperar la cuenta', 'type="email" autocomplete="email"'), 'Crear cuenta') + to('entrar', 'Ya tengo cuenta')],
     codigo: () => ['Recuperar la cuenta', '<p>Usa el código que te dimos al crear la cuenta.</p>' + F('codigo', U() + inp('code', 'Código de recuperación', 'type="text" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"') + P2(), 'Cambiar contraseña') + to('pedir', 'No tengo el código, envíame uno al correo') + to('entrar', 'Volver a entrar')],
     pedir: () => ['Recuperar por correo', '<p>Solo funciona si añadiste y confirmaste un correo.</p>' + F('pedir', U(), 'Enviarme un código') + to('codigo', 'Usar el código de recuperación')],
     correo: () => ['Recuperar por correo', F('correo', U() + C6() + P2(), 'Cambiar contraseña') + to('pedir', 'Pedir otro código')],
@@ -91,7 +92,7 @@
     nuevo: () => ['Código de recuperación nuevo', '<p>Sirve para entrar si olvidas la contraseña. Si tenías otro, dejará de valer.</p>' + F('nuevo', P('Tu contraseña'), 'Sacar un código nuevo') + to('cuenta', 'Cancelar')],
     borrar: () => ['Borrar la cuenta', '<p>Se borra la cuenta y todo tu progreso. No se puede deshacer.</p>' + F('borrar', P('Tu contraseña'), 'Borrar para siempre') + to('cuenta', 'Cancelar')],
     cuenta: () => [esc(me.user), recovery ? `<div class="stack"><h2>Guarda este código</h2><p>Es la forma de entrar si olvidas la contraseña. <b>No volverá a salir.</b> Si tenías otro, ya no vale.</p><p class="reccode">${esc(recovery)}</p><button class="btn alt" data-k="copiar">Copiar</button><button class="btn" data-k="guardado">Ya lo he guardado</button></div>`
-      : `<p>Tu progreso se guarda en la cuenta. La app cuenta qué secciones usas y cuándo, con tu usuario. Lo mira quien la hace, para mejorarla.</p>${sending ? '<p>Enviando un código a tu correo…</p>' : pend ? `<h2>Confirma tu correo</h2><p>Te hemos enviado un código. Caduca en 15 minutos.</p>${F('confirmar', C6(), 'Confirmar')}` : `<p>Correo para recuperarla: <b>${email ? esc(email) : 'ninguno'}</b></p>`}${sending ? '' : to('email', email || pend ? 'Cambiar el correo' : 'Añadir un correo')}${to('nuevo', 'Sacar un código de recuperación nuevo')}<button class="btn alt" data-k="salir" ${busy ? 'disabled' : ''}>Cerrar sesión</button>${to('borrar', 'Borrar la cuenta')}`]
+      : `<p>Tu progreso se guarda en la cuenta. La app cuenta qué usas, cuándo, a qué hora y cuánto rato, dónde lo dejas y qué preguntas fallas, y tus votos. Quien la hace lo ve con tu usuario, para mejorarla. Lo que escribes en los ejercicios no sale ahí.</p>${sending ? '<p>Enviando un código a tu correo…</p>' : pend ? `<h2>Confirma tu correo</h2><p>Te hemos enviado un código. Caduca en 15 minutos.</p>${F('confirmar', C6(), 'Confirmar')}` : `<p>Correo para recuperarla: <b>${email ? esc(email) : 'ninguno'}</b></p>`}${sending ? '' : to('email', email || pend ? 'Cambiar el correo' : 'Añadir un correo')}${Encuesta.link()}${to('nuevo', 'Sacar un código de recuperación nuevo')}<button class="btn alt" data-k="salir" ${busy ? 'disabled' : ''}>Cerrar sesión</button>${to('borrar', 'Borrar la cuenta')}`]
   };
   let rank = null, asked = 0;
   function ranking(cats) {

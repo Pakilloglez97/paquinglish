@@ -795,6 +795,14 @@
    "stat": "seguidas",
    "goal": 11,
    "group": "sec"
+  },
+  {
+   "id": "developer",
+   "name": "Agrega al developer",
+   "desc": "Una amistad en Mis amigos con quien hace la app",
+   "stat": "developer",
+   "goal": 1,
+   "group": "sec"
   }
  ]
 }

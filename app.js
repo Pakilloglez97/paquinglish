@@ -166,7 +166,7 @@ function start(mode, blocks, topic) {
   if (mode === 'ronda') for (const x of pickFrom(topic.grammar.filter(q => !steps.some(s => s.id === q.id)), 8 - steps.length)) add('grammar', x);
   if (['cinco', 'bloque', 'ronda', 'vocab'].includes(mode)) steps.splice(0, steps.length, ...vary(steps));
   S = { id: uid(), mode, exam: EX.id, set: mode === 'exam' && topic ? EX.level + '-' + topic : undefined, blocks, topic: TOPICS.includes(topic) ? topic.id : undefined, lazo: mode === 'lazos' ? topic.id : undefined, verbo: mode === 'verbos' ? topic.id : undefined, words: mode === 'vocab' && topic ? topic.id || topic.level : undefined, steps, i: 0, ans: {}, pick: {}, self: {}, over: {}, plays: {}, shown: false, intro: mode === 'exam', left: mode === 'exam' ? part(blocks[0]).min * 60 : 0, at: Date.now() };
-  S.uso = Uso.start(Uso.of(S), mode === 'exam' ? EX.level : mode === 'cinco' || S.words === 'pv' ? flevel() : levelOf(steps[0]?.id || ''));
+  S.uso = Uso.start(Uso.of(S), mode === 'exam' ? EX.level : mode === 'cinco' || S.words === 'pv' ? flevel() : levelOf(steps[0]?.id || ''), S.set || (['fijos', 'ronda', 'oir', 'lectura'].includes(mode) || VOC.some(t => t === topic && t.id !== 'pv') ? topic?.id : ''), steps.length);
   packsFor(); msg = ''; Sound.stop(); go('practica');
 }
 function split(x) {
@@ -311,7 +311,7 @@ function next() {
 function autosave() {
   clearInterval(tick); if (!S || S.done || S.intro || view !== 'practica') return;
   if (!step().u) { step().u = 1; touch(step().id); Store.save(); keep(); }
-  tick = setInterval(keep, 500);
+  Uso.at(S.uso, S.i + 1, S.steps.length); tick = setInterval(keep, 500);
 }
 
 /* ---------- la gracia ---------- */
@@ -404,6 +404,7 @@ ${saved ? `<section class="resume sigue"><div><h3>Dejaste algo a medias</h3><but
 ${Retos.card()}
 ${Chat.card()}
 ${Clase.summary()}
+${Encuesta.card()}
 ${Instalar.card()}</div>`;
 }
 function aprender() {
@@ -678,7 +679,7 @@ function detail(s, i) {
 
 const VIEWS = { inicio, lecturas, aprender, entrenar, yo, writing: () => skill('writing'), speaking: () => skill('speaking'), cafes, ver, logros: () => Logros.view(), ranking: () => Logros.ranking(), gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), irregulares: () => Irregulares.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Amigos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Panel.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
 // Cada sección tiene su color, en la cabecera y en los botones
-const SEC = { ranking: 'logros', amigos: 'logros', chat: 'chat', semana: 'semana', elegir: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', panel: 'progreso', sugerir: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', irregulares: 'vocabulario', verbos: 'vocabulario', examen: 'examen', lecturas: 'reading', lectura: 'reading', writing: 'writing', speaking: 'speaking', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
+const SEC = { ranking: 'logros', amigos: 'logros', chat: 'chat', semana: 'semana', elegir: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', panel: 'progreso', sugerir: 'progreso', perfil: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', irregulares: 'vocabulario', verbos: 'vocabulario', examen: 'examen', lecturas: 'reading', lectura: 'reading', writing: 'writing', speaking: 'speaking', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
 function render(top) {
   Store.visit(dayKey(new Date()));
   document.documentElement.dataset.sec = (view === 'practica' ? (S?.mode === 'bloque' && { writing: 'writing', speaking: 'speaking' }[S.blocks[0]]) || SEC[S?.mode] : TOPICS.some(t => t.id === view) ? 'gramatica' : VOC.some(t => t.id === view) ? 'vocabulario' : SEC[view]) || '';
@@ -693,7 +694,7 @@ function render(top) {
     Escenas.enter(S?.done ? k + S.id : k); hd?.insertAdjacentHTML('afterend', Escenas.scene(k)); if (!S?.done && !$('.vacio') && !TABS.some(t => t[0] === view)) app.insertAdjacentHTML('beforeend', Escenas.foot(document.documentElement.dataset.sec || k));
   } else if (view === 'visita') { const w = Mapa.where(); if (w && (!w.stage || w.stage > 4)) { Escenas.enter(w.place); hd?.insertAdjacentHTML('afterend', Escenas.scene(w.place)); } }
   else if (view !== 'practica') { Escenas.enter(view); if (view === 'bloques') app.insertAdjacentHTML('beforeend', Escenas.foot('bloques')); }
-  if (!busy()) app.insertAdjacentHTML('beforeend', tabBar());
+  Panel.vote(view); if (!busy()) app.insertAdjacentHTML('beforeend', tabBar());
   if (top) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
   if (S) keep(); autosave();
 }
@@ -796,7 +797,19 @@ Libreta.init(words); Practicar.init(words);
 Retos.init({ ...words, arrow: ARROW, topics: () => TOPICS, item: id => byId[id], setLevel(v) { st().vlevel = v; Store.save(); },
   mark(id, ok, typed) { if (typed && ok) st().voc[id] = 1; mapApi.mark(id, ok); } });
 Amigos.init({ head, refresh, arrow: ARROW, view: () => view, say: words.say, cats: () => LOG.categories, face: () => Art.rank(st().cat || 0) });
-Avisos.init({ head, refresh, view: () => view }); Panel.init({ head, tabHead, refresh, view: () => view, level: flevel }); Instalar.init({ head, refresh, go, arrow: ARROW, view: () => view }); Progreso.init({ head, talk, level: vlevel, glass, cafe, box, done: level, topics: lv => TOPICS.filter(t => t.level === lv), words: lv => VOC.filter(t => t.level === lv).flatMap(t => t.items),
+Avisos.init({ head, refresh, view: () => view }); Panel.init({ head, tabHead, refresh, go, view: () => view, level: flevel,
+  // Para el panel: el nombre de cada tema, sitio, examen, texto o audio, y el enunciado de una pregunta con su respuesta
+  name: (sec, id) => ({ calle: PLACES.find(p => p.id === id)?.name, examen: id.replace(/^(\w+)-(\d+)$/, 'Examen $2 de $1'), chat: Chat.test.days().find(d => d.id === id)?.title }[sec]) || [...TOPICS, ...VOC].find(t => t.id === id)?.title || byId[id]?.title,
+  // Todo lo que hay en cada sección, para que en el panel salga también lo que nadie ha tocado
+  all: sec => ({ gramatica: TOPICS, vocabulario: VOC.filter(t => /^(b1|b2|c1)-/.test(t.id) && !Phrasal.themes().includes(t)), reading: READS, listening: EARS, calle: PLACES, chat: Chat.test.days(), examen: LEVELS.flatMap(l => Array.from({ length: SETS }, (_, i) => ({ id: `${l}-${i + 1}`, level: l, title: `Examen ${i + 1} de ${l}` }))) }[sec] || []).map(x => ({ id: x.id, name: x.title || x.name, lv: x.level })),
+  lv: (sec, id) => sec === 'examen' ? id.split('-')[0] : ([...TOPICS, ...VOC, ...Chat.test.days()].find(t => t.id === id) || byId[id])?.level,
+  where: () => view === 'practica' ? S && !S.done ? Uso.of(S) : '' : view === 'chat' ? 'chat' : Mapa.active() && view === 'visita' ? 'calle' : { reto: 'retos', practicando: 'vocabulario', nivel: 'nivel' }[view] || '',
+  question(id) {
+    const x = byId[id]; if (!x || x.own) return null; const T = x.topic || VOC.find(t => t.id === x.theme) || (x.gaps ? x : null);
+    const q = x.kind === 'vocab' ? full(x) : x.kind === 'order' ? 'Ordenar: ' + x.words.join(' / ') : (x.q && x.kind !== 'audios' ? x.q : '') || x.s2 || x.title || x.text || ''; if (!q) return null;
+    const a = x.kind === 'vocab' ? x.es : x.opts && typeof x.a === 'number' ? x.opts[x.a] : Array.isArray(x.a) && typeof x.a[0] === 'string' ? Check.expand(x.a[0])[0] : '';
+    return { q: q.replace(/[{}]/g, ''), a, where: T?.title || '' };
+  } }); Instalar.init({ head, refresh, go, arrow: ARROW, view: () => view }); Progreso.init({ head, talk, level: vlevel, glass, cafe, box, done: level, topics: lv => TOPICS.filter(t => t.level === lv), words: lv => VOC.filter(t => t.level === lv).flatMap(t => t.items),
   // Todos los ejercicios de un tipo que hay en un nivel, los mismos que salen al azar
   items: (k, lv) => [...TOPICS.filter(t => t.level === lv).flatMap(t => t[k] || []), ...(k === 'lectura' ? READS.filter(x => x.level === lv) : k === 'audios' ? EARS.filter(x => x.level === lv) : k === 'dictation' ? EARS.filter(x => x.level === lv).flatMap(x => x.dictation || []) : k === 'talk' || k === 'mini' ? VOC.filter(t => t.level === lv).flatMap(t => t[k + 's'] || []) : [])],
   lios: () => PLACES.flatMap(p => p.what.map(w => p.id + '.' + w.id)) });
@@ -804,7 +817,7 @@ Exam.init({ shuffle, opts, recorder, refresh, say, item: id => byId[id], play: (
 const mapApi = { head, letras, arrow: ARROW, mix: shuffle, skills, quiz, go, count, render: top => { if (view === 'visita') render(top); },
   keep: (t, q, text) => Clase.keepText(t, q, text),
   mark(id, ok) { Logros.hit(ok); touch(id); schedule(id, ok); if (byId[id].kind === 'vocab') remember(id, ok); Progreso.answer(byId[id], ok ? 1 : 0); count('ejercicios'); Store.save(); },
-  done(v) { Uso.end('calle'); Progreso.lio(v); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
+  done(v) { Uso.end(v.uso || 'calle'); Progreso.lio(v); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
 // Una palabra soltada en su sitio (arrastrar.js)
 document.addEventListener('soltar', e => { if (view !== 'practica' || step()?.k !== 'order' || S.shown) return; const { w, at } = e.detail, l = (S.ans[S.i] || []).filter(x => x !== w); if (at !== null) l.splice(at, 0, w); S.ans[S.i] = l; refresh(); });
 // Si la app se quedó abierta de ayer, al volver a ella también cuenta hoy

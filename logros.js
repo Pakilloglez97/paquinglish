@@ -50,12 +50,10 @@ window.Logros = (() => {
   function hit(ok) { const s = st(); s.seguidas = ok ? (s.seguidas || 0) + 1 : 0; s.n.seguidas = Math.max(s.n.seguidas || 0, s.seguidas); }
 
   // Todo bien: «¡Gol!» en la pantalla final, y confeti blanquiazul la primera vez que sale ese resultado (key). Con movimiento reducido no hay confeti
+  const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+  const confeti = () => `<div class="confeti" aria-hidden="true">${Array.from({ length: 44 }, (_, i) => `<i class="${i % 2 ? 'b' : ''}" style="left:${rnd(0, 100)}%;--x:${rnd(-50, 50)}px;--g:${rnd(300, 900)}deg;animation-duration:${rnd(1.7, 2.8)}s;animation-delay:${rnd(0, .5)}s"></i>`).join('')}</div>`;
   let gone = '';
-  function gol(key) {
-    const now = key && key !== gone; if (now) gone = key;
-    const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
-    return `<p class="gol">¡Gol!</p>${now ? `<div class="confeti" aria-hidden="true">${Array.from({ length: 44 }, (_, i) => `<i class="${i % 2 ? 'b' : ''}" style="left:${rnd(0, 100)}%;--x:${rnd(-50, 50)}px;--g:${rnd(300, 900)}deg;animation-duration:${rnd(1.7, 2.8)}s;animation-delay:${rnd(0, .5)}s"></i>`).join('')}</div>` : ''}`;
-  }
+  function gol(key) { const now = key && key !== gone; if (now) gone = key; return `<p class="gol">¡Gol!</p>${now ? confeti() : ''}`; }
 
   /* ---------- pantalla ---------- */
   const secret = a => LOG.groups.find(g => g.id === a.group)?.secret && !got(a);
@@ -81,5 +79,5 @@ ${card()}
 <section class="gap lgr"><h2>Todos los logros</h2>${LOG.groups.map(g => { const l = LOG.awards.filter(a => a.group === g.id); return `<details data-g="${g.id}" ${open.has(g.id) ? 'open' : ''}><summary><span>${esc(g.name)}</span><small>${l.filter(got).length} de ${l.length}</small></summary><div>${l.map(line).join('')}</div></details>`; }).join('')}</section></div>`;
   }
   document.addEventListener('toggle', e => { const g = e.target.dataset?.g; if (g) open[e.target.open ? 'add' : 'delete'](g); }, true);
-  return { init(a) { api = a; }, load(log) { LOG = log; }, check, tell, five, hit, gol, value, card, view, ranking };
+  return { init(a) { api = a; }, load(log) { LOG = log; }, check, tell, five, hit, gol, confeti, value, card, view, ranking };
 })();

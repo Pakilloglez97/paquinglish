@@ -5,6 +5,7 @@ window.Amigos = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = s => document.querySelector(s), show = c => 'AMIGO-' + c;
   const WAITING = 'paquinglish-amigo'; // código que llegó por un enlace y todavía no se ha usado: aguanta mientras te creas la cuenta
   let api, data = null, off = '', asked = 0, paste = '', msg = '', bad = false, busy = '', edit = false, sure = '', manual = false;
+  const DEV = 'pakilloglez97'; // la cuenta de quien hace la app, la misma que en Code.gs: su amistad da un logro secreto
   const waiting = () => Store.local.get(WAITING), mine = () => data?.of === Account.user ? data : null;
   // Vale el mensaje entero, el código con AMIGO- delante o las seis letras solas
   function read(t) { t = String(t || '').toUpperCase(); const m = /AMIGO[-=\s]*([A-HJ-NP-Z2-9]{6})(?![A-Z0-9])/.exec(t) || /^\s*([A-HJ-NP-Z2-9]{6})\s*$/.exec(t); return m ? m[1] : ''; }
@@ -14,7 +15,31 @@ window.Amigos = (() => {
   }
 
   /* ---------- servidor ---------- */
-  const take = (r, of) => { data = { of, code: r.code, list: r.list }; off = ''; asked = Date.now(); };
+  const take = (r, of) => { data = { of, code: r.code, list: r.list }; off = ''; asked = Date.now(); if (of === Account.user) dev(of, r.list); };
+  /* ---------- el regalo ----------
+     Quien es amigo de DEV, y DEV con su primer amigo, se encuentra una vez un regalo a pantalla completa. Al abrirlo gana el logro.
+     Si no lo abre, le espera hasta la próxima. No sale en mitad de un ejercicio ni de un formulario. */
+  let gift = false, later = false;
+  const PLACES = ['inicio', 'aprender', 'entrenar', 'yo', 'amigos', 'logros', 'ranking'];
+  function dev(of, list) { gift = !Store.state.n.developer && (of === DEV ? list.length > 0 : list.some(x => x.user === DEV)); if (gift) setTimeout(regalo, 700); }
+  const CAJA = `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="184" rx="70" ry="8" fill="#0003"/><g class="gbox"><path d="M36 92h128v84a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z" fill="#e5322d"/><path d="M36 92h128v14H36z" fill="#b3221f"/><path d="M88 92h24v92H88z" fill="#ffd21f"/></g><g class="glid"><path d="M28 64h144a6 6 0 0 1 6 6v24H22V70a6 6 0 0 1 6-6z" fill="#f0453f"/><path d="M86 64h28v30H86z" fill="#ffd21f"/><path d="M100 62C70 58 48 44 56 28s36 4 44 34zM100 62c30-4 52-18 44-34s-36 4-44 34z" fill="#ffd21f"/><path d="M100 62C82 56 66 46 69 37s22 6 31 25zM100 62c18-6 34-16 31-25s-22 6-31 25z" fill="#d9a500"/><circle cx="100" cy="60" r="9" fill="#ffe36b"/></g></svg>`;
+  function regalo() {
+    if (!gift || later || Store.state.n.developer || !Account.user || !PLACES.includes(api.view()) || document.querySelector('dialog[open]') || document.activeElement?.matches('input,textarea')) return;
+    window.regaloVisto = true; const d = document.createElement('dialog'), own = Account.user === DEV; d.className = 'regalo'; d.setAttribute('aria-labelledby', 'rg-t');
+    d.innerHTML = `<div class="stack"><h2 id="rg-t" tabindex="-1">Tienes un regalo</h2><p>${own ? 'Por tu primer amigo en la app.' : 'De quien hace la app, porque ya sois amigos.'}</p><button class="rgcaja" aria-label="Abrir el regalo">${CAJA}</button><p><b>Tócalo para abrirlo</b></p></div><button class="link rgno">Ahora no</button>`;
+    d.querySelector('.rgno').onclick = () => d.close(); d.onclose = () => { later = true; d.remove(); }; d.querySelector('.rgcaja').onclick = () => abre(d); document.body.append(d); d.showModal(); d.querySelector('h2').focus();
+  }
+  function abre(d) {
+    if (d.classList.contains('open')) return; d.classList.add('open'); gift = false;
+    Store.state.n.developer = 1; const { won, up } = Logros.check(); Store.save();
+    const mine = won.find(a => a.id === 'developer'), more = won.filter(a => a !== mine).map(a => a.name);
+    setTimeout(() => {
+      d.querySelector('.stack').innerHTML = `<p class="rgsec">Logro secreto</p><h2 id="rg-t" tabindex="-1">${esc(mine?.name || 'Agrega al developer')}</h2>${Art.rank(Store.state.cat || 0)}<p>${Account.user === DEV ? 'Ya tienes a tu primer amigo en Paquinglish.' : 'Quien hace la app y tú ya sois amigos.'}</p>${more.length ? `<p>También has conseguido: <b>${more.map(esc).join(', ')}</b></p>` : ''}${up ? `<p>Subes a <b>${esc(api.cats()[Store.state.cat].name)}</b></p>` : ''}<button class="btn">¡Toma ya!</button>${Logros.confeti()}`;
+      d.querySelector('.rgno').remove(); d.querySelector('.btn').onclick = () => { d.close(); if (PLACES.includes(api.view())) api.refresh(); }; d.querySelector('h2').focus();
+    }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 750);
+  }
+  // Se mira al abrir la app, cuando ya ha llegado el progreso de la cuenta, y al volver a ella pasado un rato
+  function mira() { if (Account.on && Account.user && !Store.state.n.developer) ask(6e5); }
   const why = e => e.message === 'Acción desconocida.' ? 'Los amigos todavía no están activados. Prueba más tarde.' : e.message;
   // Cambia solo la lista y tu código, para no molestar a quien esté escribiendo
   function ask(gap = 3e4) {
@@ -72,12 +97,15 @@ ${w ? '' : `<section class="gap stack"><h2>¿Te han mandado un código?</h2><lab
     if (Account.on && c) Store.local.set(WAITING, c); else { msg = 'Ese enlace está incompleto. Pide que te lo manden otra vez.'; bad = true; }
     try { history.replaceState(null, '', '#amigos'); } catch { location.hash = 'amigos'; } return true;
   }
-  function leave(v) { if (v !== 'amigos') { msg = paste = sure = ''; edit = manual = bad = false; } }
+  function leave(v) {
+    if (gift) setTimeout(regalo, 700); // esperaba a que se terminara el ejercicio
+    if (v !== 'amigos') { msg = paste = sure = ''; edit = manual = bad = false; }
+  }
   function init(a) {
     api = a; document.addEventListener('input', e => { if (e.target.id === 'am-code') paste = e.target.value; });
     document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.id === 'am-code') { e.preventDefault(); actions.ampegar(); } });
     // Al volver de WhatsApp, por si ya han usado tu código
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && api.view() === 'amigos' && Account.user) ask(5e3); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden || !Account.user) return; if (api.view() === 'amigos') ask(5e3); else { later = false; mira(); if (gift) setTimeout(regalo, 700); } });
   }
-  return { init, leave, link, card, actions, views: { amigos: view }, read };
+  return { init, leave, mira, link, card, actions, views: { amigos: view }, read };
 })();

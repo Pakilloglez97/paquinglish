@@ -98,10 +98,10 @@ ${d ? `<div class="fb ${a === 0 ? 'ok' : ''}" role="status"><strong>${a === 0 ? 
   function begin(p) {
     stop(); msg = ''; clip = null; V = { ...deal(p), stage: 0, part: 0, perm: mix(3), pts: [], text: '', qa: [], i: 0 };
     st().lios = [...st().lios, V.key].slice(-1500); st().lugar = { place: V.place, who: V.who, what: V.what, twist: V.twist }; for (const k of ['who', 'what', 'twist']) st().used[V[k]] = (st().used[V[k]] || 0) + 1;
-    Uso.start('calle'); Store.save(); save(); load(); api.go('visita'); speak([who().hello, ...what().d]);
+    V.uso = Uso.start('calle', '', V.place, 5); Store.save(); save(); load(); api.go('visita'); speak([who().hello, ...what().d]);
   }
   function stage(n) {
-    stop(); msg = ''; V.stage = n; V.perm = mix(3);
+    stop(); msg = ''; V.stage = n; V.perm = mix(3); Uso.at(V.uso, n + 1, 5);
     if (n === 4) { V.quiz = api.quiz(3); if (!V.quiz.length) return finish(); }
     show(true); if (n === 2) speak([what().talk.prompt]);
   }

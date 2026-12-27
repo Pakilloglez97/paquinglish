@@ -39,5 +39,5 @@
     const result = new Promise(ok => m.onstop = () => { stream.getTracks().forEach(t => t.stop()); rec = null; ok(new Blob(chunks, { type: m.mimeType || 'audio/mp4' })); });
     m.start(); rec = m; return { result, stop: () => m.state !== 'inactive' && m.stop() };
   }
-  window.Sound = { groups: g => { raw = !!g; group = g || {}; }, say, load, play, record, stop, name, canRecord: !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder), stopRecording: () => rec && rec.state !== 'inactive' && rec.stop() };
+  window.Sound = { get busy() { return !player.paused || rec?.state === 'recording'; }, groups: g => { raw = !!g; group = g || {}; }, say, load, play, record, stop, name, canRecord: !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder), stopRecording: () => rec && rec.state !== 'inactive' && rec.stop() };
 })();

@@ -386,7 +386,7 @@ const tabHead = (h, p) => `<header class="top"><div class="in stack">${rotulo(h)
 const skillTile = (a, v, t, d, f, sec, wide = '') => `<button class="tile ${wide}" data-a="${a}" data-v="${v}" style="background:var(--c-${sec})"><span><b>${t}</b><small>${d}</small></span>${Escenas.fondo(f)}</button>`;
 function inicio() {
   const saved = Store.local.get(SAVED);
-  return `<header class="top home"><div class="in"><div class="brand">${rotulo('Paquinglish')}${Account.on && !Account.user ? '<button data-a="go" data-v="cuenta">Entrar</button>' : ''}</div></div></header><div class="bahia" style="${Art.reloj()}">${Art.bay()}${Art.nieve()}</div><div class="in hoy">
+  return `<header class="top home"><div class="in"><div class="brand">${Account.on && !Account.user ? '<button data-a="go" data-v="cuenta">Entrar</button>' : ''}</div></div></header><div class="bahia" style="${Art.reloj()}">${Art.bay()}${Art.nieve()}</div>${Art.titulo()}<div class="in hoy">
 <button class="five" data-a="cinco"><span><b>5 minutos</b><small>Lo que dura un café. Un poco de todo.</small></span>${Escenas.fondo('cinco')}</button>
 ${fiveLevel()}
 ${saved ? `<section class="resume sigue"><div><h3>Dejaste algo a medias</h3><button class="link" data-a="discard">Descartar</button></div><button class="btn" data-a="resume">Continuar</button></section>` : ''}

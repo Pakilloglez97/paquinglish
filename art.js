@@ -162,8 +162,20 @@ ${each([[196, 196, 0], [212, 206, 1], [110, 246, 0], [126, 232, 2], [108, 200, 1
 ${r(8, 334, 82, 9, 'var(--road)', 'rx="4" transform="rotate(-9 49 338)"')}<g transform="translate(96 312) rotate(-16)">${p('M-22 0q0-4 6-4h28q10 0 12 5-2 4-12 4h-28q-6 0-6-5zM-4 2l-10 15h6L8 4zM-4-3-12-14h5L8-3zM-20-3l-5-9h5l7 9z', '#fff')}${p('M-20-3l-5-9h5l7 9z', '#e8503a')}</g>
 ${each([[262, 296], [298, 290], [344, 292], [20, 358], [128, 336]], ([x, y]) => palm(x, y, .42))}<g transform="translate(300 350) scale(.5)">${jabega(1)}</g><g transform="translate(120 382) scale(.42)">${jabega(1)}</g>
 ${each([[30, 392, 26], [186, 362, 30], [250, 346, 22], [252, 384, 34], [336, 372, 16], [200, 390, 20]], ([x, y, w]) => l(`M${x} ${y}h${w}`, 'var(--glint)', 2))}</svg>`;
+  // Título del inicio: PAQUINGLISH en letras de arena de pie en la playa (modulo-titulo). Letras propias, de un solo trazo gordo; la luz la pone el filtro
+  const LETRAS = { P: [58, 'M12 12V89M12 13H28Q46 14 46 34T28 56H14'], A: [70, 'M12 89L33 14H37L58 89M22 66H48'], Q: [70, 'M35 12Q58 12 58 50T35 88T12 50T35 12M42 70L60 92'], U: [62, 'M12 12V62Q12 88 31 88T50 62V12'], I: [24, 'M12 12V89'], N: [66, 'M12 89V13L54 88V12'], G: [68, 'M55 25Q48 12 35 12Q12 13 12 50T35 88Q56 88 56 57H40'], L: [52, 'M12 12V88H42'], S: [58, 'M46 22Q41 11 28 11Q11 12 12 28Q13 43 29 49Q46 55 46 71Q45 89 28 89Q14 89 10 78'], H: [64, 'M12 12V89M52 12V89M12 51H52'] };
+  function titulo() {
+    const W = [...'PAQUINGLISH'], alt = [1.06, .95, 1, .93, 1.05, .96, 1, 1.07, .94, 1, 1.05], gir = [-2, 1, 0, 2, -2, 1, -1, 0, 3, -2, 1], s = .435, hueco = 13, base = 88;
+    let x = (360 / s - W.reduce((n, c) => n + LETRAS[c][0] + hueco, -hueco) - 8) / 2, pies = '';
+    const d = W.map((c, i) => { const w = LETRAS[c][0], t = `<path d="${LETRAS[c][1]}" transform="translate(${x.toFixed(1)} 0) rotate(${gir[i]} ${w / 2} 100) translate(0 ${(100 - 100 * alt[i]).toFixed(1)}) scale(1 ${alt[i]})"/>`; pies += `<ellipse cx="${((x + w / 2) * s).toFixed(1)}" cy="89.500" rx="${(w * s / 2 + 2).toFixed(1)}" ry="${2.8 + i % 3 * .5}"/>`; x += w + hueco; return t; }).join('');
+    const capa = (col, dx, dy) => `<g transform="translate(${dx.toFixed(1)} ${(base - 60 + dy).toFixed(1)}) scale(${s} .6)" stroke="${col}">${d}</g>`;
+    // La orilla sigue por los lados para que en una pantalla ancha la playa llegue de punta a punta
+    const orilla = y => `M-1800 ${y}q45-6 90 0${'t90 0'.repeat(43)}V120H-1800z`;
+    return `<h1 class="titulo"><svg viewBox="0 0 360 108" role="img" aria-label="Paquinglish"><defs><filter id="tiLuz" filterUnits="userSpaceOnUse" x="0" y="0" width="360" height="108" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feDiffuseLighting in="b" surfaceScale="2.4" diffuseConstant="1.2" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1=".62" k3=".45" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in"/></filter></defs>
+<path d="${orilla(67)}" fill="#fff" opacity=".85"/><path d="${orilla(71)}" fill="var(--arena)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="22"><g transform="translate(0 ${base}) skewX(-50) scale(${s} .17) translate(0 -100)" stroke="#3a2410" opacity=".28">${d}</g>${[5, 4, 3, 2, 1].map(n => capa('#8a5722', n * .6, -n * .5)).join('')}<g filter="url(#tiLuz)">${capa('#e3ae5c', 0, 0)}</g></g><g fill="var(--arena)">${pies}</g></svg></h1>`;
+  }
   window.Art = { kit: { svg, p, r, c, l, g, each, palm, houses, cathedral, castle, farola, jabega, sardine, wheel }, glass, boat, face, person, city,
-    bay, nieve, reloj, navidad, motif: k => MOTIF[k] ? `<span class="motif">${MOTIF[k]()}</span>` : '',
+    bay, titulo, nieve, reloj, navidad, motif: k => MOTIF[k] ? `<span class="motif">${MOTIF[k]()}</span>` : '',
     // Dibujo del rango dentro de un azulejo redondo
     rank: i => { const [bg, b] = RANK[i] || RANK[0]; return svg(100, 100, `<clipPath id="ra${i}"><circle cx="50" cy="50" r="50"/></clipPath><circle cx="50" cy="50" r="50" fill="${bg}"/><g clip-path="url(#ra${i})"><g transform="translate(8 8) scale(.84)">${b}</g></g>`, 'rk'); }
   };

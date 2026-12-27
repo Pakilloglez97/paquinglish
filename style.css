@@ -312,3 +312,6 @@ a[href].out{display:inline-block;padding:10px 0}
 .placa.chica,h1.placa.chica{font-size:min(24px,6.7vw);padding:12px 14px 9px}
 .placa::after{content:"";position:absolute;inset:5px;border:1.5px solid #a59d90;border-radius:6px;pointer-events:none}.placa i{font-style:normal;color:#c4161c;font-size:1.13em;line-height:0}
 .pin span.placa{justify-self:center;position:relative;font:400 min(15.5px,4.3vw)/1.1 Rotulo,"Lilita One",sans-serif;padding:min(6px,1.4vw) min(8px,1.9vw) min(4px,.9vw);border-radius:4px;background:#faf8f1;color:#1a1714;box-shadow:0 1px 3px #0006}.pin .placa::after{inset:2px;border-width:1px;border-radius:3px}
+/* título del inicio, letras de arena en la playa (modulo-titulo, Art.titulo) */
+.titulo{--arena:light-dark(#f8e8c4,#8d7d70);margin:-1px 0 0;overflow:hidden;line-height:0;background:light-dark(#0a5f9e,#0a2244)}.titulo svg{display:block;width:min(100%,480px);margin:auto;overflow:visible}
+.titulo+.in{position:relative;z-index:1}.top.home{padding-top:calc(10px + env(safe-area-inset-top,0px))}.top.home .brand{justify-content:flex-end}

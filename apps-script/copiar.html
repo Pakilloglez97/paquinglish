@@ -1,0 +1,8 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Copiar el código</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;margin:0;padding:24px 18px;background:#e6f1f8;color:#10202f;max-width:560px;margin-inline:auto}button{width:100%;min-height:64px;border:0;border-radius:12px;background:#0a4f9e;color:#fff;font:700 20px system-ui,sans-serif}textarea{width:100%;box-sizing:border-box;height:160px;margin-top:16px;font:13px monospace}</style>
+<h1>Código de los amigos</h1><button id="b" disabled>Cargando…</button><p id="m" role="status">Púlsalo y pégalo en el editor de Google.</p><textarea id="t" readonly aria-label="Código"></textarea>
+<script>
+const b = document.getElementById('b'), t = document.getElementById('t'), m = document.getElementById('m');
+fetch('Amigos.gs', { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(x => { t.value = x.trim(); b.disabled = false; b.textContent = 'Copiar el código'; }).catch(() => { b.textContent = 'No se ha podido cargar'; });
+b.onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(t.value); } catch { t.select(); ok = document.execCommand('copy'); } b.textContent = ok ? 'Copiado' : 'Copiar el código'; m.textContent = ok ? 'Ya puedes pegarlo en el editor de Google.' : 'No me deja copiarlo solo. Mantén pulsado el texto, elige «Seleccionar todo» y luego «Copiar».'; };
+</script></html>

@@ -12,7 +12,7 @@
    "close": [
     [
      "loli",
-     "Come down to the beach, Nigel. At least here your outfit is normal."
+     "Come down to the beach, William. At least here your outfit is normal."
     ]
    ],
    "words": [
@@ -171,7 +171,7 @@
    ],
    "replies": [
     {
-     "t": "Hasta luego just means goodbye, Nigel.",
+     "t": "Hasta luego just means goodbye, William.",
      "ok": 2,
      "back": "Oh. So the lady at the bank isn't coming either.",
      "note": "Just means: solo quiere decir. Claro y con cariño."
@@ -386,7 +386,7 @@
    "close": [
     [
      "loli",
-     "Ahora can also mean tomorrow. Have the shower, Nigel. We'll all be happier."
+     "Ahora can also mean tomorrow. Have the shower, William. We'll all be happier."
     ]
    ],
    "words": [
@@ -493,7 +493,7 @@
    ],
    "replies": [
     {
-     "t": "Ha! You need to get fit, Nigel.",
+     "t": "Ha! You need to get fit, William.",
      "ok": 2,
      "back": "Carmen said the same. Carmen's eighty-three.",
      "note": "Get fit: ponerse en forma."
@@ -1887,7 +1887,7 @@
    "close": [
     [
      "loli",
-     "My nephew's in that class. He says Nigel is good, but he talks too much."
+     "My nephew's in that class. He says William is good, but he talks too much."
     ]
    ],
    "words": [
@@ -2086,7 +2086,7 @@
    ],
    "replies": [
     {
-     "t": "It means \"no parking\", Nigel. It's a garage entrance.",
+     "t": "It means \"no parking\", William. It's a garage entrance.",
      "ok": 2,
      "back": "So who do I speak to about a table for two?",
      "note": "No parking: prohibido aparcar. Así se dice en un cartel y al hablar."
@@ -2548,7 +2548,7 @@
     {
      "t": "What else does it say about you?",
      "ok": 2,
-     "back": "\"Nigel, the music.\" And something I had to look up.",
+     "back": "\"William, the music.\" And something I had to look up.",
      "note": "What else: qué más. Pregunta corta y con mala idea."
     },
     {
@@ -2598,7 +2598,7 @@
      "note": "Hint: indirecta. I hate to tell you, but… prepara la mala noticia."
     },
     {
-     "t": "I think it's an indirect, Nigel.",
+     "t": "I think it's an indirect, William.",
      "ok": 0,
      "back": "An indirect what? Train? No, it's direct.",
      "note": "Una indirecta es a hint. Indirect solo es adjetivo."
@@ -4360,7 +4360,7 @@
      "note": "Quit while you're ahead: retirarse a tiempo, cuando vas ganando."
     },
     {
-     "t": "The lies have the legs very short, Nigel.",
+     "t": "The lies have the legs very short, William.",
      "ok": 0,
      "back": "Mine has a walking stick and lives in Córdoba.",
      "note": "El refrán no se traduce. En inglés: the truth will out."
@@ -4584,19 +4584,19 @@
    ],
    "replies": [
     {
-     "t": "Sometimes less is more, Nigel.",
+     "t": "Sometimes less is more, William.",
      "ok": 2,
      "back": "That's what I said about the \"humble golden batons\".",
      "note": "Less is more: menos es más. Aquí el refrán sí coincide."
     },
     {
-     "t": "Sometimes the less is the more, Nigel.",
+     "t": "Sometimes the less is the more, William.",
      "ok": 0,
      "back": "The less? The more? You sound like my menu.",
      "note": "La fórmula va sin artículos: less is more."
     },
     {
-     "t": "You went up through the branches, Nigel.",
+     "t": "You went up through the branches, William.",
      "ok": 0,
      "back": "There are no trees on the menu. There was one in the salad.",
      "note": "Irse por las ramas es go off on a tangent. Aquí, you got carried away."
@@ -4983,7 +4983,7 @@
    "close": [
     [
      "loli",
-     "Happy anniversary, Nigel. The keys are behind the bar. They've always been behind the bar."
+     "Happy anniversary, William. The keys are behind the bar. They've always been behind the bar."
     ]
    ],
    "words": [

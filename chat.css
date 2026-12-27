@@ -1,4 +1,4 @@
-/* El chat de Nigel y Loli. Usa .chat, .msg y .bubble de style.css */
+/* El chat de William y Loli. Usa .chat, .msg y .bubble de style.css */
 [data-sec=chat]{--blue:#0f6b5c}
 .chrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:64px;margin-top:12px;padding:8px 16px 8px 10px;border:0;border-radius:18px;background:var(--bg);text-align:left}
 .chrow .rk{width:44px}.chrow b,.chrow small{display:block;line-height:1.3}.chrow b{font-size:18px}.chrow small{font-size:15px;color:var(--soft)}

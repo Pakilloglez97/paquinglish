@@ -63,7 +63,7 @@
   },
   {
    "id": "gente",
-   "name": "Nigel, Loli y los amigos"
+   "name": "William, Loli y los amigos"
   },
   {
    "id": "clase",
@@ -653,14 +653,14 @@
   {
    "id": "chat1",
    "name": "Te ha escrito un guiri",
-   "desc": "Contesta a tu primer mensaje de Nigel o Loli",
+   "desc": "Contesta a tu primer mensaje de William o Loli",
    "stat": "chat",
    "goal": 1,
    "group": "gente"
   },
   {
    "id": "chat20",
-   "name": "Paño de lágrimas de Nigel",
+   "name": "Paño de lágrimas de William",
    "desc": "Contesta a 20 mensajes",
    "stat": "chat",
    "goal": 20,

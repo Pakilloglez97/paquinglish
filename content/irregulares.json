@@ -760,7 +760,7 @@
    "ex": [
     {
      "id": "irr-bring-p",
-     "q": "Nigel ___ a cake to the party last night.",
+     "q": "William ___ a cake to the party last night.",
      "a": [
       "brought"
      ],
@@ -769,7 +769,7 @@
       "bringed",
       "brang"
      ],
-     "s": "Nigel brought a cake to the party last night."
+     "s": "William brought a cake to the party last night."
     },
     {
      "id": "irr-bring-x",
@@ -5578,7 +5578,7 @@
     },
     {
      "id": "irr-spit-x",
-     "q": "The camel has ___ at Nigel again.",
+     "q": "The camel has ___ at William again.",
      "a": [
       "spat"
      ],
@@ -5587,7 +5587,7 @@
       "spitted",
       "spitten"
      ],
-     "s": "The camel has spat at Nigel again."
+     "s": "The camel has spat at William again."
     }
    ]
   },

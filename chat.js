@@ -1,9 +1,9 @@
-/* El chat de Nigel y Loli: un mensaje al día.
-   Nigel cuenta su último lío y eliges qué contestarle. Loli, que está aprendiendo, escribe con dos fallos y tú los corriges.
+/* El chat de William y Loli: un mensaje al día.
+   William cuenta su último lío y eliges qué contestarle. Loli, que está aprendiendo, escribe con dos fallos y tú los corriges.
    Los días están en content/chat.json y sus voces en audio/<id>.json; el formato, en contenido-chat/GUIA.md.
    Store.state.chat = { n: cuántos se han terminado, seen: { id: día en que se terminó }, day: { d, t, id, a, done } }. No se repite ninguno hasta haberlos visto todos. */
 window.Chat = (() => {
-  const LEVELS = ['B1', 'B2', 'C1'], NAME = { nigel: 'Nigel', loli: 'Loli' };
+  const LEVELS = ['B1', 'B2', 'C1'], NAME = { nigel: 'William', loli: 'Loli' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const $ = s => document.querySelector(s), plain = t => t.replace(/\[\[|\]\]/g, '');
   let api, drawn = 0, DAYS = [], word = '', ask = false, msg = '', text = '', fresh = -1, run = 0, kept = '';
@@ -14,7 +14,7 @@ window.Chat = (() => {
   const level = () => { const lv = api.level(), i = LEVELS.indexOf(lv); return [lv, ...LEVELS.filter(l => l !== lv).sort((a, b) => Math.abs(LEVELS.indexOf(a) - i) - Math.abs(LEVELS.indexOf(b) - i))].find(l => of(l).length); };
 
   /* ---------- a quién le toca escribir ---------- */
-  // Dos de Nigel y uno de Loli. Van en orden, y los de Loli se adelantan si su tema está en Mis fallos
+  // Dos de William y uno de Loli. Van en orden, y los de Loli se adelantan si su tema está en Mis fallos
   // Cada día uno distinto, aunque el de ayer se quedara sin contestar: ese vuelve cuando se acaban los nuevos.
   // Los que ya han asomado en este móvil se apuntan aparte: { d: hoy, lv: { B1: el de hoy }, past: { id: día en que asomó } }
   const KEY = 'paquinglish-chat';
@@ -107,7 +107,7 @@ ${pick ? `<div class="opts" lang="en">${order.map(i => `<button class="opt" data
 
   function view() {
     const x = now(), s = open(x), lv = level(); Sound.load(x.id);
-    return `${api.head(s.done ? `<span>${esc(x.title)}</span>` : `${NAME[x.who]} te ha escrito`, x.who === 'nigel' ? (s.done ? 'El último lío de Nigel' : 'Toca lo marcado para ver qué significa.') : (s.done ? 'Corregido por ti' : 'Loli está aprendiendo, como tú. Échale una mano con lo marcado.'))}
+    return `${api.head(s.done ? `<span>${esc(x.title)}</span>` : `${NAME[x.who]} te ha escrito`, x.who === 'nigel' ? (s.done ? 'El último lío de William' : 'Toca lo marcado para ver qué significa.') : (s.done ? 'Corregido por ti' : 'Loli está aprendiendo, como tú. Échale una mano con lo marcado.'))}
 <div class="in chatday">${x.who === 'nigel' ? nigel(x, s) : loli(x, s)}
 ${!s.done && !s.a.length && LEVELS.filter(l => of(l).length).length > 1 ? `<div class="seg three gap" role="group" aria-label="Nivel">${LEVELS.filter(l => of(l).length).map(l => `<button data-a="chlevel" data-v="${l}" aria-pressed="${l === lv}">${l}</button>`).join('')}</div>` : ''}</div>${api.note()}`;
   }

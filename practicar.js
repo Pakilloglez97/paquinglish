@@ -80,7 +80,8 @@ window.Practicar = (() => {
   }
   function begin(k) {
     const steps = build(k, src); if (!steps.length) return;
-    R = { k, src, steps, i: 0, marks: [], done: false, text: '', seed: Math.random() };
+    const uso = Uso.start({ pv: 'phrasal', co: 'conectores', libreta: 'libreta' }[src] || 'vocabulario', api.themes().find(t => t.id === src)?.level || (api.levels.includes(src) ? src : ''));
+    R = { k, src, uso, steps, i: 0, marks: [], done: false, text: '', seed: Math.random() };
     [...new Set(steps.flatMap(s => s.xs || [s.x]).map(x => x.pack).filter(Boolean))].forEach(Sound.load);
     api.go('practicando'); if (steps[0].k === 'escuchar') play(1);
   }
@@ -102,7 +103,7 @@ window.Practicar = (() => {
   function commit() { const s = R && !R.done && cur(); if (s?.shown && !s.saved) { s.saved = true; mark(s.x, right(s), s.k === 'escribir' || !!s.type); } }
   function next() {
     commit(); Sound.stop(); R.text = '';
-    if (++R.i >= R.steps.length) { R.done = true; Store.state.n['modo-' + R.k] = 1; R.won = api.done(); return api.render(true); }
+    if (++R.i >= R.steps.length) { R.done = true; Uso.end(R.uso); Store.state.n['modo-' + R.k] = 1; R.won = api.done(); return api.render(true); }
     api.render(true); if (cur().k === 'escuchar') play(1);
   }
   const play = rate => { const s = cur(), me = R; if (s?.x) Sound.say({ text: phrase(s.x), pack: s.x.pack }, rate).then(e => { if (e === 'fail' && R === me && cur() === s) { s.mute = true; api.refresh(); } }); };

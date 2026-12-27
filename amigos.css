@@ -1,0 +1,4 @@
+/* Mis amigos. Usa .cats, .chrow, .reccode e .invite de las otras hojas */
+.amigos{margin-top:12px}.cats.amigos li{color:var(--ink)}.amigos b{min-width:0;overflow-wrap:anywhere}.amigos .link{padding-inline:8px}
+.cats li.amsure{display:block;padding:14px 8px}.amsure p{margin:0}
+.ammal{margin-top:22px;border:2px solid var(--ink);border-radius:10px;padding:14px 16px}

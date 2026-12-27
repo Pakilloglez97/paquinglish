@@ -70,8 +70,8 @@ window.Logros = (() => {
     return out;
   }
   // La fila que lleva al ranking, en Inicio y en Logros. Sin cuentas no hay ranking
-  const card = () => Account.on ? `<button class="chrow lrk" data-a="go" data-v="ranking">${api.face(LOG.categories.length - 1)}<span><b>Ranking</b><small>Quién tiene más logros</small></span></button>` : '';
-  const ranking = () => `${api.head('Ranking', 'Los que tienen más logros, y tu puesto.', 'inicio', 'Inicio', `<span class="motif face">${api.face(st().cat || 0)}</span>`)}<div class="in"><section class="gap">${Account.on ? Account.ranking(LOG.categories) : '<p>El ranking necesita cuentas, y aquí no están activadas.</p>'}</section><button class="btn alt gap" data-a="go" data-v="logros">Ver mis logros</button></div>`;
+  const card = () => Account.on ? `<button class="chrow lrk" data-a="go" data-v="ranking">${api.face(LOG.categories.length - 1)}<span><b>Ranking y amigos</b><small>Quién tiene más logros</small></span></button>` : '';
+  const ranking = () => `${api.head('Ranking', 'Los que tienen más logros, y tu puesto.', 'inicio', 'Inicio', `<span class="motif face">${api.face(st().cat || 0)}</span>`)}<div class="in"><section class="gap">${Account.on ? Account.ranking(LOG.categories) : '<p>El ranking necesita cuentas, y aquí no están activadas.</p>'}</section>${Amigos.card()}<button class="btn alt gap" data-a="go" data-v="logros">Ver mis logros</button></div>`;
   function view() {
     const n = count(), i = st().cat || 0, C = LOG.categories, nx = C[i + 1], left = nx && Math.max(1, nx.need - n), next = near();
     return `${api.head(esc(C[i].name), `Tienes ${n} ${n === 1 ? 'logro' : 'logros'}. ${nx ? `Te ${left === 1 ? 'falta 1' : `faltan ${left}`} para subir de categoría.` : 'No hay nada más alto.'}`, 'inicio', 'Inicio', `<span class="motif face">${api.face(i)}</span>`)}<div class="in">

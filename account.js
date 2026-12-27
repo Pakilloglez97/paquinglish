@@ -32,7 +32,7 @@
   // Hasta haber traído lo del servidor no se sube nada, para no pisarlo
   const sync = () => ready ? push() : pull(), soft = () => { if (!document.activeElement?.matches('input')) redraw(); };
   async function pull() {
-    const r = await call('load', { token: me.token }); email = r.email;
+    const r = await call('load', { token: me.token }); email = r.email; if (me) setMe({ user: me.user, token: me.token, dev: r.dev }); // dev: solo en la cuenta del panel
     join(r.progress ? JSON.parse(r.progress) : null); ready = true; push().catch(() => {});
   }
   function enter(r) { ready = false; clearTimeout(timer); setMe({ user: r.user, token: r.token }); rank = null; asked = 0; if (r.recovery) recovery = r.recovery; }
@@ -83,7 +83,7 @@
   const to = (m, t) => `<button class="link" data-k="modo" data-v="${m}">${t}</button>`;
   const V = {
     entrar: () => ['Entrar', F('entrar', U() + P(), 'Entrar') + to('crear', 'Crear una cuenta') + to('codigo', 'He olvidado la contraseña')],
-    crear: () => ['Crear cuenta', F('crear', U() + '<p class="soft">El usuario se verá en el ranking.</p>' + P2() + inp('email', 'Correo, opcional. Solo para recuperar la cuenta', 'type="email" autocomplete="email"'), 'Crear cuenta') + to('entrar', 'Ya tengo cuenta')],
+    crear: () => ['Crear cuenta', F('crear', U() + '<p class="soft">El usuario se verá en el ranking. La app cuenta qué secciones usas y cuándo, con tu usuario. Lo mira quien la hace, para mejorarla.</p>' + P2() + inp('email', 'Correo, opcional. Solo para recuperar la cuenta', 'type="email" autocomplete="email"'), 'Crear cuenta') + to('entrar', 'Ya tengo cuenta')],
     codigo: () => ['Recuperar la cuenta', '<p>Usa el código que te dimos al crear la cuenta.</p>' + F('codigo', U() + inp('code', 'Código de recuperación', 'type="text" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"') + P2(), 'Cambiar contraseña') + to('pedir', 'No tengo el código, envíame uno al correo') + to('entrar', 'Volver a entrar')],
     pedir: () => ['Recuperar por correo', '<p>Solo funciona si añadiste y confirmaste un correo.</p>' + F('pedir', U(), 'Enviarme un código') + to('codigo', 'Usar el código de recuperación')],
     correo: () => ['Recuperar por correo', F('correo', U() + C6() + P2(), 'Cambiar contraseña') + to('pedir', 'Pedir otro código')],
@@ -91,7 +91,7 @@
     nuevo: () => ['Código de recuperación nuevo', '<p>Sirve para entrar si olvidas la contraseña. Si tenías otro, dejará de valer.</p>' + F('nuevo', P('Tu contraseña'), 'Sacar un código nuevo') + to('cuenta', 'Cancelar')],
     borrar: () => ['Borrar la cuenta', '<p>Se borra la cuenta y todo tu progreso. No se puede deshacer.</p>' + F('borrar', P('Tu contraseña'), 'Borrar para siempre') + to('cuenta', 'Cancelar')],
     cuenta: () => [esc(me.user), recovery ? `<div class="stack"><h2>Guarda este código</h2><p>Es la forma de entrar si olvidas la contraseña. <b>No volverá a salir.</b> Si tenías otro, ya no vale.</p><p class="reccode">${esc(recovery)}</p><button class="btn alt" data-k="copiar">Copiar</button><button class="btn" data-k="guardado">Ya lo he guardado</button></div>`
-      : `<p>Tu progreso se guarda en la cuenta.</p>${sending ? '<p>Enviando un código a tu correo…</p>' : pend ? `<h2>Confirma tu correo</h2><p>Te hemos enviado un código. Caduca en 15 minutos.</p>${F('confirmar', C6(), 'Confirmar')}` : `<p>Correo para recuperarla: <b>${email ? esc(email) : 'ninguno'}</b></p>`}${sending ? '' : to('email', email || pend ? 'Cambiar el correo' : 'Añadir un correo')}${to('nuevo', 'Sacar un código de recuperación nuevo')}<button class="btn alt" data-k="salir" ${busy ? 'disabled' : ''}>Cerrar sesión</button>${to('borrar', 'Borrar la cuenta')}`]
+      : `<p>Tu progreso se guarda en la cuenta. La app cuenta qué secciones usas y cuándo, con tu usuario. Lo mira quien la hace, para mejorarla.</p>${sending ? '<p>Enviando un código a tu correo…</p>' : pend ? `<h2>Confirma tu correo</h2><p>Te hemos enviado un código. Caduca en 15 minutos.</p>${F('confirmar', C6(), 'Confirmar')}` : `<p>Correo para recuperarla: <b>${email ? esc(email) : 'ninguno'}</b></p>`}${sending ? '' : to('email', email || pend ? 'Cambiar el correo' : 'Añadir un correo')}${to('nuevo', 'Sacar un código de recuperación nuevo')}<button class="btn alt" data-k="salir" ${busy ? 'disabled' : ''}>Cerrar sesión</button>${to('borrar', 'Borrar la cuenta')}`]
   };
   let rank = null, asked = 0;
   function ranking(cats) {
@@ -104,10 +104,13 @@
     return `${out || ''}<ol class="cats">${rank.top.map(li).join('')}${!out ? '' : (rank.yo.pos > rank.top.length + 1 ? '<li class="hueco" aria-hidden="true">···</li>' : '') + li(rank.yo)}</ol>`;
   }
   window.Account = {
+    get dev() { return me?.dev; }, set dev(n) { if (me) setMe({ ...me, dev: n }); }, // sugerencias sin leer; sin definir, no hay panel
+    panel: (action, d) => call(action, { token: me.token, ...d }),
     ranking, report: items => call('report', { token: me.token, items }),
     reto: d => call('reto', { token: me.token, ...d }),
+    amigos: (action, d) => call(action, { token: me.token, ...d }),
     on: !!url, get user() { return me?.user; },
-    view(head) { const m = me ? (['email', 'nuevo', 'borrar'].includes(mode) ? mode : 'cuenta') : ['cuenta', 'email', 'nuevo', 'borrar'].includes(mode) ? 'entrar' : mode; const [t, b] = V[m](); return `${head(t)}<div class="in stack gap">${msg ? `<p role="status"><b>${esc(msg)}</b></p>` : ''}${again ? `<button class="btn" data-k="otra" ${busy ? 'disabled' : ''}>${busy ? 'Un momento…' : 'Probar otra vez'}</button>` : ''}${b}${!recovery && ['cuenta', 'entrar'].includes(m) ? Instalar.link() : ''}</div>`; },
+    view(head) { const m = me ? (['email', 'nuevo', 'borrar'].includes(mode) ? mode : 'cuenta') : ['cuenta', 'email', 'nuevo', 'borrar'].includes(mode) ? 'entrar' : mode; const [t, b] = V[m](); return `${head(t)}<div class="in stack gap">${msg ? `<p role="status"><b>${esc(msg)}</b></p>` : ''}${again ? `<button class="btn" data-k="otra" ${busy ? 'disabled' : ''}>${busy ? 'Un momento…' : 'Probar otra vez'}</button>` : ''}${b}${!recovery && m === 'cuenta' ? Amigos.card() : ''}${!recovery && ['cuenta', 'entrar'].includes(m) ? Instalar.link() : ''}</div>`; },
     start(draw, onData) { redraw = draw; if (url && me) pull().then(onData).catch(() => {}); }
   };
 })();

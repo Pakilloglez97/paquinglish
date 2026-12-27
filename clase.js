@@ -133,7 +133,7 @@ ${r.map(x => `<section class="panel stack dibujo">${Escenas.bit({ topic: 'cafes'
   const keepN = () => Store.local.set(KEY, N);
   function ask() {
     const q = Nivel.next(bank, N.answers, st().nivelUsed || {});
-    if (!q) { const r = Nivel.result(bank, N.answers, api.topics().filter(api.complete).map(t => t.id)); st().nivel = { at: Date.now(), level: r.level, between: r.between, topics: r.topics }; if (st().week) st().week.topic = null; N.end = true; N.q = null; Store.save(); }
+    if (!q) { Uso.end('nivel'); const r = Nivel.result(bank, N.answers, api.topics().filter(api.complete).map(t => t.id)); st().nivel = { at: Date.now(), level: r.level, between: r.between, topics: r.topics }; if (st().week) st().week.topic = null; N.end = true; N.q = null; Store.save(); }
     else { N.q = q.id; N.p = api.mix(q.opts.map((_, i) => i)); (st().nivelUsed ??= {})[q.id] = (st().nivelUsed[q.id] || 0) + 1; Store.save(); }
     keepN(); api.render(true);
   }
@@ -178,7 +178,7 @@ ${bad.length ? `<section class="gap"><h2>Lo que has fallado</h2>${bad.map(([q, v
     // Sin pensar: otro que no haya salido ya esta semana
     wany() { const w = week(), k = pick.k; if (k === 'listen') return choose(api.pickEar(topic(w.topic)?.level || 'B2', w.ear));
       const l = (k === 'topic' ? order() : themes(topic(w.topic)?.level || 'B2')).map(x => x.id), skip = [...(w.skip || []), w[k]], to = l.find(id => !skip.includes(id)); w.skip = to ? skip : [w[k]]; choose(to || l.find(id => id !== w[k]) || w[k]); },
-    nstart() { N = { answers: [], said: [] }; ask(); },
+    nstart() { Uso.start('nivel'); N = { answers: [], said: [] }; ask(); },
     nans(v) { const q = bank.items.find(x => x.id === N.q); N.answers.push(Nivel.answer(q, +v === q.a)); N.said.push(+v); ask(); }
   };
   document.addEventListener('input', e => { const t = e.target; if (t.dataset.i === 'clase') F[t.dataset.k] = t.value; if (t.dataset.i === 'tfree') writing = t.value; });

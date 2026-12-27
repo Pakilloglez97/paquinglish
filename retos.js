@@ -107,6 +107,7 @@ window.Retos = (() => {
     if (h && h.code !== R.code) { R.ans = {}; R.over = {}; } // la app ha cambiado a mitad
     while (R.i < qs.length - 1 && R.ans[R.i] !== undefined) R.i++;
     if (R.ans[R.i] !== undefined) return end();
+    if (!h) Uso.start(o.d ? 'retos' : 'amigo', o.lv);
     setup(); [...new Set(qs.map(q => api.item(q.id).pack).filter(Boolean))].forEach(Sound.load);
     api.go('reto'); hear();
   }
@@ -127,7 +128,7 @@ window.Retos = (() => {
   function commit() { if (R?.shown && !R.told) { R.told = true; const q = cur(); api.mark(q.id, good(R.i), q.k === 'escribir'); store(); } }
   function next() { if (!R) return; commit(); R.told = false; if (R.i + 1 >= R.qs.length) return end(); R.i++; setup(); api.render(true); hear(); }
   function end() {
-    Sound.stop(); const k = R.key, marks = R.qs.map((_, i) => good(i) ? '1' : '0').join('');
+    Uso.end((R.d ? 'retos.' : 'amigo.') + R.lv); Sound.stop(); const k = R.key, marks = R.qs.map((_, i) => good(i) ? '1' : '0').join('');
     saved()[k] = { t: Date.now(), d: R.d, lv: R.lv, p: R.p, code: R.code, marks }; prune(); rival(k, R.inv); keepHalf(k, null);
     const won = api.done(); R = null; askedKey = '';
     last = { k, won }; show(k);
@@ -227,7 +228,7 @@ ${qs.length ? `<section class="gap"><h2>Lo que has fallado</h2><p class="soft">V
     rdia(v) { clear(); begin({ d: today(), lv: v, p: 'todo', code: daily(today(), v).map(mark).join('') }); },
     rnuevo() { clear(); begin({ d: 0, lv: api.level(), p: plan, code: fresh(api.level(), plan).map(mark).join('') }); },
     rseguir(k) { const h = half()[k]; if (h) begin(h); }, raceptar() { const v = invite; invite = null; begin({ ...v, inv: v }); }, rno() { invite = null; api.refresh(); },
-    rpegar() { if (open(paste)) paste = ''; api.render(true); }, rver(k) { clear(); last = null; show(k); },
+    rpegar() { if (/amigo[-=]/i.test(paste) && Amigos.read(paste)) { location.hash = 'amigo=' + Amigos.read(paste); paste = ''; return; } if (open(paste)) paste = ''; api.render(true); }, rver(k) { clear(); last = null; show(k); },
     ropt(v) { answer(+v); }, rplay(v) { play(+v); }, rsordo() { deaf = true; Sound.stop(); api.refresh(); },
     rpon(v) { put(+v, R.put.length); }, rquita(v) { R.put.splice(+v, 1); api.refresh(); },
     rcheck() { if (cur().k === 'orden') { if (R.put.length === item(cur()).words.length) return answer([...R.put]); R.empty = true; return api.refresh(); } if (!R.text.trim()) { R.empty = true; return api.refresh(); } answer(R.text); },
@@ -244,5 +245,5 @@ ${qs.length ? `<section class="gap"><h2>Lo que has fallado</h2><p class="soft">V
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { touched = Date.now(); again(1e4); } });
     document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.isComposing) return; if (e.target.id === 'r-ans') { e.preventDefault(); $('#main').click(); } if (e.target.id === 'r-code') { e.preventDefault(); actions.rpegar(); } });
   }
-  return { init, leave, link, merge, card, actions, views: { retos, reto, retado }, test: { daily, pick, encode, decode, solve, versus, mark, today, pool, PLAN, now: () => item(cur()) } };
+  return { init, leave, link, base, merge, card, actions, views: { retos, reto, retado }, test: { daily, pick, encode, decode, solve, versus, mark, today, pool, PLAN, now: () => item(cur()) } };
 })();

@@ -98,7 +98,7 @@ ${d ? `<div class="fb ${a === 0 ? 'ok' : ''}" role="status"><strong>${a === 0 ? 
   function begin(p) {
     stop(); msg = ''; clip = null; V = { ...deal(p), stage: 0, part: 0, perm: mix(3), pts: [], text: '', qa: [], i: 0 };
     st().lios = [...st().lios, V.key].slice(-1500); st().lugar = { place: V.place, who: V.who, what: V.what, twist: V.twist }; for (const k of ['who', 'what', 'twist']) st().used[V[k]] = (st().used[V[k]] || 0) + 1;
-    Store.save(); save(); load(); api.go('visita'); speak([who().hello, ...what().d]);
+    Uso.start('calle'); Store.save(); save(); load(); api.go('visita'); speak([who().hello, ...what().d]);
   }
   function stage(n) {
     stop(); msg = ''; V.stage = n; V.perm = mix(3);

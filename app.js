@@ -424,6 +424,7 @@ function yo() {
   const line = (v, face, t, d) => `<button class="chrow" data-a="go" data-v="${v}">${face}<span><b>${t}</b><small>${d}</small></span>${ARROW}</button>`, n = Object.keys(st().got).length;
   return `${tabHead('Yo', 'Lo que llevas y con quién te picas.')}<div class="in"><button class="talk quien" data-a="go" data-v="logros">${Art.rank(st().cat)}<span class="bubble"><b>${esc(rank().name)}</b><span>${esc(rank().line)}</span></span></button>
 ${racha()}
+${Recordar.card()}
 <div class="tiles">${tile('go', 'progreso', 'Tu progreso', Progreso.hint(), 'progreso', 'wide')}</div>
 ${line('logros', Art.rank(3), 'Logros', `${n} de ${LOG.awards.length}`)}${Account.on ? line('ranking', Art.rank(LOG.categories.length - 1), 'Ranking', 'Quién tiene más logros') : ''}${VIEWS.amigos && Account.on && Account.user ? line('amigos', Art.rank(1), 'Mis amigos', 'Tu código, y cómo van') : ''}${Account.on ? line('cuenta', '<img src="icono/192.png" alt="" width="44" height="44">', Account.user ? 'Tu cuenta' : 'Entrar o crear cuenta', Account.user ? esc(Account.user) : 'Para no perder lo que llevas') : ''}${Account.on ? line('sugerir', Panel.icon, 'Sugerencias', 'Dinos qué cambiarías') : ''}</div>`;
 }
@@ -773,7 +774,7 @@ const A = {
   over(v, n) { S.over[n] = true; if (S.done) { st().review[S.steps[n].id] = { step: 0, due: null, at: Date.now() }; saveMarks(); } refresh(); },
   async copy(v) { try { await navigator.clipboard.writeText(S.ans[v]); msg = 'Texto copiado.'; } catch { msg = 'No he podido copiar. Selecciona el texto a mano.'; } refresh(); }
 };
-Object.assign(A, Exam.actions, Clase.actions, Profe.actions, Chat.actions, Practicar.actions, Libreta.actions, Retos.actions, Amigos.actions, Avisos.actions, Panel.actions, Instalar.actions, Mapa.actions, Phrasal.actions, Conectores.actions, Irregulares.actions);
+Object.assign(A, Exam.actions, Clase.actions, Profe.actions, Chat.actions, Practicar.actions, Libreta.actions, Retos.actions, Amigos.actions, Avisos.actions, Panel.actions, Instalar.actions, Recordar.actions, Mapa.actions, Phrasal.actions, Conectores.actions, Irregulares.actions);
 Clase.init({ head, glass, mix: shuffle, levels: LEVELS, arrow: ARROW, level, complete, goal, learnt, render, refresh, note, topics: () => TOPICS, themes: () => VOC.filter(t => !t.pv), add: x => { byId[x.id] = x; },
   draw: (items, n) => pickFrom(items, n), start: ids => start('clase', ['grammar'], { ids }), go, ears: () => EARS, say(t) { msg = t; refresh(); }, ear: id => byId[id], pickEar: (lv, not) => pickFrom(EARS.filter(x => x.level === lv && x.id !== not), 1)[0] || pickFrom(EARS.filter(x => x.id !== not), 1)[0] });
 Profe.init({ head, mix: shuffle, arrow: ARROW, render, refresh, go, note, view: () => view, say(t) { msg = t; refresh(); }, item: id => byId[id], add: x => { byId[x.id] = x; }, theme: id => VOC.find(t => t.id === id),
@@ -810,7 +811,7 @@ Avisos.init({ head, refresh, view: () => view }); Panel.init({ head, tabHead, re
     const q = x.kind === 'vocab' ? full(x) : x.kind === 'order' ? 'Ordenar: ' + x.words.join(' / ') : (x.q && x.kind !== 'audios' ? x.q : '') || x.s2 || x.title || x.text || ''; if (!q) return null;
     const a = x.kind === 'vocab' ? x.es : x.opts && typeof x.a === 'number' ? x.opts[x.a] : Array.isArray(x.a) && typeof x.a[0] === 'string' ? Check.expand(x.a[0])[0] : '';
     return { q: q.replace(/[{}]/g, ''), a, where: T?.title || '' };
-  } }); Instalar.init({ head, refresh, go, arrow: ARROW, view: () => view }); Progreso.init({ head, talk, level: vlevel, glass, cafe, box, done: level, topics: lv => TOPICS.filter(t => t.level === lv), words: lv => VOC.filter(t => t.level === lv).flatMap(t => t.items),
+  } }); Instalar.init({ head, refresh, go, arrow: ARROW, view: () => view }); Recordar.init({ refresh, view: () => view }); Progreso.init({ head, talk, level: vlevel, glass, cafe, box, done: level, topics: lv => TOPICS.filter(t => t.level === lv), words: lv => VOC.filter(t => t.level === lv).flatMap(t => t.items),
   // Todos los ejercicios de un tipo que hay en un nivel, los mismos que salen al azar
   items: (k, lv) => [...TOPICS.filter(t => t.level === lv).flatMap(t => t[k] || []), ...(k === 'lectura' ? READS.filter(x => x.level === lv) : k === 'audios' ? EARS.filter(x => x.level === lv) : k === 'dictation' ? EARS.filter(x => x.level === lv).flatMap(x => x.dictation || []) : k === 'talk' || k === 'mini' ? VOC.filter(t => t.level === lv).flatMap(t => t[k + 's'] || []) : [])],
   lios: () => PLACES.flatMap(p => p.what.map(w => p.id + '.' + w.id)) });

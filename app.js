@@ -235,7 +235,15 @@ const RANDOM_GOAL = 15, randoms = id => Math.max(st().random[id] || 0, (st().rou
 const complete = t => st().fixed[t.id] !== undefined && randoms(t.id) >= RANDOM_GOAL;
 const mastered = l => TOPICS.filter(t => (!l || t.level === l) && complete(t)).length;
 // Mejor racha de días seguidos
-const streak = () => { const t = Object.keys(st().days).map(k => { const [y, m, d] = k.split('-'); return Math.round(Date.UTC(y, m - 1, d) / DAY); }).sort((a, b) => a - b); let best = 0, n = 0; t.forEach((d, i) => { n = d === t[i - 1] + 1 ? n + 1 : 1; best = Math.max(best, n); }); return best; };
+const dayKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+const runs = o => { const t = Object.keys(o).map(k => { const [y, m, d] = k.split('-'); return Math.round(Date.UTC(y, m - 1, d) / DAY); }).sort((a, b) => a - b); let best = 0, n = 0; t.forEach((d, i) => { n = d === t[i - 1] + 1 ? n + 1 : 1; best = Math.max(best, n); }); return { best, n }; };
+const streak = () => runs(st().days).best;
+// Días seguidos entrando, para «Yo»: los que se ha abierto la app y, de antes de contarlo, los de práctica. El último siempre es hoy
+function racha() {
+  const all = { ...st().days, ...st().entra }, { best, n } = runs(all), now = new Date();
+  const week = [6, 5, 4, 3, 2, 1, 0].map(i => new Date(now.getFullYear(), now.getMonth(), now.getDate() - i)).map(d => [all[dayKey(d)], 'DLMXJVS'[d.getDay()]]);
+  return `<section class="racha"><b>${n}</b><p><strong>${n === 1 ? 'día seguido entrando' : 'días seguidos entrando'}</strong><small>${n === 1 ? 'Vuelve mañana y ya son dos.' : n === best ? 'Es tu mejor racha.' : `Tu mejor racha: ${best} días.`}</small></p><div aria-hidden="true">${week.map(([on, l]) => `<i class="${on ? 'on' : ''}">${l}</i>`).join('')}</div></section>`;
+}
 const stat = k => ({ racha: streak, fijo: () => Math.round(Math.max(0, ...Object.values(st().fixed)) * 100), dias: () => Object.keys(st().days).length, vocab: () => Object.keys(st().voc).length, temas: () => mastered(), temasB1: () => mastered('B1'), temasB2: () => mastered('B2'), temasC1: () => mastered('C1') }[k] || (() => st().n[k] || 0))();
 const rank = () => LOG.categories[Math.min(st().cat, LOG.categories.length - 1)];
 function award() {
@@ -411,6 +419,7 @@ ${tile('go', 'examen', 'Exámenes', 'Tipo Cambridge')}${tile('go', 'fallos', 'Mi
 function yo() {
   const line = (v, face, t, d) => `<button class="chrow" data-a="go" data-v="${v}">${face}<span><b>${t}</b><small>${d}</small></span>${ARROW}</button>`, n = Object.keys(st().got).length;
   return `${tabHead('Yo', 'Lo que llevas y con quién te picas.')}<div class="in"><button class="talk quien" data-a="go" data-v="logros">${Art.rank(st().cat)}<span class="bubble"><b>${esc(rank().name)}</b><span>${esc(rank().line)}</span></span></button>
+${racha()}
 <div class="tiles">${tile('go', 'progreso', 'Tu progreso', Progreso.hint(), 'progreso', 'wide')}</div>
 ${line('logros', Art.rank(3), 'Logros', `${n} de ${LOG.awards.length}`)}${Account.on ? line('ranking', Art.rank(LOG.categories.length - 1), 'Ranking', 'Quién tiene más logros') : ''}${VIEWS.amigos && Account.on && Account.user ? line('amigos', Art.rank(1), 'Mis amigos', 'Tu código, y cómo van') : ''}${Account.on ? line('cuenta', '<img src="icono/192.png" alt="" width="44" height="44">', Account.user ? 'Tu cuenta' : 'Entrar o crear cuenta', Account.user ? esc(Account.user) : 'Para no perder lo que llevas') : ''}</div>`;
 }
@@ -669,6 +678,7 @@ const VIEWS = { inicio, lecturas, aprender, entrenar, yo, writing: () => skill('
 // Cada sección tiene su color, en la cabecera y en los botones
 const SEC = { ranking: 'logros', chat: 'chat', semana: 'semana', elegir: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', irregulares: 'vocabulario', verbos: 'vocabulario', examen: 'examen', lecturas: 'reading', lectura: 'reading', writing: 'writing', speaking: 'speaking', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
 function render(top) {
+  Store.visit(dayKey(new Date()));
   document.documentElement.dataset.sec = (view === 'practica' ? (S?.mode === 'bloque' && { writing: 'writing', speaking: 'speaking' }[S.blocks[0]]) || SEC[S?.mode] : TOPICS.some(t => t.id === view) ? 'gramatica' : VOC.some(t => t.id === view) ? 'vocabulario' : SEC[view]) || '';
   document.documentElement.dataset.tab = view;
   const t = TOPICS.find(t => t.id === view);
@@ -794,6 +804,8 @@ const mapApi = { head, letras, arrow: ARROW, mix: shuffle, skills, quiz, go, cou
   done(v) { Progreso.lio(v); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
 // Una palabra soltada en su sitio (arrastrar.js)
 document.addEventListener('soltar', e => { if (view !== 'practica' || step()?.k !== 'order' || S.shown) return; const { w, at } = e.detail, l = (S.ans[S.i] || []).filter(x => x !== w); if (at !== null) l.splice(at, 0, w); S.ans[S.i] = l; refresh(); });
+// Si la app se quedó abierta de ayer, al volver a ella también cuenta hoy
+document.addEventListener('visibilitychange', () => { if (!document.hidden && TOPICS.length) { Store.visit(dayKey(new Date())); if (view === 'yo') refresh(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b.dataset.v, b.dataset.n); });
 document.addEventListener('input', e => {
   const t = e.target;

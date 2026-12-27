@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const DAY = 864e5, day = t => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12).getTime(); };
-const pct = x => Math.round(x * 100) + ' %', mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const pct = x => Math.round(x * 100) + ' %', unos = m => m < 60 ? `unos ${m} min` : `${m < 120 ? 'alrededor de' : 'unas'} ${Math.floor(m / 60)} h${m % 60 ? ` y ${m % 60} min` : ''}`;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 /* Qué lleva cada modo. Aquí se ajustan cantidades y tiempos. */
@@ -292,25 +292,14 @@ function next() {
   Exam.stop(); Sound.stop(); Sound.stopRecording(); msg = '';
   if (S.i + 1 >= S.steps.length) return finish();
   const b = step().b; S.i++; S.shown = false;
-  if (S.mode === 'exam' && step().b !== b) { S.intro = true; S.left = part(step().b).min * 60; }
+  if (S.mode === 'exam' && step().b !== b) S.intro = true;
   render(true);
 }
-function timeUp() {
-  if (S.mode !== 'exam') return;
-  Exam.stop(); Sound.stop(); Sound.stopRecording(); const b = step().b, j = S.steps.findIndex((s, n) => n > S.i && s.b !== b);
-  if (j < 0) return finish();
-  S.i = j - 1; next();
-}
-function clock() {
+// Guarda lo escrito cada medio segundo. No hay reloj en ningún sitio, tampoco en los exámenes: solo se dice el tiempo que suele llevar
+function autosave() {
   clearInterval(tick); if (!S || S.done || S.intro || view !== 'practica') return;
   if (!step().u) { step().u = 1; touch(step().id); Store.save(); keep(); }
-  let last = performance.now();
-  tick = setInterval(() => {
-    const n = performance.now(); if (S.mode === 'exam') S.left -= Math.min(2, (n - last) / 1000); last = n; keep();
-    const e = $('.time'); if (e) { e.textContent = mmss(Math.max(0, S.left)); e.classList.toggle('end', S.left < 30); }
-    if (recState?.end) { const r = $('#recleft'); if (r) r.textContent = mmss(Math.max(0, (recState.end - Date.now()) / 1000)); if (Date.now() > recState.end) stopRec(); }
-    if (S.mode === 'exam' && S.left <= 0) timeUp();
-  }, 500);
+  tick = setInterval(keep, 500);
 }
 
 /* ---------- la gracia ---------- */
@@ -356,7 +345,7 @@ ${nx ? `<button class="fiveup" role="switch" aria-checked="${!!up}" data-a="fup"
 }
 function inicio() {
   const due = dueOf(flevel()).length, saved = Store.local.get(SAVED);
-  return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on ? `<button data-a="go" data-v="cuenta">${esc(Account.user || 'Entrar')}</button>` : ''}</div></div></header><div class="bahia">${Art.bay()}${Art.nieve()}</div><div class="in">
+  return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on ? `<button data-a="go" data-v="cuenta">${esc(Account.user || 'Entrar')}</button>` : ''}</div></div></header><div class="bahia" style="${Art.reloj()}">${Art.bay()}${Art.nieve()}</div><div class="in">
 <button class="talk me" data-a="go" data-v="logros">${Art.rank(st().cat)}<span class="bubble"><b>${esc(rank().name)}</b><span>${esc(rank().line)}</span></span></button>
 ${Logros.card()}
 ${Instalar.card()}
@@ -480,21 +469,21 @@ const PAPER = { 'Reading and Use of English': 'Reading, ', Reading: 'Reading, ',
 // Partes agrupadas como en el examen. Se puede hacer entero, un bloque o una sola parte
 function completos(time) {
   const h = halves(), day = t => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', ...(new Date(t).getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) });
-  return `<section class="stack"><h2>Exámenes completos</h2><p class="soft">Cada uno dura ${time}. Puedes salir y seguir otro día.</p><div class="sets">${Array.from({ length: SETS }, (_, i) => {
+  return `<section class="stack"><h2>Exámenes completos</h2><p class="soft">Cada uno lleva ${time}, pero no hay reloj. Puedes salir y seguir otro día.</p><div class="sets">${Array.from({ length: SETS }, (_, i) => {
     const k = `${EX.level}-${i + 1}`, r = st().exams[k], s = h[k]?.steps.every(p => byId[p.id]) ? h[k] : null;
     const was = r ? `el ${day(r.at)}: <b class="mark">${pct(r.g / r.m)}</b> (${r.g} de ${r.m})` : '', txt = s ? `A medias, vas por la parte ${s.blocks.indexOf(s.steps[s.i].b) + 1} de ${s.blocks.length}.${was ? ` Hecho antes, ${was}` : ''}` : was ? `Hecho ${was}` : 'Sin hacer';
     return `<div>${row(s ? 'xgo' : 'xfull', i + 1, `Examen ${i + 1}`, txt, s ? 'Seguir' : r ? 'Repetir' : 'Empezar')}${s ? `<button class="link" data-a="xfull" data-v="${i + 1}">Empezar de cero el examen ${i + 1}</button>` : ''}</div>`; }).join('')}</div></section>`;
 }
 function examen() {
-  const papers = [...new Set(EX.parts.map(p => p.paper))], mins = ps => ps.reduce((a, p) => a + p.min, 0), long = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+  const papers = [...new Set(EX.parts.map(p => p.paper))], mins = ps => ps.reduce((a, p) => a + p.min, 0), long = unos, cap = t => t[0].toUpperCase() + t.slice(1);
   const chosen = EX.parts.filter(p => picked.includes(p.id));
-  return `${head(esc(EX.title), 'Con tiempo y sin pistas. La corrección sale al final.', 'inicio', 'Inicio', Art.motif('examen'))}<div class="in stack gap">
+  return `${head(esc(EX.title), 'Sin reloj y sin pistas. La corrección sale al final.', 'inicio', 'Inicio', Art.motif('examen'))}<div class="in stack gap">
 ${paso('examen', Object.keys(st().exams).filter(k => k.startsWith(EX.level)).length / SETS, EX.level)}
 ${EXAMS.length > 1 ? `<div class="seg" role="group" aria-label="Nivel">${LEVELS.map(l => { const e = EXAMS.find(e => e.level === l); return `<button data-a="xlevel" data-v="${l}" aria-pressed="${e === EX}" ${e ? '' : 'disabled'}><b>${l}</b><small>${e ? esc(e.title.replace(/^[ABC]\d /, '')) : 'Pronto'}</small></button>`; }).join('')}</div>` : ''}
 ${completos(long(mins(EX.parts)))}
 <section class="stack gap"><h2>Al azar o por partes</h2><p class="soft">Con textos mezclados de los seis. Elige qué quieres hacer.</p>
 <div class="quick"><button class="opt" data-a="xset" data-v="use" aria-pressed="${picked.length === first().length && first().every(p => picked.includes(p))}">${use().length === 4 ? 'Use of English' : 'Reading'}</button><button class="opt" data-a="xset" data-v="all" aria-pressed="${picked.length === EX.parts.length}">Todo</button><button class="opt" data-a="xset" data-v="none" aria-pressed="${!picked.length}">Nada</button></div>
-${papers.map(n => { const ps = EX.parts.filter(p => p.paper === n), some = ps.filter(p => picked.includes(p.id)).length; return `<details class="paper" data-p="${esc(n)}" ${papersOpen.has(n) ? 'open' : ''}><summary><b>${esc(n)}</b><span class="soft">${long(mins(ps))}. ${some ? `${some} de ${ps.length} partes` : 'Sin elegir'}</span></summary><div class="pick">${ps.map(p => `<label><input type="checkbox" id="p-${p.id}" data-c="pick" value="${p.id}" ${picked.includes(p.id) ? 'checked' : ''}><span><b>${p.title}: ${esc(p.name)}</b><br><span class="soft">${p.min} min. ${esc(p.desc)}</span></span></label>`).join('')}</div></details>`; }).join('')}
+${papers.map(n => { const ps = EX.parts.filter(p => p.paper === n), some = ps.filter(p => picked.includes(p.id)).length; return `<details class="paper" data-p="${esc(n)}" ${papersOpen.has(n) ? 'open' : ''}><summary><b>${esc(n)}</b><span class="soft">${cap(long(mins(ps)))}. ${some ? `${some} de ${ps.length} partes` : 'Sin elegir'}</span></summary><div class="pick">${ps.map(p => `<label><input type="checkbox" id="p-${p.id}" data-c="pick" value="${p.id}" ${picked.includes(p.id) ? 'checked' : ''}><span><b>${p.title}: ${esc(p.name)}</b><br><span class="soft">Unos ${p.min} min. ${esc(p.desc)}</span></span></label>`).join('')}</div></details>`; }).join('')}
 <button class="btn" data-a="exam" ${chosen.length ? '' : 'disabled'}>${chosen.length ? `Empezar, ${long(mins(chosen))}` : 'Elige al menos una parte'}</button></section>
 <p class="soft">Sigue el formato del examen, pero los textos son propios: no es material oficial. Los tiempos y la nota son orientativos. <a href="${esc(EX.official)}" target="_blank" rel="noopener" class="out">Muestras oficiales gratuitas en la web de Cambridge</a></p></div>`;
 }
@@ -511,11 +500,10 @@ function listenBtns() {
 }
 // Las preguntas de un audio: de elegir o de escribir lo que falta
 const audioQ = (q, n, s, a, sh) => `<div class="stack"><p class="q" style="font-size:18px" lang="en">${esc(q.q).replace('___', '<u>&emsp;&emsp;</u>')}</p>${q.opts ? opts(q.opts, s.p[n], a?.[n], sh ? q.a : null, n) : `<input type="text" id="gap-${n}" data-i="gap" data-n="${n}" value="${esc(a?.[n])}" aria-label="Lo que falta" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${sh ? 'disabled' : ''}>${sh && !heard(q, a?.[n]) ? `<p class="said"><ins lang="en">${esc(Check.expand(q.a[0])[0])}</ins></p>` : ''}`}${sh && q.why ? `<p class="soft">${esc(q.why)}</p>` : ''}</div>`;
-function recorder(i, secs) {
-  const talk = !!secs; // 'libre': hablar sin límite de tiempo
+function recorder(i, talk) { // talk: hablar libremente, en vez de repetir una frase
   const on = recState?.i === i;
   if (!Sound.canRecord || S.nomic) return `<p class="soft">Aquí no hay acceso al micrófono. Dilo en voz alta igualmente y valórate.</p>`;
-  return on ? `<p class="live">Grabando${secs > 0 ? ` <span id="recleft">${mmss(secs)}</span>` : ''}</p><button class="btn warn" data-a="recstop">Parar</button>`
+  return on ? `<p class="live">Grabando</p><button class="btn warn" data-a="recstop">Parar</button>`
     : `<button class="btn ${S.recs?.[i] ? 'alt' : ''}" data-a="rec">${S.recs?.[i] ? 'Grabar otra vez' : 'Grabarme'}</button>${S.recs?.[i] ? `<div class="${talk ? 'stack' : 'two'}"><button class="btn alt" data-a="mine" data-v="${i}">Mi grabación</button>${talk ? '' : `<button class="btn alt" data-a="both" data-v="${i}">Las dos seguidas</button>`}</div>` : ''}`;
 }
 const rate = (i, talk) => { const o = talk ? [[0, 'Me he trabado'], [.5, 'Regular'], [1, 'Bien']] : [[0, 'Todavía no'], [1, 'Sí']]; return `<div class="stack"><p><b>${talk ? '¿Cómo te ha salido?' : 'Compárate con el audio. ¿Te ha salido parecida?'}</b></p><div class="rate" style="grid-template-columns:repeat(${o.length},1fr)">${o.map(([v, t]) => `<button class="opt" data-a="rate" data-n="${i}" data-v="${v}" aria-pressed="${S.self[i] === v}">${t}</button>`).join('')}</div>${talk ? '' : '<p class="soft">Si todavía no, vuelve en Mis fallos.</p>'}</div>`; };
@@ -567,7 +555,7 @@ function body(i) {
     case 'dictation': return `${listenBtns()}${area('')}`;
     case 'mini': case 'email': return `<p class="q" style="font-size:19px" lang="en">${esc(x.q)}</p>${area('')}<p class="soft"><span id="wc">${Check.wordCount(a)}</span> palabras</p>${sh ? freeReview(i, x) : ''}`;
     case 'repeat': return `<p class="q" lang="en">${esc(x.text)}</p><p class="soft">${esc(x.tip)}</p><div class="two"><button class="btn" data-a="play" data-v="1">Escuchar</button><button class="btn alt" data-a="play" data-v="0.75">Más despacio</button></div>${recorder(i)}${rate(i)}`;
-    case 'talk': return `<p class="q" lang="en">${esc(x.q)}</p><p class="soft">Con un minuto más o menos basta.</p>${recorder(i, 'libre')}${`<details><summary>Ver respuesta modelo</summary><div class="stack"><p class="model" lang="en">${esc(x.model)}</p>${sayBtn(x.model)}</div></details>`}${rate(i, true)}`;
+    case 'talk': return `<p class="q" lang="en">${esc(x.q)}</p><p class="soft">Con un minuto más o menos basta.</p>${recorder(i, true)}${`<details><summary>Ver respuesta modelo</summary><div class="stack"><p class="model" lang="en">${esc(x.model)}</p>${sayBtn(x.model)}</div></details>`}${rate(i, true)}`;
   }
 }
 // Lo que se manda con «Esto está mal»: el ejercicio, lo que has contestado y lo que la app da por bueno
@@ -576,8 +564,8 @@ const wrongBtn = i => { const s = S.steps[i], x = byId[s.id]; return Avisos.btn(
 function sesion() {
   if (S.done) return resultado();
   const s = step(), only = S.steps.filter(x => S.mode !== 'exam' || x.b === s.b), n = only.indexOf(s) + 1, exam = S.mode === 'exam';
-  const bar = `<header class="bar"><div class="in"><button data-a="leave">Salir</button><b>${exam ? PAPER[part(s.b).paper] + part(s.b).title.toLowerCase() : MODE[S.mode] || NAMES[s.b]}${only.length > 1 ? ` ${n}/${only.length}` : ''}</b>${exam ? `<span class="time" role="timer">${mmss(Math.max(0, S.left))}</span>` : ''}</div><div class="sea ${S.mode === 'cinco' ? 'mesa' : ''}" aria-hidden="true"><i style="--from:${Math.max(0, n - 2) / only.length};--to:${(n - 1) / only.length}">${S.mode === 'cinco' ? Escenas.vaso(1 - (n - 1) / only.length) : Art.boat()}</i></div></header>`;
-  if (S.intro) { const p = part(s.b); return `<header class="top"><div class="in stack"><p class="soft">${esc(p.paper)}</p><h1>${p.title}: ${esc(p.name)}</h1><p class="big">${p.min} min</p><p>${esc(p.desc)}${p.marks ? ' Lo que dejes en blanco cuenta como fallo.' : ' No da puntos: al final tienes un modelo y una lista para revisarte.'}</p></div></header><div class="in act"><button class="btn" data-a="begin">Empezar</button><button class="link" data-a="leave">Salir</button></div>`; }
+  const bar = `<header class="bar"><div class="in"><button data-a="leave">Salir</button><b>${exam ? PAPER[part(s.b).paper] + part(s.b).title.toLowerCase() : MODE[S.mode] || NAMES[s.b]}${only.length > 1 ? ` ${n}/${only.length}` : ''}</b>${exam ? `<span class="time">${unos(part(s.b).min)}</span>` : ''}</div><div class="sea ${S.mode === 'cinco' ? 'mesa' : ''}" aria-hidden="true"><i style="--from:${Math.max(0, n - 2) / only.length};--to:${(n - 1) / only.length}">${S.mode === 'cinco' ? Escenas.vaso(1 - (n - 1) / only.length) : Art.boat()}</i></div></header>`;
+  if (S.intro) { const p = part(s.b); return `<header class="top"><div class="in stack"><p class="soft">${esc(p.paper)}</p><h1>${p.title}: ${esc(p.name)}</h1><p class="big">Unos ${p.min} min</p><p>Es solo para que te hagas una idea. No hay reloj: tarda lo que necesites.</p><p>${esc(p.desc)}${p.marks ? ' Lo que dejes en blanco cuenta como fallo.' : ' No da puntos: al final tienes un modelo y una lista para revisarte.'}</p></div></header><div class="in act"><button class="btn" data-a="begin">Empezar</button><button class="link" data-a="leave">Salir</button></div>`; }
   const free = s.k === 'mini' || s.k === 'email', check = !exam && !S.shown && !['repeat', 'talk'].includes(s.k), lastOne = S.i + 1 >= S.steps.length;
   return `${bar}<div class="in stack ${s.k === 'preguntas' && !byId[s.id].clips ? 'ancho' : ''}" style="padding-top:22px"><h2>${s.k === 'audios' || s.k === 'cloze' ? esc(byId[s.id].title) : Exam.is(s.k) ? esc(Exam.heading(s, byId[s.id])) : byId[s.id].scene ? '¿Qué contestas?' : byId[s.id].own1 || WAYS[s.v] || TITLES[s.k]}</h2>${body(S.i)}
 ${S.shown && !free ? feedback(S.i) : ''}${msg ? `<p role="status"><b>${esc(msg)}</b></p>` : ''}
@@ -624,7 +612,7 @@ function render(top) {
   } else if (view === 'visita') { const w = Mapa.where(); if (w && (!w.stage || w.stage > 4)) { Escenas.enter(w.place); hd?.insertAdjacentHTML('afterend', Escenas.scene(w.place)); } }
   else if (view !== 'practica') { Escenas.enter(view); if (view === 'bloques') app.insertAdjacentHTML('beforeend', Escenas.foot('bloques')); }
   if (top) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
-  if (S) keep(); clock();
+  if (S) keep(); autosave();
 }
 // Cada pantalla tiene su #nombre: así funciona el botón Atrás del móvil
 function route() {
@@ -644,12 +632,12 @@ const spoken = x => x.clip ? byId[x.clip] : x.lines ? x : { text: x.text || x.mo
 
 /* ---------- grabar ---------- */
 async function startRec() {
-  const i = S.i, x = byId[step().id], secs = step().k === 'hablado' ? Exam.secs(step(), x) : 0, sess = S;
+  const i = S.i, x = byId[step().id], sess = S;
   msg = ''; keep();
   try {
     const r = await Sound.record();
     if (S !== sess || S.i !== i || S.done) { r.stop(); return; }
-    recState = { i, stop: r.stop, end: secs ? Date.now() + secs * 1000 : 0 }; refresh();
+    recState = { i, stop: r.stop }; refresh();
     const blob = await r.result; recState = null;
     if (blob.size) {
       const id = sess.id + '-' + i; if (!sess.recs?.[i]) { count('grabaciones'); Store.save(); } recs.set(id, blob); (sess.recs ??= {})[i] = id;
@@ -659,7 +647,7 @@ async function startRec() {
     recState = null; if (S === sess) { if (e.name === 'NotAllowedError' || e.name === 'NotFoundError' || e.name === 'SecurityError') S.nomic = true; else msg = 'No he podido grabar. Prueba otra vez.'; refresh(); }
   }
 }
-const stopRec = () => { const r = recState; if (r) { r.end = 0; r.stop(); } };
+const stopRec = () => { const r = recState; if (r) r.stop(); };
 const playId = async id => { const b = recs.get(id); if (!b) { msg = 'Esa grabación ya no está: se borran al cerrar la app.'; refresh(); return 'fail'; } return Sound.play(b); };
 
 /* ---------- acciones ---------- */

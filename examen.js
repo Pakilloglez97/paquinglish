@@ -97,7 +97,7 @@ window.Exam = (() => {
   const ideas = x => `<ul class="ideas" lang="en">${x.opts.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`;
   function speaking(s, x, i) {
     const t = talk(s, x);
-    return `${t.imgs ? pics(x) : ''}<p class="q" lang="en">${esc(t.q)}</p>${t.ideas ? (x.imgs ? drawn(x) : ideas(x)) : ''}<p class="soft">${t.secs < 60 ? `Unos ${t.secs} segundos` : t.secs === 60 ? 'Un minuto' : `${t.secs / 60} minutos`}. La grabación se para sola.</p>${api.recorder(i, t.secs)}`;
+    return `${t.imgs ? pics(x) : ''}<p class="q" lang="en">${esc(t.q)}</p>${t.ideas ? (x.imgs ? drawn(x) : ideas(x)) : ''}<p class="soft">${t.secs < 60 ? `Unos ${t.secs} segundos` : t.secs === 60 ? 'Un minuto' : `${t.secs / 60} minutos`}. Puedes pasarte: la grabación la paras tú.</p>${api.recorder(i, true)}`;
   }
   function body(i, S) {
     const s = S.steps[i], x = api.item(s.id), a = S.ans[i] || [];

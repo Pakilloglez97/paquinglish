@@ -41,7 +41,7 @@ input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--blue);m
 .bar{position:sticky;top:0;z-index:2;background:var(--blue);color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 0 10px}
 .bar .in{display:flex;align-items:center;gap:14px}.bar b{flex:1}
 .bar button{background:none;border:0;color:#fff;min-height:44px;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.time{font-variant-numeric:tabular-nums;font-weight:800;font-size:19px}.time.end{background:var(--yellow);color:#10202f;border-radius:6px;padding:2px 8px}
+.time{font-size:16px;white-space:nowrap}
 .prog{height:5px;background:#ffffff40}.prog i{display:block;height:100%;background:var(--yellow)}
 .q{font-size:21px;line-height:1.4;font-weight:600;text-wrap:pretty}
 .opts{display:grid;gap:10px}
@@ -266,3 +266,16 @@ a[href].out{display:inline-block;padding:10px 0}
 @keyframes vuela{0%{transform:translate(calc(-1.1*var(--w)),22px)}8%{transform:translate(12%,8px)}17%{transform:translate(55%,16px)}27.3%{transform:translate(103%,0)}50%{transform:translate(103%,20px)}60%{transform:translate(52%,6px)}69%{transform:translate(8%,14px)}77.3%,to{transform:translate(calc(-1.1*var(--w)),0)}}
 @keyframes mira{0%,38.9%{transform:none}39%,99.9%{transform:scaleX(-1)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.trineo{transform:translateX(12px)}}
+/* La Farola da vueltas todo el año. La torre de regalos y el Malaje, solo en Navidad (Art.regalos y Art.malaje, vuelta de 44 s) */
+.haz{transform:scaleX(-1);animation:haz 7s linear infinite;animation-delay:var(--d)}
+.halo{opacity:.7;animation:halo 7s linear infinite;animation-delay:var(--d)}
+@keyframes haz{0%{transform:scaleX(1);animation-timing-function:cubic-bezier(.36,0,.64,.36)}25%{transform:scaleX(0);animation-timing-function:cubic-bezier(.36,.64,.64,1)}50%{transform:scaleX(-1);animation-timing-function:cubic-bezier(.36,0,.64,.36)}75%{transform:scaleX(0);animation-timing-function:cubic-bezier(.36,.64,.64,1)}to{transform:scaleX(1)}}
+@keyframes halo{0%,50%{transform:none;opacity:.7}25%{transform:scale(2);opacity:1}75%{transform:scale(.6);opacity:.35}to{transform:none;opacity:.7}}
+.regalos>g{transform-box:fill-box;transform-origin:center;animation:44s linear infinite backwards;animation-delay:var(--d)}
+.malaje{transform:translateY(120px);animation:asoma 44s ease-in-out infinite backwards;animation-delay:var(--d)}
+.brazo{animation:brazo 44s linear infinite backwards;animation-delay:var(--d)}
+.olas,.grito{opacity:0;animation:olas 44s linear infinite;animation-delay:var(--d)}.grito{animation-name:grito}.grito text{font:400 16px "Lilita One",Overpass,sans-serif}
+@keyframes asoma{0%,63.6%{transform:translateY(120px)}66.4%{transform:translateY(-4px)}67%,74%{transform:none}77%,to{transform:translateY(120px)}}
+@keyframes brazo{0%,66.8%{transform:rotate(36deg)}67.8%{transform:rotate(46deg)}68.7%{transform:rotate(-14deg)}69.6%{transform:rotate(-30deg)}72%,to{transform:rotate(20deg)}}
+@keyframes olas{0%,63%{opacity:0}64.5%,76.5%{opacity:1}78%,to{opacity:0}}
+@keyframes grito{0%,69.4%{opacity:0}70%,75.5%{opacity:1}76.2%,to{opacity:0}}

@@ -30,20 +30,51 @@
   const reno = (x, nose) => `<g transform="translate(${x} 0)"><path d="M10 40 2 51M14 41 9 54M29 41l9 9M26 41l3 13" stroke="#8a5530" stroke-width="3"/><path d="M39 17 35 7M37 12l-6-3M42 17l3-10M43 12l6-2" stroke="#e9cf9c" stroke-width="2"/><ellipse cx="20" cy="36" rx="13" ry="7.5" fill="#b5763f"/><path d="M27 38 36 21l6 3-6 16z" fill="#b5763f"/><ellipse cx="42" cy="21" rx="7.5" ry="5" fill="#b5763f"/><circle cx="49" cy="21.5" r="2.6" fill="${nose}"/><circle cx="43" cy="19.5" r="1.2" fill="#1b1b1b"/><circle cx="7" cy="33" r="3" fill="#fff"/><path d="M31 29l7 5" stroke="#e5322d" stroke-width="3"/></g>`;
   // Melchor, Gaspar y Baltasar: capa, cara, barba y corona
   const rey = (x, capa, piel, barba) => `<g transform="translate(${x} 0)"><path d="M-11 42q-1-18 11-18t11 18z" fill="${capa}"/><path d="M-6 27q6 4 12 0" stroke="#fff" stroke-width="3"/><circle cy="18" r="7" fill="${piel}"/><path d="M-7 18q1 11 7.5 11Q7 28 7 18.5 3 22 0 20.5-3 21-7 18z" fill="${barba}"/><circle cx="3" cy="16" r="1.1" fill="#111"/><path d="M-7 13-8 4l4.5 4L0 2l3.5 6L8 4 7 13z" fill="#ffd21f" stroke="#c98a00" stroke-width=".8"/><circle cy="10" r="1.3" fill="#e5322d"/></g>`;
+  // Todo lo que se mueve en la bahía sale de la misma hora (--d), así sigue por donde iba aunque se vuelva a pintar el inicio
   let abierto = 0;
-  const trineo = () => { abierto = abierto || Date.now(); return `<div class="trineo" style="--d:${(3 - (Date.now() - abierto) / 1000).toFixed(2)}s"><svg viewBox="0 0 262 66"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M128 38C156 30 186 34 242 31" stroke="#ffd21f" stroke-width="1.8"/>${reno(154, '#5a3218')}${reno(208, '#ff3b30')}
+  const reloj = () => { abierto = abierto || Date.now(); return `--d:${(3 - (Date.now() - abierto) / 1000).toFixed(2)}s`; };
+  const trineo = () => `<div class="trineo"><svg viewBox="0 0 262 66"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M128 38C156 30 186 34 242 31" stroke="#ffd21f" stroke-width="1.8"/>${reno(154, '#5a3218')}${reno(208, '#ff3b30')}
     <path d="M6 61h122q9 0 9-8M18 61v-8M68 61v-8M118 61v-8" stroke="#ffd21f" stroke-width="3"/>
     <path d="M5 32q-3-14 8-15 10 0 10 12l-3 7H7z" fill="#a9713b"/><path d="M9 19l6-6 5 6" stroke="#ffd21f" stroke-width="2.5"/>
     ${rey(37, '#6b3fa0', '#f6c9a4', '#fff')}${rey(60, '#1f8a5b', '#f0b98d', '#a4511f')}${rey(83, '#f08a24', '#6b3f22', '#1f1410')}
     <g transform="translate(66 0)"><path d="M28 40q-1-17 13-17 13 0 13 17z" fill="#e5322d"/><path d="M45 29l16 7" stroke="#e5322d" stroke-width="6"/><circle cx="62" cy="36.5" r="3.2" fill="#fff"/>
     <circle cx="42" cy="17" r="7.5" fill="#f6c9a4"/><path d="M35 18q1 12 9 12 7-1 7-11-4 3-8 1-4 2-8-2z" fill="#fff"/><circle cx="45.5" cy="15" r="1.2" fill="#1b1b1b"/><circle cx="49" cy="17.5" r="1.8" fill="#e88f74"/>
     <path d="M35 12Q36 1 27 4q9-9 19 6z" fill="#e5322d"/><path d="M34.5 12.5 48 10.5" stroke="#fff" stroke-width="4"/><circle cx="26" cy="5" r="3" fill="#fff"/></g>
-    <path d="M3 27q-2 26 14 26h104q12 0 11-17-10 3-19 3H22Q12 39 10 27z" fill="#c4161c"/><path d="M4 28q2 13 17 14h94q9 0 16-3" stroke="#ffd21f" stroke-width="2"/></g></svg></div>`; };
+    <path d="M3 27q-2 26 14 26h104q12 0 11-17-10 3-19 3H22Q12 39 10 27z" fill="#c4161c"/><path d="M4 28q2 13 17 14h94q9 0 16-3" stroke="#ffd21f" stroke-width="2"/></g></svg></div>`;
   function nieve() {
     if (!navidad()) return ''; const s = Date.now() / 1000, r = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
     // El retraso sale de la hora: si el inicio se vuelve a pintar, cada copo sigue por donde iba
     return `<div class="nieve" aria-hidden="true">${Array.from({ length: 110 }, (_, i) => { const z = r(i, 1), t = 13 - z * 7 + r(i, 2) * 2; return `<i style="left:${(r(i, 3) * 100).toFixed(1)}%;--y:${(r(i, 6) * 100).toFixed(0)}%;width:${(3.5 + z * 4.5).toFixed(1)}px;opacity:${(.6 + z * .4).toFixed(2)};--x:${((r(i, 4) - .5) * 60).toFixed(0)}px;animation-duration:${t.toFixed(2)}s;animation-delay:${(-((s + r(i, 5) * t) % t)).toFixed(2)}s"></i>`; }).join('')}${trineo()}</div>`;
   }
+  // La torre que le falta a la catedral, de regalos. Vuelta de 44 s: en cada pasada del trineo (a los 3, 14, 25 y 36,5 s) cae un piso o dos,
+  // y a los 30,2 s sale del puerto el Malaje y la tumba. Cada regalo: cuándo cae, centro, base, ancho, alto, papel, lazo y hacia dónde sale volando
+  const VUELTA = 44, GOLPE = 30.2;
+  const REGALOS = [[36.5, 630, 100, 13, 12, '#e5322d', '#ffd21f', -44], [36.7, 643, 100, 12, 11, '#1f8a5b', '#fff', 26], [3.1, 636, 88, 23, 12, '#6b3fa0', '#ffd21f', -30], [13.7, 630, 76, 12, 11, '#f08a24', '#fff', -58], [13.95, 642, 76, 11, 12, '#1c6fb8', '#ffd21f', 18], [25, 636, 64.5, 19, 12, '#e5322d', '#fff', -36], [25.5, 636, 52.5, 13, 11, '#ffd21f', '#c4161c', -70]];
+  function regalos() {
+    const k = t => (t / VUELTA * 100).toFixed(2) + '%', fuera = 'opacity:0;transform:translateY(-60px)';
+    const css = REGALOS.map(([t, x, y, w, h, , , dx], i) => { const g = GOLPE + i * .05, m = `translate(${dx}px,${158 - y}px) rotate(${dx * 5}deg)`;
+      const cae = `${k(t)}{${fuera};animation-timing-function:step-start}${k(t + .02)}{opacity:1;transform:translateY(-${y - 46}px);animation-timing-function:ease-in}${k(t + .8)}{transform:none}${k(t + .95)}{transform:translateY(-3px)}${k(t + 1.1)}{opacity:1;transform:none}`;
+      const vuela = `${k(g)}{opacity:1;transform:none;animation-timing-function:ease-out}${k(g + .4)}{transform:translate(${dx / 2}px,-12px) rotate(${dx * 2}deg);animation-timing-function:ease-in}${k(g + 1.2)}{opacity:1;transform:${m}}${k(g + 2.4)}{opacity:1;transform:${m}}${k(g + 3)}{opacity:0;transform:${m}}`;
+      return `@keyframes reg${i}{${t < GOLPE ? `0%{${fuera}}${cae}${vuela}to{${fuera}}` : `0%{opacity:1;transform:none}${vuela}${cae}to{opacity:1;transform:none}`}}`; }).join('');
+    return `<style>${css}</style><g class="regalos">${each(REGALOS, ([, x, y, w, h, f, z], i) => `<g style="animation-name:reg${i}">${r(x - w / 2, y - h, w, h, f, 'rx="1"')}${r(x - w / 2, y - h, w * .3, h, '#00000022')}${r(x - 1.2, y - h, 2.4, h, z)}${r(x - w / 2, y - h * .62, w, 2.2, z)}${l(`M${x} ${y - h}q-5-5-5-1 1 2 5 1 5-5 5-1-1 2-5 1`, z, 1.5)}</g>`)}</g>`;
+  }
+  // El Malaje: un bicho de mar inventado, redondo, con escamas, cuernecillos y un solo ojo. Sale del agua hasta la cintura
+  const malaje = () => `<defs><clipPath id="agua"><path d="M560 0h260v187H560z"/></clipPath></defs><g clip-path="url(#agua)"><g transform="translate(680 190)"><g class="malaje">
+${l('M22-34Q40-40 38-20', '#2f9e57', 9)}${p('M-16-64l-7-13 14 6zM16-64l7-13-14 6z', '#ffb066')}
+${p('M0-72C24-72 33-50 33-30V22H-33V-30C-33-50-24-72 0-72z', '#43bd6b')}${p('M0-72C-24-72-33-50-33-30V22H-19V-30C-19-52-10-70 0-72z', '#2f9e57')}
+${p('M33-44l11-4-8 11 8 3-11 7zM-33-44l-11-4 8 11-8 3 11 7z', '#7a4fc0')}${p('M-13 22V-14Q0-24 15-14V22z', '#c9efb0')}${l('M-12-6H14M-12 2H14', '#8fd08a', 2)}
+${each([[-25, -28], [-24, -16], [22, -30], [24, -18], [-14, -62], [12, -63]], ([x, y]) => l(`M${x - 4} ${y}q4 5 8 0`, '#1f7f43', 1.8))}
+${c(0, -46, 12.5, '#fff')}${c(-3, -45, 6, '#e8503a')}${c(-4, -45, 3, '#10202f')}${c(-5.5, -47, 1.2, '#fff')}${l('M-14-57 13-54', '#17653a', 4.5)}
+${l('M-11-24Q1-32 13-24', '#17653a', 3)}${p('M-6-27l3 6 3-7zM5-28l3 6 2-5z', '#fff')}
+${l('M-32-17Q0-7 32-17', '#8a4fd0', 8)}${l('M-32-15Q0-5 32-15', '#6b35ad', 2)}${p('M12-13l12-2 3 21-11 2z', '#8a4fd0')}${l('M15 0l10-2M16 4l10-2', '#ffd21f', 2)}
+${l('M-32-1Q-14 12 0 3T32 0M-30-52Q-18-66 0-61T27-56', '#17402a', 1.4)}${each([[-26, 4, '#ffd21f'], [-14, 8, '#ff4d6d'], [0, 5, '#4dc3ff'], [30, 3, '#ffd21f'], [-23, -58, '#4dc3ff'], [-11, -63, '#ffd21f'], [4, -59, '#ff4d6d'], [18, -55, '#4dc3ff']], ([x, y, f]) => c(x, y, 5, f, 'opacity=".35"') + c(x, y, 2.7, f))}
+${l('M24-76v7', '#e9cf9c', 1.2)}${c(24, -64, 5, '#e5322d')}${c(22.5, -65.5, 1.4, '#fff')}${r(22.5, -70.5, 3, 2.5, '#ffd21f')}
+<g transform="translate(-26 -38)"><g class="brazo">${l('M0 0C-14-14-2-34-16-56', '#2f9e57', 10)}${c(-16, -57, 7.5, '#43bd6b')}${l('M-21-62l-3-4M-16-64v-5M-11-62l3-4', '#ffb066', 3)}</g></g></g></g></g>
+${l('M640 188q8-5 16 0t16 0 16 0 16 0 16 0', 'var(--glint)', 2.5, 'class="olas"')}`;
+  const grito = `<g class="grito"><path d="M690 74h92a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9h-62l-8 10v-10h-22a9 9 0 0 1-9-9V83a9 9 0 0 1 9-9z" fill="#fff"/><text x="736" y="94.5" text-anchor="middle" fill="#10202f">¡Qué malaje!</text></g>`;
+  // El haz de La Farola: da la vuelta, así que se estrecha al pasar de frente (con destello) y por detrás
+  const haz = () => `<defs><linearGradient id="haz" x1="0" x2="1"><stop offset="0" stop-color="#fff6c4" stop-opacity=".95"/><stop offset=".35" stop-color="#fff0a8" stop-opacity=".5"/><stop offset="1" stop-color="#fff0a8" stop-opacity="0"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#fffbe0"/><stop offset=".3" stop-color="#ffe97a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe97a" stop-opacity="0"/></radialGradient></defs><g transform="translate(738 68)"><path class="haz" d="M0-4 300-46V38L0 4z" fill="url(#haz)"/></g>`;
+  const halo = `<g transform="translate(738 68)"><circle class="halo" r="30" fill="url(#halo)"/></g>`;
   const bay = () => `<svg class="bay" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Dibujo de la bahía de Málaga: Gibralfaro, la Alcazaba, la catedral con una sola torre y La Farola">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset=".5" stop-color="var(--skym)"/><stop offset=".85" stop-color="var(--sky2)"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient></defs>
 ${r(0, 0, 1200, 164, 'url(#sky)')}${c(690, 56, 19, 'var(--sun)')}
@@ -52,9 +83,9 @@ ${castle}${houses(150, [[30, 26, 'var(--h1)'], [24, 36, 'var(--h2)'], [32, 22, '
 ${houses(408, [[26, 20, 'var(--h1)'], [24, 27, 'var(--h2)'], [20, 17, 'var(--h3)']])}${cathedral}${houses(650, [[22, 30, 'var(--h2)'], [24, 22, 'var(--h1)'], [20, 34, 'var(--h3)'], [26, 24, 'var(--h2)'], [28, 30, 'var(--h1)'], [24, 20, 'var(--h3)'], [30, 34, 'var(--h2)'], [26, 24, 'var(--h1)'], [30, 28, 'var(--h3)'], [26, 20, 'var(--h2)'], [30, 26, 'var(--h1)'], [24, 18, 'var(--h3)'], [28, 30, 'var(--h2)'], [32, 22, 'var(--h1)'], [26, 28, 'var(--h3)'], [30, 20, 'var(--h2)'], [28, 26, 'var(--h1)'], [30, 18, 'var(--h3)']])}
 ${houses(-10, [[28, 20, 'var(--h2)'], [26, 28, 'var(--h1)'], [30, 18, 'var(--h3)'], [28, 24, 'var(--h2)'], [24, 30, 'var(--h1)'], [24, 20, 'var(--h3)']])}
 ${each([[414, .62], [490, .7], [526, .6], [552, .74], [656, .7], [684, .6], [300, .7], [240, .6], [860, .7], [920, .6]], ([x, s]) => palm(x, 162, s))}
-${r(0, 158, 1200, 5, 'var(--quay)')}${r(0, 163, 1200, 67, 'url(#sea)')}
+${navidad() ? regalos() : ''}${r(0, 158, 1200, 5, 'var(--quay)')}${r(0, 163, 1200, 67, 'url(#sea)')}
 ${each([[430, 176, 40], [520, 184, 60], [610, 173, 46], [668, 204, 40], [440, 214, 54], [590, 218, 70], [720, 216, 60], [250, 190, 60], [130, 210, 50], [900, 200, 70], [1040, 182, 50]], ([x, y, w]) => l(`M${x} ${y}h${w}`, 'var(--glint)', 2))}
-${farola}<g transform="translate(496 203)">${jabega(1)}</g></svg>`;
+${navidad() ? malaje() : ''}${haz()}${farola}${halo}${navidad() ? grito : ''}<g transform="translate(496 203)">${jabega(1)}</g></svg>`;
 
   /* ---------- un motivo por sección, 120 x 100 ---------- */
   const flower = (x, y, s) => g(x, y, s, each([0, 72, 144, 216, 288], a => `<ellipse cx="0" cy="-5" rx="3" ry="5.2" fill="#fff" transform="rotate(${a})"/>`) + c(0, 0, 1.8, '#ffd21f'));
@@ -132,7 +163,7 @@ ${r(8, 334, 82, 9, 'var(--road)', 'rx="4" transform="rotate(-9 49 338)"')}<g tra
 ${each([[262, 296], [298, 290], [344, 292], [20, 358], [128, 336]], ([x, y]) => palm(x, y, .42))}<g transform="translate(300 350) scale(.5)">${jabega(1)}</g><g transform="translate(120 382) scale(.42)">${jabega(1)}</g>
 ${each([[30, 392, 26], [186, 362, 30], [250, 346, 22], [252, 384, 34], [336, 372, 16], [200, 390, 20]], ([x, y, w]) => l(`M${x} ${y}h${w}`, 'var(--glint)', 2))}</svg>`;
   window.Art = { kit: { svg, p, r, c, l, g, each, palm, houses, cathedral, castle, farola, jabega, sardine, wheel }, glass, boat, face, person, city,
-    bay, nieve, navidad, motif: k => MOTIF[k] ? `<span class="motif">${MOTIF[k]()}</span>` : '',
+    bay, nieve, reloj, navidad, motif: k => MOTIF[k] ? `<span class="motif">${MOTIF[k]()}</span>` : '',
     // Dibujo del rango dentro de un azulejo redondo
     rank: i => { const [bg, b] = RANK[i] || RANK[0]; return svg(100, 100, `<clipPath id="ra${i}"><circle cx="50" cy="50" r="50"/></clipPath><circle cx="50" cy="50" r="50" fill="${bg}"/><g clip-path="url(#ra${i})"><g transform="translate(8 8) scale(.84)">${b}</g></g>`, 'rk'); }
   };

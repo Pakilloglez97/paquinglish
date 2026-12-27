@@ -160,7 +160,7 @@ function start(mode, blocks, topic) {
     const slots = blocks.flatMap(b => Object.entries(plan[b] || {}).flatMap(([k, n]) => Array(n).fill(b + ':' + k))), up = st().cinco?.up && fnext() ? shuffle(slots.map((_, i) => i)).slice(0, UPPER) : [];
     for (const s of new Set(slots)) { const b = s.slice(0, s.indexOf(':')), k = s.slice(b.length + 1), all = slots.filter(x => x === s).length, hi = up.filter(i => slots[i] === s).length; for (const id of [...draw(k, all - hi, null, flevel()), ...draw(k, hi, null, fnext())]) add(b, id); }
   }
-  else for (const b of blocks) for (const [k, n] of Object.entries(plan[b])) for (const id of draw(k, n, topic, mode === 'bloque' && !topic ? flevel() : undefined)) add(b, id);
+  else for (const b of blocks) for (const [k, n] of Object.entries(plan[b])) for (const id of draw(k, n, topic, mode === 'bloque' && !topic ? (SKILL[b] ? slevel() : flevel()) : undefined)) add(b, id);
   if (mode === 'vocab') { const ids = pickWords(topic.items || bank('vocab', topic), 10).filter(id => !steps.some(s => s.id === id)); while (steps.length < 10 && ids.length) add('vocab', ids.pop()); steps.splice(0, steps.length, ...shuffle(steps)); }
   if (mode === 'ronda') for (const x of pickFrom(topic.grammar.filter(q => !steps.some(s => s.id === q.id)), 8 - steps.length)) add('grammar', x);
   if (['cinco', 'bloque', 'ronda', 'vocab'].includes(mode)) steps.splice(0, steps.length, ...vary(steps));
@@ -327,7 +327,7 @@ const talk = (html, cls = '') => `<div class="talk ${cls}">${Art.rank(st().cat)}
 const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9z" fill="currentColor"/><path d="M17 8.5q3 3.5 0 7M19.6 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
 /* ---------- pantallas ---------- */
-const back = (to, t) => `<button class="back" data-a="go" data-v="${to}">${t}</button>`;
+const back = (to, t) => { if (to === 'inicio') { to = tabOf(); t = tabName(to); } return `<button class="back" data-a="go" data-v="${to}">${t}</button>`; }; // «inicio» quiere decir su pestaña
 const head = (h, p = '', to = 'inicio', t = 'Inicio', art = '') => `<header class="top ${art ? 'art' : ''}"><div class="in ${art ? 'withart' : 'stack'}">${back(to, t)}<div class="stack"><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</div>${art}</div></header>`;
 const ARROW = '<svg class="arr" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>';
 const paso = (k, v, lv) => Escenas.paseo(k, v || 0, v >= 1 ? `${lv} completo` : v > 0 ? `Llevas el ${Math.max(1, Math.floor(v * 100))} % de ${lv}` : `Aquí empieza ${lv}`);
@@ -343,19 +343,52 @@ function fiveLevel() {
   return `<details class="fivelv" data-five="1" ${fiveOpen ? 'open' : ''}><summary>Preguntas de ${lv}${up ? ` y alguna de ${nx}` : ''}</summary><div class="stack"><div class="seg three" role="group" aria-label="Nivel de los 5 minutos">${LEVELS.map(l => `<button data-a="flevel" data-v="${l}" aria-pressed="${l === lv}">${l}</button>`).join('')}</div>
 ${nx ? `<button class="fiveup" role="switch" aria-checked="${!!up}" data-a="fup"><span>Mezclar alguna de ${nx}</span><i aria-hidden="true"></i></button>` : ''}</div></details>`;
 }
+/* ---------- las cuatro pestañas ----------
+   Cada pantalla de dentro pertenece a una: es la que se marca en la barra y a la que vuelve su botón de atrás. «inicio» es Hoy. */
+const TABS = [['inicio', 'Hoy', '<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8.500 2.500v2.500M13 2.500v2.500"/>'], ['aprender', 'Aprender', '<path d="M12 6.500C10 4.800 7 4.300 3 4.500V18c4-.2 7 .3 9 2 2-1.700 5-2.200 9-2V4.500c-4-.2-7 .3-9 2zM12 6.500V20"/>'], ['entrenar', 'Practicar', '<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'], ['yo', 'Yo', '<circle cx="12" cy="8" r="4"/><path d="M4 20.500c.8-4 4-6 8-6s7.200 2 8 6"/>']];
+const TABSEC = { gramatica: 'aprender', vocabulario: 'aprender', clase: 'aprender', bloques: 'entrenar', reading: 'entrenar', listening: 'entrenar', writing: 'entrenar', speaking: 'entrenar', examen: 'entrenar', fallos: 'entrenar', logros: 'yo', progreso: 'yo' };
+const tabOf = () => TABS.some(t => t[0] === view) ? view : ['logros', 'cuenta', 'instalar'].includes(view) ? 'yo' : TABSEC[document.documentElement.dataset.sec] || 'inicio';
+const tabName = k => TABS.find(t => t[0] === k)[1];
+const tabBar = () => { const on = tabOf(); return `<nav class="barra" aria-label="Pestañas"><div>${TABS.map(([k, t, d]) => `<button data-a="go" data-v="${k}" ${k === on ? `aria-current="${k === view ? 'page' : 'true'}"` : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${t}</span></button>`).join('')}</div></nav>`; };
+// Durante un ejercicio no hay barra, para no salirse sin querer
+const busy = () => (view === 'practica' && !S?.done) || view === 'visita' || !!$('.bar, [data-a=nans]');
+const tabHead = (h, p) => `<header class="top"><div class="in stack"><h1>${h}</h1><p>${p}</p></div></header>`;
+const skillTile = (a, v, t, d, f, sec, wide = '') => `<button class="tile ${wide}" data-a="${a}" data-v="${v}" style="background:var(--c-${sec})"><span><b>${t}</b><small>${d}</small></span>${Escenas.fondo(f)}</button>`;
 function inicio() {
-  const due = dueOf(flevel()).length, saved = Store.local.get(SAVED);
-  return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on ? `<button data-a="go" data-v="cuenta">${esc(Account.user || 'Entrar')}</button>` : ''}</div></div></header><div class="bahia" style="${Art.reloj()}">${Art.bay()}${Art.nieve()}</div><div class="in">
-<button class="talk me" data-a="go" data-v="logros">${Art.rank(st().cat)}<span class="bubble"><b>${esc(rank().name)}</b><span>${esc(rank().line)}</span></span></button>
-${Logros.card()}
-${Instalar.card()}
-${saved ? `<section class="resume stack"><h3>Dejaste algo a medias</h3><button class="btn" data-a="resume">Continuar</button><button class="link" data-a="discard">Descartar</button></section>` : ''}
+  const saved = Store.local.get(SAVED);
+  return `<header class="top home"><div class="in"><div class="brand"><h1>Paquinglish</h1>${Account.on && !Account.user ? '<button data-a="go" data-v="cuenta">Entrar</button>' : ''}</div></div></header><div class="bahia" style="${Art.reloj()}">${Art.bay()}${Art.nieve()}</div><div class="in hoy">
 <button class="five" data-a="cinco"><span><b>5 minutos</b><small>Lo que dura un café. Un poco de todo.</small></span>${Escenas.fondo('cinco')}</button>
 ${fiveLevel()}
+${saved ? `<section class="resume sigue"><div><h3>Dejaste algo a medias</h3><button class="link" data-a="discard">Descartar</button></div><button class="btn" data-a="resume">Continuar</button></section>` : ''}
 ${Retos.card()}
 ${Chat.card()}
 ${Clase.summary()}
-<div class="tiles">${PLACES.length ? `<button class="tile t-bloques wide calle" data-a="go" data-v="bloques"><span><b>Sal a la calle</b><small>Un guiri, un lío y tú. Nunca es el mismo</small></span>${Escenas.fondo('calle')}</button>` : tile('go', 'bloques', 'Hoy solo una cosa', 'Poner la oreja, soltar la lengua, escribir o afinar la gramática', 'bloques', 'wide')}${tile('go', 'gramatica', 'Gramática', 'Teoría y ejercicios por temas', 'gramatica', 'wide')}${tile('go', 'vocabulario', 'Vocabulario', 'Por situaciones y al azar')}${tile('go', 'fallos', 'Mis fallos', due ? `${due} para repasar` : 'Nada pendiente')}${tile('go', 'examen', 'Examen', EXAMS.length > 1 ? 'Tipo Cambridge, ' + EXAMS.map(e => e.level).join(', ') : 'Formato B2 First')}${EARS.some(x => x.level === 'B1') ? tile('go', 'oir', 'Listening', 'Audios por niveles', 'listening') : ''}${tile('go', 'clase', 'Mi clase', 'Lo que ves con tu profesor')}${tile('go', 'progreso', 'Tu progreso', Progreso.hint())}</div></div>`;
+${Instalar.card()}</div>`;
+}
+function aprender() {
+  const small = (v, t, d, en = '') => `<button class="peq" data-a="go" data-v="${v}"><b ${en}>${t}</b><small>${d}</small></button>`, mine = Libreta.items().length;
+  return `${tabHead('Aprender', 'La teoría, las palabras y lo de tu clase.')}<div class="in"><div class="tiles">${tile('go', 'gramatica', 'Gramática', `${TOPICS.length} temas con teoría y ejercicios`, 'gramatica', 'wide')}${tile('go', 'vocabulario', 'Vocabulario', 'Por situaciones y al azar', 'vocabulario', 'wide')}
+${small('phrasal', 'Phrasal verbs', `${Phrasal.count()} por niveles`, 'lang="en"')}${small('conectores', 'Conectores', `${Conectores.count()} para unir ideas`)}${small('irregulares', 'Verbos irregulares', `${Irregulares.count()} con sus formas`)}${small('libreta', 'Mi libreta', mine ? `${mine} ${mine === 1 ? 'palabra tuya' : 'palabras tuyas'}` : 'Tus palabras')}
+${tile('go', 'clase', 'Mi clase', 'Lo que ves con tu profesor', 'clase', 'wide')}</div></div>`;
+}
+function entrenar() {
+  const due = dueOf(flevel()).length, read = !!VIEWS.lecturas; // Reading sale solo cuando están sus textos
+  return `${tabHead('Practicar', 'A usar lo que sabes.')}<div class="in"><div class="tiles">${PLACES.length ? `<button class="tile t-bloques wide calle" data-a="go" data-v="bloques"><span><b>Sal a la calle</b><small>Un guiri, un lío y tú. Nunca es el mismo</small></span>${Escenas.fondo('calle')}</button>` : tile('go', 'bloques', 'Hoy solo una cosa', 'Poner la oreja, soltar la lengua, escribir o afinar la gramática', 'bloques', 'wide')}
+${read ? skillTile('go', 'lecturas', 'Reading', 'Textos cortos', 'leer', 'reading') : ''}${EARS.length ? skillTile('go', 'oir', 'Listening', 'Audios por niveles', 'oir', 'listening', read ? '' : 'wide') : ''}${skillTile('go', 'writing', 'Writing', 'Frases y mensajes', 'escribir', 'writing')}${skillTile('go', 'speaking', 'Speaking', 'Repite y contesta', 'hablar', 'speaking')}
+${tile('go', 'examen', 'Exámenes', 'Tipo Cambridge')}${tile('go', 'fallos', 'Mis fallos', due ? `${due} para repasar` : 'Nada pendiente')}</div></div>`;
+}
+function yo() {
+  const line = (v, face, t, d) => `<button class="chrow" data-a="go" data-v="${v}">${face}<span><b>${t}</b><small>${d}</small></span>${ARROW}</button>`, n = Object.keys(st().got).length;
+  return `${tabHead('Yo', 'Lo que llevas y con quién te picas.')}<div class="in"><button class="talk quien" data-a="go" data-v="logros">${Art.rank(st().cat)}<span class="bubble"><b>${esc(rank().name)}</b><span>${esc(rank().line)}</span></span></button>
+<div class="tiles">${tile('go', 'progreso', 'Tu progreso', Progreso.hint(), 'progreso', 'wide')}</div>
+${line('logros', Art.rank(3), 'Logros', `${n} de ${LOG.awards.length}`)}${Account.on ? line('ranking', Art.rank(LOG.categories.length - 1), 'Ranking', 'Quién tiene más logros') : ''}${VIEWS.amigos && Account.on && Account.user ? line('amigos', Art.rank(1), 'Mis amigos', 'Tu código, y cómo van') : ''}${Account.on ? line('cuenta', '<img src="icono/192.png" alt="" width="44" height="44">', Account.user ? 'Tu cuenta' : 'Entrar o crear cuenta', Account.user ? esc(Account.user) : 'Para no perder lo que llevas') : ''}</div>`;
+}
+/* Writing y Speaking: eliges nivel y sale una ronda de lo tuyo */
+const SKILL = { writing: ['Writing', 'Ordenas frases, dices lo mismo de otra manera y escribes un mensaje corto.', 'Ronda de Writing', 'La app corrige las frases. Lo que escribes tú lo comparas con un modelo, y se guarda en Mi clase para tu profesor.'], speaking: ['Speaking', 'Escuchas, repites en voz alta y contestas a una pregunta.', 'Ronda de Speaking', 'Te grabas y te comparas con el modelo. Lo que grabas no sale de tu móvil y se borra al cerrar la app.'] };
+const slevel = () => LEVELS.includes(st().slevel) ? st().slevel : flevel();
+function skill(k) {
+  const [t, p, go, how] = SKILL[k], lv = slevel(), last = st().last[k];
+  return `${head(t, p)}<div class="in stack gap"><div class="seg three" role="group" aria-label="Nivel">${LEVELS.map(l => `<button data-a="slevel" data-v="${l}" aria-pressed="${l === lv}">${l}</button>`).join('')}</div><button class="btn" data-a="bloque" data-v="${k}">${go} de ${lv}</button>${last === undefined ? '' : `<p>La última vez: <b>${pct(last)}</b></p>`}<p class="soft">${how}</p></div>`;
 }
 const LEVELS = ['B1', 'B2', 'C1'];
 /* Listening: audios por nivel. Cada uno lleva sus preguntas y dos dictados sacados de él */
@@ -573,12 +606,12 @@ ${S.shown && !free ? feedback(S.i) : ''}${msg ? `<p role="status"><b>${esc(msg)}
 }
 const T0 = () => TOPICS.find(t => t.id === S.topic);
 function resultado() {
-  const exam = S.mode === 'exam', avg = total(), tp = S.topic || (S.mode === 'vocab' ? (S.words === 'pv' ? 'phrasal' : S.words === 'co' ? 'conectores' : VOC.some(t => t.id === S.words) ? S.words : 'vocabulario') : S.mode === 'clase' ? 'clase' : S.mode === 'oir' ? 'oir' : exam ? 'examen' : S.lazo ? 'conectores' : S.verbo ? Irregulares.back(S.verbo) : ''), items = b => S.steps.map((s, i) => b && s.b !== b ? '' : detail(s, i)).join('');
+  const exam = S.mode === 'exam', avg = total(), tp = S.topic || (S.mode === 'vocab' ? (S.words === 'pv' ? 'phrasal' : S.words === 'co' ? 'conectores' : VOC.some(t => t.id === S.words) ? S.words : 'vocabulario') : S.mode === 'clase' ? 'clase' : S.mode === 'oir' ? 'oir' : exam ? 'examen' : S.lazo ? 'conectores' : S.verbo ? Irregulares.back(S.verbo) : S.mode === 'fallos' ? 'entrenar' : S.mode === 'bloque' && SKILL[S.blocks[0]] ? S.blocks[0] : ''), items = b => S.steps.map((s, i) => b && s.b !== b ? '' : detail(s, i)).join('');
   const wait = S.steps.some((s, i) => !Exam.is(s.k) && score(i) === null), self = S.steps.some(s => isSelf(s.k));
   return `<header class="top"><div class="in stack"><div class="done"><div class="stack"><h1>${exam ? (S.set ? `Examen ${S.set.split('-')[1]} de ${EX.level}` : 'Resultado del examen') : avg === null ? 'Terminado' : S.topic ? (S.mode === 'fijos' ? 'Ejercicios del tema' : 'Ronda al azar') : `Te ha salido un ${cafe(avg) === 'No me lo ponga' ? '«no me lo ponga»' : cafe(avg).toLowerCase()}`.replace(/un (nube|sombra)/, 'una $1')}</h1><p class="big">${avg === null ? (exam ? 'Sin nota' : 'Sin valorar') : exam ? points().join(' de ') : pct(avg)}</p></div>${avg === null || S.topic ? '' : glassBtn(avg)}</div>${avg === null || exam ? '' : `<p>${SAY.end.find(x => avg >= x[0])[1]}</p>`}${exam ? `<p>${avg === null ? '' : `${pct(avg)}. Nota orientativa. `}${S.blocks.some(b => !part(b).marks) ? 'Writing y Speaking no dan puntos: compara lo tuyo con el modelo.' : ''}</p>` : ''}
 ${exam && S.blocks.length > 1 ? `<div>${S.blocks.filter(b => part(b).marks).map(b => `<p>${PAPER[part(b).paper] || ''}${part(b).title.toLowerCase()}: <b>${points([b]).join(' de ')}</b></p>`).join('')}</div>` : ''}${self ? `<p class="soft">${wait ? 'Falta que valores tus respuestas abiertas, más abajo.' : 'Incluye tu propia valoración de las respuestas abiertas.'}</p>` : ''}</div></header>
 <div class="in">${S.topic ? `<div class="meta">${glass(level(T0()))}<p>${goal(T0())}</p></div>` : ''}${S.kept ? '<p class="meta-note">Lo que has escrito está guardado en Mi clase, en «Tus textos».</p>' : ''}${wonBox()}${exam ? S.blocks.map(b => `<section class="gap"><h2>${PAPER[part(b).paper]}${part(b).title.toLowerCase()}: ${esc(part(b).name)}</h2>${Exam.is(part(b).items[0].kind) ? Exam.result(part(b), S) + wrongBtn(S.steps.findIndex(s => s.b === b)) : part(b).items[0].kind === 'kwt' ? items(b) : S.steps.map((s, i) => s.b === b ? corrected(byId[s.id], S.ans[i] || []) + wrongBtn(i) : '').join('')}</section>`).join('') : `<section class="gap">${items()}</section>`}
-<div class="act"><button class="btn" data-a="again">${{ exam: S.set ? 'Repetir este examen' : 'Otro examen al azar', cinco: 'Otros 5 minutos', bloque: 'Otra vez, con otros ejercicios', vocab: 'Otras 10', lazos: 'Otra ronda', verbos: 'Otra ronda', clase: 'Otro repaso', oir: 'Otro audio al azar', fallos: dueOf(rlevel()).length ? 'Seguir repasando' : 'Ver mis fallos' }[S.mode] || 'Seguir con una ronda al azar'}</button><button class="btn alt" data-a="go" data-v="${tp || 'inicio'}">${tp === 'vocabulario' ? 'Volver a Vocabulario' : tp === 'clase' ? 'Volver a Mi clase' : tp === 'oir' ? 'Volver a Listening' : tp === 'examen' ? 'Ver los exámenes' : tp === 'conectores' ? 'Volver a Conectores' : S.verbo ? 'Volver a los verbos' : tp ? 'Volver al tema' : 'Inicio'}</button></div></div>${note()}`;
+<div class="act"><button class="btn" data-a="again">${{ exam: S.set ? 'Repetir este examen' : 'Otro examen al azar', cinco: 'Otros 5 minutos', bloque: 'Otra vez, con otros ejercicios', vocab: 'Otras 10', lazos: 'Otra ronda', verbos: 'Otra ronda', clase: 'Otro repaso', oir: 'Otro audio al azar', fallos: dueOf(rlevel()).length ? 'Seguir repasando' : 'Ver mis fallos' }[S.mode] || 'Seguir con una ronda al azar'}</button><button class="btn alt" data-a="go" data-v="${tp || 'inicio'}">${tp === 'vocabulario' ? 'Volver a Vocabulario' : tp === 'clase' ? 'Volver a Mi clase' : tp === 'oir' ? 'Volver a Listening' : tp === 'examen' ? 'Ver los exámenes' : tp === 'conectores' ? 'Volver a Conectores' : S.verbo ? 'Volver a los verbos' : tp === 'entrenar' ? 'Volver a Practicar' : SKILL[tp] ? 'Volver a ' + SKILL[tp][0] : tp ? 'Volver al tema' : 'Volver a Hoy'}</button></div></div>${note()}`;
 }
 const corrected = (x, a) => `<h3>${esc(x.title)}</h3>${x.gaps.map((g, n) => { const ok = gapOk(g, a[n]), mine = String(a[n] ?? '').trim(); return `<div class="fix ${ok ? 'ok' : ''}"><b>${n + 1}</b><div><p lang="en">${ok ? `<ins>${esc(mine)}</ins>` : `${mine ? `<s>${esc(mine)}</s>` : '<i lang="es">En blanco</i>'} <ins>${esc(g.a[0])}</ins>`}</p><p class="soft">${esc(g.why)}</p></div></div>`; }).join('')}<details><summary>Ver el texto completo</summary><div class="stack" lang="en">${paras(x, n => `<b>${esc(x.gaps[n].a[0])}</b>`)}</div></details>`;
 const open = new Set();
@@ -596,11 +629,12 @@ function detail(s, i) {
   return `<details data-d="${i}" ${open.has(S.id + i) ? 'open' : ''}><summary><span class="pill ${v === null ? '' : v >= .75 ? 'g' : 'b'}">${v === null ? 'Por valorar' : v === 1 ? 'Bien' : v === 0 ? 'Mal' : pct(v)}</span> ${esc(name)}</summary><div class="stack">${h}${wrongBtn(i)}</div></details>`;
 }
 
-const VIEWS = { inicio, cafes, ver, logros: () => Logros.view(), ranking: () => Logros.ranking(), gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), irregulares: () => Irregulares.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
+const VIEWS = { inicio, aprender, entrenar, yo, writing: () => skill('writing'), speaking: () => skill('speaking'), cafes, ver, logros: () => Logros.view(), ranking: () => Logros.ranking(), gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), irregulares: () => Irregulares.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
 // Cada sección tiene su color, en la cabecera y en los botones
-const SEC = { ranking: 'logros', chat: 'chat', semana: 'semana', elegir: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', irregulares: 'vocabulario', verbos: 'vocabulario', examen: 'examen', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
+const SEC = { ranking: 'logros', chat: 'chat', semana: 'semana', elegir: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', irregulares: 'vocabulario', verbos: 'vocabulario', examen: 'examen', writing: 'writing', speaking: 'speaking', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
 function render(top) {
-  document.documentElement.dataset.sec = (view === 'practica' ? SEC[S?.mode] : TOPICS.some(t => t.id === view) ? 'gramatica' : VOC.some(t => t.id === view) ? 'vocabulario' : SEC[view]) || '';
+  document.documentElement.dataset.sec = (view === 'practica' ? (S?.mode === 'bloque' && { writing: 'writing', speaking: 'speaking' }[S.blocks[0]]) || SEC[S?.mode] : TOPICS.some(t => t.id === view) ? 'gramatica' : VOC.some(t => t.id === view) ? 'vocabulario' : SEC[view]) || '';
+  document.documentElement.dataset.tab = view;
   const t = TOPICS.find(t => t.id === view);
   const w = VOC.find(t => t.id === view);
   app.innerHTML = t ? tema(t) : w ? palabras(w) : VIEWS[view]();
@@ -608,9 +642,10 @@ function render(top) {
   const sec = view === 'practica' ? '' : Escenas.has(view) ? view : document.documentElement.dataset.sec, hd = $('.top:not(.home)');
   if (view === 'practica' ? S?.done : sec && sec !== 'bloques') {
     const v = S?.done ? total() : null, k = S?.done ? (v === null || v >= .5 ? v >= .8 ? 'bien' : 'medio' : 'flojo') : sec;
-    Escenas.enter(S?.done ? k + S.id : k); hd?.insertAdjacentHTML('afterend', Escenas.scene(k)); if (!S?.done && !$('.vacio')) app.insertAdjacentHTML('beforeend', Escenas.foot(document.documentElement.dataset.sec || k));
+    Escenas.enter(S?.done ? k + S.id : k); hd?.insertAdjacentHTML('afterend', Escenas.scene(k)); if (!S?.done && !$('.vacio') && !TABS.some(t => t[0] === view)) app.insertAdjacentHTML('beforeend', Escenas.foot(document.documentElement.dataset.sec || k));
   } else if (view === 'visita') { const w = Mapa.where(); if (w && (!w.stage || w.stage > 4)) { Escenas.enter(w.place); hd?.insertAdjacentHTML('afterend', Escenas.scene(w.place)); } }
   else if (view !== 'practica') { Escenas.enter(view); if (view === 'bloques') app.insertAdjacentHTML('beforeend', Escenas.foot('bloques')); }
+  if (!busy()) app.insertAdjacentHTML('beforeend', tabBar());
   if (top) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
   if (S) keep(); autosave();
 }
@@ -623,7 +658,7 @@ function route() {
   if (v !== 'visita') Mapa.stop();
   if (v !== 'practica' && S) { Exam.stop(); Sound.stop(); Sound.stopRecording(); keep(); S = null; }
   if (v === 'inicio') reviewLv = null;
-  clearInterval(tick); view = v; msg = ''; Chat.leave(); Clase.leave(); Profe.leave(v); Practicar.leave(v); Libreta.leave(v); Retos.leave(v); Avisos.leave(); if (['inicio', 'logros', 'ranking'].includes(v)) Logros.tell(award()); render(true); Instalar.enter(v);
+  clearInterval(tick); view = v; msg = ''; Chat.leave(); Clase.leave(); Profe.leave(v); Practicar.leave(v); Libreta.leave(v); Retos.leave(v); Avisos.leave(); if (['inicio', 'yo', 'logros', 'ranking'].includes(v)) Logros.tell(award()); render(true); Instalar.enter(v);
 }
 function go(v) { if (location.hash.slice(1) === v) route(); else location.hash = v; }
 const refresh = () => { const y = scrollY; render(); scrollTo(0, y); };
@@ -652,7 +687,7 @@ const playId = async id => { const b = recs.get(id); if (!b) { msg = 'Esa grabac
 
 /* ---------- acciones ---------- */
 const A = {
-  go, falevel(v) { reviewLv = v; refresh(); }, level(v) { st().level = v; Store.save(); refresh(); }, cinco() { start('cinco', Object.keys(PLAN.cinco)); }, flevel(v) { st().cinco = { ...st().cinco, lv: v }; Store.save(); refresh(); }, fup() { st().cinco = { ...st().cinco, lv: flevel(), up: !st().cinco?.up }; Store.save(); refresh(); }, look(v) { Object.assign(F, { q: '', state: 'todas', theme: v || '', n: 40 }); F.open.clear(); go('ver'); }, more() { F.n += 40; relist(); }, reveal(v) { F.open.add(v); relist(); },
+  go, slevel(v) { st().slevel = v; Store.save(); refresh(); }, falevel(v) { reviewLv = v; refresh(); }, level(v) { st().level = v; Store.save(); refresh(); }, cinco() { start('cinco', Object.keys(PLAN.cinco)); }, flevel(v) { st().cinco = { ...st().cinco, lv: v }; Store.save(); refresh(); }, fup() { st().cinco = { ...st().cinco, lv: flevel(), up: !st().cinco?.up }; Store.save(); refresh(); }, look(v) { Object.assign(F, { q: '', state: 'todas', theme: v || '', n: 40 }); F.open.clear(); go('ver'); }, more() { F.n += 40; relist(); }, reveal(v) { F.open.add(v); relist(); },
   star(v) { st().stars[v] = starred(v) ? -Date.now() : Date.now(); Store.save(); if (view === 'ver') { relist(); $(`[data-a=star][data-v="${v}"]`)?.focus({ preventScroll: true }); } },
   words(v) { start('vocab', ['vocab'], v === 'pv' ? Phrasal.topic() : v === 'co' ? Conectores.topic() : VOC.find(t => t.id === v) || { level: v }); }, findword() { F.q = themeQ.trim(); F.state = 'todas'; F.n = 40; go('ver'); }, vlevel(v) { st().vlevel = v; themeQ = ''; Store.save(); refresh(); }, fallos() { dueOf(rlevel()).length ? start('fallos', ['fallos']) : go('fallos'); }, bloque(v) { start('bloque', [v]); },
   fijos(v) { start('fijos', ['grammar'], TOPICS.find(t => t.id === v)); }, ronda(v) { start('ronda', ['grammar', 'writing'], TOPICS.find(t => t.id === v)); },
@@ -664,7 +699,7 @@ const A = {
   xset(v) { picked = v === 'all' ? EX.parts.map(p => p.id) : v === 'use' ? first() : []; refresh(); }, xlevel(v) { EX = EXAMS.find(e => e.level === v); st().exlevel = v; Store.save(); picked = first(); refresh(); },
   resume() { const s = Store.local.get(SAVED); if (s) { take(s); go('practica'); } },
   discard() { Store.local.set(SAVED, null); refresh(); },
-  leave() { go(S.topic || (S.verbo && Irregulares.back(S.verbo)) || (S.words === 'pv' ? 'phrasal' : S.words === 'co' || S.lazo ? 'conectores' : S.words ? 'vocabulario' : S.mode === 'exam' ? 'examen' : 'inicio')); },
+  leave() { go(S.topic || (S.verbo && Irregulares.back(S.verbo)) || (S.words === 'pv' ? 'phrasal' : S.words === 'co' || S.lazo ? 'conectores' : S.words ? 'vocabulario' : S.mode === 'exam' ? 'examen' : S.mode === 'fallos' ? 'fallos' : S.mode === 'oir' ? 'oir' : S.mode === 'bloque' && SKILL[S.blocks[0]] ? S.blocks[0] : 'inicio')); },
   begin() { S.intro = false; render(true); },
   next, prev() { if (S.i && S.steps[S.i - 1].b === step().b) { Exam.stop(); Sound.stop(); Sound.stopRecording(); S.i--; msg = ''; render(true); } },
   check() {

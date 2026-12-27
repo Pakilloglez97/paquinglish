@@ -77,7 +77,7 @@ ${show() ? '<button class="link" data-a="instalada">Ya la tengo instalada</butto
   }
   const tried = v => { try { const t = sessionStorage.getItem('pq-version') === v; sessionStorage.setItem('pq-version', v); return t; } catch { return true; } };
   async function renew() { try { await fetch(location.pathname, { cache: 'reload' }); } catch { return; } if (api.view() === 'inicio') location.reload(); }
-  function enter(v) { if (old && !stuck && v === 'inicio') { if (tried(old)) { stuck = true; if (document.querySelector('.tiles')) api.refresh(); } else renew(); } }
+  function enter(v) { if (old && !stuck && v === 'inicio') { if (tried(old)) { stuck = true; if (document.querySelector('.five')) api.refresh(); } else renew(); } }
   function init(a) {
     api = a; if (!web) return; look(); setInterval(look, 18e5); document.addEventListener('visibilitychange', look);
     navigator.serviceWorker?.register('sw.js').catch(() => {});

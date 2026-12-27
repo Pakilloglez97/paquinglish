@@ -103,7 +103,7 @@ ${pick ? `<div class="opts" lang="en">${order.map(i => `<button class="opt" data
       : `<input type="text" id="ch-t" lang="en" value="${esc(text)}" aria-label="Escribe el trozo corregido" placeholder="Escribe solo ese trozo, bien" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${msg ? `<p class="soft" role="status">${msg}</p>` : ''}
 <button class="btn" data-a="chcheck">Corregir</button><button class="link" data-a="chask">Prefiero elegir entre tres</button>`}</section>`;
   }
-  const end = (x, q, a, ok) => `<section class="gap stack">${kept ? `<p role="status"><b>Logro nuevo:</b> ${esc(kept)}</p>` : ''}<p>Mañana te escriben otra vez.</p><button class="btn" data-a="go" data-v="inicio">Volver a Inicio</button>${wrong(x, q, a, ok)}</section>`;
+  const end = (x, q, a, ok) => `<section class="gap stack">${kept ? `<p role="status"><b>Logro nuevo:</b> ${esc(kept)}</p>` : ''}<p>Mañana te escriben otra vez.</p><button class="btn" data-a="go" data-v="inicio">Volver a Hoy</button>${wrong(x, q, a, ok)}</section>`;
 
   function view() {
     const x = now(), s = open(x), lv = level(); Sound.load(x.id);

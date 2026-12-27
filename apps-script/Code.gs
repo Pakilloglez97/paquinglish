@@ -86,7 +86,7 @@ var ACCIONES = {
     var yo = conSesion_(d).user, l = tabla_('Usuarios').rows.map(function (r) { return { user: r.user, logros: Number(r.logros) || 0, cat: Number(r.cat) || 0, yo: r.user === yo }; });
     l.sort(function (a, b) { return b.logros - a.logros || (a.user < b.user ? -1 : 1); });
     l.forEach(function (x, i) { x.pos = i && l[i - 1].logros === x.logros ? l[i - 1].pos : i + 1; });
-    return { top: l.slice(0, 7), yo: l.filter(function (x) { return x.yo; })[0] };
+    return { top: l.slice(0, 7), yo: l.filter(function (x) { return x.yo; })[0], total: l.length };
   },
   // «Esto está mal». Van a la pestaña Avisos, que se crea sola con el primero
   report: function (d) {

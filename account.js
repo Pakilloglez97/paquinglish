@@ -99,7 +99,9 @@
     if (Date.now() - asked > 3e4) { asked = Date.now(); sync().then(() => call('ranking', { token: me.token })).then(r => { rank = r; redraw(); }).catch(() => { rank = rank || 'mal'; redraw(); }); }
     if (!rank) return '<p>Cargando…</p>'; if (rank === 'mal') return '<p>No se ha podido cargar. Prueba más tarde.</p>';
     const li = x => `<li class="${x.yo ? 'me' : ''}"><i>${x.pos}</i><b>${esc(x.user)}<small><span class="mini">${Art.rank(x.cat)}</span>${esc(cats[x.cat].name)}</small></b><small>${x.logros} ${x.logros === 1 ? 'logro' : 'logros'}</small></li>`;
-    return `<ol class="cats">${rank.top.map(li).join('')}${rank.top.some(x => x.yo) ? '' : (rank.yo.pos > rank.top.length + 1 ? '<li class="hueco" aria-hidden="true">···</li>' : '') + li(rank.yo)}</ol>`;
+    // Fuera de los primeros, tu puesto entre todos. Un Code.gs anterior no manda el total: entonces va solo el puesto
+    const out = !rank.top.some(x => x.yo) && `<p class="puesto">Vas en el puesto <b>${rank.yo.pos}</b>${rank.total ? ` de <b>${rank.total}</b>` : ''}.</p>`;
+    return `${out || ''}<ol class="cats">${rank.top.map(li).join('')}${!out ? '' : (rank.yo.pos > rank.top.length + 1 ? '<li class="hueco" aria-hidden="true">···</li>' : '') + li(rank.yo)}</ol>`;
   }
   window.Account = {
     ranking, report: items => call('report', { token: me.token, items }),

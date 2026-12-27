@@ -787,6 +787,14 @@
    "stat": "avisos",
    "goal": 1,
    "group": "sec"
+  },
+  {
+   "id": "once11",
+   "name": "De Primera",
+   "desc": "Acertaste once seguidas, una por cada jugador",
+   "stat": "seguidas",
+   "goal": 11,
+   "group": "sec"
   }
  ]
 }

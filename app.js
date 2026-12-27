@@ -267,6 +267,7 @@ function finish() {
     else if (v !== null && s.k !== 'mini' && s.k !== 'email') schedule(s.id, v >= .99);
   });
   const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1;
+  S.steps.forEach((s, i) => { const v = score(i); if (v !== null && !isSelf(s.k)) Logros.hit(v >= .99); });
   if (S.mode === 'cinco') { count('cinco'); Logros.five(S.steps.flatMap((s, i) => isSelf(s.k) || score(i) === null ? [] : [score(i)])); }
   if (S.mode === 'lectura') st().leidas[S.steps[0].id] = Math.max(st().leidas[S.steps[0].id] || 0, score(0));
   if (S.mode === 'oir') st().ears[S.steps[0].id] = Math.max(st().ears[S.steps[0].id] || 0, score(0));
@@ -637,10 +638,12 @@ ${S.shown && !free ? feedback(S.i) : ''}${msg ? `<p role="status"><b>${esc(msg)}
 <div class="act"><button class="btn" id="main" data-a="${check ? 'check' : 'next'}">${check ? (free ? 'Revisar' : 'Comprobar') : lastOne ? (exam ? 'Terminar y corregir' : 'Ver resultado') : 'Siguiente'}</button>${exam && n > 1 && s.b[0] !== 'l' ? '<button class="link" data-a="prev">Anterior</button>' : ''}</div>${exam ? '' : wrongBtn(S.i)}</div>`;
 }
 const T0 = () => TOPICS.find(t => t.id === S.topic);
+// Todo acertado: hacen falta tres respuestas o más, o un texto o audio entero
+const redondo = () => { const v = S.steps.map((s, i) => isSelf(s.k) ? null : score(i)).filter(x => x !== null); return total() === 1 && v.length && v.every(x => x === 1) && (v.length > 2 || S.steps.some(s => byId[s.id].qs || byId[s.id].gaps)); };
 function resultado() {
   const exam = S.mode === 'exam', avg = total(), tp = S.topic || (S.mode === 'vocab' ? (S.words === 'pv' ? 'phrasal' : S.words === 'co' ? 'conectores' : VOC.some(t => t.id === S.words) ? S.words : 'vocabulario') : S.mode === 'clase' ? 'clase' : S.mode === 'oir' ? 'oir' : S.mode === 'lectura' ? 'lecturas' : exam ? 'examen' : S.lazo ? 'conectores' : S.verbo ? Irregulares.back(S.verbo) : S.mode === 'fallos' ? 'entrenar' : S.mode === 'bloque' && SKILL[S.blocks[0]] ? S.blocks[0] : ''), items = b => S.steps.map((s, i) => b && s.b !== b ? '' : detail(s, i)).join('');
   const wait = S.steps.some((s, i) => !Exam.is(s.k) && score(i) === null), self = S.steps.some(s => isSelf(s.k));
-  return `<header class="top"><div class="in stack"><div class="done"><div class="stack"><h1>${exam ? (S.set ? `Examen ${S.set.split('-')[1]} de ${EX.level}` : 'Resultado del examen') : avg === null ? 'Terminado' : S.topic ? (S.mode === 'fijos' ? 'Ejercicios del tema' : 'Ronda al azar') : `Te ha salido un ${cafe(avg) === 'No me lo ponga' ? '«no me lo ponga»' : cafe(avg).toLowerCase()}`.replace(/un (nube|sombra)/, 'una $1')}</h1><p class="big">${avg === null ? (exam ? 'Sin nota' : 'Sin valorar') : exam ? points().join(' de ') : pct(avg)}</p></div>${avg === null || S.topic ? '' : glassBtn(avg)}</div>${avg === null || exam ? '' : `<p>${SAY.end.find(x => avg >= x[0])[1]}</p>`}${exam ? `<p>${avg === null ? '' : `${pct(avg)}. Nota orientativa. `}${S.blocks.some(b => !part(b).marks) ? 'Writing y Speaking no dan puntos: compara lo tuyo con el modelo.' : ''}</p>` : ''}
+  return `<header class="top"><div class="in stack"><div class="done"><div class="stack">${redondo() ? Logros.gol(S.id) : ''}<h1>${exam ? (S.set ? `Examen ${S.set.split('-')[1]} de ${EX.level}` : 'Resultado del examen') : avg === null ? 'Terminado' : S.topic ? (S.mode === 'fijos' ? 'Ejercicios del tema' : 'Ronda al azar') : `Te ha salido un ${cafe(avg) === 'No me lo ponga' ? '«no me lo ponga»' : cafe(avg).toLowerCase()}`.replace(/un (nube|sombra)/, 'una $1')}</h1><p class="big">${avg === null ? (exam ? 'Sin nota' : 'Sin valorar') : exam ? points().join(' de ') : pct(avg)}</p></div>${avg === null || S.topic ? '' : glassBtn(avg)}</div>${avg === null || exam ? '' : `<p>${SAY.end.find(x => avg >= x[0])[1]}</p>`}${exam ? `<p>${avg === null ? '' : `${pct(avg)}. Nota orientativa. `}${S.blocks.some(b => !part(b).marks) ? 'Writing y Speaking no dan puntos: compara lo tuyo con el modelo.' : ''}</p>` : ''}
 ${exam && S.blocks.length > 1 ? `<div>${S.blocks.filter(b => part(b).marks).map(b => `<p>${PAPER[part(b).paper] || ''}${part(b).title.toLowerCase()}: <b>${points([b]).join(' de ')}</b></p>`).join('')}</div>` : ''}${self ? `<p class="soft">${wait ? 'Falta que valores tus respuestas abiertas, más abajo.' : 'Incluye tu propia valoración de las respuestas abiertas.'}</p>` : ''}</div></header>
 <div class="in">${S.topic ? `<div class="meta">${glass(level(T0()))}<p>${goal(T0())}</p></div>` : ''}${S.kept ? '<p class="meta-note">Lo que has escrito está guardado en Mi clase, en «Tus textos».</p>' : ''}${wonBox()}${exam ? S.blocks.map(b => `<section class="gap"><h2>${PAPER[part(b).paper]}${part(b).title.toLowerCase()}: ${esc(part(b).name)}</h2>${Exam.is(part(b).items[0].kind) ? Exam.result(part(b), S) + wrongBtn(S.steps.findIndex(s => s.b === b)) : part(b).items[0].kind === 'kwt' ? items(b) : S.steps.map((s, i) => s.b === b ? corrected(byId[s.id], S.ans[i] || []) + wrongBtn(i) : '').join('')}</section>`).join('') : `<section class="gap">${items()}</section>`}
 <div class="act"><button class="btn" data-a="again">${{ exam: S.set ? 'Repetir este examen' : 'Otro examen al azar', cinco: 'Otros 5 minutos', bloque: 'Otra vez, con otros ejercicios', vocab: 'Otras 10', lazos: 'Otra ronda', verbos: 'Otra ronda', clase: 'Otro repaso', oir: 'Otro audio al azar', lectura: 'Otro texto al azar', fallos: dueOf(rlevel()).length ? 'Seguir repasando' : 'Ver mis fallos' }[S.mode] || 'Seguir con una ronda al azar'}</button><button class="btn alt" data-a="go" data-v="${tp || 'inicio'}">${tp === 'vocabulario' ? 'Volver a Vocabulario' : tp === 'clase' ? 'Volver a Mi clase' : tp === 'oir' ? 'Volver a Listening' : tp === 'lecturas' ? 'Volver a Reading' : tp === 'examen' ? 'Ver los exámenes' : tp === 'conectores' ? 'Volver a Conectores' : S.verbo ? 'Volver a los verbos' : tp === 'entrenar' ? 'Volver a Practicar' : SKILL[tp] ? 'Volver a ' + SKILL[tp][0] : tp ? 'Volver al tema' : 'Volver a Hoy'}</button></div></div>${note()}`;
@@ -773,7 +776,7 @@ const words = {
   pick(items, n) { const by = new Map(items.map(x => [x.id, x])); return pickWords(items, n).map(id => by.get(id)); },
   add(x) { byId[x.id] = x; }, fresh(id) { st().mem[id] = today(); }, // recién apuntada: toca ya
   drop(id) { if (Store.local.get(SAVED)?.steps.some(s => s.id === id)) Store.local.set(SAVED, null); delete byId[id]; delete st().review[id]; },
-  answer(id, ok, typed) { touch(id); schedule(id, ok); remember(id, ok); if (typed && ok) st().voc[id] = 1; Progreso.add('vocab', ok ? 1 : 0); count('ejercicios'); Store.save(); },
+  answer(id, ok, typed) { Logros.hit(ok); touch(id); schedule(id, ok); remember(id, ok); if (typed && ok) st().voc[id] = 1; Progreso.add('vocab', ok ? 1 : 0); count('ejercicios'); Store.save(); },
   // Al terminar: cuenta el día y devuelve los logros nuevos
   done() { const had = { ...st().got }, d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; award(); Store.save(); return LOG.awards.filter(a => st().got[a.id] && !had[a.id]).map(a => a.name); }
 };
@@ -787,7 +790,7 @@ Avisos.init({ head, refresh, view: () => view }); Instalar.init({ head, refresh,
 Exam.init({ shuffle, opts, recorder, refresh, say, item: id => byId[id], play: () => Exam.play(S, S.i), pick(v) { (S.pick ??= {})[S.i] = v; refresh(); } });
 const mapApi = { head, letras, arrow: ARROW, mix: shuffle, skills, quiz, go, count, render: top => { if (view === 'visita') render(top); },
   keep: (t, q, text) => Clase.keepText(t, q, text),
-  mark(id, ok) { touch(id); schedule(id, ok); if (byId[id].kind === 'vocab') remember(id, ok); Progreso.answer(byId[id], ok ? 1 : 0); count('ejercicios'); Store.save(); },
+  mark(id, ok) { Logros.hit(ok); touch(id); schedule(id, ok); if (byId[id].kind === 'vocab') remember(id, ok); Progreso.answer(byId[id], ok ? 1 : 0); count('ejercicios'); Store.save(); },
   done(v) { Progreso.lio(v); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
 // Una palabra soltada en su sitio (arrastrar.js)
 document.addEventListener('soltar', e => { if (view !== 'practica' || step()?.k !== 'order' || S.shown) return; const { w, at } = e.detail, l = (S.ans[S.i] || []).filter(x => x !== w); if (at !== null) l.splice(at, 0, w); S.ans[S.i] = l; refresh(); });
@@ -852,7 +855,7 @@ document.addEventListener('toggle', e => { if (e.target.dataset?.five) fiveOpen 
   const flatTerm = t => flat(t).replace(/^to /, '').trim(), noted = t => (st().libreta || []).some(w => !w.del && flatTerm(w.term) === flatTerm(t));
   Chat.init({ ...words, play: say, mark: mapApi.mark, noted, setLevel(v) { st().vlevel = v; Store.save(); },
     topic: id => TOPICS.find(t => t.id === id), due: () => dueIds().flatMap(id => [id, byId[id].topic?.id]).filter(Boolean),
-    score(v) { Progreso.add('vocab', v); count('ejercicios'); },
+    score(v) { Logros.hit(v > 0); Progreso.add('vocab', v); count('ejercicios'); },
     keep(term, es, ex) { const at = Date.now(), id = 'lib-' + uid(); (st().libreta ??= []).push({ id, at, t: at, term, es, ex }); st().mem[id] = today(); Store.save(); Libreta.items(); } });
   EX = EXAMS.find(e => e.level === st().exlevel) || EXAMS.find(e => e.level === 'B2'); picked = first();
   // Si el móvil recarga la página a mitad (por ejemplo al dar permiso al micro), se sigue donde estaba

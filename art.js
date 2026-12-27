@@ -74,6 +74,9 @@ ${l('M640 188q8-5 16 0t16 0 16 0 16 0 16 0', 'var(--glint)', 2.5, 'class="olas"'
   const grito = `<g class="grito"><path d="M690 74h92a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9h-62l-8 10v-10h-22a9 9 0 0 1-9-9V83a9 9 0 0 1 9-9z" fill="#fff"/><text x="736" y="94.5" text-anchor="middle" fill="#10202f">¡Qué malaje!</text></g>`;
   // El haz de La Farola: da la vuelta, así que se estrecha al pasar de frente (con destello) y por detrás
   const haz = () => `<defs><linearGradient id="haz" x1="0" x2="1"><stop offset="0" stop-color="#fff6c4" stop-opacity=".95"/><stop offset=".35" stop-color="#fff0a8" stop-opacity=".5"/><stop offset="1" stop-color="#fff0a8" stop-opacity="0"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#fffbe0"/><stop offset=".3" stop-color="#ffe97a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe97a" stop-opacity="0"/></radialGradient></defs><g transform="translate(738 68)"><path class="haz" d="M0-4 300-46V38L0 4z" fill="url(#haz)"/></g>`;
+  // Bufanda blanquiazul atada a La Farola, todo el año. Solo rayas: ni escudo ni letras
+  const punta = n => r(-5, 0, 10, n * 6, '#fff') + each([...Array(Math.ceil(n / 2))].map((_, i) => i), i => r(-5, i * 12, 10, 6, '#1f78c8')) + l(`M-4 ${n * 6}v4M-1.3 ${n * 6}v4M1.3 ${n * 6}v4M4 ${n * 6}v4`, '#1f78c8', 1.3);
+  const bufanda = `<g class="bufanda" transform="translate(738 190)"><g transform="translate(4 -91) rotate(6)">${punta(7)}</g><g transform="translate(6 -92)"><g class="ondea">${punta(6)}</g></g><g transform="rotate(8 0 -94)">${r(-11, -100, 22, 11, '#fff', 'rx="3"') + each([-11, -2.5, 6], x => r(x, -100, 5, 11, '#1f78c8', 'rx="1.5"'))}</g>${r(0, -98, 10, 11, '#1a66ab', 'rx="3.5"')}</g>`;
   const halo = `<g transform="translate(738 68)"><circle class="halo" r="30" fill="url(#halo)"/></g>`;
   const bay = () => `<svg class="bay" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Dibujo de la bahía de Málaga: Gibralfaro, la Alcazaba, la catedral con una sola torre y La Farola">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset=".5" stop-color="var(--skym)"/><stop offset=".85" stop-color="var(--sky2)"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient></defs>
@@ -85,7 +88,7 @@ ${houses(-10, [[28, 20, 'var(--h2)'], [26, 28, 'var(--h1)'], [30, 18, 'var(--h3)
 ${each([[414, .62], [490, .7], [526, .6], [552, .74], [656, .7], [684, .6], [300, .7], [240, .6], [860, .7], [920, .6]], ([x, s]) => palm(x, 162, s))}
 ${navidad() ? regalos() : ''}${r(0, 158, 1200, 5, 'var(--quay)')}${r(0, 163, 1200, 67, 'url(#sea)')}
 ${each([[430, 176, 40], [520, 184, 60], [610, 173, 46], [668, 204, 40], [440, 214, 54], [590, 218, 70], [720, 216, 60], [250, 190, 60], [130, 210, 50], [900, 200, 70], [1040, 182, 50]], ([x, y, w]) => l(`M${x} ${y}h${w}`, 'var(--glint)', 2))}
-${navidad() ? malaje() : ''}${haz()}${farola}${halo}${navidad() ? grito : ''}<g transform="translate(496 203)">${jabega(1)}</g></svg>`;
+${navidad() ? malaje() : ''}${haz()}${farola}${bufanda}${halo}${navidad() ? grito : ''}<g transform="translate(496 203)">${jabega(1)}</g></svg>`;
 
   /* ---------- un motivo por sección, 120 x 100 ---------- */
   const flower = (x, y, s) => g(x, y, s, each([0, 72, 144, 216, 288], a => `<ellipse cx="0" cy="-5" rx="3" ry="5.2" fill="#fff" transform="rotate(${a})"/>`) + c(0, 0, 1.8, '#ffd21f'));

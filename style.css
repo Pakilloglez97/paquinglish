@@ -268,6 +268,8 @@ a[href].out{display:inline-block;padding:10px 0}
 @media(prefers-reduced-motion:reduce){.trineo{transform:translateX(12px)}}
 /* La Farola da vueltas todo el año. La torre de regalos y el Malaje, solo en Navidad (Art.regalos y Art.malaje, vuelta de 44 s) */
 .haz{transform:scaleX(-1);animation:haz 7s linear infinite;animation-delay:var(--d)}
+.ondea{transform:rotate(-38deg);animation:ondea 3.2s ease-in-out infinite alternate}
+@keyframes ondea{from{transform:rotate(-30deg)}to{transform:rotate(-52deg)}}
 .halo{opacity:.7;animation:halo 7s linear infinite;animation-delay:var(--d)}
 @keyframes haz{0%{transform:scaleX(1);animation-timing-function:cubic-bezier(.36,0,.64,.36)}25%{transform:scaleX(0);animation-timing-function:cubic-bezier(.36,.64,.64,1)}50%{transform:scaleX(-1);animation-timing-function:cubic-bezier(.36,0,.64,.36)}75%{transform:scaleX(0);animation-timing-function:cubic-bezier(.36,.64,.64,1)}to{transform:scaleX(1)}}
 @keyframes halo{0%,50%{transform:none;opacity:.7}25%{transform:scale(2);opacity:1}75%{transform:scale(.6);opacity:.35}to{transform:none;opacity:.7}}
@@ -315,3 +317,9 @@ a[href].out{display:inline-block;padding:10px 0}
 /* título del inicio, letras de arena en la playa (modulo-titulo, Art.titulo) */
 .titulo{--arena:light-dark(#f8e8c4,#8d7d70);margin:-1px 0 0;overflow:hidden;line-height:0;background:light-dark(#0a5f9e,#0a2244)}.titulo svg{display:block;width:min(100%,480px);margin:auto;overflow:visible}
 .titulo+.in{position:relative;z-index:1}.top.home{padding-top:calc(10px + env(safe-area-inset-top,0px))}.top.home .brand{justify-content:flex-end}
+
+.gol{font:400 clamp(44px,15vw,64px)/1 "Lilita One",Overpass,sans-serif;color:#fff;-webkit-text-stroke:7px #1f78c8;paint-order:stroke fill;animation:gol .5s cubic-bezier(.3,1.6,.6,1)}
+@keyframes gol{from{transform:scale(.3)}}
+.confeti{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none}.confeti i{position:absolute;top:-20px;width:9px;height:15px;background:#fff;box-shadow:0 0 0 1px #1f78c855;animation:confeti 2s ease-in both}.confeti .b{background:#1f78c8;box-shadow:0 0 0 1px #fff8}
+@keyframes confeti{to{transform:translate(var(--x),105vh) rotate(var(--g)) rotateX(var(--g))}}
+@media(prefers-reduced-motion:reduce){.confeti{display:none}}

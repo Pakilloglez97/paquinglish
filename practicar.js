@@ -161,7 +161,7 @@ ${s.type ? `<p class="q" lang="en">${esc(x.q).replace('___', '<u>&emsp;&emsp;</u
   }
   function fin() {
     const ok = R.marks.filter(m => m.ok).length, n = R.marks.length, bad = [...new Map(R.marks.filter(m => !m.ok).map(m => [m.x.id, m.x])).values()];
-    return `<header class="top"><div class="in stack"><h1>${n ? 'Ronda terminada' : 'Sin respuestas'}</h1><p class="big">${ok} de ${n}</p>${n ? `<p>${api.end(ok / n)}</p>` : ''}</div></header><div class="in">
+    return `<header class="top"><div class="in stack">${n > 2 && ok === n ? Logros.gol(R.seed) : ''}<h1>${n ? 'Ronda terminada' : 'Sin respuestas'}</h1><p class="big">${ok} de ${n}</p>${n ? `<p>${api.end(ok / n)}</p>` : ''}</div></header><div class="in">
 ${R.won?.length ? `<div class="won"><b>${R.won.length > 1 ? 'Logros nuevos' : 'Logro nuevo'}:</b> ${R.won.map(esc).join(', ')}</div>` : ''}
 ${bad.length ? `<section class="gap"><h2>Para mirar otra vez</h2><p class="soft">Vuelven en Mis fallos.</p><div class="cards">${bad.map(x => `<article class="card"><div><h3 lang="en">${esc(x.term)}</h3><p>${esc(x.es)}</p></div>${ex(x)}</article>`).join('')}</div></section>` : ''}
 <div class="act"><button class="btn" data-a="pstart" data-v="${R.k}">Otra ronda</button><button class="btn alt" data-a="go" data-v="practicar">Cambiar de ejercicio</button></div></div>${api.note()}`;

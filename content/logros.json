@@ -93,6 +93,14 @@
    "group": "dia"
   },
   {
+   "id": "aviso",
+   "name": "Dame un toque",
+   "desc": "Activa el aviso diario en Yo",
+   "stat": "recordar",
+   "goal": 1,
+   "group": "dia"
+  },
+  {
    "id": "dias2",
    "name": "Pues sí que has vuelto",
    "desc": "Practica dos días distintos",

@@ -116,8 +116,10 @@ window.Recordar = (() => {
   const first = h => { const d = new Date(), now = d.getHours() * 60 + d.getMinutes(), [a, b] = h.split(':'); return now >= +a * 60 + +b || Store.state.days[day()[1]] ? 'mañana' : 'hoy'; };
   async function put(h) {
     const ep = await subscribe(), old = get().ep; await call('poner', { ep, h, tz: zone() }); if (old && old !== ep) call('quitar', { ep: old }).catch(() => {});
-    set({ on: 1, h, ep, tz: zone(), hecho: '' }); practised();
+    set({ on: 1, h, ep, tz: zone(), hecho: '' }); premio(); practised();
   }
+  // Logro por tener los avisos encendidos. También para quien ya los tenía, al abrir la app
+  function premio() { const n = Store.state.n; if (!get().on || n.recordar) return; n.recordar = 1; Logros.tell(Logros.check()); Store.save(); }
   const actions = {
     recon() {
       if (get().on) return run(async () => { // primero en el móvil, que funciona sin conexión; el servidor borra solo las direcciones que ya no valen
@@ -136,7 +138,7 @@ window.Recordar = (() => {
   }
   // Al abrir: el navegador puede haber cambiado la dirección de los avisos, o el móvil, de zona horaria
   async function sync() {
-    if (document.hidden || !web() || !can() || !get().on || Notification.permission !== 'granted' || busy) return;
+    if (document.hidden || !web() || !can() || !get().on || Notification.permission !== 'granted' || busy) return; premio();
     try { const ep = await subscribe(), g = get(); if (get().on && (ep !== g.ep || zone() !== g.tz)) await put(hour()); } catch {} practised();
   }
   function init(a) { api = a; if (!web()) return; sync(); document.addEventListener('visibilitychange', sync); const save = Store.save; Store.save = function () { save.call(Store); practised(); }; }

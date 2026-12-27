@@ -4,13 +4,13 @@
   const local = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
   // n: contadores; days: días con práctica; voc: expresiones escritas bien; mem: caja y día de repaso de cada palabra; random: ejercicios al azar hechos por tema; rounds: rondas buenas de versiones anteriores; got: logros; cat: categoría más alta
   // used: veces que ha salido cada ejercicio; review: fallos y cuándo vuelven; last: última nota; fixed: nota de los fijos por tema
-  const empty = () => ({ v: 1, t: 0, owner: '', used: {}, review: {}, last: {}, fixed: {}, n: {}, days: {}, voc: {}, mem: {}, stars: {}, ears: {}, gifts: {}, recent: [], lios: [], clases: [], textos: [], libreta: [], retos: {}, chat: {}, avisos: [], dudas: [], correg: [], semana: {}, dest: {}, hecho: {}, exams: {}, rounds: {}, random: {}, got: {}, cat: 0 });
+  const empty = () => ({ v: 1, t: 0, owner: '', used: {}, review: {}, last: {}, fixed: {}, n: {}, days: {}, voc: {}, mem: {}, stars: {}, ears: {}, leidas: {}, gifts: {}, recent: [], lios: [], clases: [], textos: [], libreta: [], retos: {}, chat: {}, avisos: [], dudas: [], correg: [], semana: {}, dest: {}, hecho: {}, exams: {}, rounds: {}, random: {}, got: {}, cat: 0 });
   const state = Object.assign(empty(), local.get(KEY));
   const put = s => { for (const k in state) delete state[k]; Object.assign(state, empty(), s); local.set(KEY, state); };
   function merge(a, b) {
     const [o, n] = a.t > b.t ? [b, a] : [a, b], out = { ...o, ...n, used: { ...o.used }, review: { ...o.review }, last: { ...o.last, ...n.last }, fixed: { ...o.fixed, ...n.fixed } };
     for (const k in n.used) out.used[k] = Math.max(out.used[k] || 0, n.used[k]);
-    for (const f of ['n', 'days', 'voc', 'mem', 'rounds', 'random', 'ears', 'gifts', 'hecho']) { out[f] = { ...o[f] }; for (const k in n[f]) out[f][k] = Math.max(out[f][k] || 0, n[f][k]); }
+    for (const f of ['n', 'days', 'voc', 'mem', 'rounds', 'random', 'ears', 'leidas', 'gifts', 'hecho']) { out[f] = { ...o[f] }; for (const k in n[f]) out[f][k] = Math.max(out[f][k] || 0, n[f][k]); }
     // Exámenes completos: el último resultado de cada uno
     out.exams = { ...o.exams }; for (const k in n.exams) if (n.exams[k].at >= (out.exams[k]?.at || 0)) out.exams[k] = n.exams[k];
     // Estrellas: la fecha en que se puso, o en negativo la fecha en que se quitó

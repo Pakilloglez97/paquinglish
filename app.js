@@ -15,7 +15,7 @@ const PLAN = {
   bloque: { grammar: { choice: 3, gap: 3, fix: 1, 'transform|translate': 1 }, listening: { audios: 1, dictation: 1 }, writing: { order: 2, 'transform|translate': 2, mini: 1 }, speaking: { repeat: 4, talk: 1 } },
   ronda: { grammar: { choice: 2, gap: 2, fix: 1, 'transform|translate': 1 }, writing: { order: 1, combine: 1 } }
 };
-const MODE = { cinco: '5 minutos', bloque: '', fijos: 'Ejercicios del tema', ronda: 'Ronda al azar', exam: 'Examen', vocab: 'Vocabulario', clase: 'Repaso de mi clase', oir: 'Listening', fallos: 'Mis fallos', lazos: 'Conectores', verbos: 'Verbos' };
+const MODE = { cinco: '5 minutos', bloque: '', fijos: 'Ejercicios del tema', ronda: 'Ronda al azar', exam: 'Examen', vocab: 'Vocabulario', clase: 'Repaso de mi clase', oir: 'Listening', lectura: 'Reading', fallos: 'Mis fallos', lazos: 'Conectores', verbos: 'Verbos' };
 const INFO = { grammar: '8 preguntas mezcladas', listening: 'Audios con preguntas y dictado', writing: 'Ordenar, unir frases y un texto breve', speaking: '4 frases y una respuesta de un minuto' };
 
 let TOPICS = [], EXAMS = [], EX = null, LOG = null, VOC = [], EARS = [], PLACES = [], byId = {}, view = 'inicio', S = null, tick, recState = null, msg = '', picked = [];
@@ -143,7 +143,7 @@ function start(mode, blocks, topic) {
     if (x.kind === 'choice') s.p = shuffle(x.opts.map((_, i) => i));
     if (x.kind === 'vocab') { s.v = way(x); s.typed = s.v === 'type' || s.v === 'again'; s.p = shuffle([0, 1, 2, 3]); if (s.v === 'mean') s.m = meanings(x); if (s.v === 'say') s.p = shuffle(x.say.opts.map((_, i) => i)); }
     if (x.kind === 'cloze' && x.gaps[0].opts) s.p = x.gaps.map(g => shuffle(g.opts.map((_, i) => i)));
-    if (x.kind === 'audios') s.p = x.qs.map(q => q.opts && shuffle(q.opts.map((_, i) => i)));
+    if (x.kind === 'audios' || x.kind === 'lectura') s.p = x.qs.map(q => q.opts && shuffle(q.opts.map((_, i) => i)));
     if (x.kind === 'order') do s.p = shuffle(x.words.map((_, i) => i)); while (s.p.every((v, i) => v === i));
     steps.push(s);
   };
@@ -153,6 +153,7 @@ function start(mode, blocks, topic) {
     if (Exam.is(p.items[0].kind)) steps.push(...Exam.steps(p, ids, steps).map(s => ({ ...s, b: p.id, k: byId[s.id].kind }))); else ids.forEach(id => add(p.id, id));
   }
   else if (mode === 'fallos') shuffle(dueOf(rlevel())).slice(0, 10).forEach(id => add('fallos', id));
+  else if (mode === 'lectura') add('reading', topic.id);
   else if (mode === 'oir') [topic, ...(topic.dictation || [])].forEach(x => add('listening', x.id));
   else if (['clase', 'lazos', 'verbos'].includes(mode)) topic.ids.forEach(id => add(mode === 'clase' ? 'grammar' : 'vocab', id));
   else if (mode === 'fijos') topic.fixed.forEach(id => add('grammar', id));
@@ -201,7 +202,7 @@ function score(i) {
     case 'kwt': return kwt(x, a);
     case 'preguntas': return Exam.hits(x, a) / x.qs.length;
     case 'escrito': case 'hablado': return null;
-    case 'audios': return x.qs.filter((q, n) => heard(q, a?.[n])).length / x.qs.length;
+    case 'audios': case 'lectura': return x.qs.filter((q, n) => heard(q, a?.[n])).length / x.qs.length;
     case 'dictation': return Check.diff(x.text, a).score;
     case 'repeat': case 'talk': return S.self[i] ?? null;
     default: return !String(a || '').trim() ? 0 : S.self[i] ? S.self[i].filter(Boolean).length / checklist(x).length : null;
@@ -267,6 +268,7 @@ function finish() {
   });
   const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1;
   if (S.mode === 'cinco') { count('cinco'); Logros.five(S.steps.flatMap((s, i) => isSelf(s.k) || score(i) === null ? [] : [score(i)])); }
+  if (S.mode === 'lectura') st().leidas[S.steps[0].id] = Math.max(st().leidas[S.steps[0].id] || 0, score(0));
   if (S.mode === 'oir') st().ears[S.steps[0].id] = Math.max(st().ears[S.steps[0].id] || 0, score(0));
   Clase.did(S);
   S.steps.forEach((s, i) => { const x = byId[s.id], t = s.k === 'escrito' ? Exam.task(x, S, i) : ['mini', 'email'].includes(s.k) && x; if (t && Clase.keepText(s.k === 'escrito' ? 'Examen, ' + Exam.KIND[t.type].toLowerCase() : x.title || 'Redacción corta', t.q, String(S.ans[i] || '').trim())) S.kept = true; });
@@ -333,7 +335,7 @@ const ARROW = '<svg class="arr" viewBox="0 0 12 20" aria-hidden="true"><path d="
 const paso = (k, v, lv) => Escenas.paseo(k, v || 0, v >= 1 ? `${lv} completo` : v > 0 ? `Llevas el ${Math.max(1, Math.floor(v * 100))} % de ${lv}` : `Aquí empieza ${lv}`);
 // El fondo de cada botón del inicio, con el detalle que cambia según lo que llevas
 const some = (v, n) => v > 0 ? Math.max(1, Math.floor(v * n + 1e-9)) : 0;
-const DECO = { gramatica: ['gramatica', () => 1 + some(Progreso.share('grammar', vlevel()), 5)], vocabulario: ['vocabulario', () => 1 + some(Progreso.share('vocab', vlevel()), 3)], fallos: ['fallos', () => Math.min(5, dueOf(flevel()).length)], examen: ['examen', () => Object.keys(st().exams).length], listening: ['oir'], clase: ['clase'], progreso: ['progreso', () => ['grammar', 'vocab', 'listening', 'writing', 'speaking'].map(k => Progreso.share(k, vlevel()))] };
+const DECO = { gramatica: ['gramatica', () => 1 + some(Progreso.share('grammar', vlevel()), 5)], vocabulario: ['vocabulario', () => 1 + some(Progreso.share('vocab', vlevel()), 3)], fallos: ['fallos', () => Math.min(5, dueOf(flevel()).length)], examen: ['examen', () => Object.keys(st().exams).length], listening: ['oir'], clase: ['clase'], progreso: ['progreso', () => ['grammar', 'vocab', 'reading', 'listening', 'writing', 'speaking'].map(k => Progreso.share(k, vlevel()))] };
 const tile = (a, v, t, d, m = v, cls = '') => `<button class="tile t-${m} ${cls}" data-a="${a}" data-v="${v}"><span><b>${t}</b><small>${d}</small></span>${DECO[m] ? Escenas.fondo(DECO[m][0], DECO[m][1]?.()) : Art.motif(m)}</button>`;
 const row = (a, v, t, d, go = '') => `<button class="row" data-a="${a}" data-v="${v}"><span><b>${t}</b><span class="soft">${d}</span></span>${go ? `<span class="go">${go}</span>` : ARROW}</button>`;
 // Qué nivel sale en los 5 minutos. Recogido, para no llenar el inicio
@@ -343,6 +345,28 @@ function fiveLevel() {
   return `<details class="fivelv" data-five="1" ${fiveOpen ? 'open' : ''}><summary>Preguntas de ${lv}${up ? ` y alguna de ${nx}` : ''}</summary><div class="stack"><div class="seg three" role="group" aria-label="Nivel de los 5 minutos">${LEVELS.map(l => `<button data-a="flevel" data-v="${l}" aria-pressed="${l === lv}">${l}</button>`).join('')}</div>
 ${nx ? `<button class="fiveup" role="switch" aria-checked="${!!up}" data-a="fup"><span>Mezclar alguna de ${nx}</span><i aria-hidden="true"></i></button>` : ''}</div></details>`;
 }
+/* Reading: lecturas por nivel. Un texto y sus preguntas, con el texto a un toque. READS sale de content/lecturas.json */
+let READS = [];
+const RTYPES = { note: 'Nota', article: 'Artículo', chat: 'Chat', review: 'Reseña', story: 'Cuento', leaflet: 'Folleto', blog: 'Blog', advice: 'Consultorio', biography: 'Biografía', email: 'Correo', forum: 'Foro', guide: 'Guía', interview: 'Entrevista', essay: 'Ensayo', column: 'Columna', profile: 'Perfil', letters: 'Cartas al director' };
+const rdlevel = () => LEVELS.includes(st().rdlevel) ? st().rdlevel : flevel();
+function lecturas() {
+  const lv = rdlevel(), of = l => READS.filter(x => x.level === l), ts = of(lv);
+  return `${head('Reading', 'Lees un texto corto y contestas. El texto lo tienes siempre a mano.')}<div class="in">${paso('reading', ts.filter(x => x.id in st().leidas).length / ts.length, lv)}
+<div class="seg gap" role="group" aria-label="Nivel">${LEVELS.map(l => `<button data-a="rdlevel" data-v="${l}" aria-pressed="${l === lv}"><b>${l}</b><small>${of(l).length} textos</small></button>`).join('')}</div>
+<button class="btn" data-a="leeazar">Uno al azar de ${lv}</button>
+<div class="rows">${ts.map(x => { const v = st().leidas[x.id]; return `<button class="row theme" data-a="lee1" data-v="${x.id}"><span><b lang="en">${esc(x.title)}</b><span class="soft">${RTYPES[x.type] || 'Texto'}, ${x.words} palabras${v === undefined ? '' : `. <b class="due">${v === 1 ? 'Todo bien' : pct(v)}</b>`}</span></span>${ARROW}</button>`; }).join('')}</div></div>`;
+}
+// El texto. Con marks, subrayado de dónde sale cada respuesta. Quién habla en un chat o un foro, y las cabeceras de un correo, en negrita
+const readText = (x, marks) => x.text.map(t => Exam.proof(t, marks ? x.qs.map((q, n) => [q, n]) : [])).join('').replace(['chat', 'forum', 'interview'].includes(x.type) ? /<p>(<mark>)?([^:<]{1,24}:) /g : /<p>(<mark>)?((?:Subject|To|From):) /g, (_, m, n) => `<p>${m || ''}<b>${n}</b> `);
+const rtabs = () => S.lt?.[S.i] || 0;
+let readTop = {};
+function reading(x, s, a, sh) {
+  const t = rtabs(), tab = (n, name) => `<button data-a="rtab" data-v="${n}" aria-pressed="${n === t}">${name}</button>`;
+  return `<p class="soft">${esc(x.intro)}</p><div class="tabs">${tab(0, 'Texto')}${tab(1, 'Preguntas')}</div><div class="read lee" data-tab="${t}"><div class="text" lang="en">${readText(x, sh)}<button class="btn ira" data-a="rtab" data-v="1" lang="es">${sh ? 'Ver las respuestas' : 'Ir a las preguntas'}</button></div><div class="stack side lnum">${x.qs.map((q, n) => audioQ(q, n, s, a, sh)).join('')}</div></div>`;
+}
+// Las palabras del texto, para la libreta
+const plainTerm = t => flat(t).replace(/^to /, '').trim(), inBook = t => (st().libreta || []).some(w => !w.del && plainTerm(w.term) === plainTerm(t));
+const readWords = x => `<section class="lpal"><h3>Palabras del texto</h3><dl>${x.vocab.map(([en, es]) => `<div><dt lang="en">${esc(en)}</dt><dd>${esc(es)}</dd></div>`).join('')}</dl>${x.vocab.every(w => inBook(w[0])) ? '<p class="soft" role="status">Están en Mi libreta.</p>' : `<button class="link" data-a="leekeep" data-v="${x.id}">Guardar en Mi libreta</button>`}</section>`;
 /* ---------- las cuatro pestañas ----------
    Cada pantalla de dentro pertenece a una: es la que se marca en la barra y a la que vuelve su botón de atrás. «inicio» es Hoy. */
 const TABS = [['inicio', 'Hoy', '<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8.500 2.500v2.500M13 2.500v2.500"/>'], ['aprender', 'Aprender', '<path d="M12 6.500C10 4.800 7 4.300 3 4.500V18c4-.2 7 .3 9 2 2-1.700 5-2.200 9-2V4.500c-4-.2-7 .3-9 2zM12 6.500V20"/>'], ['entrenar', 'Practicar', '<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'], ['yo', 'Yo', '<circle cx="12" cy="8" r="4"/><path d="M4 20.500c.8-4 4-6 8-6s7.200 2 8 6"/>']];
@@ -372,7 +396,7 @@ ${small('phrasal', 'Phrasal verbs', `${Phrasal.count()} por niveles`, 'lang="en"
 ${tile('go', 'clase', 'Mi clase', 'Lo que ves con tu profesor', 'clase', 'wide')}</div></div>`;
 }
 function entrenar() {
-  const due = dueOf(flevel()).length, read = !!VIEWS.lecturas; // Reading sale solo cuando están sus textos
+  const due = dueOf(flevel()).length, read = !!READS.length; // Reading sale solo cuando están sus textos
   return `${tabHead('Practicar', 'A usar lo que sabes.')}<div class="in"><div class="tiles">${PLACES.length ? `<button class="tile t-bloques wide calle" data-a="go" data-v="bloques"><span><b>Sal a la calle</b><small>Un guiri, un lío y tú. Nunca es el mismo</small></span>${Escenas.fondo('calle')}</button>` : tile('go', 'bloques', 'Hoy solo una cosa', 'Poner la oreja, soltar la lengua, escribir o afinar la gramática', 'bloques', 'wide')}
 ${read ? skillTile('go', 'lecturas', 'Reading', 'Textos cortos', 'leer', 'reading') : ''}${EARS.length ? skillTile('go', 'oir', 'Listening', 'Audios por niveles', 'oir', 'listening', read ? '' : 'wide') : ''}${skillTile('go', 'writing', 'Writing', 'Frases y mensajes', 'escribir', 'writing')}${skillTile('go', 'speaking', 'Speaking', 'Repite y contesta', 'hablar', 'speaking')}
 ${tile('go', 'examen', 'Exámenes', 'Tipo Cambridge')}${tile('go', 'fallos', 'Mis fallos', due ? `${due} para repasar` : 'Nada pendiente')}</div></div>`;
@@ -524,7 +548,7 @@ const papersOpen = new Set(['Reading and Use of English', 'Reading']);
 
 /* ---------- ejercicios ---------- */
 const WAYS = { mean: '¿Qué significa aquí?', say: '¿Qué dirías?', type: 'Escribe lo que falta', again: 'La misma, en otra frase' };
-const TITLES = { vocab: 'Completa la frase', kwt: 'Di lo mismo con la palabra dada', choice: 'Elige la opción correcta', gap: 'Completa el hueco', fix: 'Corrige la frase', transform: 'Di lo mismo de otra forma', translate: 'Traduce al inglés', order: 'Ordena la frase', combine: 'Une las dos ideas con un condicional', audios: 'Escucha y responde', dictation: 'Escribe lo que oyes', mini: 'Escribe unas líneas', email: 'Escribe tu texto', repeat: 'Escucha, grábate y compara', talk: 'Habla durante un minuto' };
+const TITLES = { vocab: 'Completa la frase', kwt: 'Di lo mismo con la palabra dada', choice: 'Elige la opción correcta', gap: 'Completa el hueco', fix: 'Corrige la frase', transform: 'Di lo mismo de otra forma', translate: 'Traduce al inglés', order: 'Ordena la frase', combine: 'Une las dos ideas con un condicional', audios: 'Escucha y responde', lectura: 'Lee y responde', dictation: 'Escribe lo que oyes', mini: 'Escribe unas líneas', email: 'Escribe tu texto', repeat: 'Escucha, grábate y compara', talk: 'Habla durante un minuto' };
 const opts = (list, perm, sel, right, n = '') => `<div class="opts">${perm.map(o => `<button class="opt ${right !== null ? (o === right ? 'good' : o === sel ? 'bad' : '') : ''}" data-a="opt" data-v="${o}" data-n="${n}" aria-pressed="${o === sel}" ${right !== null ? 'disabled' : ''}>${esc(list[o])}</button>`).join('')}</div>`;
 const solution = x => Check.expand(x.a[0])[0];
 
@@ -550,6 +574,7 @@ const sayWhole = x => x.s ? `<div class="ex"><p lang="en">${x.gaps ? '<span lang
 const canOverride = k => ['gap', 'fix', 'transform', 'translate', 'combine'].includes(k);
 function feedback(i, brief) {
   const s = S.steps[i], x = byId[s.id], v = score(i), a = S.ans[i];
+  if (s.k === 'lectura') return `<div class="fb ${v === 1 ? 'ok' : ''}"><strong>${x.qs.filter((q, n) => heard(q, a?.[n])).length} de ${x.qs.length} bien</strong><p>En el texto tienes marcado de dónde sale cada respuesta.</p></div>${readWords(x)}`;
   if (s.k === 'audios') return `<div class="fb ${v === 1 ? 'ok' : ''}"><strong>${x.qs.filter((q, n) => heard(q, a?.[n])).length} de ${x.qs.length} bien</strong></div>${transcript(x)}`;
   if (s.k === 'dictation') { const d = Check.diff(x.text, a); return `<div class="fb ${d.score === 1 ? 'ok' : ''}"><strong>${d.score === 1 ? 'Perfecto' : pct(d.score) + ' de las palabras'}</strong><p class="said" lang="en">${d.words.map(w => w.ok ? esc(w.w) : `<span class="miss">${esc(w.w)}</span>`).join(' ')}</p>${d.score < 1 ? '<p>Subrayado, lo que faltaba o era distinto.</p>' : ''}</div>`; }
   if (s.k === 'cloze') return corrected(x, a || []) + sayWhole(x);
@@ -584,6 +609,7 @@ function body(i) {
     case 'transform': case 'combine': return `<p class="q" lang="en">${esc(x.q)}</p>${x.stem ? `<p class="soft">Empieza por: <b lang="en">${esc(x.stem)}</b></p>` : ''}${area((x.stem || 'If') + '…')}`;
     case 'translate': return `<p class="q">${esc(x.q)}</p>${area('')}`;
     case 'order': { const u = a || []; return `<div class="chips out" data-frase aria-label="Tu frase">${u.length ? '' : '<span class="soft pista">Toca las palabras o arrástralas a su sitio</span>'}${u.map((w, n) => `<button class="chip" data-a="unword" data-v="${n}" data-w="${w}" ${dis}>${esc(x.words[w])}</button>`).join('')}<b class="end" aria-label="${x.a[0].endsWith('?') ? 'Es una pregunta' : 'Es una afirmación'}">${x.a[0].endsWith('?') ? '?' : '.'}</b></div><div class="chips" data-banco aria-label="Palabras">${s.p.filter(w => !u.includes(w)).map(w => `<button class="chip" data-a="word" data-v="${w}" data-w="${w}" ${dis}>${esc(x.words[w])}</button>`).join('')}</div>`; }
+    case 'lectura': return reading(x, s, a, sh);
     case 'audios': return `${x.intro ? `<p>${esc(x.intro)}</p>` : ''}${listenBtns()}${x.qs.map((q, n) => audioQ(q, n, s, a, sh)).join('')}`;
     case 'dictation': return `${listenBtns()}${area('')}`;
     case 'mini': case 'email': return `<p class="q" style="font-size:19px" lang="en">${esc(x.q)}</p>${area('')}<p class="soft"><span id="wc">${Check.wordCount(a)}</span> palabras</p>${sh ? freeReview(i, x) : ''}`;
@@ -600,18 +626,18 @@ function sesion() {
   const bar = `<header class="bar"><div class="in"><button data-a="leave">Salir</button><b>${exam ? PAPER[part(s.b).paper] + part(s.b).title.toLowerCase() : MODE[S.mode] || NAMES[s.b]}${only.length > 1 ? ` ${n}/${only.length}` : ''}</b>${exam ? `<span class="time">${unos(part(s.b).min)}</span>` : ''}</div><div class="sea ${S.mode === 'cinco' ? 'mesa' : ''}" aria-hidden="true"><i style="--from:${Math.max(0, n - 2) / only.length};--to:${(n - 1) / only.length}">${S.mode === 'cinco' ? Escenas.vaso(1 - (n - 1) / only.length) : Art.boat()}</i></div></header>`;
   if (S.intro) { const p = part(s.b); return `<header class="top"><div class="in stack"><p class="soft">${esc(p.paper)}</p><h1>${p.title}: ${esc(p.name)}</h1><p class="big">Unos ${p.min} min</p><p>Es solo para que te hagas una idea. No hay reloj: tarda lo que necesites.</p><p>${esc(p.desc)}${p.marks ? ' Lo que dejes en blanco cuenta como fallo.' : ' No da puntos: al final tienes un modelo y una lista para revisarte.'}</p></div></header><div class="in act"><button class="btn" data-a="begin">Empezar</button><button class="link" data-a="leave">Salir</button></div>`; }
   const free = s.k === 'mini' || s.k === 'email', check = !exam && !S.shown && !['repeat', 'talk'].includes(s.k), lastOne = S.i + 1 >= S.steps.length;
-  return `${bar}<div class="in stack ${s.k === 'preguntas' && !byId[s.id].clips ? 'ancho' : ''}" style="padding-top:22px"><h2>${s.k === 'audios' || s.k === 'cloze' ? esc(byId[s.id].title) : Exam.is(s.k) ? esc(Exam.heading(s, byId[s.id])) : byId[s.id].scene ? '¿Qué contestas?' : byId[s.id].own1 || WAYS[s.v] || TITLES[s.k]}</h2>${body(S.i)}
+  return `${bar}<div class="in stack ${s.k === 'lectura' || (s.k === 'preguntas' && !byId[s.id].clips) ? 'ancho' : ''}" style="padding-top:22px"><h2>${['audios', 'cloze', 'lectura'].includes(s.k) ? esc(byId[s.id].title) : Exam.is(s.k) ? esc(Exam.heading(s, byId[s.id])) : byId[s.id].scene ? '¿Qué contestas?' : byId[s.id].own1 || WAYS[s.v] || TITLES[s.k]}</h2>${body(S.i)}
 ${S.shown && !free ? feedback(S.i) : ''}${msg ? `<p role="status"><b>${esc(msg)}</b></p>` : ''}
 <div class="act"><button class="btn" id="main" data-a="${check ? 'check' : 'next'}">${check ? (free ? 'Revisar' : 'Comprobar') : lastOne ? (exam ? 'Terminar y corregir' : 'Ver resultado') : 'Siguiente'}</button>${exam && n > 1 && s.b[0] !== 'l' ? '<button class="link" data-a="prev">Anterior</button>' : ''}</div>${exam ? '' : wrongBtn(S.i)}</div>`;
 }
 const T0 = () => TOPICS.find(t => t.id === S.topic);
 function resultado() {
-  const exam = S.mode === 'exam', avg = total(), tp = S.topic || (S.mode === 'vocab' ? (S.words === 'pv' ? 'phrasal' : S.words === 'co' ? 'conectores' : VOC.some(t => t.id === S.words) ? S.words : 'vocabulario') : S.mode === 'clase' ? 'clase' : S.mode === 'oir' ? 'oir' : exam ? 'examen' : S.lazo ? 'conectores' : S.verbo ? Irregulares.back(S.verbo) : S.mode === 'fallos' ? 'entrenar' : S.mode === 'bloque' && SKILL[S.blocks[0]] ? S.blocks[0] : ''), items = b => S.steps.map((s, i) => b && s.b !== b ? '' : detail(s, i)).join('');
+  const exam = S.mode === 'exam', avg = total(), tp = S.topic || (S.mode === 'vocab' ? (S.words === 'pv' ? 'phrasal' : S.words === 'co' ? 'conectores' : VOC.some(t => t.id === S.words) ? S.words : 'vocabulario') : S.mode === 'clase' ? 'clase' : S.mode === 'oir' ? 'oir' : S.mode === 'lectura' ? 'lecturas' : exam ? 'examen' : S.lazo ? 'conectores' : S.verbo ? Irregulares.back(S.verbo) : S.mode === 'fallos' ? 'entrenar' : S.mode === 'bloque' && SKILL[S.blocks[0]] ? S.blocks[0] : ''), items = b => S.steps.map((s, i) => b && s.b !== b ? '' : detail(s, i)).join('');
   const wait = S.steps.some((s, i) => !Exam.is(s.k) && score(i) === null), self = S.steps.some(s => isSelf(s.k));
   return `<header class="top"><div class="in stack"><div class="done"><div class="stack"><h1>${exam ? (S.set ? `Examen ${S.set.split('-')[1]} de ${EX.level}` : 'Resultado del examen') : avg === null ? 'Terminado' : S.topic ? (S.mode === 'fijos' ? 'Ejercicios del tema' : 'Ronda al azar') : `Te ha salido un ${cafe(avg) === 'No me lo ponga' ? '«no me lo ponga»' : cafe(avg).toLowerCase()}`.replace(/un (nube|sombra)/, 'una $1')}</h1><p class="big">${avg === null ? (exam ? 'Sin nota' : 'Sin valorar') : exam ? points().join(' de ') : pct(avg)}</p></div>${avg === null || S.topic ? '' : glassBtn(avg)}</div>${avg === null || exam ? '' : `<p>${SAY.end.find(x => avg >= x[0])[1]}</p>`}${exam ? `<p>${avg === null ? '' : `${pct(avg)}. Nota orientativa. `}${S.blocks.some(b => !part(b).marks) ? 'Writing y Speaking no dan puntos: compara lo tuyo con el modelo.' : ''}</p>` : ''}
 ${exam && S.blocks.length > 1 ? `<div>${S.blocks.filter(b => part(b).marks).map(b => `<p>${PAPER[part(b).paper] || ''}${part(b).title.toLowerCase()}: <b>${points([b]).join(' de ')}</b></p>`).join('')}</div>` : ''}${self ? `<p class="soft">${wait ? 'Falta que valores tus respuestas abiertas, más abajo.' : 'Incluye tu propia valoración de las respuestas abiertas.'}</p>` : ''}</div></header>
 <div class="in">${S.topic ? `<div class="meta">${glass(level(T0()))}<p>${goal(T0())}</p></div>` : ''}${S.kept ? '<p class="meta-note">Lo que has escrito está guardado en Mi clase, en «Tus textos».</p>' : ''}${wonBox()}${exam ? S.blocks.map(b => `<section class="gap"><h2>${PAPER[part(b).paper]}${part(b).title.toLowerCase()}: ${esc(part(b).name)}</h2>${Exam.is(part(b).items[0].kind) ? Exam.result(part(b), S) + wrongBtn(S.steps.findIndex(s => s.b === b)) : part(b).items[0].kind === 'kwt' ? items(b) : S.steps.map((s, i) => s.b === b ? corrected(byId[s.id], S.ans[i] || []) + wrongBtn(i) : '').join('')}</section>`).join('') : `<section class="gap">${items()}</section>`}
-<div class="act"><button class="btn" data-a="again">${{ exam: S.set ? 'Repetir este examen' : 'Otro examen al azar', cinco: 'Otros 5 minutos', bloque: 'Otra vez, con otros ejercicios', vocab: 'Otras 10', lazos: 'Otra ronda', verbos: 'Otra ronda', clase: 'Otro repaso', oir: 'Otro audio al azar', fallos: dueOf(rlevel()).length ? 'Seguir repasando' : 'Ver mis fallos' }[S.mode] || 'Seguir con una ronda al azar'}</button><button class="btn alt" data-a="go" data-v="${tp || 'inicio'}">${tp === 'vocabulario' ? 'Volver a Vocabulario' : tp === 'clase' ? 'Volver a Mi clase' : tp === 'oir' ? 'Volver a Listening' : tp === 'examen' ? 'Ver los exámenes' : tp === 'conectores' ? 'Volver a Conectores' : S.verbo ? 'Volver a los verbos' : tp === 'entrenar' ? 'Volver a Practicar' : SKILL[tp] ? 'Volver a ' + SKILL[tp][0] : tp ? 'Volver al tema' : 'Volver a Hoy'}</button></div></div>${note()}`;
+<div class="act"><button class="btn" data-a="again">${{ exam: S.set ? 'Repetir este examen' : 'Otro examen al azar', cinco: 'Otros 5 minutos', bloque: 'Otra vez, con otros ejercicios', vocab: 'Otras 10', lazos: 'Otra ronda', verbos: 'Otra ronda', clase: 'Otro repaso', oir: 'Otro audio al azar', lectura: 'Otro texto al azar', fallos: dueOf(rlevel()).length ? 'Seguir repasando' : 'Ver mis fallos' }[S.mode] || 'Seguir con una ronda al azar'}</button><button class="btn alt" data-a="go" data-v="${tp || 'inicio'}">${tp === 'vocabulario' ? 'Volver a Vocabulario' : tp === 'clase' ? 'Volver a Mi clase' : tp === 'oir' ? 'Volver a Listening' : tp === 'lecturas' ? 'Volver a Reading' : tp === 'examen' ? 'Ver los exámenes' : tp === 'conectores' ? 'Volver a Conectores' : S.verbo ? 'Volver a los verbos' : tp === 'entrenar' ? 'Volver a Practicar' : SKILL[tp] ? 'Volver a ' + SKILL[tp][0] : tp ? 'Volver al tema' : 'Volver a Hoy'}</button></div></div>${note()}`;
 }
 const corrected = (x, a) => `<h3>${esc(x.title)}</h3>${x.gaps.map((g, n) => { const ok = gapOk(g, a[n]), mine = String(a[n] ?? '').trim(); return `<div class="fix ${ok ? 'ok' : ''}"><b>${n + 1}</b><div><p lang="en">${ok ? `<ins>${esc(mine)}</ins>` : `${mine ? `<s>${esc(mine)}</s>` : '<i lang="es">En blanco</i>'} <ins>${esc(g.a[0])}</ins>`}</p><p class="soft">${esc(g.why)}</p></div></div>`; }).join('')}<details><summary>Ver el texto completo</summary><div class="stack" lang="en">${paras(x, n => `<b>${esc(x.gaps[n].a[0])}</b>`)}</div></details>`;
 const open = new Set();
@@ -624,14 +650,15 @@ function detail(s, i) {
   else if (s.k === 'cloze') h = feedback(i, true);
   else if (s.k === 'kwt') h = `<p lang="en">${esc(x.s2).replace('___', `<b>${esc(solution(x))}</b>`)}</p><p>Palabra dada: <b>${x.key}</b></p><p>Tu respuesta: ${String(a || '').trim() ? `<b lang="en">${esc(a)}</b>` : 'en blanco'}. ${Math.round(v * 2)} de 2 puntos.</p><p>${esc(x.why)}</p>`;
   else if (s.k === 'mini' || s.k === 'email') h = `<p lang="en">${esc(x.q)}</p>${a ? `<p class="model" lang="en">${esc(a)}</p><button class="btn alt" data-a="copy" data-v="${i}">Copiar mi texto</button>` : '<p>No escribiste nada.</p>'}${freeReview(i, x)}`;
+  else if (s.k === 'lectura') h = `<div class="stack lnum">${x.qs.map((q, n) => audioQ(q, n, s, a, true)).join('')}</div><details><summary>Ver el texto</summary><div class="stack" lang="en">${readText(x, true)}</div></details>`;
   else if (s.k === 'audios') h = `${x.qs.map((q, n) => audioQ(q, n, s, a, true)).join('')}${transcript(x)}`;
   else h = `<p>Tu respuesta: ${String(mine ?? '').trim() ? `<b lang="en">${esc(mine)}</b>` : 'en blanco'}</p>${s.k === 'choice' ? `<p>Correcta: <b lang="en">${esc(x.opts[x.a])}</b></p>` : ''}${feedback(i, true)}`;
   return `<details data-d="${i}" ${open.has(S.id + i) ? 'open' : ''}><summary><span class="pill ${v === null ? '' : v >= .75 ? 'g' : 'b'}">${v === null ? 'Por valorar' : v === 1 ? 'Bien' : v === 0 ? 'Mal' : pct(v)}</span> ${esc(name)}</summary><div class="stack">${h}${wrongBtn(i)}</div></details>`;
 }
 
-const VIEWS = { inicio, aprender, entrenar, yo, writing: () => skill('writing'), speaking: () => skill('speaking'), cafes, ver, logros: () => Logros.view(), ranking: () => Logros.ranking(), gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), irregulares: () => Irregulares.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
+const VIEWS = { inicio, lecturas, aprender, entrenar, yo, writing: () => skill('writing'), speaking: () => skill('speaking'), cafes, ver, logros: () => Logros.view(), ranking: () => Logros.ranking(), gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), irregulares: () => Irregulares.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
 // Cada sección tiene su color, en la cabecera y en los botones
-const SEC = { ranking: 'logros', chat: 'chat', semana: 'semana', elegir: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', irregulares: 'vocabulario', verbos: 'vocabulario', examen: 'examen', writing: 'writing', speaking: 'speaking', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
+const SEC = { ranking: 'logros', chat: 'chat', semana: 'semana', elegir: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', irregulares: 'vocabulario', verbos: 'vocabulario', examen: 'examen', lecturas: 'reading', lectura: 'reading', writing: 'writing', speaking: 'speaking', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
 function render(top) {
   document.documentElement.dataset.sec = (view === 'practica' ? (S?.mode === 'bloque' && { writing: 'writing', speaking: 'speaking' }[S.blocks[0]]) || SEC[S?.mode] : TOPICS.some(t => t.id === view) ? 'gramatica' : VOC.some(t => t.id === view) ? 'vocabulario' : SEC[view]) || '';
   document.documentElement.dataset.tab = view;
@@ -693,18 +720,23 @@ const A = {
   fijos(v) { start('fijos', ['grammar'], TOPICS.find(t => t.id === v)); }, ronda(v) { start('ronda', ['grammar', 'writing'], TOPICS.find(t => t.id === v)); },
   exam() { start('exam', EX.parts.map(p => p.id).filter(b => picked.includes(b))); },
   xfull(v) { start('exam', EX.parts.map(p => p.id), +v); }, xgo(v) { const s = halves()[`${EX.level}-${v}`]; if (s) { take(s); go('practica'); } },
-  again() { if (S.lazo) return A.lazos(S.lazo); if (S.verbo) return A.verbos(S.verbo); if (S.set) return A.xfull(S.set.split('-')[1]); if (S.mode === 'fallos') return A.fallos(); if (S.mode === 'clase') return A.creview(); if (S.mode === 'oir') return A.oirazar(); if (S.words) return A.words(S.words); const t = TOPICS.find(t => t.id === S.topic); t ? A.ronda(t.id) : start(S.mode, S.blocks); },
+  again() { if (S.lazo) return A.lazos(S.lazo); if (S.verbo) return A.verbos(S.verbo); if (S.set) return A.xfull(S.set.split('-')[1]); if (S.mode === 'fallos') return A.fallos(); if (S.mode === 'clase') return A.creview(); if (S.mode === 'oir') return A.oirazar(); if (S.mode === 'lectura') return A.leeazar(); if (S.words) return A.words(S.words); const t = TOPICS.find(t => t.id === S.topic); t ? A.ronda(t.id) : start(S.mode, S.blocks); },
+  rdlevel(v) { st().rdlevel = v; Store.save(); refresh(); }, lee1(v) { readTop = {}; start('lectura', ['reading'], byId[v]); },
+  // Al azar, primero los que no has leído
+  leeazar() { const l = READS.filter(x => x.level === rdlevel() && x.id !== S?.steps[0].id), nw = l.filter(x => !(x.id in st().leidas)); A.lee1(shuffle(nw.length ? nw : l)[0].id); },
+  rtab(v) { const y = scrollY; readTop[rtabs()] = y; (S.lt ??= {})[S.i] = +v; msg = ''; keep(); refresh(); scrollTo(0, (S.shown && v === '0' ? undefined : readTop[+v]) ?? Math.min(y, $('.lee').offsetTop - 160)); },
+  leekeep(v) { const x = byId[v]; for (const [term, es] of x.vocab) if (!inBook(term)) { const at = Date.now(), id = 'lib-' + uid(), ex = x.text.flatMap(t => t.match(/[^.!?]+[.!?]+["”']?/g) || [t]).find(f => flat(f).includes(plainTerm(term))) || ''; (st().libreta ??= []).push({ id, at, t: at, term, es, ex: ex.trim() }); st().mem[id] = today(); } Store.save(); Libreta.items(); refresh(); },
   elevel(v) { st().elevel = v; Store.save(); refresh(); }, oir1(v) { start('oir', ['listening'], byId[v]); },
   oirazar() { A.oir1(pickFrom(EARS.filter(x => x.level === elevel() && x.id !== S?.steps[0].id), 1)[0]); },
   xset(v) { picked = v === 'all' ? EX.parts.map(p => p.id) : v === 'use' ? first() : []; refresh(); }, xlevel(v) { EX = EXAMS.find(e => e.level === v); st().exlevel = v; Store.save(); picked = first(); refresh(); },
   resume() { const s = Store.local.get(SAVED); if (s) { take(s); go('practica'); } },
   discard() { Store.local.set(SAVED, null); refresh(); },
-  leave() { go(S.topic || (S.verbo && Irregulares.back(S.verbo)) || (S.words === 'pv' ? 'phrasal' : S.words === 'co' || S.lazo ? 'conectores' : S.words ? 'vocabulario' : S.mode === 'exam' ? 'examen' : S.mode === 'fallos' ? 'fallos' : S.mode === 'oir' ? 'oir' : S.mode === 'bloque' && SKILL[S.blocks[0]] ? S.blocks[0] : 'inicio')); },
+  leave() { go(S.topic || (S.verbo && Irregulares.back(S.verbo)) || (S.words === 'pv' ? 'phrasal' : S.words === 'co' || S.lazo ? 'conectores' : S.words ? 'vocabulario' : S.mode === 'exam' ? 'examen' : S.mode === 'fallos' ? 'fallos' : S.mode === 'oir' ? 'oir' : S.mode === 'lectura' ? 'lecturas' : S.mode === 'bloque' && SKILL[S.blocks[0]] ? S.blocks[0] : 'inicio')); },
   begin() { S.intro = false; render(true); },
   next, prev() { if (S.i && S.steps[S.i - 1].b === step().b) { Exam.stop(); Sound.stop(); Sound.stopRecording(); S.i--; msg = ''; render(true); } },
   check() {
-    const a = S.ans[S.i], k = step().k, empty = k === 'cloze' ? byId[step().id].gaps.some((_, n) => !a?.[n]) : k === 'audios' ? (a || []).filter(v => v != null && v !== '').length < byId[step().id].qs.length : k === 'choice' || (k === 'vocab' && !step().typed) ? a == null : !String(a ?? '').trim();
-    if (empty) { msg = k === 'audios' ? 'Te falta alguna pregunta.' : k === 'cloze' ? 'Te falta algún hueco.' : 'Responde antes de comprobar.'; return refresh(); }
+    const a = S.ans[S.i], k = step().k, empty = k === 'cloze' ? byId[step().id].gaps.some((_, n) => !a?.[n]) : k === 'audios' || k === 'lectura' ? (a || []).filter(v => v != null && v !== '').length < byId[step().id].qs.length : k === 'choice' || (k === 'vocab' && !step().typed) ? a == null : !String(a ?? '').trim();
+    if (empty) { msg = k === 'audios' || k === 'lectura' ? 'Te falta alguna pregunta.' : k === 'cloze' ? 'Te falta algún hueco.' : 'Responde antes de comprobar.'; return refresh(); }
     msg = ''; Sound.stop(); S.shown = true; refresh(); ($('.fb') || $('#main')).scrollIntoView({ block: 'center' }); $('#main').focus({ preventScroll: true });
   },
   opt(v, n) { if (n === '') S.ans[S.i] = +v; else (S.ans[S.i] ??= [])[+n] = +v; msg = ''; refresh(); },
@@ -744,7 +776,7 @@ Retos.init({ ...words, arrow: ARROW, topics: () => TOPICS, item: id => byId[id],
   mark(id, ok, typed) { if (typed && ok) st().voc[id] = 1; mapApi.mark(id, ok); } });
 Avisos.init({ head, refresh, view: () => view }); Instalar.init({ head, refresh, go, arrow: ARROW, view: () => view }); Progreso.init({ head, talk, level: vlevel, glass, cafe, box, done: level, topics: lv => TOPICS.filter(t => t.level === lv), words: lv => VOC.filter(t => t.level === lv).flatMap(t => t.items),
   // Todos los ejercicios de un tipo que hay en un nivel, los mismos que salen al azar
-  items: (k, lv) => [...TOPICS.filter(t => t.level === lv).flatMap(t => t[k] || []), ...(k === 'audios' ? EARS.filter(x => x.level === lv) : k === 'dictation' ? EARS.filter(x => x.level === lv).flatMap(x => x.dictation || []) : k === 'talk' || k === 'mini' ? VOC.filter(t => t.level === lv).flatMap(t => t[k + 's'] || []) : [])],
+  items: (k, lv) => [...TOPICS.filter(t => t.level === lv).flatMap(t => t[k] || []), ...(k === 'lectura' ? READS.filter(x => x.level === lv) : k === 'audios' ? EARS.filter(x => x.level === lv) : k === 'dictation' ? EARS.filter(x => x.level === lv).flatMap(x => x.dictation || []) : k === 'talk' || k === 'mini' ? VOC.filter(t => t.level === lv).flatMap(t => t[k + 's'] || []) : [])],
   lios: () => PLACES.flatMap(p => p.what.map(w => p.id + '.' + w.id)) });
 Exam.init({ shuffle, opts, recorder, refresh, say, item: id => byId[id], play: () => Exam.play(S, S.i), pick(v) { (S.pick ??= {})[S.i] = v; refresh(); } });
 const mapApi = { head, arrow: ARROW, mix: shuffle, skills, quiz, go, count, render: top => { if (view === 'visita') render(top); },
@@ -779,7 +811,8 @@ document.addEventListener('toggle', e => { if (e.target.dataset?.five) fiveOpen 
     Sound.groups(ix.packs);
     // Todo a la vez, para que abra igual de rápido aunque crezca el contenido
     const many = fs => Promise.all((fs || []).map(get)), one = async f => f && get(f);
-    const [topics, exams, chat, voc, log, ears, places, phrasal, linkers, verbs] = await Promise.all([many(ix.topics), many(ix.exams), one(ix.chat), many(ix.vocabulary), one(ix.awards), one(ix.listening), one(ix.places), one(ix.phrasal), one(ix.linkers), one(ix.irregular)]);
+    const [topics, exams, chat, voc, log, ears, places, phrasal, linkers, verbs, reads] = await Promise.all([many(ix.topics), many(ix.exams), one(ix.chat), many(ix.vocabulary), one(ix.awards), one(ix.listening), one(ix.places), one(ix.phrasal), one(ix.linkers), one(ix.irregular), one(ix.reading)]);
+    READS = reads?.items || [];
     if (verbs) Irregulares.load(verbs);
     TOPICS = topics; Chat.load(chat); LOG = log; Logros.load(log); EARS = ears.items; PLACES = places?.places || []; VOC = voc.flatMap(v => v.themes);
     // Un nivel puede venir en varios archivos: se juntan sus partes por id
@@ -797,6 +830,7 @@ document.addEventListener('toggle', e => { if (e.target.dataset?.five) fiveOpen 
     x.kind = x.gaps ? 'cloze' : 'kwt';
     split(x);
   }
+  for (const x of READS) { x.kind = 'lectura'; byId[x.id] = x; }
   for (const x of EARS) { Object.assign(x, { kind: 'audios', pack: x.id }); byId[x.id] = x; for (const d of x.dictation) { Object.assign(d, { kind: 'dictation', pack: x.id }); byId[d.id] = d; } }
   // Los audios que ya venían con los temas salen en la misma lista
   for (const t of TOPICS) for (const x of t.audios || []) EARS.push(Object.assign(x, { level: t.level, type: new Set(x.lines.map(l => l[0])).size > 1 ? 'conversation' : 'talk', secs: x.secs || Math.round(x.lines.map(l => l[1]).join(' ').split(' ').length / 2.8 / 5) * 5 }));

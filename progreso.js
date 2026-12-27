@@ -4,10 +4,10 @@
    Con eso se sabe qué llevas más flojo. */
 window.Progreso = (() => {
   const KEEP = 40, ENOUGH = 10; // cuántas respuestas se miran, y cuántas hacen falta para opinar
-  const SK = { grammar: 'Gramática', vocab: 'Vocabulario', listening: 'Listening', writing: 'Writing', speaking: 'Speaking' };
-  const SCORED = ['grammar', 'vocab', 'listening'], KIND = { vocab: 'vocab', audios: 'listening', dictation: 'listening', mini: 'writing', email: 'writing', escrito: 'writing', repeat: 'speaking', talk: 'speaking', hablado: 'speaking', gap: 'grammar', fix: 'grammar', transform: 'grammar', translate: 'grammar', combine: 'grammar', order: 'grammar', cloze: 'grammar', kwt: 'grammar' };
+  const SK = { grammar: 'Gramática', vocab: 'Vocabulario', reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking' };
+  const SCORED = ['grammar', 'vocab', 'listening'], KIND = { vocab: 'vocab', lectura: 'reading', audios: 'listening', dictation: 'listening', mini: 'writing', email: 'writing', escrito: 'writing', repeat: 'speaking', talk: 'speaking', hablado: 'speaking', gap: 'grammar', fix: 'grammar', transform: 'grammar', translate: 'grammar', combine: 'grammar', order: 'grammar', cloze: 'grammar', kwt: 'grammar' };
   // Lo que cuenta en el porcentaje de cada destreza, además de los líos de Sal a la calle
-  const PIECES = { listening: ['audios', 'dictation'], writing: ['order', 'combine', 'mini', 'email'], speaking: ['repeat', 'talk'] }, LOGGED = Object.values(PIECES).flat();
+  const PIECES = { reading: ['lectura'], listening: ['audios', 'dictation'], writing: ['order', 'combine', 'mini', 'email'], speaking: ['repeat', 'talk'] }, LOGGED = Object.values(PIECES).flat();
   let api;
   const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
   const D = k => (Store.state.dest ??= {})[k] ??= { n: 0, r: [] };
@@ -26,7 +26,7 @@ window.Progreso = (() => {
   function share(k, lv) {
     if (k === 'grammar') { const t = api.topics(lv); return t.reduce((n, x) => n + api.done(x), 0) / t.length; }
     if (k === 'vocab') { const w = api.words(lv); return w.filter(x => api.box(x.id) > 0).length / w.length; }
-    const h = Store.state.hecho || {}, ids = [...new Set([...PIECES[k].flatMap(p => api.items(p, lv)).map(x => x.id), ...api.lios().map(id => k + '.' + id)])];
+    const h = Store.state.hecho || {}, ids = [...new Set([...PIECES[k].flatMap(p => api.items(p, lv)).map(x => x.id), ...(k === 'reading' ? [] : api.lios()).map(id => k + '.' + id)])];
     return ids.filter(id => h[id] || (k === 'listening' && id in Store.state.ears)).length / ids.length;
   }
   // Nunca 0 si has empezado, ni 100 si falta algo
@@ -57,7 +57,7 @@ window.Progreso = (() => {
     return `<li>${api.glass(v)}<span><b>${SK[k]}</b><span class="soft">${v ? api.cafe(v) : 'Vaso vacío'}</span></span><strong>${pct(v)} %</strong></li>`;
   }
   function view() {
-    const g = gap(), n = Avisos.count(), lv = api.level(), all = l => Object.keys(SK).reduce((a, k) => a + share(k, l), 0) / 5;
+    const g = gap(), n = Avisos.count(), lv = api.level(), all = l => Object.keys(SK).reduce((a, k) => a + share(k, l), 0) / Object.keys(SK).length;
     const line = g ? `<b>${SK[g.low]}</b> es lo que más te cuesta ahora. En los 5 minutos te cae un poco más de eso.` : all(lv) ? 'Poco a poco, que el café bueno no se hace con prisa.' : 'Los vasos están vacíos. Se llenan solos conforme vas haciendo cosas.';
     return `${api.head('Tu progreso', 'Cuánto llevas de cada nivel, en cafés.', 'inicio', 'Inicio', Art.motif('progreso'))}<div class="in">
 <div class="gap">${api.talk(`<p>${line}</p>`)}</div>

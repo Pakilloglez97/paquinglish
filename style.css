@@ -299,3 +299,10 @@ a[href].out{display:inline-block;padding:10px 0}
 .sigue{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:0;padding:8px 10px 4px 18px;border:0;border-radius:18px;background:var(--bg)}.sigue .btn{width:auto;min-height:48px;padding:8px 16px;margin-bottom:4px}.sigue .link{min-height:40px;padding:6px 0;margin:0;text-align:left}
 .talk.quien{width:100%;border:0;background:none;color:inherit;padding:0;margin-top:18px;align-items:center}.quien b{font:400 21px/1.2 "Lilita One",Overpass,sans-serif}.quien .bubble{gap:2px;line-height:1.35}
 @media(min-width:600px){.tile.wide>.fondo[viewBox="0 0 340 180"]{width:226px;transform:scale(1.08)}}
+
+/* Reading */
+.lee .text{background:var(--bg);border-radius:18px;padding:18px 18px 16px;font-size:18px}.lee .text p:last-of-type{margin-bottom:0}.lee .ira{margin-top:18px}
+.in:has(>.lee[data-tab="0"])>.act>#main[data-a=check]{display:none}
+.lpal{background:var(--bg);border-radius:18px;padding:14px 16px 6px}.lpal dl{margin:8px 0 0}.lpal dl>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.lpal dt{font-weight:700}.lpal dd{margin:0}
+@media(min-width:900px){.lee .ira{display:none}.in:has(>.lee[data-tab="0"])>.act>#main[data-a=check]{display:block}}
+.lnum{counter-reset:p}.lnum .q::before{counter-increment:p;content:counter(p) ". "}.lee mark,.lnum+details mark{background:light-dark(#ffe98a,#5c4a00);color:inherit;border-radius:3px;padding:1px 0}

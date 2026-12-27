@@ -64,7 +64,7 @@
   Escenas.add({ F, S, NAMES, SETS });
 
   /* ---------- el paseo: un personaje que avanza según lo que llevas (v, de 0 a 1) ---------- */
-  const W = { gramatica: x => biznaguero(x, 66, .56, 6), vocabulario: x => at(x, 66, .6, espetero(0, 0, 1)), listening: x => verdialero(x, 66, .56), examen: x => tuno(x, 66, .62) };
-  const END = { gramatica: () => monte(306, 66, .46), vocabulario: () => espetos(346, 66, .78), listening: () => at(336, 66, .9, r(-26, -28, 52, 28, 'var(--white)') + p('M-32-28-22-42H22l10 14z', 'var(--roof)') + r(-6, -16, 12, 16, '#1c6fb8')) + pine(380, 66, 1), examen: () => manquita(312, 66, .48) };
+  const W = { reading: x => profe(x, 66, .56), gramatica: x => biznaguero(x, 66, .56, 6), vocabulario: x => at(x, 66, .6, espetero(0, 0, 1)), listening: x => verdialero(x, 66, .56), examen: x => tuno(x, 66, .62) };
+  const END = { reading: () => orange(322, 66, 1.05) + orange(366, 66, .9), gramatica: () => monte(306, 66, .46), vocabulario: () => espetos(346, 66, .78), listening: () => at(336, 66, .9, r(-26, -28, 52, 28, 'var(--white)') + p('M-32-28-22-42H22l10 14z', 'var(--roof)') + r(-6, -16, 12, 16, '#1c6fb8')) + pine(380, 66, 1), examen: () => manquita(312, 66, .48) };
   Escenas.paseo = (sec, v, txt) => { const at0 = q => 30 + 250 * q, X = at0(v); return `<figure class="paseo"><svg viewBox="0 0 400 74" class="escena-mini" aria-hidden="true">${END[sec]()}<path d="M8 69H392" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/><path d="M8 69H${X}" stroke="var(--blue)" stroke-width="5" stroke-linecap="round"/>${each([.25, .5, .75], q => l(`M${at0(q)} 66V46`, 'var(--soft)', 2) + p(`M${at0(q) + 1} 45l14 5-14 5z`, v >= q ? '#ffb000' : 'var(--line)'))}${W[sec](X)}</svg><figcaption>${txt}</figcaption></figure>`; };
 })();

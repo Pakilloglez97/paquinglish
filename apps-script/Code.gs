@@ -127,12 +127,13 @@ var ACCIONES = {
     if (t.rows.length >= SUG_TOTAL || t.rows.filter(function (r) { return r.user === user && r.fecha.slice(0, 10) === hoy; }).length >= SUG_DIA) throw fallo_('Ya has mandado muchas sugerencias hoy. Prueba mañana.');
     t.sheet.getRange(t.rows.length + 2, 1, 1, SUG_COLS.length).setNumberFormat('@').setValues([[id, new Date().toISOString(), user, plano_(s), '']]);
   },
-  // Panel: solo para la cuenta DEV, y se mira en cada petición. Nunca manda correos, claves ni textos de ejercicios
+  // Panel: solo para la cuenta DEV, y se mira en cada petición. Nunca manda correos, claves ni lo que se escribe en los ejercicios
   panel: function (d) {
     soloDev_(d);
     var hoy = Math.floor(Date.now() / 864e5), sem = Math.floor((hoy + 3) / 7);
+    var l = tabla_('Usuarios').rows.map(function (r) { return { r: r, user: r.user, p: leer_(r) }; });
     return {
-      users: tabla_('Usuarios').rows.map(function (r) { return resumen_(r, hoy, sem); }),
+      v: 2, users: l.map(function (x) { return resumen_(x.r, x.p, hoy, sem); }), fallos: fallos_(l), horas: horas_(l, hoy, sem), siempre: siempre_(l),
       sug: siHay_('Sugerencias').slice(-300).reverse().map(function (x) { return { id: x.id, fecha: x.fecha, user: x.user, texto: x.texto, vista: x.vista ? 1 : 0 }; }),
       avisos: siHay_('Avisos').slice(-50).reverse().map(function (x) { return { fecha: x.fecha, user: x.user, ejercicio: x.ejercicio, motivo: x.motivo, frase: x.frase, respuesta: x.respuesta, correcta: x.correcta, nota: x.nota }; })
     };
@@ -270,20 +271,64 @@ function cerrar_(cual) { var t = tabla_('Sesiones'); t.rows.filter(cual).reverse
 function soloDev_(d) { if (conSesion_(d).user !== DEV) throw fallo_('Esto no es para tu cuenta.'); }
 // Filas de una pestaña que quizá no exista todavía. No la crea
 function siHay_(name) { var ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('HOJA')); return ss.getSheetByName(name) ? tabla_(name).rows : []; }
-// De todo el progreso de una persona, solo cuentas: días, secciones y ejercicios por destreza. Lo que llega del móvil se comprueba
-function resumen_(r, hoy, sem) {
-  var p = {}, n = function (v) { return Math.max(0, Math.min(99999, Math.floor(Number(v)) || 0)); }, obj = function (v) { return v && typeof v === 'object' ? v : {}; };
-  try { p = obj(JSON.parse(COLS.slice(-TROZOS).map(function (c) { return r[c].slice(1); }).join('') || '{}')); } catch (e) { console.error(e); }
-  var dias = Object.keys(obj(p.days)).map(function (k) { var x = k.split('-'); return Math.floor(Date.UTC(x[0], x[1] - 1, x[2]) / 864e5); }).filter(function (x) { return x > 0 && x <= hoy + 1; });
-  var uso = {}, dest = {};
-  Object.keys(obj(p.uso)).forEach(function (w) {
-    if (!(Number(w) > sem - 12 && Number(w) <= sem + 1)) return; var o = {};
-    Object.keys(obj(p.uso[w])).slice(0, 80).forEach(function (k) { var v = p.uso[w][k]; if (/^[a-z]{2,12}(\.(B1|B2|C1))?$/.test(k) && Array.isArray(v)) o[k] = v.slice(0, 2).map(n); });
-    uso[Number(w)] = o;
+// El progreso guardado de una persona, o vacío si no se entiende
+function leer_(r) { try { return obj_(JSON.parse(COLS.slice(-TROZOS).map(function (c) { return r[c].slice(1); }).join('') || '{}')); } catch (e) { console.error(e); return {}; } }
+function obj_(v) { return v && typeof v === 'object' ? v : {}; }
+// De todo el progreso, solo cuentas, votos y lo que se contesta para el panel. Nada de lo escrito en los ejercicios. Lo que llega del móvil se comprueba
+function resumen_(r, p, hoy, sem) {
+  var n = function (v) { return Math.max(0, Math.min(99999, Math.floor(Number(v)) || 0)); }, ts = function (v) { return Math.min(Date.now(), Math.max(0, Number(v) || 0)); };
+  var num = function (o) { return Object.keys(obj_(o)).map(function (k) { var x = k.split('-'); return Math.floor(Date.UTC(x[0], x[1] - 1, x[2]) / 864e5); }).filter(function (x) { return x > 0 && x <= hoy + 1; }); };
+  var SEC = /^[a-z]{2,12}(\.(B1|B2|C1)(:[\w-]{1,40})?)?$/, NIV = ['B1', 'B2', 'C1'];
+  var cuentas = function (o, desde, hasta) {
+    var out = {}; Object.keys(obj_(o)).forEach(function (w) {
+      if (!(Number(w) > desde && Number(w) <= hasta)) return; var x = {};
+      Object.keys(obj_(o[w])).slice(0, 400).forEach(function (k) { var v = o[w][k]; if ((SEC.test(k) || /^t_[a-z]{2,12}$/.test(k)) && Array.isArray(v)) x[k] = v.slice(0, 2).map(n); }); out[Number(w)] = x;
+    }); return out;
+  };
+  var dias = num(p.days), dest = {}, votos = {}, deja = [], perfil = {}, semanal = {}, pf = obj_(p.perfil), q = obj_(p.semanal), v = obj_(p.votos), d = obj_(p.deja);
+  ['grammar', 'vocab', 'reading', 'listening', 'writing', 'speaking'].forEach(function (k) { var x = n(obj_(obj_(p.dest)[k]).n); if (x) dest[k] = x; });
+  Object.keys(v).slice(0, 200).forEach(function (k) { var x = v[k]; if (/^[a-z]{2,12}(:[\w-]{1,40})?$/.test(k) && Array.isArray(x) && Math.abs(x[1]) === 1) votos[k] = [ts(x[0]), Number(x[1]), NIV.indexOf(x[2]) < 0 ? '' : x[2]]; });
+  Object.keys(d).slice(0, 60).forEach(function (k) { var x = d[k]; if (Array.isArray(x) && x.length === 4 && SEC.test(String(x[1])) && n(x[2]) && n(x[3])) deja.push([ts(x[0]), String(x[1]), n(x[2]), n(x[3])]); });
+  [['para', ['trabajo', 'examen', 'viajes', 'gusto']], ['edad', ['a', 'b', 'c', 'd', 'e']], ['por', ['amigo', 'redes', 'otro']]].forEach(function (x) { if (x[1].indexOf(pf[x[0]]) >= 0) perfil[x[0]] = pf[x[0]]; });
+  Object.keys(q).forEach(function (w) { var x = q[w]; if (Number(w) > sem - 12 && Number(w) <= sem + 1 && Array.isArray(x) && (typeof x[2] === 'string' || typeof x[2] === 'number')) semanal[Number(w)] = [n(x[1]), typeof x[2] === 'number' ? Math.min(10, n(x[2])) : x[2].slice(0, SUG_LETRAS)]; });
+  var lv = [obj_(p.nivel).level, obj_(p.cinco).lv, p.vlevel].filter(function (x) { return ['A2', 'B1', 'B2', 'C1'].indexOf(x) >= 0; })[0] || '', uno = Array.isArray(p.uno) && /^[a-z]{2,12}$/.test(String(p.uno[1])) ? String(p.uno[1]) : '';
+  return { user: r.user, alta: new Date(r.created).getTime() || 0, t: ts(p.t), ult: Math.max.apply(null, [0].concat(dias, num(p.entra))), total: dias.length, dias: dias.filter(function (x) { return x > hoy - 84; }), logros: Number(r.logros) || 0, nivel: lv, dest: dest,
+    uso: cuentas(p.uso, sem - 12, sem + 1), dia: cuentas(p.dia, hoy - 16, hoy + 1), votos: votos, deja: deja, uno: uno, perfil: perfil, sem: semanal };
+}
+// Por pregunta: cuánta gente la ha visto y cuánta la ha fallado alguna vez, y aparte la cuenta DEV. Sale de lo que la app ya guardaba para repasar. Sin las palabras propias
+function fallos_(l) {
+  var q = {}, mal = function (p, id) { var x = Object.prototype.hasOwnProperty.call(obj_(p.review), id) && obj_(p.review[id]); return !!x && !(x.step === 0 && x.due === null); }; // step 0 sin fecha: «la mía también valía»
+  l.forEach(function (x) { Object.keys(obj_(x.p.review)).forEach(function (id) { if (/^[\w.-]{2,60}$/.test(id) && !/^lib-|^__/.test(id) && mal(x.p, id)) q[id] = [0, 0, 0, 0]; }); });
+  Object.keys(q).forEach(function (id) {
+    var base = id.replace(/-(\d+|r)$/, ''); l.forEach(function (x) { var i = x.user === DEV ? 2 : 0, u = obj_(x.p.used), f = mal(x.p, id); if (f || u[id] || u[base]) q[id][i]++; if (f) q[id][i + 1]++; });
+    if (q[id][1] + q[id][3] < 2) delete q[id];
   });
-  ['grammar', 'vocab', 'reading', 'listening', 'writing', 'speaking'].forEach(function (k) { var v = n(obj(obj(p.dest)[k]).n); if (v) dest[k] = v; });
-  var lv = [obj(p.nivel).level, obj(p.cinco).lv, p.vlevel].filter(function (x) { return ['A2', 'B1', 'B2', 'C1'].indexOf(x) >= 0; })[0] || '';
-  return { user: r.user, alta: new Date(r.created).getTime() || 0, t: Math.min(Date.now(), Math.max(0, Number(p.t) || 0)), total: dias.length, dias: dias.filter(function (x) { return x > hoy - 84; }), logros: Number(r.logros) || 0, nivel: lv, uso: uso, dest: dest };
+  var out = {}; Object.keys(q).sort(function (a, b) { return q[b][1] - q[a][1] || q[b][3] - q[a][3] || q[a][0] - q[b][0]; }).slice(0, 150).forEach(function (id) { out[id] = q[id]; }); return out;
+}
+// A qué hora se usa la app, en segundos y entre todos: { d7, w4, w12 }, cada uno { hora: [los demás, DEV] }. No se manda la de cada persona
+function horas_(l, hoy, sem) {
+  var suma = function (campo, desde) {
+    var o = {}; l.forEach(function (x) { var c = obj_(x.p[campo]); Object.keys(c).forEach(function (w) {
+      if (!(Number(w) > desde)) return; var d = obj_(c[w]);
+      for (var h = 0; h < 24; h++) { var v = Array.isArray(d['h_' + h]) ? Math.max(0, Math.min(3600 * 7, Math.floor(Number(d['h_' + h][0])) || 0)) : 0; if (v) { o[h] = o[h] || [0, 0]; o[h][x.user === DEV ? 1 : 0] += v; } }
+    }); }); return o;
+  };
+  return { d7: suma('dia', hoy - 7), w4: suma('uso', sem - 4), w12: suma('uso', sem - 12) };
+}
+// Lo hecho desde siempre, según lo que cada cuenta tiene guardado: { 'seccion' o 'seccion:cual': [número de orden de cada persona en users] }
+function siempre_(l) {
+  var out = {}; l.forEach(function (x, i) {
+    var p = x.p, k = function (o) { return Object.keys(obj_(o)); }, n = obj_(p.n), s = {}, pon = function (sec, det) { s[sec] = 1; if (det && /^[\w-]{1,40}$/.test(det)) s[sec + ':' + det] = 1; }, d = obj_(p.dest);
+    if (Number(n.cinco)) pon('cinco'); if (Number(n.lios)) pon('calle');
+    k(p.fixed).concat(k(p.random), k(p.rounds)).forEach(function (id) { pon('gramatica', id); });
+    k(p.exams).forEach(function (id) { pon('examen', id); }); k(p.ears).forEach(function (id) { pon('listening', id); }); k(p.leidas).forEach(function (id) { pon('reading', id); });
+    k(p.hecho).forEach(function (id) { var m = /^(?:listening|writing|speaking)\.([\w-]+)\./.exec(id); if (m) pon('calle', m[1]); });
+    k(obj_(p.chat).seen).forEach(function (id) { pon('chat', id); }); k(p.retos).forEach(function (id) { pon(/^d\d/.test(id) ? 'retos' : 'amigo'); });
+    k(p.mem).forEach(function (id) { if (/^pv-/.test(id)) pon('phrasal'); else if (/^co-/.test(id)) pon('conectores'); else if (/^lib-/.test(id)) pon('libreta'); else pon('vocabulario', id.replace(/-\d+$/, '')); });
+    if (k(p.used).some(function (id) { return /^irr-/.test(id); })) pon('irregulares');
+    ['writing', 'speaking'].forEach(function (c) { if (Number(obj_(d[c]).n)) pon(c); }); if (obj_(p.nivel).level) pon('nivel');
+    Object.keys(s).forEach(function (c) { (out[c] = out[c] || []).push(i); });
+  }); return out;
 }
 
 /* ---------- datos ---------- */

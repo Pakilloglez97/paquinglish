@@ -260,9 +260,9 @@ a[href].out{display:inline-block;padding:10px 0}
 @keyframes nieva{0%{transform:translate(0,-12px)}50%{transform:translate(var(--x),150px)}100%{transform:translate(0,312px)}}
 @media(prefers-reduced-motion:reduce){.nieve i{top:var(--y);transform:none}}
 @media(max-width:599px){.nieve i:nth-child(n+51){display:none}}
-.trineo{--w:112px;position:absolute;inset:6px 0 auto;pointer-events:none;transform:translateX(-140px);animation:vuela 90s linear infinite;animation-delay:var(--d)}
-.trineo svg{display:block;width:var(--w);filter:drop-shadow(0 0 2px #fff8);animation:mira 90s linear infinite;animation-delay:var(--d)}
-@media(min-width:600px){.trineo{--w:170px;inset-block-start:12px;transform:translateX(-200px)}}
-@keyframes vuela{0%{transform:translate(calc(-1.1*var(--w)),22px)}2.5%{transform:translate(22%,8px)}5%{transform:translate(55%,16px)}9%{transform:translate(103%,0)}50%{transform:translate(103%,20px)}53%{transform:translate(62%,6px)}56%{transform:translate(28%,14px)}59%,to{transform:translate(calc(-1.1*var(--w)),0)}}
-@keyframes mira{0%,29.9%{transform:none}30%,99.9%{transform:scaleX(-1)}to{transform:none}}
+.trineo{--w:150px;position:absolute;inset:6px 0 auto;pointer-events:none;transform:translateX(-170px);animation:vuela 22s linear infinite;animation-delay:var(--d)}
+.trineo svg{display:block;width:var(--w);filter:drop-shadow(0 0 2px #fff8);animation:mira 22s linear infinite;animation-delay:var(--d)}
+@media(min-width:600px){.trineo{--w:228px;inset-block-start:12px;transform:translateX(-255px)}}
+@keyframes vuela{0%{transform:translate(calc(-1.1*var(--w)),22px)}8%{transform:translate(12%,8px)}17%{transform:translate(55%,16px)}27.3%{transform:translate(103%,0)}50%{transform:translate(103%,20px)}60%{transform:translate(52%,6px)}69%{transform:translate(8%,14px)}77.3%,to{transform:translate(calc(-1.1*var(--w)),0)}}
+@keyframes mira{0%,38.9%{transform:none}39%,99.9%{transform:scaleX(-1)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.trineo{transform:translateX(12px)}}

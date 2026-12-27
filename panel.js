@@ -184,11 +184,12 @@ ${msg ? `<p role="status"><b>${esc(msg)}</b></p>` : ''}<button class="btn" data-
     if (Date.now() - asked < gap) return; asked = Date.now(); const of = Account.user;
     Account.panel('panel').then(r => {
       data = { ...r, of, users: r.users.map(u => ({ dia: {}, deja: [], votos: {}, perfil: {}, sem: {}, ult: u.t ? dayOf(u.t) : 0, ...u })) };
+      if (!(r.v >= 3)) data.sug = r.sug.map(x => ({ ...x, estado: x.vista ? 'hecho' : '' }));
       // El primer día solo se contó por semanas, pero esa semana entera es ese domingo
       for (const u of data.users) if (u.uso[Uso.week.FIRST]) u.dia = { ...u.dia, [monday(Uso.week.FIRST) + 6]: { ...u.dia[monday(Uso.week.FIRST) + 6], ...u.uso[Uso.week.FIRST] } }; off = ''; Account.dev = fresh().length;
     }).catch(e => { off = old(e, 'Falta poner la versión nueva del Google Script.'); }).then(() => { if (api.view() === 'panel') api.refresh(); });
   }
-  const fresh = () => data.sug.filter(x => !x.vista), folk = () => data.users.filter(u => F.me || u.user !== Account.user);
+  let bz = 'sug', undo = null; const can = () => data.v >= 3, fresh = () => [...data.sug, ...(can() ? data.avisos : [])].filter(x => !x.estado), folk = () => data.users.filter(u => F.me || u.user !== Account.user);
   // Desde qué día cuenta el periodo. F.w: 0 son los últimos 7 días; si no, semanas enteras
   const since = () => F.w === EVER ? 0 : F.w ? monday(Uso.week() - F.w + 1) : today() - 6;
   // Suma por sección, entre dos días (o semanas): quién, empezadas, terminadas y lo mismo por tema, sitio...
@@ -304,12 +305,22 @@ ${look.length ? `<section class="gap"><h2>Pantallas que se miran</h2>${hbars(loo
       const res = !S[1] ? `<div class="stack">${l.map(x => `<p class="pnt"><b>${esc(x.user)}:</b> ${esc(x.v)}</p>`).join('')}</div>` : Array.isArray(S[1]) ? hbars(S[1].map((t, i) => [t, l.filter(x => +x.v === i).length]), 1) : `<p>Media de <b>${(l.reduce((a, x) => a + +x.v, 0) / n).toLocaleString('es-ES', { maximumFractionDigits: 1 })}</b>, del 0 al 10.</p>${chart([...Array(11)].map((_, i) => ({ n: l.filter(x => +x.v === i).length, title: 'Nota ' + i, label: i })), 'once')}`;
       return `<article class="card one"><h3>${S[0]}</h3><p class="soft">Semana del ${day(monday(+w))}. ${n === 1 ? 'Ha contestado 1 persona' : `Han contestado ${n} personas`}.</p>${res}</article>`; }).join('');
   }
+  // Una bandeja: lo pendiente, y plegado lo hecho y lo descartado. body pinta lo de dentro
+  const bandeja = (l, kind, body, none, fem) => {
+    const card = x => `<article class="card one">${body(x)}${!can() || !x.id ? '' : x.estado ? `<button class="link" data-a="pnmarca" data-v="${esc(x.id)}" data-n="" ${busy ? 'disabled' : ''}>${busy === x.id ? 'Un momento…' : 'Volver a pendientes'}</button>` : `<div class="two pnmk"><button class="btn" data-a="pnmarca" data-v="${esc(x.id)}" data-n="hecho" ${busy ? 'disabled' : ''}>${busy === x.id ? 'Un momento…' : 'Hecho'}</button><button class="btn alt" data-a="pnmarca" data-v="${esc(x.id)}" data-n="descartado" ${busy ? 'disabled' : ''}>Descartar</button></div>`}</article>`;
+    const fold = (e, t) => { const m = l.filter(x => x.estado === e), k = `${kind}-${e}`; return m.length ? `<details data-pd="${k}" ${open.has(k) ? 'open' : ''}><summary><span>${t}</span><small>${m.length}</small></summary><div class="cards">${m.map(card).join('')}</div></details>` : ''; }, p = l.filter(x => !x.estado);
+    return `${p.length ? `<div class="cards">${p.map(card).join('')}</div>` : `<p>${none}</p>`}${can() ? `<div class="stack gap">${fold('hecho', fem ? 'Hechas' : 'Hechos')}${fold('descartado', fem ? 'Descartadas' : 'Descartados')}</div>` : `<p class="soft">${NEW}</p>`}`;
+  };
   function buzon() {
-    const card = x => `<article class="card one"><h3>${esc(x.user)}</h3><p class="soft">${date(x.fecha)}</p><p class="pnt">${esc(x.texto)}</p><button class="link" data-a="pnvista" data-v="${esc(x.id)}" data-n="${x.vista ? 0 : 1}" ${busy ? 'disabled' : ''}>${busy === x.id ? 'Un momento…' : x.vista ? 'Marcar como nueva' : 'Marcar como leída'}</button></article>`, f = fresh(), l = data.sug.filter(x => x.vista), s = semana();
-    return `${msg ? `<p role="status" class="gap"><b>${esc(msg)}</b></p>` : ''}<section class="gap"><h2>Sugerencias nuevas</h2>${f.length ? `<div class="cards">${f.map(card).join('')}</div>` : '<p>No hay ninguna sin leer.</p>'}</section>
-${l.length ? `<section class="gap"><details data-pd="leidas" ${open.has('leidas') ? 'open' : ''}><summary><span>Ya leídas</span><small>${l.length}</small></summary><div class="cards">${l.map(card).join('')}</div></details></section>` : ''}
-<section class="gap"><h2>La pregunta de la semana</h2>${s ? `<p class="soft">Lo han contestado sabiendo que lo lees tú.</p><div class="cards">${s}</div>` : `<p>${data.v ? 'Nadie ha contestado todavía.' : NEW}</p>`}</section>
-<section class="gap"><h2>Avisos de «Esto está mal»</h2>${data.avisos.length ? `<div class="cards">${data.avisos.map(x => `<article class="card one"><h3>${WHY[x.motivo] || 'Otra cosa'}</h3><p class="soft">${esc(x.user)}, ${date(x.fecha)}</p>${x.frase ? `<p lang="en">${esc(x.frase)}</p>` : ''}${x.respuesta ? `<p>Contestó: <b lang="en">${esc(x.respuesta)}</b></p>` : ''}${x.correcta ? `<p>La app dice: <b lang="en">${esc(x.correcta)}</b></p>` : ''}${x.nota ? `<p class="pnt">${esc(x.nota)}</p>` : ''}<p class="soft">${esc(x.ejercicio)}</p></article>`).join('')}</div>` : '<p>No hay ninguno.</p>'}</section>`;
+    const s = semana(), n = l => l.filter(x => !x.estado).length, say = k => k ? n1(k, 'pendiente', 'pendientes') : 'Nada pendiente', ans = folk().reduce((a, u) => a + Object.keys(u.sem).length, 0);
+    const T = { sug: ['Sugerencias', say(n(data.sug))], mal: ['Esto está mal', can() ? say(n(data.avisos)) : String(data.avisos.length)], resp: ['Respuestas', ans ? n1(ans, 'respuesta', 'respuestas') : 'Ninguna'] };
+    return `<div class="seg three pnbz" role="group" aria-label="Buzón">${Object.entries(T).map(([k, [t, c]]) => `<button data-a="pnbz" data-v="${k}" aria-pressed="${k === bz}"><b>${t}</b><small>${c}</small></button>`).join('')}</div>
+${msg ? `<p role="status" class="pnmsg"><b>${esc(msg)}</b>${undo ? '<button class="link" data-a="pndeshacer">Deshacer</button>' : ''}</p>` : ''}
+<section>${{
+      sug: () => `<h2>Sugerencias</h2><p class="soft">Lo que te escriben desde el botón de Sugerencias.</p>${bandeja(data.sug, 's', x => `<h3>${esc(x.user)}</h3><p class="soft">${date(x.fecha)}</p><p class="pnt">${esc(x.texto)}</p>`, 'No hay ninguna pendiente.', 1)}`,
+      mal: () => `<h2>Esto está mal</h2><p class="soft">Avisos de ejercicios con algún fallo.</p>${bandeja(data.avisos, 'a', x => `<h3>${WHY[x.motivo] || 'Otra cosa'}</h3><p class="soft">${esc(x.user)}, ${date(x.fecha)}</p>${x.frase ? `<p lang="en">${esc(x.frase)}</p>` : ''}${x.respuesta ? `<p>Contestó: <b lang="en">${esc(x.respuesta)}</b></p>` : ''}${x.correcta ? `<p>La app dice: <b lang="en">${esc(x.correcta)}</b></p>` : ''}${x.nota ? `<p class="pnt">${esc(x.nota)}</p>` : ''}<p class="soft">${esc(x.ejercicio)}</p>`, 'No hay ninguno pendiente.')}`,
+      resp: () => `<h2>La pregunta de la semana</h2>${s ? `<p class="soft">Lo han contestado sabiendo que lo lees tú.</p><div class="cards">${s}</div>` : `<p>${data.v ? 'Nadie ha contestado todavía.' : NEW}</p>`}`
+    }[bz]()}</section>`;
   }
   function panel() {
     const h = api.tabHead('Panel', 'Qué usa la gente y qué te dice.');
@@ -323,10 +334,11 @@ ${off ? `<p class="soft" role="status">${esc(off)} Esto es lo último que se car
   }
   const actions = {
     sgenviar: enviar, sgotra() { sent = false; msg = ''; api.refresh(); $('#sg-t')?.focus(); }, pnvoto(v) { Uso.vote(+v); api.refresh(); },
-    pntab(v) { tab = v; msg = ''; api.refresh(); }, pnsiempre() { F.w = EVER; api.refresh(); }, pnotra() { off = ''; asked = 0; api.refresh(); },
-    async pnvista(id, v) {
-      if (busy) return; busy = id; msg = ''; api.refresh();
-      try { await Account.panel('sugVista', { id, v: +v }); data.sug.find(x => x.id === id).vista = +v; Account.dev = fresh().length; } catch (e) { msg = e.message; }
+    pntab(v) { tab = v; msg = ''; undo = null; api.refresh(); }, pnsiempre() { F.w = EVER; api.refresh(); }, pnotra() { off = ''; asked = 0; api.refresh(); },
+    pnbz(v) { bz = v; msg = ''; undo = null; api.refresh(); }, pndeshacer() { if (undo) actions.pnmarca(undo.id, undo.estado, 1); },
+    async pnmarca(id, estado, back) {
+      if (busy) return; const x = [...data.sug, ...data.avisos].find(y => y.id === id), was = x.estado || ''; busy = id; msg = ''; undo = null; api.refresh();
+      try { await Account.panel('marcar', { id, estado }); x.estado = estado; Account.dev = fresh().length; if (!back && estado) { msg = estado === 'hecho' ? 'Marcado como hecho.' : 'Descartado.'; undo = { id, estado: was }; } } catch (e) { msg = e.message; }
       busy = ''; if (api.view() === 'panel') api.refresh();
     }
   };

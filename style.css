@@ -375,3 +375,7 @@ button.regalo svg{animation:regalo 5s ease-in-out 1s 3}@keyframes regalo{0%,12%,
 .interruptor i{flex:none;width:56px;height:32px;border-radius:16px;background:var(--soft);position:relative;transition:background .15s}.interruptor i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.interruptor[aria-checked=true] i{background:#1b7f4b}.interruptor[aria-checked=true] i::after{transform:translateX(24px)}
 .rec-hora{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.rec-hora select{min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-weight:700;padding:6px 12px}.rec-hora .link{margin-left:auto}
 @media (prefers-reduced-motion:reduce){.interruptor i,.interruptor i::after{transition:none}}
+/* el buzon por tipos (modulo-panel/v5) */
+.in.pn>.pnbz{margin:0 0 4px}.pnbz button{padding:8px 2px}.pnbz b{font-size:16px!important}.pnbz small{display:block;font-size:13px!important}
+.pnmk .btn{min-height:48px;padding:8px 10px}.pnmsg{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:14px}.pnmsg .link{margin:0}
+.pnbz~section .soft+p{margin-top:12px}

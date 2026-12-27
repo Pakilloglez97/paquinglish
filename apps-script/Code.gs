@@ -114,6 +114,22 @@ var ACCIONES = {
     l.forEach(function (x, i) { x.pos = i && l[i - 1].hits / l[i - 1].n === x.hits / x.n ? l[i - 1].pos : i + 1; });
     return { list: l.filter(function (x, i) { return i < 20 || x.yo; }) }; // los 20 primeros, y tú aunque vayas detrás
   },
+  // Amigos. Las tres devuelven tu código y tu lista. El código se crea la primera vez que se mira
+  amigos: function (d) { return amigosDe_(conSesion_(d).user); },
+  amigoNuevo: function (d) {
+    var yo = conSesion_(d).user, c = limpio_(d.code).replace(/^AMIGO/, ''), x = codigos_().rows.filter(function (r) { return r.code === c; })[0];
+    if (!x) throw fallo_('Ese código no existe o ya no vale. Pide que te manden el de ahora.');
+    if (x.user === yo) throw fallo_('Ese es tu código. Mándaselo a otra persona.');
+    var t = parejas_(), ya = t.rows.some(function (r) { return (r.a === yo && r.b === x.user) || (r.b === yo && r.a === x.user); });
+    if (!ya) t.sheet.appendRow([yo, x.user, new Date().toISOString()]);
+    var out = amigosDe_(yo); out.con = x.user; out.ya = ya; return out;
+  },
+  // Se quita para los dos, y tu código cambia para que no pueda volver con el de antes
+  amigoQuitar: function (d) {
+    var yo = conSesion_(d).user, otro = usuario_(d.user);
+    if (borrar_(parejas_(), function (r) { return (r.a === yo && r.b === otro) || (r.b === yo && r.a === otro); })) borrar_(codigos_(), function (r) { return r.user === yo; });
+    return amigosDe_(yo);
+  },
   // Código de recuperación nuevo, con la contraseña. El anterior deja de valer
   newCode: function (d) {
     var s = conSesion_(d), r = comprobar_(s.user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); }), code = nuevoRec_(r);
@@ -156,7 +172,8 @@ var ACCIONES = {
   },
   deleteAccount: function (d) {
     var s = conSesion_(d), r = comprobar_(s.user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); });
-    cerrar_(function (x) { return x.user === r.user; }); retos_(true).rows.filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); }); r.sheet.deleteRow(r.row);
+    cerrar_(function (x) { return x.user === r.user; }); retos_(true).rows.filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); });
+    borrar_(parejas_(), function (x) { return x.a === r.user || x.b === r.user; }); borrar_(codigos_(), function (x) { return x.user === r.user; }); r.sheet.deleteRow(r.row);
   }
 };
 
@@ -191,9 +208,14 @@ function cupo_(r) {
   if (Number(r.sn) >= CORREOS_DIA) return false; r.sn = Number(r.sn) + 1; return true;
 }
 function nuevoRec_(r) {
-  var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, azar_() + azar_()), c = '';
-  for (var i = 0; i < 16; i++) c += abc[(b[i] + 256) % 32];
+  var c = letras_(16);
   r.rec = huella_(c, r.salt); return c.match(/.{4}/g).join('-');
+}
+// Hasta 32 letras y números al azar, sin los que se confunden (I, O, 0, 1)
+function letras_(n) {
+  var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, azar_() + azar_()), c = '';
+  for (var i = 0; i < n; i++) c += abc[(b[i] + 256) % 32];
+  return c;
 }
 function seis_() {
   var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, azar_() + azar_()), n = 0;
@@ -235,6 +257,23 @@ function retos_(crear) {
   if (!ss.getSheetByName('Retos') && !crear) return { rows: [] };
   if (!ss.getSheetByName('Retos')) { var s = ss.insertSheet('Retos'); s.getRange(1, 1, s.getMaxRows(), 5).setNumberFormat('@'); s.appendRow(['dia', 'nivel', 'user', 'hits', 'n']); }
   return tabla_('Retos');
+}
+// Pestañas «Codigos» (uno por usuario) y «Amigos» (una fila por pareja). Se crean solas
+function codigos_() { return pestana_('Codigos', ['user', 'code']); }
+function parejas_() { return pestana_('Amigos', ['a', 'b', 'desde']); }
+function pestana_(name, cols) {
+  var ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('HOJA'));
+  if (!ss.getSheetByName(name)) { var s = ss.insertSheet(name); s.getRange(1, 1, s.getMaxRows(), cols.length).setNumberFormat('@'); s.appendRow(cols); }
+  return tabla_(name);
+}
+function borrar_(t, cual) { var l = t.rows.filter(cual); l.reverse().forEach(function (r) { t.sheet.deleteRow(r.row); }); return l.length; }
+function amigosDe_(user) {
+  var t = codigos_(), c = t.rows.filter(function (r) { return r.user === user; })[0], code = c && c.code, son = {};
+  if (!code) { do code = letras_(6); while (t.rows.some(function (r) { return r.code === code; })); t.sheet.appendRow([user, code]); }
+  parejas_().rows.forEach(function (r) { if (r.a === user) son[r.b] = 1; if (r.b === user) son[r.a] = 1; });
+  var l = tabla_('Usuarios').rows.filter(function (r) { return son[r.user] === 1; }).map(function (r) { return { user: r.user, logros: Number(r.logros) || 0, cat: Number(r.cat) || 0 }; });
+  l.sort(function (a, b) { return a.user < b.user ? -1 : 1; });
+  return { code: code, list: l };
 }
 function buscar_(t, user) { return t.rows.filter(function (r) { return r.user === user; })[0]; }
 function escribir_(r) { r.sheet.getRange(r.row, 1, 1, COLS.length).setNumberFormat('@').setValues([COLS.map(function (c) { return texto_(r[c]); })]); }

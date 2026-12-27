@@ -626,7 +626,7 @@ function body(i) {
     }
     case 'choice': if (x.scene) return `<div class="chat">${x.lines.map(([who, t]) => `<p class="bubble" lang="en"><small>${esc(who)}</small>${esc(t)}</p>`).join('')}</div><button class="btn alt" data-a="play" data-v="1">Escuchar</button>${opts(x.opts, s.p, a, sh ? x.a : null)}`;
       return `${x.informal ? `<p class="soft">Hablando dirías:</p><p class="q" lang="en">${esc(x.informal).replace(esc(x.word), m => `<mark>${m}</mark>`)}</p><p class="soft">Y por escrito:</p>` : ''}<p class="q" lang="en">${esc(x.q).replace('___', '<u>&emsp;&emsp;</u>')}</p>${opts(x.opts, s.p, a, sh ? x.a : null)}`;
-    case 'gap': return `<p class="q" lang="en">${esc(x.q).replace('___', '<u>&emsp;&emsp;</u>')}</p><p class="soft">Escribe solo lo que va en el hueco.</p>${field()}`;
+    case 'gap': return `<p class="q" lang="en">${esc(x.q).replace('___', '<u>&emsp;&emsp;</u>')}</p><p class="soft">${Check.ask(x.q)}</p>${field()}`;
     case 'cloze': return cloze(i, x, s);
     case 'kwt': return `<p class="q" lang="en">${esc(x.q)}</p><p class="key" lang="en">${x.key}</p><p class="q" lang="en">${esc(x.s2).replace('___', '<u>&emsp;&emsp;&emsp;</u>')}</p><p class="soft">Escribe solo el hueco, de ${(x.words || [2, 5]).join(' a ')} palabras. Las contracciones cuentan como dos.</p>${field()}`;
     case 'fix': return `<p class="q" lang="en">${esc(x.q)}</p>${area('Escribe la frase corregida')}<button class="link" data-a="copyq" ${dis}>Partir de la frase original</button>`;

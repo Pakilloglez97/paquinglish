@@ -58,6 +58,8 @@
     })));
   }
   const gap = (user, list, q, stem) => matches(user, list, stem) || repeats(user, list, q);
+  // Qué se pide en un hueco. Con una pista pegada, "___ (interesting)", puede hacer falta algo más: most interesting
+  const ask = q => /_{3,}\s*\(/.test(q) ? 'Pon lo que hay entre paréntesis en la forma que toque. A veces hay que añadir alguna palabra más.' : 'Escribe solo lo que va en el hueco.';
   const tokens = s => String(s).replace(/[’‘`´]/g, "'").split(/\s+/).filter(Boolean);
   const key = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
   // Compara palabra a palabra: qué palabras del original has puesto y en orden
@@ -88,6 +90,6 @@
     const cond = String(text || '').split(/[.!?\n]+/).filter(x => /\bif\b/i.test(x) && /\b(would|could|might)|'d\b/i.test(x)).length;
     return { warnings: out, conditionals: cond, words: wordCount(text) };
   }
-  root.Check = { expand, norm, matches, gap, repeats, diff, review, wordCount };
+  root.Check = { expand, norm, matches, gap, repeats, ask, diff, review, wordCount };
   if (typeof module !== 'undefined') module.exports = root.Check;
 })(typeof window !== 'undefined' ? window : globalThis);

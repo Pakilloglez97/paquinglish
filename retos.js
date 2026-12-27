@@ -191,7 +191,7 @@ ${old.length ? `<section class="gap"><h2>Los últimos</h2><div class="rows">${ol
     }
     if (q.k === 'orden') return `<div class="rline" data-frase lang="en" aria-label="Tu frase">${R.put.map((w, i) => `<button class="rchip" data-a="rquita" data-v="${i}" data-w="${w}" ${dis}>${esc(x.words[w])}</button>`).join('') || '<span class="soft pista" lang="es">Toca las palabras o arrástralas a su sitio</span>'}</div>${R.shown ? '' : `<div class="rchips" data-banco>${R.perm.map(w => `<button class="rchip" lang="en" data-a="rpon" data-v="${w}" data-w="${w}" ${R.put.includes(w) ? 'disabled' : ''}>${esc(x.words[w])}</button>`).join('')}</div>`}`;
     if (q.k === 'escribir') return `<p class="q" lang="en">${gap}</p><p class="soft">${esc(x.es)}. Empieza así: <span lang="en">${esc(Check.expand(x.a[0])[0].split(' ').map(w => w[0] + '…').join(' '))}</span></p>${field}`;
-    return `<p class="q" lang="${x.type === 'translate' ? 'es' : 'en'}">${gap}</p>${x.stem ? `<p>Empieza por: <b lang="en">${esc(x.stem)}</b></p>` : ''}${field}`;
+    return `<p class="q" lang="${x.type === 'translate' ? 'es' : 'en'}">${gap}</p>${x.stem ? `<p>Empieza por: <b lang="en">${esc(x.stem)}</b></p>` : ''}${q.k === 'hueco' ? `<p class="soft">${Check.ask(x.q)}</p>` : ''}${field}`;
   }
   function reto() {
     if (!R) return retos(); const q = cur(), x = item(q), n = R.qs.length, ok = R.shown && good(R.i), typed = !picks(q) && q.k !== 'orden', h = q.k === 'oir' && (deaf || R.mute) ? ASK.palabra : ASK[q.k] || ASK[x.type];

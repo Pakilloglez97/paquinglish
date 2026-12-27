@@ -119,7 +119,7 @@ window.Retos = (() => {
     if (R.over[i]) return true; const q = R.qs[i], x = item(q), a = R.ans[i];
     if (picks(q)) return a === (x.kind === 'vocab' ? 0 : x.a);
     if (q.k === 'orden') return Check.matches((a || []).map(w => x.words[w]).join(' '), x.a);
-    return Check.matches(a, x.a, x.stem);
+    return Check.gap(a, x.a, x.q, x.stem);
   }
   const play = r => { const me = R, i = R.i; Sound.say({ text: full(item(cur())), pack: item(cur()).pack }, r).then(e => { if (e === 'fail' && R === me && R.i === i) { R.mute = true; api.refresh(); } }); };
   const hear = () => { if (cur().k === 'oir' && !deaf) play(1); };

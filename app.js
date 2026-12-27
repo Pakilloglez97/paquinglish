@@ -195,9 +195,9 @@ function score(i) {
   const s = S.steps[i], x = byId[s.id], a = S.ans[i];
   if (S.over[i]) return 1;
   switch (s.k) {
-    case 'vocab': return (s.typed ? Check.matches(a, vsent(s, x).a) : a === 0) ? 1 : 0;
+    case 'vocab': return (s.typed ? Check.gap(a, vsent(s, x).a, vsent(s, x).q) : a === 0) ? 1 : 0;
     case 'choice': return a === x.a ? 1 : 0;
-    case 'gap': case 'fix': case 'transform': case 'translate': case 'combine': return Check.matches(a, x.a, x.stem) ? 1 : 0;
+    case 'gap': case 'fix': case 'transform': case 'translate': case 'combine': return Check.gap(a, x.a, x.q, x.stem) ? 1 : 0;
     case 'order': return Check.matches((a || []).map(w => x.words[w]).join(' '), x.a) ? 1 : 0;
     case 'cloze': return x.gaps.filter((g, n) => gapOk(g, a?.[n])).length / x.gaps.length;
     case 'kwt': return kwt(x, a);
@@ -209,7 +209,10 @@ function score(i) {
     default: return !String(a || '').trim() ? 0 : S.self[i] ? S.self[i].filter(Boolean).length / checklist(x).length : null;
   }
 }
-const heard = (q, v) => q.opts ? v === q.a : Check.matches(v, q.a);
+const heard = (q, v) => q.opts ? v === q.a : Check.gap(v, q.a, q.q);
+// En los ejercicios vale repetir la palabra de al lado del hueco, pero se recuerda que no hacía falta. En el examen, no
+const SOBRA = '<p class="soft">En el hueco solo iba esto. Lo demás ya estaba escrito, así que te la doy por buena.</p>';
+const sobra = (s, x, a) => (s.k === 'gap' || (s.k === 'vocab' && s.typed)) && Check.repeats(a, vsent(s, x).a, vsent(s, x).q) ? SOBRA : '';
 const gapOk = (g, v) => Check.matches(v, g.a);
 // Como en el examen: 2 puntos la frase entera, 1 si solo una de las dos mitades está bien
 function kwt(x, a) {
@@ -601,7 +604,7 @@ function feedback(i, brief) {
   if (s.k === 'cloze') return corrected(x, a || []) + sayWhole(x);
   const said = brief ? '' : ' ' + pickSay(v === 1 ? 'ok' : v ? 'half' : 'no', S.id + s.id);
   const box = h => brief ? `<div class="fb ${v === 1 ? 'ok' : ''}">${h}</div>` : `<div class="talk">${Art.rank(st().cat)}<div class="bubble fb ${v === 1 ? 'ok' : ''}">${h}</div></div>`;
-  return `${box(`<strong>${v === 1 ? 'Bien.' : v ? 'Tienes bien una mitad.' : 'No es esa.'}${said}</strong>${s.k === 'choice' || s.v === 'mean' || s.v === 'say' ? '' : `<p class="said" lang="en">${esc(s.v === 'again' ? Check.expand(x.again.a[0])[0] : solution(x))}</p>`}<p>${x.term ? `<b lang="en">${esc(x.term)}</b>: ${esc(x.es)}` : esc(x.why)}</p>${x.term && x.why ? `<p>${esc(x.why)}</p>` : ''}${x.theme ? `<div class="ex"><p lang="en">${esc(full(vsent(s, x)))}</p>${sayBtn(full(vsent(s, x)), x.pack)}</div>` : ''}${x.own1 ? sayWhole(x) : ''}${x.oops && !v ? `<p class="soft">Ojo: <s lang="en">${esc(x.oops.bad)}</s> <b lang="en">${esc(x.oops.good)}</b>. ${esc(x.oops.why)}</p>` : ''}`)}${!v && canOverride(s.k) && String(a || '').trim() ? `<button class="link" data-a="over" data-n="${i}">Mi respuesta también es correcta</button>` : ''}`;
+  return `${box(`<strong>${v === 1 ? 'Bien.' : v ? 'Tienes bien una mitad.' : 'No es esa.'}${said}</strong>${s.k === 'choice' || s.v === 'mean' || s.v === 'say' ? '' : `<p class="said" lang="en">${esc(s.v === 'again' ? Check.expand(x.again.a[0])[0] : solution(x))}</p>`}${sobra(s, x, a)}<p>${x.term ? `<b lang="en">${esc(x.term)}</b>: ${esc(x.es)}` : esc(x.why)}</p>${x.term && x.why ? `<p>${esc(x.why)}</p>` : ''}${x.theme ? `<div class="ex"><p lang="en">${esc(full(vsent(s, x)))}</p>${sayBtn(full(vsent(s, x)), x.pack)}</div>` : ''}${x.own1 ? sayWhole(x) : ''}${x.oops && !v ? `<p class="soft">Ojo: <s lang="en">${esc(x.oops.bad)}</s> <b lang="en">${esc(x.oops.good)}</b>. ${esc(x.oops.why)}</p>` : ''}`)}${!v && canOverride(s.k) && String(a || '').trim() ? `<button class="link" data-a="over" data-n="${i}">Mi respuesta también es correcta</button>` : ''}`;
 }
 const paras = (x, gap) => x.text.split('\n\n').map(p => `<p>${esc(p).replace(/\[\[(\d)\]\]/g, (_, n) => gap(n - 1))}</p>`).join('');
 function cloze(i, x, s) {

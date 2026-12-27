@@ -39,6 +39,25 @@
     const tries = variants(user).concat(stem ? variants(stem + ' ' + user) : []);
     return tries.some(t => ok.has(t));
   }
+  // Hueco en el que se han repetido palabras de al lado: "We ___ TV" y "we aren't watching". Vale si, al quitar justo
+  // lo que ya estaba escrito antes o después del hueco (en la misma frase), lo que queda es una respuesta buena
+  function repeats(user, list, q) {
+    const parts = String(q || '').split(/_{3,}/);
+    if (parts.length !== 2 || !String(user || '').trim() || matches(user, list)) return false;
+    const before = variants(parts[0].split(/[.?!:;\n]/).pop()), after = variants(parts[1].replace(/^\s*\([^)]*\)/, '').split(/[.?!:;(\n]/)[0]);
+    const ok = new Set(accepted(list)), words = s => s.split(' ').filter(Boolean);
+    return variants(user).map(words).some(u => before.map(words).some(b => after.map(words).some(a => {
+      for (let i = 0; i <= b.length && i < u.length; i++) {
+        if (i && b.slice(-i).join(' ') !== u.slice(0, i).join(' ')) continue;
+        for (let j = 0; j <= a.length && i + j < u.length; j++) {
+          if (!(i + j) || j && a.slice(0, j).join(' ') !== u.slice(-j).join(' ')) continue;
+          if (ok.has(u.slice(i, u.length - j).join(' '))) return true;
+        }
+      }
+      return false;
+    })));
+  }
+  const gap = (user, list, q, stem) => matches(user, list, stem) || repeats(user, list, q);
   const tokens = s => String(s).replace(/[’‘`´]/g, "'").split(/\s+/).filter(Boolean);
   const key = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
   // Compara palabra a palabra: qué palabras del original has puesto y en orden
@@ -69,6 +88,6 @@
     const cond = String(text || '').split(/[.!?\n]+/).filter(x => /\bif\b/i.test(x) && /\b(would|could|might)|'d\b/i.test(x)).length;
     return { warnings: out, conditionals: cond, words: wordCount(text) };
   }
-  root.Check = { expand, norm, matches, diff, review, wordCount };
+  root.Check = { expand, norm, matches, gap, repeats, diff, review, wordCount };
   if (typeof module !== 'undefined') module.exports = root.Check;
 })(typeof window !== 'undefined' ? window : globalThis);

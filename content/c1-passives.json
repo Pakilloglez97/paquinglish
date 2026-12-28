@@ -294,6 +294,105 @@
     "I hate people lying to me."
    ],
    "why": "Hate + being + participio, con to al final."
+  },
+  {
+   "id": "c1-passives-39",
+   "type": "choice",
+   "q": "The painting is known ___ in 1890.",
+   "opts": [
+    "to have been stolen",
+    "to steal",
+    "having stolen",
+    "that was stolen"
+   ],
+   "a": 0,
+   "why": "Anterior y pasivo: to have been + participio."
+  },
+  {
+   "id": "c1-passives-40",
+   "type": "choice",
+   "q": "There ___ to be over a hundred cats living in the old port.",
+   "opts": [
+    "are said",
+    "say",
+    "are saying",
+    "is saying"
+   ],
+   "a": 0,
+   "why": "There are said to be: dicen que hay."
+  },
+  {
+   "id": "c1-passives-41",
+   "type": "choice",
+   "q": "Were you ___ to bring a towel?",
+   "opts": [
+    "told",
+    "said",
+    "explained",
+    "suggested"
+   ],
+   "a": 0,
+   "why": "Tell lleva persona. Say, explain y suggest, no."
+  },
+  {
+   "id": "c1-passives-42",
+   "type": "gap",
+   "q": "Our cat hates ___ (wash) by my brother.",
+   "a": [
+    "being washed",
+    "to be washed",
+    "getting washed"
+   ],
+   "why": "Hate + being + participio. También vale to be washed."
+  },
+  {
+   "id": "c1-passives-43",
+   "type": "gap",
+   "q": "He is believed ___ (leave) the island yesterday.",
+   "a": [
+    "to have left"
+   ],
+   "why": "Es anterior: to have left."
+  },
+  {
+   "id": "c1-passives-44",
+   "type": "fix",
+   "q": "The shop is saying to be closing next month.",
+   "a": [
+    "The shop is said to be closing next month.",
+    "{It is said|They say|People say} {that |}the shop is closing next month."
+   ],
+   "why": "Is said to be."
+  },
+  {
+   "id": "c1-passives-45",
+   "type": "fix",
+   "q": "We were made wait for two hours.",
+   "a": [
+    "We were made to wait {for |}two hours.",
+    "They made us wait {for |}two hours."
+   ],
+   "why": "Make en pasiva sí lleva to."
+  },
+  {
+   "id": "c1-passives-46",
+   "type": "transform",
+   "q": "People know that she speaks six languages.",
+   "stem": "She is",
+   "a": [
+    "She is known to speak six languages."
+   ],
+   "why": "Is known to + infinitivo."
+  },
+  {
+   "id": "c1-passives-47",
+   "type": "translate",
+   "q": "Se espera que llueva mañana. (Empieza por Rain.)",
+   "a": [
+    "Rain is {expected|forecast} {for |}tomorrow.",
+    "Rain is expected to {fall|come|arrive} tomorrow."
+   ],
+   "why": "Is expected: se espera."
   }
  ],
  "order": [
@@ -344,6 +443,25 @@
     "Nobody likes being kept waiting."
    ],
    "why": "Being kept waiting: que te hagan esperar."
+  },
+  {
+   "id": "c1-passives-48",
+   "words": [
+    "the",
+    "thieves",
+    "are",
+    "thought",
+    "to",
+    "have",
+    "escaped",
+    "by",
+    "boat"
+   ],
+   "a": [
+    "The thieves are thought to have escaped by boat.",
+    "Are the thieves thought to have escaped by boat?"
+   ],
+   "why": "Thought to have + participio: ya se han ido."
   }
  ],
  "dictation": [

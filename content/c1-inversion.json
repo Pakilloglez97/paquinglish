@@ -298,6 +298,103 @@
     "Only then did I understand the problem."
    ],
    "why": "Only then + did + sujeto."
+  },
+  {
+   "id": "c1-inversion-39",
+   "type": "choice",
+   "q": "On no account ___ the oven door while the cake is rising.",
+   "opts": [
+    "should you open",
+    "you should open",
+    "you open should",
+    "should open you"
+   ],
+   "a": 0,
+   "why": "On no account delante: modal + sujeto + verbo."
+  },
+  {
+   "id": "c1-inversion-40",
+   "type": "choice",
+   "q": "Not only ___ the wrong train, but we also left a bag on it.",
+   "opts": [
+    "did we take",
+    "we took",
+    "we did take",
+    "took we"
+   ],
+   "a": 0,
+   "why": "Not only delante, en pasado: did + sujeto + verbo."
+  },
+  {
+   "id": "c1-inversion-41",
+   "type": "choice",
+   "q": "Such ___ her talent that she won every prize.",
+   "opts": [
+    "was",
+    "did",
+    "had",
+    "so"
+   ],
+   "a": 0,
+   "why": "Such + be + sujeto: tal era su talento."
+  },
+  {
+   "id": "c1-inversion-42",
+   "type": "gap",
+   "q": "Nowhere ___ (you / find) better anchovies than in Málaga. (future)",
+   "a": [
+    "will you find"
+   ],
+   "why": "Nowhere delante: will + sujeto + verbo."
+  },
+  {
+   "id": "c1-inversion-43",
+   "type": "gap",
+   "q": "Only by practising every day ___ (she / learn) to play the piano so well last year.",
+   "a": [
+    "did she learn"
+   ],
+   "why": "Only by… delante, en pasado: did she learn."
+  },
+  {
+   "id": "c1-inversion-44",
+   "type": "fix",
+   "q": "Never I have eaten so much in one day.",
+   "a": [
+    "Never have I eaten so much in one day.",
+    "I have never eaten so much in one day."
+   ],
+   "why": "Never delante: have + I."
+  },
+  {
+   "id": "c1-inversion-45",
+   "type": "fix",
+   "q": "Hardly had I sat down than the phone rang.",
+   "a": [
+    "Hardly had I sat down {when|before} the phone rang.",
+    "No sooner had I sat down than the phone rang.",
+    "I had hardly sat down {when|before} the phone rang."
+   ],
+   "why": "Hardly… when. Than va con no sooner."
+  },
+  {
+   "id": "c1-inversion-46",
+   "type": "transform",
+   "q": "She didn't apologise at any time.",
+   "stem": "At no time",
+   "a": [
+    "At no time did she apologise."
+   ],
+   "why": "At no time + did + sujeto + verbo."
+  },
+  {
+   "id": "c1-inversion-47",
+   "type": "translate",
+   "q": "Rara vez vemos la tele. (Empieza por Rarely.)",
+   "a": [
+    "Rarely do we watch {TV|television|the TV|the television|telly|the telly}."
+   ],
+   "why": "Rarely + do + sujeto + verbo."
   }
  ],
  "order": [
@@ -353,6 +450,24 @@
     "You should on no account touch this switch."
    ],
    "why": "On no account: bajo ningún concepto."
+  },
+  {
+   "id": "c1-inversion-48",
+   "words": [
+    "only",
+    "later",
+    "did",
+    "we",
+    "discover",
+    "the",
+    "truth"
+   ],
+   "a": [
+    "Only later did we discover the truth.",
+    "Did we only discover the truth later?",
+    "Did we discover the truth only later?"
+   ],
+   "why": "Only later + did + sujeto."
   }
  ],
  "dictation": [

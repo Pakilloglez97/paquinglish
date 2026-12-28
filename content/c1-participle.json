@@ -292,6 +292,103 @@
     "The girl {sitting|seated|sat|who is sitting|that is sitting|who is seated} {next to|beside} me is French."
    ],
    "why": "Sitting: en inglés, sentada va en -ing."
+  },
+  {
+   "id": "c1-participle-39",
+   "type": "choice",
+   "q": "___ by thousands of tourists every summer, the cave has to close on Mondays.",
+   "opts": [
+    "Visited",
+    "Visiting",
+    "Having visited",
+    "To visit"
+   ],
+   "a": 0,
+   "why": "A la cueva la visitan: participio."
+  },
+  {
+   "id": "c1-participle-40",
+   "type": "choice",
+   "q": "___ the film twice, I knew exactly how it ended.",
+   "opts": [
+    "Having seen",
+    "Seen",
+    "Being seen",
+    "Have seen"
+   ],
+   "a": 0,
+   "why": "La vio antes: having + participio."
+  },
+  {
+   "id": "c1-participle-41",
+   "type": "choice",
+   "q": "Anyone ___ to join the choir should speak to Rosa.",
+   "opts": [
+    "wishing",
+    "wished",
+    "wishes",
+    "is wishing"
+   ],
+   "a": 0,
+   "why": "Anyone who wishes se queda en wishing."
+  },
+  {
+   "id": "c1-participle-42",
+   "type": "gap",
+   "q": "___ (hope) to find a seat, we arrived an hour early.",
+   "a": [
+    "hoping"
+   ],
+   "why": "Nosotros esperábamos: activa, -ing."
+  },
+  {
+   "id": "c1-participle-43",
+   "type": "gap",
+   "q": "The boy ___ (bite) by the dog is fine now.",
+   "a": [
+    "bitten",
+    "{who|that} {was|got|had been} bitten"
+   ],
+   "why": "Al niño lo mordió: participio, bitten."
+  },
+  {
+   "id": "c1-participle-44",
+   "type": "fix",
+   "q": "Been ill all week, she missed the party.",
+   "a": [
+    "{Having been|Being|After being|After having been} ill all week, she missed the party.",
+    "{As|Because|Since} she had been ill all week, she missed the party."
+   ],
+   "why": "Having been: había estado antes."
+  },
+  {
+   "id": "c1-participle-45",
+   "type": "fix",
+   "q": "The woman lives upstairs is a singer.",
+   "a": [
+    "The woman {living|who lives|that lives|who is living|that is living} upstairs is a singer."
+   ],
+   "why": "The woman living upstairs, o who lives."
+  },
+  {
+   "id": "c1-participle-46",
+   "type": "transform",
+   "q": "As I didn't want to wake the baby, I took off my shoes.",
+   "stem": "Not",
+   "a": [
+    "Not wanting to wake the baby, I took off my shoes.",
+    "Not wanting to wake the baby, I took my shoes off."
+   ],
+   "why": "Not + -ing: not wanting."
+  },
+  {
+   "id": "c1-participle-47",
+   "type": "translate",
+   "q": "Las fotos tomadas ayer son preciosas.",
+   "a": [
+    "The {photos|pictures|photographs} {|that were |which were }taken yesterday are {beautiful|lovely|gorgeous|wonderful|very pretty}."
+   ],
+   "why": "Que fueron tomadas: taken."
   }
  ],
  "order": [
@@ -346,6 +443,22 @@
     "Having decided not to sign I read the contract."
    ],
    "why": "Having + participio."
+  },
+  {
+   "id": "c1-participle-48",
+   "words": [
+    "walking",
+    "home",
+    "I",
+    "found",
+    "a",
+    "wallet"
+   ],
+   "a": [
+    "Walking home I found a wallet.",
+    "I found a wallet walking home."
+   ],
+   "why": "Walking home: mientras volvía a casa."
   }
  ],
  "dictation": [

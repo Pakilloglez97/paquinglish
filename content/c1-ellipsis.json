@@ -303,6 +303,104 @@
     "I would {like|love} to, but I {can't|cannot}."
    ],
    "why": "I'd like to: el to no se quita."
+  },
+  {
+   "id": "c1-ellipsis-39",
+   "type": "choice",
+   "q": "I haven't tried the soup yet, but Ana ___.",
+   "opts": [
+    "has",
+    "did it",
+    "tries",
+    "is"
+   ],
+   "a": 0,
+   "why": "Has tried: basta con has."
+  },
+  {
+   "id": "c1-ellipsis-40",
+   "type": "choice",
+   "q": "'Can your parents swim?' 'My mum can, but my dad ___.'",
+   "opts": [
+    "can't",
+    "doesn't",
+    "isn't",
+    "hasn't"
+   ],
+   "a": 0,
+   "why": "Se repite el mismo auxiliar: can."
+  },
+  {
+   "id": "c1-ellipsis-41",
+   "type": "choice",
+   "q": "'Has the rain stopped?' 'I'm afraid ___.'",
+   "opts": [
+    "not",
+    "no",
+    "it not",
+    "don't"
+   ],
+   "a": 0,
+   "why": "Me temo que no: I'm afraid not."
+  },
+  {
+   "id": "c1-ellipsis-42",
+   "type": "gap",
+   "q": "The red boots are nicer than the brown ___.",
+   "a": [
+    "ones",
+    "boots",
+    "pair"
+   ],
+   "why": "Sustituye a boots: ones."
+  },
+  {
+   "id": "c1-ellipsis-43",
+   "type": "gap",
+   "q": "You don't have to come if you don't want ___.",
+   "a": [
+    "to",
+    "to come"
+   ],
+   "why": "Want to: el to se queda."
+  },
+  {
+   "id": "c1-ellipsis-44",
+   "type": "fix",
+   "q": "My sister loves olives, and so I do.",
+   "a": [
+    "My sister loves olives, and {so do I|I do too|I do as well|I love them too|me too}."
+   ],
+   "why": "Yo también: so do I, con do delante."
+  },
+  {
+   "id": "c1-ellipsis-45",
+   "type": "fix",
+   "q": "He says he will come, but I don't think.",
+   "a": [
+    "He says he will come, but I {don't think so|don't think he will|don't think he will come|don't think that he will|don't think that he will come|doubt it}."
+   ],
+   "why": "Creo que no: I don't think so, siempre con so."
+  },
+  {
+   "id": "c1-ellipsis-46",
+   "type": "transform",
+   "q": "Marta can't drive and Luis can't drive.",
+   "stem": "Marta can't drive and neither",
+   "a": [
+    "Marta can't drive and neither can Luis."
+   ],
+   "why": "Neither + can + sujeto."
+  },
+  {
+   "id": "c1-ellipsis-47",
+   "type": "translate",
+   "q": "Espero que no. (Respondes a: Is it broken?)",
+   "a": [
+    "I hope not.",
+    "I hope {that |}it is not{| broken}."
+   ],
+   "why": "Hope lleva not detrás: I hope not."
   }
  ],
  "order": [
@@ -358,6 +456,22 @@
     "He thought he had paid but I hadn't."
    ],
    "why": "Hadn't, sin repetir paid."
+  },
+  {
+   "id": "c1-ellipsis-48",
+   "words": [
+    "nobody",
+    "cooks",
+    "better",
+    "than",
+    "my",
+    "father",
+    "does"
+   ],
+   "a": [
+    "Nobody cooks better than my father does."
+   ],
+   "why": "Does sustituye a cooks."
   }
  ],
  "dictation": [

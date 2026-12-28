@@ -291,6 +291,105 @@
     "The meeting has been {postponed|put off|put back|pushed back|deferred}."
    ],
    "why": "Formal: postponed."
+  },
+  {
+   "id": "c1-nominalisation-39",
+   "type": "choice",
+   "q": "There is little ___ that the diet works.",
+   "opts": [
+    "evidence",
+    "evident",
+    "evidently",
+    "evidences"
+   ],
+   "a": 0,
+   "why": "El nombre es evidence, y no se cuenta."
+  },
+  {
+   "id": "c1-nominalisation-40",
+   "type": "choice",
+   "q": "Formal: The library will ___ on the 3rd of May.",
+   "opts": [
+    "reopen",
+    "be open up",
+    "get opened",
+    "open its doors up"
+   ],
+   "a": 0,
+   "why": "Un solo verbo, reopen, es lo formal."
+  },
+  {
+   "id": "c1-nominalisation-41",
+   "type": "choice",
+   "q": "Scientists have ___ a discovery that may change medicine.",
+   "opts": [
+    "made",
+    "done",
+    "taken",
+    "put"
+   ],
+   "a": 0,
+   "why": "Make a discovery."
+  },
+  {
+   "id": "c1-nominalisation-42",
+   "type": "gap",
+   "q": "Her repeated ___ (refuse) to answer made everyone suspicious.",
+   "a": [
+    "refusal"
+   ],
+   "why": "Refuse pasa a refusal."
+  },
+  {
+   "id": "c1-nominalisation-43",
+   "type": "gap",
+   "q": "The ___ (lose) of so many trees has changed the valley.",
+   "a": [
+    "loss"
+   ],
+   "why": "Lose pasa a loss."
+  },
+  {
+   "id": "c1-nominalisation-44",
+   "type": "fix",
+   "q": "The dead of the king caused a war.",
+   "a": [
+    "The death of the king caused a war.",
+    "The king's death caused a war."
+   ],
+   "why": "El nombre es death. Dead es adjetivo."
+  },
+  {
+   "id": "c1-nominalisation-45",
+   "type": "fix",
+   "q": "The increase of the temperature was a surprise.",
+   "a": [
+    "The {increase|rise} in {the |}temperature was a surprise.",
+    "The temperature {increase|rise} was a surprise."
+   ],
+   "why": "Increase in + aquello que sube."
+  },
+  {
+   "id": "c1-nominalisation-46",
+   "type": "transform",
+   "q": "They discovered the cave in 1959, and this made the town famous.",
+   "stem": "The discovery",
+   "a": [
+    "The discovery of the cave in 1959 made the town famous.",
+    "The discovery in 1959 of the cave made the town famous.",
+    "The discovery of the cave made the town famous in 1959."
+   ],
+   "why": "Discover pasa a the discovery of."
+  },
+  {
+   "id": "c1-nominalisation-47",
+   "type": "translate",
+   "q": "Su llegada fue una sorpresa. (Ella)",
+   "a": [
+    "Her arrival was a surprise.",
+    "Her arrival came as a surprise."
+   ],
+   "why": "Arrive pasa a arrival."
   }
  ],
  "order": [
@@ -340,6 +439,23 @@
     "We look forward to your reply."
    ],
    "why": "Reply, aquí, es un nombre."
+  },
+  {
+   "id": "c1-nominalisation-48",
+   "words": [
+    "the",
+    "lack",
+    "of",
+    "sleep",
+    "affected",
+    "his",
+    "performance"
+   ],
+   "a": [
+    "The lack of sleep affected his performance.",
+    "His lack of sleep affected the performance."
+   ],
+   "why": "Lack of + nombre: falta de."
   }
  ],
  "dictation": [

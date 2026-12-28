@@ -292,6 +292,105 @@
     "{|And }What if {nobody|no one} comes?"
    ],
    "why": "What if + presente."
+  },
+  {
+   "id": "c1-conditionals-39",
+   "type": "choice",
+   "q": "___ it not been for the map, we would still be lost.",
+   "opts": [
+    "Had",
+    "If",
+    "Were",
+    "Should"
+   ],
+   "a": 0,
+   "why": "Had it not been for: si no hubiera sido por."
+  },
+  {
+   "id": "c1-conditionals-40",
+   "type": "choice",
+   "q": "You won't get a table ___ you book in advance.",
+   "opts": [
+    "unless",
+    "provided",
+    "otherwise",
+    "in case"
+   ],
+   "a": 0,
+   "why": "Unless: a no ser que."
+  },
+  {
+   "id": "c1-conditionals-41",
+   "type": "choice",
+   "q": "___ you were offered a free trip to anywhere. Where would you go?",
+   "opts": [
+    "Suppose",
+    "Unless",
+    "Otherwise",
+    "Provided"
+   ],
+   "a": 0,
+   "why": "Suppose: imagina que."
+  },
+  {
+   "id": "c1-conditionals-42",
+   "type": "gap",
+   "q": "Were it not ___ his glasses, he would look just like you.",
+   "a": [
+    "for"
+   ],
+   "why": "Were it not for: si no fuera por."
+  },
+  {
+   "id": "c1-conditionals-43",
+   "type": "gap",
+   "q": "Had I ___ (know) you were in town, I would have invited you.",
+   "a": [
+    "known"
+   ],
+   "why": "Had I + participio."
+  },
+  {
+   "id": "c1-conditionals-44",
+   "type": "fix",
+   "q": "But for it rained, we would have eaten outside.",
+   "a": [
+    "But for the rain, we would have eaten outside.",
+    "But for the fact that it rained, we would have eaten outside.",
+    "{If it had not|Had it not} rained, we would have eaten outside.",
+    "{If it had not|Had it not} been for the rain, we would have eaten outside."
+   ],
+   "why": "But for + nombre: but for the rain."
+  },
+  {
+   "id": "c1-conditionals-45",
+   "type": "fix",
+   "q": "Should you will need a blanket, ask at reception.",
+   "a": [
+    "Should you need a blanket, ask at reception.",
+    "If you need a blanket, ask at reception.",
+    "If you should need a blanket, ask at reception."
+   ],
+   "why": "Should + sujeto + infinitivo, sin will."
+  },
+  {
+   "id": "c1-conditionals-46",
+   "type": "transform",
+   "q": "If I were younger, I would learn to surf.",
+   "stem": "Were I",
+   "a": [
+    "Were I younger, I would learn to surf."
+   ],
+   "why": "Were I = if I were."
+  },
+  {
+   "id": "c1-conditionals-47",
+   "type": "translate",
+   "q": "Date prisa; si no, perderemos el autobús. (Usa otherwise.)",
+   "a": [
+    "{Hurry up|Hurry|Be quick}, otherwise {we will|we are going to} miss the bus."
+   ],
+   "why": "Otherwise: si no."
   }
  ],
  "order": [
@@ -350,6 +449,25 @@
     "Provided that you are quiet you may stay."
    ],
    "why": "Provided that + presente."
+  },
+  {
+   "id": "c1-conditionals-48",
+   "words": [
+    "had",
+    "I",
+    "seen",
+    "the",
+    "sign",
+    "I",
+    "would",
+    "have",
+    "stopped"
+   ],
+   "a": [
+    "Had I seen the sign I would have stopped.",
+    "I would have stopped had I seen the sign."
+   ],
+   "why": "Had I seen = if I had seen."
   }
  ],
  "dictation": [

@@ -302,6 +302,110 @@
     "They insisted on {me|my} staying."
    ],
    "why": "Insist that + sujeto, o insist on + -ing."
+  },
+  {
+   "id": "c1-subjunctive-39",
+   "type": "choice",
+   "q": "The rules require that every player ___ a helmet.",
+   "opts": [
+    "wear",
+    "wearing",
+    "to wear",
+    "is wear"
+   ],
+   "a": 0,
+   "why": "Require that + sujeto + infinitivo, sin -s."
+  },
+  {
+   "id": "c1-subjunctive-40",
+   "type": "choice",
+   "q": "Her parents insisted that she ___ home by midnight.",
+   "opts": [
+    "be",
+    "being",
+    "to be",
+    "been"
+   ],
+   "a": 0,
+   "why": "Insist that, para exigir: be."
+  },
+  {
+   "id": "c1-subjunctive-41",
+   "type": "choice",
+   "q": "___ it to say, we never went back to that restaurant.",
+   "opts": [
+    "Suffice",
+    "Suffices",
+    "Sufficing",
+    "To suffice"
+   ],
+   "a": 0,
+   "why": "Frase hecha: suffice it to say, basta con decir."
+  },
+  {
+   "id": "c1-subjunctive-42",
+   "type": "gap",
+   "q": "Formal: The teacher asked that all phones ___ (switch) off before the exam.",
+   "a": [
+    "be switched",
+    "should be switched"
+   ],
+   "why": "Pasiva: be switched."
+  },
+  {
+   "id": "c1-subjunctive-43",
+   "type": "gap",
+   "q": "Formal: It is vital that he ___ (not / miss) the last ferry.",
+   "a": [
+    "not miss",
+    "should not miss"
+   ],
+   "why": "Not + infinitivo, sin do ni -es."
+  },
+  {
+   "id": "c1-subjunctive-44",
+   "type": "fix",
+   "q": "It is essential that she takes not any risks.",
+   "a": [
+    "It is essential that she {not take|should not take|does not take} any risks.",
+    "It is essential that she {take|takes|should take} no risks.",
+    "It is essential for her {not to take any|to take no} risks."
+   ],
+   "why": "Negativa formal: not + infinitivo, not take."
+  },
+  {
+   "id": "c1-subjunctive-45",
+   "type": "fix",
+   "q": "My aunt suggested me to visit Ronda.",
+   "a": [
+    "My aunt suggested {|to me }{that |}I {visit|should visit|visited} Ronda.",
+    "My aunt suggested {visiting|going to} Ronda.",
+    "My aunt suggested {|to me }{that |}I {go to|went to|should go to} Ronda.",
+    "My aunt advised me to visit Ronda."
+   ],
+   "why": "Suggest nunca lleva persona + to."
+  },
+  {
+   "id": "c1-subjunctive-46",
+   "type": "transform",
+   "q": "'You must leave at once,' the guard told them. (insist)",
+   "stem": "The guard insisted that",
+   "a": [
+    "The guard insisted that they {|should |must |had to }leave {at once|immediately}.",
+    "The guard insisted that they left {at once|immediately}."
+   ],
+   "why": "Insist that + they + leave."
+  },
+  {
+   "id": "c1-subjunctive-47",
+   "type": "translate",
+   "q": "Es importante que nadie lo sepa. (Empieza por It is.)",
+   "a": [
+    "It is important {that |}{nobody|no one} {know|knows|should know}{| it| this| about it| about this}.",
+    "It is important {that |}{nobody|no one} {find|finds|should find} out.",
+    "It is important for {nobody|no one} to {know|know it|know this|know about it|know about this|find out}."
+   ],
+   "why": "Formal: that nobody know, sin -s."
   }
  ],
  "order": [
@@ -357,6 +461,24 @@
     "She insisted that everything be ready by noon."
    ],
    "why": "Be, aunque sea pasado."
+  },
+  {
+   "id": "c1-subjunctive-48",
+   "words": [
+    "I",
+    "propose",
+    "that",
+    "the",
+    "money",
+    "be",
+    "shared",
+    "equally"
+   ],
+   "a": [
+    "I propose that the money be shared equally.",
+    "I propose that the money be equally shared."
+   ],
+   "why": "Propose that + be + participio."
   }
  ],
  "dictation": [

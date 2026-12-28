@@ -302,6 +302,102 @@
     "It is {supposed|meant} to {start|begin} at {eight|8}{ o'clock|}."
    ],
    "why": "Be supposed to."
+  },
+  {
+   "id": "c1-modals-40",
+   "type": "choice",
+   "q": "I ___ have taken an umbrella: it didn't rain all day.",
+   "opts": [
+    "needn't",
+    "can't",
+    "couldn't",
+    "mustn't"
+   ],
+   "a": 0,
+   "why": "Lo llevé y no hacía falta: needn't have."
+  },
+  {
+   "id": "c1-modals-41",
+   "type": "choice",
+   "q": "We ___ as well walk. The next bus isn't for an hour.",
+   "opts": [
+    "might",
+    "must",
+    "ought",
+    "would"
+   ],
+   "a": 0,
+   "why": "Might as well: ya que estamos, total."
+  },
+  {
+   "id": "c1-modals-42",
+   "type": "choice",
+   "q": "My grandmother ___ tell us stories by the fire every winter.",
+   "opts": [
+    "would",
+    "shall",
+    "ought",
+    "should to"
+   ],
+   "a": 0,
+   "why": "Costumbre pasada: would."
+  },
+  {
+   "id": "c1-modals-43",
+   "type": "gap",
+   "q": "The parcel is due ___ (arrive) on Tuesday.",
+   "a": [
+    "to arrive"
+   ],
+   "why": "Be due to: está previsto que."
+  },
+  {
+   "id": "c1-modals-44",
+   "type": "gap",
+   "q": "You ___ (might / tell) me it was fancy dress! I felt ridiculous.",
+   "a": [
+    "might have told"
+   ],
+   "why": "Reproche: might have + participio."
+  },
+  {
+   "id": "c1-modals-45",
+   "type": "fix",
+   "q": "She is bound that she forgets the tickets.",
+   "a": [
+    "She is bound to forget the tickets."
+   ],
+   "why": "Be bound to + infinitivo."
+  },
+  {
+   "id": "c1-modals-46",
+   "type": "fix",
+   "q": "We weren't suppose to open it until Christmas.",
+   "a": [
+    "We weren't supposed to open it until Christmas."
+   ],
+   "why": "Supposed, siempre con -d."
+  },
+  {
+   "id": "c1-modals-47",
+   "type": "transform",
+   "q": "It was wrong of him to read your diary.",
+   "stem": "He shouldn't",
+   "a": [
+    "He shouldn't have read your diary."
+   ],
+   "why": "Shouldn't have + participio."
+  },
+  {
+   "id": "c1-modals-48",
+   "type": "translate",
+   "q": "Es poco probable que ganen. (Empieza por They.)",
+   "a": [
+    "They are {unlikely|not likely} to win.",
+    "They {probably will not|will probably not} win.",
+    "They {probably are not|are probably not} going to win."
+   ],
+   "why": "Be unlikely to."
   }
  ],
  "order": [
@@ -352,6 +448,26 @@
     "There is bound to be a problem."
    ],
    "why": "There is bound to be: seguro que hay."
+  },
+  {
+   "id": "c1-modals-49",
+   "words": [
+    "you",
+    "ought",
+    "to",
+    "have",
+    "asked",
+    "me",
+    "first"
+   ],
+   "a": [
+    "You ought to have asked me first.",
+    "First you ought to have asked me.",
+    "You ought first to have asked me.",
+    "You ought to have first asked me.",
+    "Ought you to have asked me first."
+   ],
+   "why": "Ought to have + participio."
   }
  ],
  "dictation": [

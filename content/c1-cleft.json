@@ -298,6 +298,105 @@
     "What we did was {to |}wait."
    ],
    "why": "What we did was + infinitivo."
+  },
+  {
+   "id": "c1-cleft-39",
+   "type": "choice",
+   "q": "It was only when she laughed ___ I recognised her.",
+   "opts": [
+    "that",
+    "what",
+    "which",
+    "then"
+   ],
+   "a": 0,
+   "why": "It was only when… that: no fue hasta que."
+  },
+  {
+   "id": "c1-cleft-40",
+   "type": "choice",
+   "q": "What the children enjoyed most ___ the boat trip.",
+   "opts": [
+    "was",
+    "it was",
+    "were they",
+    "that was"
+   ],
+   "a": 0,
+   "why": "What the children enjoyed ya es el sujeto: detrás, was."
+  },
+  {
+   "id": "c1-cleft-41",
+   "type": "choice",
+   "q": "The reason ___ I didn't call is that my phone was dead.",
+   "opts": [
+    "why",
+    "because",
+    "what",
+    "which"
+   ],
+   "a": 0,
+   "why": "The reason why… is that."
+  },
+  {
+   "id": "c1-cleft-42",
+   "type": "gap",
+   "q": "All you need to do ___ (be) add water and stir.",
+   "a": [
+    "is"
+   ],
+   "why": "All you need to do is + infinitivo."
+  },
+  {
+   "id": "c1-cleft-43",
+   "type": "gap",
+   "q": "It ___ (be) the neighbours who called the police last night, not us.",
+   "a": [
+    "was",
+    "is"
+   ],
+   "why": "Aunque neighbours sea plural, siempre it: it was, o it is."
+  },
+  {
+   "id": "c1-cleft-44",
+   "type": "fix",
+   "q": "Is the waiting that I hate.",
+   "a": [
+    "It is the waiting {that |which |}I hate.",
+    "What I hate is the waiting.",
+    "The waiting is what I hate."
+   ],
+   "why": "En inglés no se quita it: it is… that."
+  },
+  {
+   "id": "c1-cleft-45",
+   "type": "fix",
+   "q": "That annoyed me was his voice.",
+   "a": [
+    "What annoyed me was his voice.",
+    "The thing that annoyed me was his voice.",
+    "It was his voice that annoyed me."
+   ],
+   "why": "Lo que, al principio de la frase: what, no that."
+  },
+  {
+   "id": "c1-cleft-46",
+   "type": "transform",
+   "q": "I left early because of the noise.",
+   "stem": "It was because of",
+   "a": [
+    "It was because of the noise {that |}I left early."
+   ],
+   "why": "It was + motivo + that."
+  },
+  {
+   "id": "c1-cleft-47",
+   "type": "translate",
+   "q": "Lo único que quiero es la verdad. (Empieza por All.)",
+   "a": [
+    "All {that |}I want is the truth."
+   ],
+   "why": "All I want: lo único que quiero."
   }
  ],
  "order": [
@@ -350,6 +449,24 @@
     "Relax is what you need to do."
    ],
    "why": "What you need to do is + infinitivo."
+  },
+  {
+   "id": "c1-cleft-48",
+   "words": [
+    "it",
+    "was",
+    "here",
+    "that",
+    "they",
+    "first",
+    "met"
+   ],
+   "a": [
+    "It was here that they first met.",
+    "It was here that they met first.",
+    "Was it here that they first met?"
+   ],
+   "why": "It was + lugar + that."
   }
  ],
  "dictation": [

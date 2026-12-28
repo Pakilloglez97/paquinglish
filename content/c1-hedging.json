@@ -294,6 +294,106 @@
     "I am afraid it is impossible."
    ],
    "why": "I'm afraid."
+  },
+  {
+   "id": "c1-hedging-39",
+   "type": "choice",
+   "q": "It is widely ___ that walking is good for the heart.",
+   "opts": [
+    "believed",
+    "believing",
+    "believe",
+    "belief"
+   ],
+   "a": 0,
+   "why": "It is widely believed that: mucha gente cree que."
+  },
+  {
+   "id": "c1-hedging-40",
+   "type": "choice",
+   "q": "The film was ___ of disappointing, to be honest.",
+   "opts": [
+    "kind",
+    "type",
+    "bit",
+    "quite"
+   ],
+   "a": 0,
+   "why": "Kind of: un poco. Suaviza al hablar."
+  },
+  {
+   "id": "c1-hedging-41",
+   "type": "choice",
+   "q": "I could be wrong, but ___ I know, the museum is free on Sundays.",
+   "opts": [
+    "as far as",
+    "as long as",
+    "so long",
+    "as well as"
+   ],
+   "a": 0,
+   "why": "As far as I know: que yo sepa."
+  },
+  {
+   "id": "c1-hedging-42",
+   "type": "gap",
+   "q": "They don't appear ___ (be) at home. The lights are off.",
+   "a": [
+    "to be"
+   ],
+   "why": "Appear to + infinitivo."
+  },
+  {
+   "id": "c1-hedging-43",
+   "type": "gap",
+   "q": "I would ___ (tendency) to agree with you on that.",
+   "a": [
+    "tend",
+    "have a tendency"
+   ],
+   "why": "I would tend to agree: me inclino a estar de acuerdo."
+  },
+  {
+   "id": "c1-hedging-44",
+   "type": "fix",
+   "q": "It appears to that nobody is in charge.",
+   "a": [
+    "It appears {to me |}{that |}nobody is in charge.",
+    "Nobody appears to be in charge."
+   ],
+   "why": "It appears that, sin to. Con persona: it appears to me that."
+  },
+  {
+   "id": "c1-hedging-45",
+   "type": "fix",
+   "q": "There seems to be some problems with the website.",
+   "a": [
+    "There seem to be some problems with the website.",
+    "There seems to be {a problem|some problem} with the website."
+   ],
+   "why": "Problems es plural: there seem."
+  },
+  {
+   "id": "c1-hedging-46",
+   "type": "transform",
+   "q": "He has probably forgotten. (likely)",
+   "stem": "It is likely",
+   "a": [
+    "It is likely that he has forgotten.",
+    "It is likely he has forgotten."
+   ],
+   "why": "It is likely that."
+  },
+  {
+   "id": "c1-hedging-47",
+   "type": "translate",
+   "q": "Puede que tengas razón, pero no estoy seguro.",
+   "a": [
+    "You {may|might|could} be right, but I am not {sure|certain}.",
+    "{Maybe|Perhaps} you are right, but I am not {sure|certain}.",
+    "It is possible {that |}you are right, but I am not {sure|certain}."
+   ],
+   "why": "May o might: puede que."
   }
  ],
  "order": [
@@ -344,6 +444,25 @@
     "There appears to have been a misunderstanding."
    ],
    "why": "There appears to have been: parece que ha habido."
+  },
+  {
+   "id": "c1-hedging-48",
+   "words": [
+    "it",
+    "would",
+    "seem",
+    "that",
+    "they",
+    "have",
+    "changed",
+    "their",
+    "minds"
+   ],
+   "a": [
+    "It would seem that they have changed their minds.",
+    "Would it seem that they have changed their minds?"
+   ],
+   "why": "It would seem that: parece ser que."
   }
  ],
  "dictation": [

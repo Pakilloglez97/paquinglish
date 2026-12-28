@@ -3932,7 +3932,7 @@
    "name": "La Feria",
    "where": "El Real y el Centro",
    "x": 17,
-   "y": 43,
+   "y": 41,
    "go": "Se sale a tomar una y se vuelve con churros.",
    "who": [
     {
@@ -7512,6 +7512,601 @@
        "Congratulations. You are now married with the student.",
        "Married? But I've only got one clean shirt!",
        "Casi: married to, no with. Y enhorabuena."
+      ]
+     ]
+    }
+   ],
+   "combos": 240
+  },
+  {
+   "id": "pueblos",
+   "name": "Los pueblos",
+   "where": "Por la provincia de Málaga",
+   "x": 35,
+   "y": 60,
+   "go": "Todo cuesta arriba, y todo el mundo sabe ya que has venido.",
+   "who": [
+    {
+     "id": "lq-pueblos-beryl",
+     "name": "Beryl",
+     "sex": "F",
+     "voice": "emma",
+     "face": "old curly glasses teal",
+     "desc": "Va de pueblo en pueblo comprando imanes. La nevera ya no cierra.",
+     "hello": "Hello, dear! I've done four villages since breakfast, and I've got a magnet from each. Can I borrow you?",
+     "bye": [
+      "Smashing! If they made a magnet of you, I'd buy two.",
+      "Thank you, dear. That'll stick. Well, most of it.",
+      "Oh. No, that one's not going on the fridge."
+     ]
+    },
+    {
+     "id": "lq-pueblos-angus",
+     "name": "Angus",
+     "sex": "M",
+     "voice": "george",
+     "face": "mid ginger moustache navy",
+     "desc": "Es de una isla escocesa con nueve vecinos. Esto le parece una capital.",
+     "hello": "Good day to you. I'm from an island with nine people on it, so all this traffic's a bit much. Can you help?",
+     "bye": [
+      "That's grand. I'll tell everybody at home. It won't take long.",
+      "Aye, not bad. The sheep explain it better, but not bad.",
+      "Nine people on my island, and not one of them talks like that."
+     ]
+    },
+    {
+     "id": "lq-pueblos-cleo",
+     "name": "Cleo",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "young bun hat yellow",
+     "desc": "Busca pueblos para rodar películas. Te mira y ya te ve de extra.",
+     "hello": "Stop! Perfect. The light, the wall, the face. Sorry, I work in films. Have you got a second?",
+     "bye": [
+      "Beautiful! One take! We don't need another one.",
+      "Good, good. We'll fix the rest with music.",
+      "Cut! Cut! What was that?"
+     ]
+    },
+    {
+     "id": "lq-pueblos-percy",
+     "name": "Percy",
+     "sex": "M",
+     "voice": "george",
+     "face": "old bald glasses red",
+     "desc": "Cuenta los pasos que da. Si le hablas, se pierde.",
+     "hello": "Four thousand and six, four thousand and seven. Bother, I've stopped. Well, since I'm here, could you help me?",
+     "bye": [
+      "Splendid. That was worth losing count for.",
+      "Much obliged. Now, where was I? Four thousand and something.",
+      "I should've kept walking."
+     ]
+    },
+    {
+     "id": "lq-pueblos-jodie",
+     "name": "Jodie",
+     "sex": "F",
+     "voice": "isabella",
+     "face": "mid long none purple",
+     "desc": "En cada pueblo decide que se viene a vivir. Lleva doce.",
+     "hello": "Hi! Do you live here? You're so lucky. I'm moving here. I decided ten minutes ago. Quick question.",
+     "bye": [
+      "See? This is why I'm moving here. You're going to be my best friend.",
+      "Thanks! We'll have years to practise, once I'm your neighbour.",
+      "Hmm. I might have a look at the next village."
+     ]
+    },
+    {
+     "id": "lq-pueblos-elliot",
+     "name": "Elliot",
+     "sex": "M",
+     "voice": "fable",
+     "face": "young curly cap green",
+     "desc": "Ha venido a desconectar. Lleva cuarenta minutos y ya no puede más.",
+     "hello": "Oh, a person! Hello! I came here for some peace and quiet, and it's so quiet. Talk to me.",
+     "bye": [
+      "That was the best conversation I've had all day. It was the only one, but still.",
+      "Thanks. I'd have understood more with some background noise.",
+      "I think I preferred the silence."
+     ]
+    }
+   ],
+   "what": [
+    {
+     "id": "lp-pueblos-azul",
+     "title": "Aquí todo es azul",
+     "gift": [
+      "💙",
+      "Un desconchón azul"
+     ],
+     "d": [
+      "Can I check something with you? What colour is that house? And that one? And the church?",
+      "I've cleaned my glasses twice, and I've had a lie-down. I still see blue. I thought these villages were supposed to be white!"
+     ],
+     "r": [
+      [
+       "Your eyes are fine. It's blue because of a film.",
+       "The whole village? It must have been a very good film!",
+       "Your eyes are fine: tienes la vista perfecta."
+      ],
+      [
+       "It is because in the 2011 they painted all the houses of blue.",
+       "Of blue? Is Blue a person? Has he got a big family?",
+       "Paint it blue, sin of. Y los años, sin the: in 2011."
+      ],
+      [
+       "You see all of colour of rose.",
+       "Rose? No, blue! Weren't you listening?",
+       "Verlo todo de color de rosa: see everything through rose-tinted glasses."
+      ]
+     ],
+     "q": {
+      "q": "What is this person worried about?",
+      "opts": [
+       "Their eyes.",
+       "The price of the houses.",
+       "The weather."
+      ],
+      "why": "Lie-down: echarse un ratito. Pues no, no es la vista: Júzcar es azul de verdad."
+     },
+     "talk": {
+      "prompt": "What a relief! But I've already rung my sister and told her I'm ill. What do I say, and what's there to see here?",
+      "q": "Ayúdale a tranquilizar a la hermana y cuéntale qué hacer en un pueblo azul.",
+      "model": "Ring her back and tell her you're not ill, you're just in a blue village. Then send her a photo quickly, because she won't believe you. It used to be white, like all the others round here. They painted it for a film, and then the neighbours voted to keep it that way. Walk around for a while, find a wall you like and take a picture. Just don't wear blue, or nobody'll be able to find you."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del pueblo azul.",
+      "model": "I met {a} who thought there was something wrong with {his} eyes, because everything looked blue. But the village really is blue! They painted it for a film. {He}'d already rung {his} sister to say goodbye."
+     }
+    },
+    {
+     "id": "lp-pueblos-fregona",
+     "title": "Una obra de arte muy triste",
+     "gift": [
+      "🪣",
+      "Un cubo con mucho mensaje"
+     ],
+     "d": [
+      "This village is full of sculptures, isn't it? I found one I loved. A bucket with a mop in it, alone against a white wall.",
+      "I looked at it for half an hour. I even cried a bit. Then a lady came out and washed her step with it!"
+     ],
+     "r": [
+      [
+       "The real one's the thing you hung your bag on.",
+       "That's art? I thought it was very handy!",
+       "Hang, hung, hung: colgar. Handy: práctico."
+      ],
+      [
+       "That was not art, that was only for to clean the ground.",
+       "For to clean? It cleaned my soul!",
+       "Para limpiar: for cleaning. Y el suelo de una casa: the floor."
+      ],
+      [
+       "You have more tale than Calleja.",
+       "Who's that? Is he an artist, too?",
+       "Tener más cuento que Calleja: be full of hot air."
+      ]
+     ],
+     "q": {
+      "q": "What was the sculpture, in fact?",
+      "opts": [
+       "Something for cleaning the floor.",
+       "A copy of a famous work.",
+       "A present for the lady."
+      ],
+      "why": "Mop: fregona. En Genalguacil hay arte por todas las calles. Y también fregonas."
+     },
+     "talk": {
+      "prompt": "The lady saw me crying. She's coming over with a tissue! What do I tell her? And how do I know what's art and what isn't?",
+      "q": "Sácale del apuro con la señora y dale trucos para distinguir el arte.",
+      "model": "Just tell her the truth, because she'll love it. Say you thought her mop was the best piece in the village. She'll tell everybody, and you'll be famous by lunchtime. As for the art, look for a little sign with a name and a year. If there's no sign, wait a few minutes. If somebody sits on it, it's a chair. If somebody waters it, it's a plant. And if everybody walks round it, it's probably art."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la fregona.",
+      "model": "{A} spent half an hour admiring a sculpture in a village full of art. It was a mop! The owner came out and cleaned her step with it. {He} told her it was wonderful, and now she wants four hundred euros for it."
+     }
+    },
+    {
+     "id": "lp-pueblos-altavoz",
+     "title": "La furgoneta que grita",
+     "gift": [
+      "🍈",
+      "Un melón de emergencia"
+     ],
+     "d": [
+      "A van came through the village with a loudspeaker on the roof, shouting something very serious. I thought we all had to leave!",
+      "So I packed a bag, I woke up the hotel, and I helped an old man into my car. He's still in there."
+     ],
+     "r": [
+      [
+       "It was the melon man. He comes every week.",
+       "Melons! He sounded like the end of the world!",
+       "The melon man: el de los melones. En inglés, el producto va delante."
+      ],
+      [
+       "The man of the van only announces that he sells melons and potatoes in the square.",
+       "The man of the van. It sounds like a very old song.",
+       "Se entiende todo. Más natural: the man in the van is just saying that he sells melons."
+      ],
+      [
+       "He was selling melons. You have mounted a good chicken.",
+       "I haven't touched a chicken! Only an old man!",
+       "Montar un pollo: make a scene. La primera frase, perfecta."
+      ]
+     ],
+     "q": {
+      "q": "Why did this person pack a bag?",
+      "opts": [
+       "They thought it was an emergency.",
+       "Their holiday was over.",
+       "The hotel was full."
+      ],
+      "why": "Loudspeaker: altavoz. Emergencia no era. Era fruta."
+     },
+     "talk": {
+      "prompt": "Eleven people from the hotel are standing in the square in their pyjamas. What do I say to them? And what about the man in my car?",
+      "q": "Ayúdale a dar explicaciones al hotel y a devolver al señor.",
+      "model": "Stand on a bench, so that everybody can see you, and say you've got good news. Nobody has to leave. Then buy the biggest ones he's got and cut them up for breakfast. People forgive anything when there's fruit. As for the man in the car, ask him where he'd like to go. He's probably been waiting years for somebody to take him for a drive. Bring him back before lunch, or his wife will use the loudspeaker."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del altavoz.",
+      "model": "A van came through the village shouting, and {a} thought it was an emergency! {He} woke up the whole hotel. It was a man selling melons. {He} had to buy breakfast for eleven people in their pyjamas."
+     }
+    },
+    {
+     "id": "lp-pueblos-fresco",
+     "title": "Las sillas de la puerta",
+     "gift": [
+      "🪑",
+      "Un cojín hecho a mano"
+     ],
+     "d": [
+      "There was an empty chair in the street, so I sat down to rest. Then four ladies came out with four more chairs and sat round me.",
+      "That was three hours ago. I know about everybody's knees. Now they've all gone quiet, and they're looking at me. I think it's my turn!"
+     ],
+     "r": [
+      [
+       "Give them something small. A cousin's divorce, for example.",
+       "I've got a cousin who married twice. In the same week.",
+       "Give them something: aquí, contarles algo. Divorce: divorcio."
+      ],
+      [
+       "They are taking the fresh. It is a custom very ancient.",
+       "The fresh what? Fish? Nobody's offered me any fish!",
+       "Tomar el fresco: sit outside in the cool. Y a very old custom, en ese orden."
+      ],
+      [
+       "They want to take out your colours.",
+       "My colours? I'm already quite pink!",
+       "Sacarle los colores a alguien: make somebody blush."
+      ]
+     ],
+     "q": {
+      "q": "What do the ladies expect now?",
+      "opts": [
+       "That this person will tell them something.",
+       "That this person will give back the chair.",
+       "That this person will buy them dinner."
+      ],
+      "why": "It's my turn: me toca. Salir al fresco es la red social original."
+     },
+     "talk": {
+      "prompt": "Okay, but I don't want the whole village to know my business. What can I tell them that's interesting, but not too interesting?",
+      "q": "Dale temas seguros para la tertulia y dile cómo irse a tiempo.",
+      "model": "Start with your health, because that's always welcome. A bad back is perfect, and they'll give you three different cures. Then tell them what you eat at home, and let them feel sorry for you. Don't mention money, and don't say you're single, unless you want to meet a nephew. If they ask you something difficult, say how nice the flowers are. And when you want to leave, tell them you've left something on the cooker. They'll respect that."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de las sillas.",
+      "model": "{A} sat down on a chair in the street, and it belonged to four ladies who meet there every evening. {He} stayed for three hours! {He} told them about {his} cousin. By the next morning, the baker knew the whole story."
+     }
+    },
+    {
+     "id": "lp-pueblos-laberinto",
+     "title": "Siempre acabo en la iglesia",
+     "gift": [
+      "🌀",
+      "Un mapa inútil"
+     ],
+     "d": [
+      "I'm trying to get back to my car. I go down this street, I turn left, and I come out at the church. I turn right, and I come out at the church!",
+      "I've passed that cat six times. The first time it ran away. Now it walks with me."
+     ],
+     "r": [
+      [
+       "Forget left and right. Just keep going down.",
+       "Down! It's so simple! I've been using a compass!",
+       "Keep going: sigue. Con -ing siempre."
+      ],
+      [
+       "You have to go always for down, the car can't be up.",
+       "For down. Not up. I like it. It sounds like advice for life.",
+       "Cuesta abajo: downhill. Y siempre va antes: always go downhill."
+      ],
+      [
+       "You give more turns than a dizzy.",
+       "I am dizzy! How can you tell?",
+       "Dar más vueltas que un tonto: go round and round in circles."
+      ]
+     ],
+     "q": {
+      "q": "What keeps happening to this person?",
+      "opts": [
+       "They end up in the same place.",
+       "They get attacked by a cat.",
+       "They find the church closed."
+      ],
+      "why": "Come out at: salir a. En estos pueblos las calles se hicieron para despistar, y siguen."
+     },
+     "talk": {
+      "prompt": "It's getting dark, and the cat looks tired. Can you give me directions as if I were five years old?",
+      "q": "Guíale hasta el coche, paso a paso y con pistas que se vean.",
+      "model": "All right. Stand with your back to the church, and don't touch anything. Can you see the house with the blue flowerpots? Walk towards it, and take the steps next to it, the ones going down. You'll pass a fountain on your right. At the bottom there's a street that looks too narrow, and that's the one you want. Your car's at the end of it. If you see the church again, sit down and shout."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del laberinto.",
+      "model": "{A} spent the whole afternoon looking for {his} car in one of those white villages. Every street took {him} back to the church! A cat followed {him} everywhere. In the end, it was the cat that found the car."
+     }
+    },
+    {
+     "id": "lp-pueblos-reloj",
+     "title": "Las doce, dos veces",
+     "gift": [
+      "🕛",
+      "Una campanada de más"
+     ],
+     "d": [
+      "The church clock struck twelve, so I got into bed. Two minutes later, it struck twelve again! I thought I'd gone back in time.",
+      "I've been awake all night, counting. It did it at one, at two and at three. Is it broken, or am I?"
+     ],
+     "r": [
+      [
+       "It does it on purpose. The second time's for people who weren't listening.",
+       "I was listening! I was listening very hard!",
+       "On purpose: adrede."
+      ],
+      [
+       "It repeats the hour for if somebody has not listened it.",
+       "For if? Well, tell it that somebody has. Everybody has!",
+       "Por si alguien no la ha oído: in case somebody didn't hear it."
+      ],
+      [
+       "You have passed the night in white.",
+       "In blue pyjamas, actually. Who told you?",
+       "Pasar la noche en blanco: have a sleepless night."
+      ]
+     ],
+     "q": {
+      "q": "What does the clock do?",
+      "opts": [
+       "It strikes every hour twice.",
+       "It runs two hours late.",
+       "It only works at night."
+      ],
+      "why": "Strike, struck, struck: dar la hora. Y la repite, por si no has contado bien."
+     },
+     "talk": {
+      "prompt": "I've got to stay here four more nights! How do people sleep with that thing? Give me some ideas, please.",
+      "q": "Dale ideas para dormir al lado de un campanario.",
+      "model": "After a few days you stop hearing it, I promise. Until then, ask for a room at the back, as far from the tower as possible. Get some earplugs, or use a bit of cotton wool. Don't count, because that's what keeps you awake. Have a late dinner, like everybody else, and a small walk afterwards. If nothing works, sleep after lunch. You might even miss it when you go home."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del reloj.",
+      "model": "The church clock in the village strikes every hour twice, but nobody had told {a}. {He} was awake all night, counting! By the fourth night {he} was sleeping like a baby. Now {he}'s back home, and {he} can't sleep without it."
+     }
+    },
+    {
+     "id": "lp-pueblos-libreta",
+     "title": "Apúntamelo",
+     "gift": [
+      "📓",
+      "Una página de la libreta"
+     ],
+     "d": [
+      "I went to the village shop, and I hadn't got any cash. The lady just laughed. She wrote something in a notebook and gave me the bread.",
+      "She said tomorrow, tomorrow. But I'm leaving today! And she never asked my name. What did she write?"
+     ],
+     "r": [
+      [
+       "She'll have written something like the one with the sandals.",
+       "So I'm famous, and I'm in debt.",
+       "She'll have written: habrá escrito. In debt: con deudas."
+      ],
+      [
+       "She has trusted you the bread. You have to pay before of go you.",
+       "Before of what? I want to pay! Everybody keeps saying tomorrow!",
+       "Fiar: let you pay later. Antes de irte: before you go."
+      ],
+      [
+       "You owe until to shut up.",
+       "I owe until I shut up? How much is that, per word?",
+       "Deber hasta de callar: be up to your eyes in debt."
+      ]
+     ],
+     "q": {
+      "q": "What did the shopkeeper do?",
+      "opts": [
+       "She let this person pay another day.",
+       "She gave the bread away for ever.",
+       "She called the police."
+      ],
+      "why": "Fiar: dejar que pagues otro día. En la libreta, tu nombre es lo de menos."
+     },
+     "talk": {
+      "prompt": "There's no cash machine here, and I can't leave without paying. It's one euro forty, but it's killing me! What can I do?",
+      "q": "Búscale una solución para pagar el pan antes de irse.",
+      "model": "First, go back and tell her you're leaving, because she may not know. I can lend you the money. If she won't take it, and she probably won't, then leave her something else. A postcard from your town would be perfect. She'll put it next to the till, where everybody can see it. Or simply come back next year and pay. She'll still have the notebook, and I promise you she'll remember the bread."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo de la libreta.",
+      "model": "{A} had no cash in the village shop, so the lady wrote {his} debt in a notebook and gave {him} the bread. {He} was so worried about it! I lent {him} the money. In the notebook it said, the nervous one with the nice shoes."
+     }
+    },
+    {
+     "id": "lp-pueblos-torno",
+     "title": "La pared vende galletas",
+     "gift": [
+      "🍪",
+      "Una caja atada con un lazo"
+     ],
+     "d": [
+      "I rang a bell at an old convent, and a voice came out of the wall. It said something about Maria. I said, no, sorry, wrong person.",
+      "Then a sort of wooden cupboard turned round, all by itself, and there was a box of biscuits in it! Who was that?"
+     ],
+     "r": [
+      [
+       "A nun! You put the money in, and it turns.",
+       "So I've stolen biscuits from a nun. Wonderful.",
+       "Nun: monja. Turn: girar, y también dar la vuelta."
+      ],
+      [
+       "It was a monk, but woman. You must to say Hail Mary.",
+       "A monk but woman? Is there a word for that?",
+       "Sí la hay: nun. Y must sin to: you must say."
+      ],
+      [
+       "With the church we have bumped.",
+       "I didn't bump into anything! I rang the bell very gently!",
+       "Con la iglesia hemos topado: no hay equivalente. Prueba: you can't argue with the Church."
+      ]
+     ],
+     "q": {
+      "q": "Who was behind the wall?",
+      "opts": [
+       "A nun.",
+       "A baker called Maria.",
+       "A child who was playing."
+      ],
+      "why": "Es el torno: las monjas de clausura venden dulces sin que las veas."
+     },
+     "talk": {
+      "prompt": "I've got to go back and pay. What do I say to the wall this time? And which biscuits should I ask for?",
+      "q": "Enséñale a comprar en el torno: saludo, pedido y pago.",
+      "model": "Ring the bell and wait, because nobody's in a hurry in there. When she says her greeting, you answer, in Spanish, and I'll teach you the words. Then tell her what happened, and say you're very sorry. She'll laugh, you'll see. Well, you won't see, but you'll hear it. Ask what they've made today, and take a box of the almond ones. Put the money in the cupboard, and it'll turn again. And say thank you to the wall."
+     },
+     "write": {
+      "q": "Cuéntale a un amigo lo del torno.",
+      "model": "{A} rang the bell at a convent, and a cupboard in the wall gave {him} some biscuits! {He} didn't know that the nuns sell them like that. {He} went back to pay and say sorry to the wall. {He} came out with six more boxes."
+     }
+    }
+   ],
+   "twist": [
+    {
+     "id": "lg-pueblos-adios",
+     "not": [],
+     "d": [
+      "That man just said goodbye to me, and I'd only just arrived! And so did the lady before him. Do they want me to leave?"
+     ],
+     "r": [
+      [
+       "Not at all. In the street, goodbye means hello.",
+       "And what does hello mean? No, don't tell me.",
+       "Not at all: para nada. El adiós de pueblo, un clásico."
+      ],
+      [
+       "No, here in the village we say goodbye for to say hello.",
+       "For to say? Well, goodbye to you, too!",
+       "Para decir: to say, sin for. We say goodbye to say hello."
+      ],
+      [
+       "Yes. The bus leaves in five minutes.",
+       "But I've just unpacked!",
+       "Bien dicho, y con muy poca vergüenza."
+      ]
+     ]
+    },
+    {
+     "id": "lg-pueblos-cuesta",
+     "not": [],
+     "d": [
+      "Can we stop for a moment? Is there a single street in this village that goes down?"
+     ],
+     "r": [
+      [
+       "They all do. It just depends which way you're facing.",
+       "That's very deep. I'm going to sit on this step and think about it.",
+       "It depends: depende, y luego sin on si sigue which."
+      ],
+      [
+       "Yes, this same, but in the return.",
+       "In the return? Who's returning? I live on this step now.",
+       "A la vuelta: on the way back."
+      ],
+      [
+       "The hill has eaten your legs.",
+       "No, no, they're still here. I can feel both of them. Badly.",
+       "Tienes las piernas molidas: your legs are killing you."
+      ]
+     ]
+    },
+    {
+     "id": "lg-pueblos-cohete",
+     "not": [],
+     "d": [
+      "Goodness! What was that bang? Are we under attack?"
+     ],
+     "r": [
+      [
+       "Just a rocket. The party's about to start.",
+       "Couldn't they send a card?",
+       "About to: a punto de. Rocket: cohete."
+      ],
+      [
+       "Quiet, it is only a rocket. There is party.",
+       "I was being quiet! It was the rocket!",
+       "Tranquilo no es quiet, que es callado: don't worry. Y hay fiesta: there's a party."
+      ],
+      [
+       "Yes. Quick, take this frying pan and follow me.",
+       "Right behind you! Should I scream, or do we do that later?",
+       "Perfecta. Una lástima que te haya creído."
+      ]
+     ]
+    },
+    {
+     "id": "lg-pueblos-llave",
+     "not": [],
+     "d": [
+      "Look, that front door's wide open, and the key's in it! Shouldn't we tell somebody?"
+     ],
+     "r": [
+      [
+       "Leave it. That's how the neighbours get in.",
+       "I've got three locks at home. And a dog. And a sign about the dog.",
+       "Get in: entrar. Aquí la llave en la puerta es de toda la vida."
+      ],
+      [
+       "It is always so. Here nobody robs nothing.",
+       "Nobody robs nothing? So everybody robs something?",
+       "Doble negación: nobody steals anything. Y robar cosas es steal."
+      ],
+      [
+       "Yes, let's go in and have a shower.",
+       "Now? Together? In somebody else's house?",
+       "Gramática limpia. La idea, no tanto."
+      ]
+     ]
+    },
+    {
+     "id": "lg-pueblos-cal",
+     "not": [],
+     "d": [
+      "Oh no, look at my sleeve! It's all white! I only leaned on the wall for a second."
+     ],
+     "r": [
+      [
+       "It's whitewash. Let it dry, and then brush it off.",
+       "I thought the wall was getting closer.",
+       "Whitewash: cal. Brush off: quitar cepillando."
+      ],
+      [
+       "You have stained yourself of white with the wall.",
+       "Of white? And the wall? Have I stained it of me?",
+       "Te has manchado de blanco: you've got white paint on you."
+      ],
+      [
+       "Congratulations. Now you are a house.",
+       "Lovely. Who's moving in?",
+       "Muy bien dicho. Y sale barata."
       ]
      ]
     }

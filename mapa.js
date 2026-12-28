@@ -3,7 +3,7 @@
    y sus voces en audio/lu-*.json. Al final se tira de los ejercicios de la app, a tu nivel. */
 window.Mapa = (() => {
   // Dónde está el dibujo de cada sitio en Art.city (x, y, ancho y alto, sobre 360 x 400), para abrirlo tocándolo
-  const HIT = { venta: [200, 12, 64, 50], rosaleda: [246, 106, 76, 56], feria: [36, 84, 54, 60], piso: [226, 166, 46, 38], este: [306, 198, 46, 38], centro: [196, 226, 58, 66], chiringuito: [268, 334, 72, 34], aeropuerto: [4, 296, 118, 52], teatinos: [92, 68, 54, 52], universidad: [72, 4, 78, 58] };
+  const HIT = { venta: [200, 12, 64, 50], rosaleda: [246, 106, 76, 56], feria: [36, 84, 54, 60], piso: [226, 166, 46, 38], este: [306, 198, 46, 38], centro: [196, 226, 58, 66], chiringuito: [268, 334, 72, 34], aeropuerto: [4, 296, 118, 52], teatinos: [92, 68, 54, 52], universidad: [72, 4, 78, 58], pueblos: [2, 202, 78, 70] };
   const KEEP = 'paquinglish-visita', esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const STEPS = ['Escucha', 'Contesta', 'Habla', 'Escribe', 'El reto'];
   let api, P = [], V = null, run = 0, rec = null, clip = null, msg = '';

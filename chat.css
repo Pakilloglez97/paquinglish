@@ -22,3 +22,6 @@
 .inst .arr path{stroke:#10202f}
 details .pasos{padding:0;background:none}details .pasos li{padding-inline:0}
 .chrow .peek{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chrow>span{min-width:0}
+
+/* Conversaciones largas */
+.chatday .msg.new{scroll-margin-top:84px}

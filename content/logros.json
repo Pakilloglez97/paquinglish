@@ -612,7 +612,7 @@
   {
    "id": "sitios8",
    "name": "De La Rosaleda a El Palo",
-   "desc": "Termina un lío en cada uno de los ocho sitios del mapa",
+   "desc": "Termina un lío en ocho sitios distintos del mapa",
    "stat": "sitios",
    "goal": 8,
    "group": "calle"

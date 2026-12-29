@@ -1,5 +1,5 @@
 /* Novedades en Hoy: una línea con un balón por cada cosa nueva. Al tocarla se abre la lista; cada una lleva a su sitio y su balón entra en la portería. Con la última, «¡Gol!», y la línea se quita.
-   Para anunciar algo: una entrada más en LISTA, arriba del todo. d: el día que se publicó (UTC); ir: la pantalla; nuevos: los sitios, audios o textos que llevan la marca «Nuevo» hasta que se hacen; si: cuándo se puede enseñar.
+   Para anunciar algo: una entrada más en LISTA, arriba del todo. d: el día que se publicó (UTC); ir: la pantalla; nuevos: los sitios, audios o textos que llevan la marca «Nuevo» hasta que se hacen o pasa un día desde que se vio; si: cuándo se puede enseñar.
    No se cambia el id de una que ya está en la web: lo visto se guarda en Store.state.n como nov-<id>, con el día en que se vio.
    Solo salen a quien ya usaba la app antes de ese día (para los demás todo es nuevo) y durante 30 días. */
 window.Novedades = (() => {
@@ -39,10 +39,13 @@ window.Novedades = (() => {
     if (last === 'inicio') metidos = 0;
     last = v; if (v !== 'inicio') for (const x of LISTA) if (x.ir === v && puede(x)) ver(x);
   }
+  // La marca dura un día desde la primera vez que se ve. La hora se guarda en n como nvm-<id>-<nivel>, porque los audios y textos de otro nivel están en otra lista
+  const DIA = 864e5;
+  function dura(x, id) { const k = `nvm-${x.id}-${/^\w+-(b1|b2|c1)-/.exec(id)?.[1] || ''}`; if (!st().n[k]) { st().n[k] = Date.now(); Store.save(); } return Date.now() - st().n[k] < DIA; }
   // Después de pintarla: la marca «Nuevo» en lo que todavía no se ha hecho
   function paint(v) {
     const x = vivas().find(x => x.ir === v && x.nuevos), hecho = id => id in st().ears || id in st().leidas || (st().lios || []).some(k => k.startsWith(id + '.'));
-    if (x) for (const b of document.querySelectorAll('.pin[data-v],.row[data-v]')) if (x.nuevos.test(b.dataset.v) && !hecho(b.dataset.v)) (b.querySelector('.placa') || b.querySelector('b')).insertAdjacentHTML('beforeend', '<em class="nvn" lang="es">Nuevo</em>');
+    if (x) for (const b of document.querySelectorAll('.pin[data-v],.row[data-v]')) if (x.nuevos.test(b.dataset.v) && !hecho(b.dataset.v) && dura(x, b.dataset.v)) (b.querySelector('.placa') || b.querySelector('b')).insertAdjacentHTML('beforeend', '<em class="nvn" lang="es">Nuevo</em>');
     if (x && busca === v) setTimeout(() => { if (api.view() === v) $('.row .nvn')?.closest('.row').scrollIntoView({ block: 'center' }); });
     busca = '';
   }

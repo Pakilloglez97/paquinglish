@@ -138,7 +138,7 @@ ${d ? `<div class="fb ${a === 0 ? 'ok' : ''}" role="status"><strong>${a === 0 ? 
       msg = ''; V.sent = true; V.pts.push(1); V.kept = api.keep(what().title, what().write.q, V.text.trim()); show(); toEnd();
     },
     mskip() { stage(4); },
-    mquiz(v) { V.qa[V.i] = +v; V.pts.push(+v === 0 ? 1 : 0); api.mark(V.quiz[V.i].id, +v === 0); show(); toEnd(); }
+    mquiz(v) { V.qa[V.i] = +v; V.pts.push(+v === 0 ? 1 : 0); Liga.hit(V.quiz[V.i].id, +v === 0); api.mark(V.quiz[V.i].id, +v === 0); show(); toEnd(); }
   };
   document.addEventListener('input', e => { if (e.target.id === 'mtext' && V) { V.text = e.target.value; save(); } });
   return { map, visit, actions, stop, active: () => !!V, where: () => V && { place: V.place, stage: V.stage },

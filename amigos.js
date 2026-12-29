@@ -59,7 +59,7 @@ window.Amigos = (() => {
   const btn = (a, t, cls = '', v = '') => `<button class="btn ${cls}" data-a="${a}" data-v="${esc(v)}" ${busy ? 'disabled' : ''}>${busy === a ? 'Un momento…' : t}</button>`;
   function fila(x) {
     const c = api.cats()[x.cat] || api.cats()[0], n = `${x.logros} ${x.logros === 1 ? 'logro' : 'logros'}`;
-    return `<li>${Art.rank(x.cat)}<b>${esc(x.user)}<small>${esc(c.name)}</small></b>${edit ? `<button class="link" data-a="amquitar" data-v="${esc(x.user)}" aria-label="Quitar a ${esc(x.user)}" ${busy ? 'disabled' : ''}>Quitar</button>` : `<small>${n}</small>`}</li>${sure === x.user ? `<li class="amsure"><div class="stack"><p><b>¿Quitar a ${esc(x.user)}?</b> Dejáis de ser amigos los dos y tu código cambia.</p><div class="two">${btn('amsi', 'Quitar', 'warn', x.user)}<button class="btn alt" data-a="amno">Cancelar</button></div></div></li>` : ''}`;
+    return `<li>${Art.rank(x.cat)}<b><span>${esc(x.user)}${Liga.biz(x.user)}</span><small>${esc(c.name)}</small></b>${edit ? `<button class="link" data-a="amquitar" data-v="${esc(x.user)}" aria-label="Quitar a ${esc(x.user)}" ${busy ? 'disabled' : ''}>Quitar</button>` : `<small>${n}</small>`}</li>${sure === x.user ? `<li class="amsure"><div class="stack"><p><b>¿Quitar a ${esc(x.user)}?</b> Dejáis de ser amigos los dos y tu código cambia.</p><div class="two">${btn('amsi', 'Quitar', 'warn', x.user)}<button class="btn alt" data-a="amno">Cancelar</button></div></div></li>` : ''}`;
   }
   function datos() {
     const d = mine(); if (!d) return `<div id="am-datos"><p class="gap" role="status">${off ? esc(off) : 'Cargando…'}</p>${off ? '<button class="btn alt" data-a="amotra">Probar otra vez</button>' : ''}</div>`;

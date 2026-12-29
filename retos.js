@@ -125,7 +125,7 @@ window.Retos = (() => {
   const hear = () => { if (cur().k === 'oir' && !deaf) play(1); };
   function answer(a) { R.ans[R.i] = a; R.shown = true; R.empty = false; Sound.stop(); store(); api.refresh(); $('.fb')?.scrollIntoView({ block: 'center' }); $('#main')?.focus({ preventScroll: true }); }
   // Se apunta al pasar a la siguiente, por si antes dices que tu respuesta también valía
-  function commit() { if (R?.shown && !R.told) { R.told = true; const q = cur(); api.mark(q.id, good(R.i), q.k === 'escribir'); store(); } }
+  function commit() { if (R?.shown && !R.told) { R.told = true; const q = cur(); api.mark(q.id, good(R.i), q.k === 'escribir'); Liga.hit(q.id, !R.over[R.i] && good(R.i), q.k === 'oir' && !deaf && !R.mute); Store.save(); store(); } }
   function next() { if (!R) return; commit(); R.told = false; if (R.i + 1 >= R.qs.length) return end(); R.i++; setup(); api.render(true); hear(); }
   function end() {
     Uso.end(R.uso || (R.d ? 'retos.' : 'amigo.') + R.lv); Sound.stop(); const k = R.key, marks = R.qs.map((_, i) => good(i) ? '1' : '0').join('');

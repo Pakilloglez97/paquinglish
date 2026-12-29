@@ -163,5 +163,5 @@ window.Exam = (() => {
     xpick(v) { api.pick(v); },
     xsay(v, n) { const c = api.item(v).clips[+n]; api.say(c, c.rate); }
   };
-  return { KIND, proof, task, init: a => { api = a; }, prepare, steps, hits, body, heading, play, stop, result, actions, secs: (s, x) => talk(s, x).secs, is: k => ['preguntas', 'escrito', 'hablado'].includes(k) };
+  return { KIND, proof, task, init: a => { api = a; }, prepare, steps, hits, right, body, heading, play, stop, result, actions, secs: (s, x) => talk(s, x).secs, is: k => ['preguntas', 'escrito', 'hablado'].includes(k) };
 })();

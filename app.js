@@ -267,6 +267,12 @@ function schedule(id, right) {
   if (!right) R[id] = { step: 0, due: at, at };
   else if (isDue(id)) { if (!r.step) count('corregidos'); const n = r.step + 1; R[id] = { step: n, due: n < STEPS_BACK.length ? day(at + STEPS_BACK[n] * DAY) - DAY / 2 : null, at }; }
 }
+// Para el ranking de la semana. Lo que lleva varias preguntas cuenta una a una
+function ligar(s, a, v) {
+  const x = byId[s.id], n = k => (q, i) => Liga.hit(s.id + '#' + i, k === 'g' ? gapOk(q, a?.[i]) : heard(q, a?.[i]), k === 'o');
+  if (s.k === 'cloze') x.gaps.forEach(n('g')); else if (s.k === 'audios' || s.k === 'lectura') x.qs.forEach(n(s.k === 'audios' ? 'o' : ''));
+  else if (s.k === 'preguntas') x.qs.forEach((q, i) => Liga.hit(s.id + '#' + i, Exam.right(x, i, a?.[i]), !!x.clips)); else if (v !== null) Liga.hit(s.id, v >= .99, s.k === 'dictation');
+}
 function finish() {
   clearInterval(tick); Exam.stop(); Sound.stop(); Sound.stopRecording();
   S.done = true; S.shown = false; keep();
@@ -280,6 +286,7 @@ function finish() {
   });
   const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1;
   S.steps.forEach((s, i) => { const v = score(i); if (v !== null && !isSelf(s.k)) Logros.hit(v >= .99); });
+  S.steps.forEach((s, i) => { if (!isSelf(s.k) && !S.over[i]) ligar(s, S.ans[i], score(i)); });
   if (S.mode === 'cinco') { count('cinco'); Logros.five(S.steps.flatMap((s, i) => isSelf(s.k) || score(i) === null ? [] : [score(i)])); }
   if (S.mode === 'lectura') st().leidas[S.steps[0].id] = Math.max(st().leidas[S.steps[0].id] || 0, score(0));
   if (S.mode === 'oir') st().ears[S.steps[0].id] = Math.max(st().ears[S.steps[0].id] || 0, score(0));
@@ -404,6 +411,7 @@ function inicio() {
 <button class="five" data-a="cinco"><span><b>5 minutos</b><small>Lo que dura un café. Un poco de todo.</small></span>${Escenas.fondo('cinco')}</button>
 ${fiveLevel()}
 ${saved ? `<section class="resume sigue"><div><h3>Dejaste algo a medias</h3><button class="link" data-a="discard">Descartar</button></div><button class="btn" data-a="resume">Continuar</button></section>` : ''}
+${Liga.card()}
 ${Retos.card()}
 ${Chat.card()}
 ${Encuesta.gift()}
@@ -429,7 +437,7 @@ function yo() {
 ${racha()}
 ${Recordar.card()}
 <div class="tiles">${tile('go', 'progreso', 'Tu progreso', Progreso.hint(), 'progreso', 'wide')}</div>
-${line('logros', Art.rank(3), 'Logros', `${n} de ${LOG.awards.length}`)}${Account.on ? line('ranking', Art.rank(LOG.categories.length - 1), 'Ranking', 'Quién tiene más logros') : ''}${VIEWS.amigos && Account.on && Account.user ? line('amigos', Art.rank(1), 'Mis amigos', 'Tu código, y cómo van') : ''}${Account.on ? line('cuenta', '<img src="icono/192.png" alt="" width="44" height="44">', Account.user ? 'Tu cuenta' : 'Entrar o crear cuenta', Account.user ? esc(Account.user) : 'Para no perder lo que llevas') : ''}${Account.on ? line('sugerir', Panel.icon, 'Sugerencias', 'Dinos qué cambiarías') : ''}</div>`;
+${line('logros', Art.rank(3), 'Logros', `${n} de ${LOG.awards.length}`)}${Account.on ? line('ranking', Art.rank(LOG.categories.length - 1), 'Ranking', 'La semana, la racha y los logros') : ''}${VIEWS.amigos && Account.on && Account.user ? line('amigos', Art.rank(1), 'Mis amigos', 'Tu código, y cómo van') : ''}${Account.on ? line('cuenta', '<img src="icono/192.png" alt="" width="44" height="44">', Account.user ? 'Tu cuenta' : 'Entrar o crear cuenta', Account.user ? esc(Account.user) : 'Para no perder lo que llevas') : ''}${Account.on ? line('sugerir', Panel.icon, 'Sugerencias', 'Dinos qué cambiarías') : ''}</div>`;
 }
 /* Writing y Speaking: eliges nivel y sale una ronda de lo tuyo */
 const SKILL = { writing: ['Writing', 'Ordenas frases, dices lo mismo de otra manera y escribes un mensaje corto.', 'Ronda de Writing', 'La app corrige las frases. Lo que escribes tú lo comparas con un modelo, y se guarda en Mi clase para tu profesor.'], speaking: ['Speaking', 'Escuchas, repites en voz alta y contestas a una pregunta.', 'Ronda de Speaking', 'Te grabas y te comparas con el modelo. Lo que grabas no sale de tu móvil y se borra al cerrar la app.'] };
@@ -684,7 +692,7 @@ function detail(s, i) {
   return `<details data-d="${i}" ${open.has(S.id + i) ? 'open' : ''}><summary><span class="pill ${v === null ? '' : v >= .75 ? 'g' : 'b'}">${v === null ? 'Por valorar' : v === 1 ? 'Bien' : v === 0 ? 'Mal' : pct(v)}</span> ${esc(name)}</summary><div class="stack">${h}${wrongBtn(i)}</div></details>`;
 }
 
-const VIEWS = { inicio, lecturas, aprender, entrenar, yo, writing: () => skill('writing'), speaking: () => skill('speaking'), cafes, ver, logros: () => Logros.view(), ranking: () => Logros.ranking(), gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), irregulares: () => Irregulares.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Amigos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Panel.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
+const VIEWS = { inicio, lecturas, aprender, entrenar, yo, writing: () => skill('writing'), speaking: () => skill('speaking'), cafes, ver, logros: () => Logros.view(), ranking: () => Liga.view(), gramatica, vocabulario, fallos, bloques: () => Mapa.map(), visita: () => Mapa.visit(), phrasal: () => Phrasal.view(), conectores: () => Conectores.view(), irregulares: () => Irregulares.view(), examen, oir, ...Clase.views, ...Profe.views, ...Practicar.views, ...Libreta.views, ...Retos.views, ...Amigos.views, ...Chat.views, ...Progreso.views, ...Avisos.views, ...Panel.views, ...Instalar.views, practica: () => sesion(), ...(Account.on && { cuenta: () => Account.view(h => head(h, '', 'inicio', 'Inicio', Art.motif('cuenta'))) }) };
 // Cada sección tiene su color, en la cabecera y en los botones
 const SEC = { ranking: 'logros', amigos: 'logros', chat: 'chat', semana: 'semana', elegir: 'semana', retos: 'retos', reto: 'retos', retado: 'retos', progreso: 'progreso', avisos: 'progreso', panel: 'progreso', sugerir: 'progreso', perfil: 'progreso', practicar: 'vocabulario', practicando: 'vocabulario', libreta: 'vocabulario', oir: 'listening', clase: 'clase', preparar: 'clase', dudas: 'clase', textos: 'clase', hablar: 'clase', nivel: 'gramatica', gramatica: 'gramatica', cafes: 'gramatica', ver: 'vocabulario', vocabulario: 'vocabulario', fallos: 'fallos', bloques: 'bloques', visita: 'bloques', phrasal: 'vocabulario', conectores: 'vocabulario', lazos: 'vocabulario', irregulares: 'vocabulario', verbos: 'vocabulario', examen: 'examen', lecturas: 'reading', lectura: 'reading', writing: 'writing', speaking: 'speaking', fijos: 'gramatica', ronda: 'gramatica', bloque: 'bloques', vocab: 'vocabulario', exam: 'examen' };
 function render(top) {
@@ -695,12 +703,12 @@ function render(top) {
   const w = VOC.find(t => t.id === view);
   app.innerHTML = t ? tema(t) : w ? palabras(w) : VIEWS[view]();
   // Dibujos de Málaga: la escena de la cabecera y el remate del final. Dentro de los ejercicios no hay ninguno
-  const sec = view === 'practica' ? '' : Escenas.has(view) ? view : document.documentElement.dataset.sec, hd = $('.top:not(.home)');
+  const sec = view === 'practica' || view === 'ranking' ? '' : Escenas.has(view) ? view : document.documentElement.dataset.sec, hd = $('.top:not(.home)');
   if (view === 'practica' ? S?.done : sec && sec !== 'bloques') {
     const v = S?.done ? total() : null, k = S?.done ? (v === null || v >= .5 ? v >= .8 ? 'bien' : 'medio' : 'flojo') : sec;
     Escenas.enter(S?.done ? k + S.id : k); hd?.insertAdjacentHTML('afterend', Escenas.scene(k)); if (!S?.done && !$('.vacio') && !TABS.some(t => t[0] === view)) app.insertAdjacentHTML('beforeend', Escenas.foot(document.documentElement.dataset.sec || k));
   } else if (view === 'visita') { const w = Mapa.where(); if (w && (!w.stage || w.stage > 4)) { Escenas.enter(w.place); hd?.insertAdjacentHTML('afterend', Escenas.scene(w.place)); } }
-  else if (view !== 'practica') { Escenas.enter(view); if (view === 'bloques') app.insertAdjacentHTML('beforeend', Escenas.foot('bloques')); }
+  else if (view !== 'practica' && view !== 'ranking') { Escenas.enter(view); if (view === 'bloques') app.insertAdjacentHTML('beforeend', Escenas.foot('bloques')); }
   Panel.vote(view); if (!busy()) app.insertAdjacentHTML('beforeend', tabBar());
   if (top) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
   if (S) keep(); autosave();
@@ -714,7 +722,7 @@ function route() {
   if (v !== 'visita') Mapa.stop();
   if (v !== 'practica' && S) { Exam.stop(); Sound.stop(); Sound.stopRecording(); keep(); S = null; }
   if (v === 'inicio') reviewLv = null;
-  clearInterval(tick); view = v; msg = ''; Chat.leave(); Clase.leave(); Profe.leave(v); Practicar.leave(v); Libreta.leave(v); Retos.leave(v); Amigos.leave(v); Avisos.leave(); if (['inicio', 'yo', 'logros', 'ranking'].includes(v)) Logros.tell(award()); Panel.leave(v); render(true); Instalar.enter(v); Uso.see(TOPICS.some(t => t.id === v) ? 'teoria' : VOC.some(t => t.id === v) ? 'listas' : v);
+  clearInterval(tick); view = v; msg = ''; Chat.leave(); Clase.leave(); Profe.leave(v); Practicar.leave(v); Libreta.leave(v); Retos.leave(v); Amigos.leave(v); Avisos.leave(); if (['inicio', 'yo', 'logros', 'ranking'].includes(v)) Logros.tell(award()); Panel.leave(v); render(true); Instalar.enter(v); if (v === 'inicio') Liga.mira(); Uso.see(TOPICS.some(t => t.id === v) ? 'teoria' : VOC.some(t => t.id === v) ? 'listas' : v);
 }
 function go(v) { if (location.hash.slice(1) === v) route(); else location.hash = v; }
 const refresh = () => { const y = scrollY; render(); scrollTo(0, y); };
@@ -779,7 +787,7 @@ const A = {
   over(v, n) { S.over[n] = true; if (S.done) { st().review[S.steps[n].id] = { step: 0, due: null, at: Date.now() }; saveMarks(); } refresh(); },
   async copy(v) { try { await navigator.clipboard.writeText(S.ans[v]); msg = 'Texto copiado.'; } catch { msg = 'No he podido copiar. Selecciona el texto a mano.'; } refresh(); }
 };
-Object.assign(A, Exam.actions, Clase.actions, Profe.actions, Chat.actions, Practicar.actions, Libreta.actions, Retos.actions, Amigos.actions, Avisos.actions, Panel.actions, Instalar.actions, Recordar.actions, Mapa.actions, Phrasal.actions, Conectores.actions, Irregulares.actions);
+Object.assign(A, Exam.actions, Clase.actions, Profe.actions, Chat.actions, Practicar.actions, Libreta.actions, Retos.actions, Amigos.actions, Liga.actions, Avisos.actions, Panel.actions, Instalar.actions, Recordar.actions, Mapa.actions, Phrasal.actions, Conectores.actions, Irregulares.actions);
 Clase.init({ head, glass, mix: shuffle, levels: LEVELS, arrow: ARROW, level, complete, goal, learnt, render, refresh, note, topics: () => TOPICS, themes: () => VOC.filter(t => !t.pv), add: x => { byId[x.id] = x; },
   draw: (items, n) => pickFrom(items, n), start: ids => start('clase', ['grammar'], { ids }), go, ears: () => EARS, say(t) { msg = t; refresh(); }, ear: id => byId[id], pickEar: (lv, not) => pickFrom(EARS.filter(x => x.level === lv && x.id !== not), 1)[0] || pickFrom(EARS.filter(x => x.id !== not), 1)[0] });
 Profe.init({ head, mix: shuffle, arrow: ARROW, render, refresh, go, note, view: () => view, say(t) { msg = t; refresh(); }, item: id => byId[id], add: x => { byId[x.id] = x; }, theme: id => VOC.find(t => t.id === id),
@@ -803,6 +811,7 @@ const words = {
 Libreta.init(words); Practicar.init(words);
 Retos.init({ ...words, arrow: ARROW, topics: () => TOPICS, item: id => byId[id], setLevel(v) { st().vlevel = v; Store.save(); },
   mark(id, ok, typed) { if (typed && ok) st().voc[id] = 1; mapApi.mark(id, ok); } });
+Liga.init({ head, refresh, go, arrow: ARROW, view: () => view, cats: () => LOG.categories });
 Amigos.init({ head, refresh, arrow: ARROW, view: () => view, say: words.say, cats: () => LOG.categories, face: () => Art.rank(st().cat || 0) });
 Avisos.init({ head, refresh, view: () => view }); Panel.init({ head, tabHead, refresh, go, view: () => view, level: flevel,
   // Para el panel: el nombre de cada tema, sitio, examen, texto o audio, y el enunciado de una pregunta con su respuesta
@@ -824,7 +833,7 @@ Exam.init({ shuffle, opts, recorder, refresh, say, item: id => byId[id], play: (
 const mapApi = { head, letras, arrow: ARROW, mix: shuffle, skills, quiz, go, count, render: top => { if (view === 'visita') render(top); },
   keep: (t, q, text) => Clase.keepText(t, q, text),
   mark(id, ok) { Logros.hit(ok); touch(id); schedule(id, ok); if (byId[id].kind === 'vocab') remember(id, ok); Progreso.answer(byId[id], ok ? 1 : 0); count('ejercicios'); Store.save(); },
-  done(v) { Uso.end(v.uso || 'calle'); Progreso.lio(v); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
+  done(v) { Uso.end(v.uso || 'calle'); Progreso.lio(v); if (!v.end) Liga.lio(v.key); Liga.hit(`lio.${v.place}.${v.what}`, v.a0 === 0, true); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
 // Una palabra soltada en su sitio (arrastrar.js)
 document.addEventListener('soltar', e => { if (view !== 'practica' || step()?.k !== 'order' || S.shown) return; const { w, at } = e.detail, l = (S.ans[S.i] || []).filter(x => x !== w); if (at !== null) l.splice(at, 0, w); S.ans[S.i] = l; refresh(); });
 // Si la app se quedó abierta de ayer, al volver a ella también cuenta hoy
@@ -902,6 +911,6 @@ document.addEventListener('toggle', e => { if (e.target.dataset?.five) fiveOpen 
   if (Retos.link() || Amigos.link()) S = null;
   ['#retos', '#amigos'].includes(location.hash) ? route() : S ? go('practica') : midway ? go('visita') : route();
   Avisos.send();
-  Account.start(top => ['cuenta', 'ranking'].includes(view) && render(top), () => view !== 'practica' && refresh());
+  Account.start(top => ['cuenta', 'ranking'].includes(view) && render(top), () => { if (view !== 'practica') refresh(); if (view === 'inicio') Liga.mira(); });
 })();
 }

@@ -91,7 +91,8 @@ var ACCIONES = {
     var yo = conSesion_(d).user, l = tabla_('Usuarios').rows.map(function (r) { return { user: r.user, logros: Number(r.logros) || 0, cat: Number(r.cat) || 0, yo: r.user === yo }; });
     l.sort(function (a, b) { return b.logros - a.logros || (a.user < b.user ? -1 : 1); });
     l.forEach(function (x, i) { x.pos = i && l[i - 1].logros === x.logros ? l[i - 1].pos : i + 1; });
-    return { top: l.slice(0, 7), yo: l.filter(function (x) { return x.yo; })[0], total: l.length };
+    var liga = liga_(yo), out = { top: l.slice(0, 7), yo: l.filter(function (x) { return x.yo; })[0], total: l.length };
+    for (var k in liga) out[k] = liga[k]; return out;
   },
   // «Esto está mal». Van a la pestaña Avisos, que se crea sola con el primero
   report: function (d) {
@@ -270,6 +271,31 @@ function conSesion_(d) {
   return r;
 }
 function cerrar_(cual) { var t = tabla_('Sesiones'); t.rows.filter(cual).reverse().forEach(function (s) { t.sheet.deleteRow(s.row); }); }
+
+/* ---------- rankings de la semana y de la racha ----------
+   Cada semana (número de lunes desde 1970, hora de Madrid) se premia una cosa, en este orden. La app usa la misma cuenta en liga.js.
+   Sale todo del progreso guardado: no hay hoja aparte ni nada que cerrar el domingo. Solo se mandan números, nunca qué ha hecho cada uno */
+var LIGA = ['currante', 'oreja', 'constante', 'remontada', 'callejero'], LIGA_1 = 2974;
+function premio_(w) { return LIGA[(((w - LIGA_1) % 5) + 5) % 5]; }
+function diaDe_(s) { var x = String(s).split('-'); return Math.floor(Date.UTC(x[0], x[1] - 1, x[2]) / 864e5); }
+function cuenta_(p, w, hoy) {
+  var c = function (s, k) { return Math.min(5000, Object.keys(obj_(obj_(obj_(p.liga)[s])[k])).length); }, son = {}, racha = 0, a = c(w, 'a');
+  Object.keys(obj_(p.days)).forEach(function (k) { var d = diaDe_(k); if (d <= hoy) son[d] = 1; });
+  for (var i = son[hoy] ? hoy : hoy - 1; son[i]; i--) racha++;
+  var n = { currante: a, oreja: c(w, 'o'), constante: Object.keys(son).filter(function (d) { return Math.floor((Number(d) + 3) / 7) === w; }).length, remontada: Math.max(0, a - c(w - 1, 'a')), callejero: c(w, 'l') }[premio_(w)];
+  return { n: n, a: a, racha: racha };
+}
+function liga_(yo) {
+  var hoy = diaDe_(Utilities.formatDate(new Date(), 'Europe/Madrid', 'yyyy-MM-dd')), w = Math.floor((hoy + 3) / 7), son = {}, ant = [];
+  siHay_('Amigos').forEach(function (r) { if (r.a === yo) son['_' + r.b] = 1; if (r.b === yo) son['_' + r.a] = 1; });
+  var gente = tabla_('Usuarios').rows.map(function (r) {
+    var p = leer_(r), x = cuenta_(p, w, hoy), y = w > LIGA_1 ? cuenta_(p, w - 1, hoy) : { n: 0 };
+    if (y.n > 0) ant.push({ user: r.user, n: y.n, a: y.a });
+    return { user: r.user, logros: Number(r.logros) || 0, cat: Number(r.cat) || 0, n: x.n, a: x.a, racha: x.racha, yo: r.user === yo, am: !!son['_' + r.user] };
+  });
+  ant.sort(function (a, b) { return b.n - a.n || b.a - a.a; });
+  return { w: w, gente: gente, antes: { premio: premio_(w - 1), n: ant.length ? ant[0].n : 0, gana: ant.filter(function (x) { return x.n === ant[0].n && x.a === ant[0].a; }).map(function (x) { return x.user; }) } };
+}
 
 /* ---------- panel ---------- */
 function soloDev_(d) { if (conSesion_(d).user !== DEV) throw fallo_('Esto no es para tu cuenta.'); }

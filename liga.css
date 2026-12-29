@@ -1,0 +1,34 @@
+/* Rankings (liga.js): la cuenta con tiza en la barra. Usa .puesto y .rgdia de las otras hojas. Los colores son los mismos de día y de noche */
+@font-face{font-family:Tiza;src:url(tiza.woff2) format("woff2");font-display:swap}
+.tz{font-family:Tiza,"Lilita One",cursive;font-weight:400;color:#fbf8ee;-webkit-mask:url(tiza.webp) 0 0/128px;mask:url(tiza.webp) 0 0/128px}
+.lgbarra,.lgcard{background:#59402e url(barra.webp) 50% 0/360px}
+.lgcard{display:flex;gap:10px;align-items:center;width:100%;height:50px;margin-top:4px;padding:0 14px;border:0;border-radius:12px;box-shadow:inset 0 -4px 0 #3c2a1c;text-align:left}
+.lgcard .tz{flex:1;min-width:0;font-size:25px;line-height:44px;padding-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lgcard .arr{flex:none;stroke:#fbf8ee}
+.lgmuro{position:relative;height:160px;padding:0;background:#efe2bf;overflow:hidden}.lgmuro .lgbod{position:absolute;left:50%;bottom:0;margin-left:-800px}
+.lgmuro .in{position:relative;padding-top:env(safe-area-inset-top,0px)}.lgmuro .back{padding:0 14px 0 10px;border-radius:0 0 12px 12px;background:#efe2bf;color:#20262c;min-height:44px}
+.top.lgmuro{height:calc(176px + env(safe-area-inset-top,0px))}
+.lgtapa{position:absolute;left:0;right:0;bottom:30px;display:grid;justify-items:center}.lgtapa .tz{font-size:36px;line-height:1.1;margin:0}
+.lgch{font:700 16px/1.2 Overpass,sans-serif;letter-spacing:.5px;color:#20262c;background:#fbf7ea;border:2px solid #20262c;border-radius:8px;box-shadow:inset 0 0 0 2px #fbf7ea,inset 0 0 0 3px #20262c;padding:9px 14px 6px;margin:0}
+.lgtapa .lgch{text-transform:uppercase;letter-spacing:1px;max-width:min(300px,86vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgtapa .lgch::first-letter{color:#c22a22}
+.lgbarra{box-shadow:inset 0 9px 10px -6px #0008;padding:16px 0 26px;color:#fbf8ee}.lgbarra p{margin:0}.lgbarra p.tz{font-size:22px;line-height:1.3}
+.lgchs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lgchs .lgch{min-height:46px;border-radius:23px;padding:3px 0 0}.lgchs [aria-pressed=true]{background:#b3221f;color:#fff;box-shadow:inset 0 0 0 2px #b3221f,inset 0 0 0 3px #fff}
+.lgcab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;margin-top:14px}.lgcab h2{font-size:33px;line-height:1.25;margin:0}
+.lgq{display:flex;gap:4px;margin-right:-8px}.lgq button{background:none;border:0;min-height:46px;padding:0 8px;display:grid;align-content:center;opacity:.8}.lgq .tz{font-size:23px;line-height:1.3}.lgq button[aria-pressed=true]{opacity:1}
+.lgray{display:block;width:0;min-width:100%;height:8px}.lgray path,.lgpal path,.lgcer path{fill:none;stroke:#fbf8ee;stroke-width:2.6;stroke-linecap:round}.lgq .lgray path,.lgcer path{stroke:#ffd96b;stroke-width:3}.lgq [aria-pressed=false] .lgray{visibility:hidden}
+.lgray,.lgpal,.lgcer{-webkit-mask:url(tiza.webp) 0 0/128px;mask:url(tiza.webp) 0 0/128px}
+.lgl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:20px}.lgl li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center}.lgl .hueco{display:block;text-align:center;font-size:26px;line-height:1}
+.lgl .me{margin:8px 0}.lgn{display:flex;align-items:center;min-width:0}.lgn .tz{font-size:29px;line-height:1.25;overflow-wrap:anywhere;min-width:0}.lgn i{font-style:normal}
+.lgb{flex:none}.lgb svg{display:block;width:19px;height:29px;margin-left:8px}.lgpal{grid-column:1;height:24px;max-width:100%}.lgcat{grid-column:1;font-size:16px;line-height:1.35}
+.lgv{grid-column:2;grid-row:1/3;text-align:right}.lgv b{display:block;font-weight:400;font-size:40px;line-height:1.05}.lgv small{display:block;font-size:18px;line-height:1.3}
+.lgcer{position:absolute;left:-13px;top:-11px;width:calc(100% + 26px);height:calc(100% + 22px);pointer-events:none}.lgcer path{vector-effect:non-scaling-stroke}
+.lgbarra .puesto{margin-top:10px}.lgbarra .puesto b{font-weight:400;font-size:30px}.lgbarra .lgtr{margin-top:22px}.lgbarra .btn{margin-top:16px}
+.lgazul{height:37px;border-top:3px solid #3c2a1c;background:url(azulejo.svg) 50% 0/34px 34px repeat-x}
+.lgant{display:flex;align-items:center;gap:12px;margin:0}.lgant svg{width:26px;height:39px;flex:none}
+.lgsig{border-radius:16px!important}.lgant+.lgsig{margin-top:14px}.lgsig ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.rgdia.lgdia{padding:0;background:#59402e;text-align:left}.rgdia.lgdia[open]{display:flex;flex-direction:column;align-items:stretch}
+.lgdia .lgmuro{height:236px;flex:none}.lgdia .lgtapa{bottom:22px}.lgdia .lgbarra{position:relative;flex:1 0 auto;display:flex;flex-direction:column;padding:16px 0 0}
+.lgcol{flex:1;display:flex;flex-direction:column;width:100%;max-width:440px;margin:0 auto;padding:0 22px 20px}.lgdia h2.tz{font:400 36px/1.2 Tiza,"Lilita One",cursive;text-align:center;color:#fbf8ee;overflow-wrap:anywhere}.lgcol>.lgray{width:230px;min-width:0;margin:0 auto}
+.lgbarra .lgc{text-align:center;margin:8px 0 14px}.lgbarra p.lgam{color:#ffd96b;font-size:25px;margin-top:10px}
+.lgcu{display:flex;align-items:end;gap:20px}.lgcu ul{flex:1;min-width:0;list-style:none;margin:0;padding:0;font-size:28px;line-height:1.35}.lgcu li{display:flex;gap:12px}.lgcu li span{flex:1;min-width:0;overflow-wrap:anywhere}.lgcu b{font-weight:400}.lgvaso{width:58px;height:75px;flex:none}
+.lgpie{margin-top:auto;padding-top:20px;display:grid;justify-items:center;gap:4px}.lgpie .btn{width:100%;margin:0}
+.lgant span{min-width:0;overflow-wrap:anywhere}.lgn b{display:flex;gap:7px}.lgn b span{min-width:0}

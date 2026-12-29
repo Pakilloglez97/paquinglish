@@ -98,7 +98,7 @@ window.Practicar = (() => {
     const same = api.themes().flatMap(t => t.items).filter(y => y.es === x.es).map(y => y.term.replace(/[{}|]/g, ''));
     return Check.matches(R.text, [x.term.replace(/[{}|]/g, ''), ...x.a, ...same]) || bare(R.text) === bare(x.term);
   }
-  function mark(x, ok, typed) { R.marks.push({ x, ok }); api.answer(x.id, ok, typed); }
+  function mark(x, ok, typed) { const s = cur(); R.marks.push({ x, ok }); if (s.k !== 'tarjetas' && !s.over) Liga.hit(x.id, ok, s.k === 'escuchar'); api.answer(x.id, ok, typed); }
   // Se apunta al pasar a la siguiente, por si antes dices que tu respuesta también valía
   function commit() { const s = R && !R.done && cur(); if (s?.shown && !s.saved) { s.saved = true; mark(s.x, right(s), s.k === 'escribir' || !!s.type); } }
   function next() {

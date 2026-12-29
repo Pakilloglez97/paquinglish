@@ -36,7 +36,7 @@
     const r = await call('load', { token: me.token }); email = r.email; if (me) setMe({ user: me.user, token: me.token, dev: r.dev }); // dev: solo en la cuenta del panel
     join(r.progress ? JSON.parse(r.progress) : null); ready = true; push().catch(() => {}); Amigos.mira();
   }
-  function enter(r) { ready = false; clearTimeout(timer); setMe({ user: r.user, token: r.token }); rank = null; asked = 0; if (r.recovery) recovery = r.recovery; }
+  function enter(r) { ready = false; clearTimeout(timer); setMe({ user: r.user, token: r.token }); if (r.recovery) recovery = r.recovery; }
   // El progreso llega después: la pantalla no lo espera
   async function signed(r) { enter(r); pull().then(soft).catch(() => {}); }
   Store.onSave = () => { if (!url || !me) return; clearTimeout(timer); timer = setTimeout(() => sync().catch(() => {}), 2500); };
@@ -84,7 +84,7 @@
   const to = (m, t) => `<button class="link" data-k="modo" data-v="${m}">${t}</button>`;
   const V = {
     entrar: () => ['Entrar', F('entrar', U() + P(), 'Entrar') + to('crear', 'Crear una cuenta') + to('codigo', 'He olvidado la contraseña')],
-    crear: () => ['Crear cuenta', F('crear', U() + '<p class="soft">El usuario se verá en el ranking. La app cuenta qué usas, cuándo, a qué hora y cuánto rato, dónde lo dejas y qué preguntas fallas, y tus votos. Quien la hace lo ve con tu usuario, para mejorarla. Lo que escribes en los ejercicios no sale ahí.</p>' + P2() + inp('email', 'Correo, opcional. Solo para recuperar la cuenta', 'type="email" autocomplete="email"'), 'Crear cuenta') + to('entrar', 'Ya tengo cuenta')],
+    crear: () => ['Crear cuenta', F('crear', U() + '<p class="soft">Los demás verán en el ranking tu usuario, tus aciertos de la semana, tus días seguidos y tus logros. La app cuenta qué usas, cuándo, a qué hora y cuánto rato, dónde lo dejas y qué preguntas fallas, y tus votos. Quien la hace lo ve con tu usuario, para mejorarla. Lo que escribes en los ejercicios no sale ahí.</p>' + P2() + inp('email', 'Correo, opcional. Solo para recuperar la cuenta', 'type="email" autocomplete="email"'), 'Crear cuenta') + to('entrar', 'Ya tengo cuenta')],
     codigo: () => ['Recuperar la cuenta', '<p>Usa el código que te dimos al crear la cuenta.</p>' + F('codigo', U() + inp('code', 'Código de recuperación', 'type="text" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"') + P2(), 'Cambiar contraseña') + to('pedir', 'No tengo el código, envíame uno al correo') + to('entrar', 'Volver a entrar')],
     pedir: () => ['Recuperar por correo', '<p>Solo funciona si añadiste y confirmaste un correo.</p>' + F('pedir', U(), 'Enviarme un código') + to('codigo', 'Usar el código de recuperación')],
     correo: () => ['Recuperar por correo', F('correo', U() + C6() + P2(), 'Cambiar contraseña') + to('pedir', 'Pedir otro código')],
@@ -94,20 +94,10 @@
     cuenta: () => [esc(me.user), recovery ? `<div class="stack"><h2>Guarda este código</h2><p>Es la forma de entrar si olvidas la contraseña. <b>No volverá a salir.</b> Si tenías otro, ya no vale.</p><p class="reccode">${esc(recovery)}</p><button class="btn alt" data-k="copiar">Copiar</button><button class="btn" data-k="guardado">Ya lo he guardado</button></div>`
       : `<p>Tu progreso se guarda en la cuenta. La app cuenta qué usas, cuándo, a qué hora y cuánto rato, dónde lo dejas y qué preguntas fallas, y tus votos. Quien la hace lo ve con tu usuario, para mejorarla. Lo que escribes en los ejercicios no sale ahí.</p>${sending ? '<p>Enviando un código a tu correo…</p>' : pend ? `<h2>Confirma tu correo</h2><p>Te hemos enviado un código. Caduca en 15 minutos.</p>${F('confirmar', C6(), 'Confirmar')}` : `<p>Correo para recuperarla: <b>${email ? esc(email) : 'ninguno'}</b></p>`}${sending ? '' : to('email', email || pend ? 'Cambiar el correo' : 'Añadir un correo')}${Encuesta.link()}${to('nuevo', 'Sacar un código de recuperación nuevo')}<button class="btn alt" data-k="salir" ${busy ? 'disabled' : ''}>Cerrar sesión</button>${to('borrar', 'Borrar la cuenta')}`]
   };
-  let rank = null, asked = 0;
-  function ranking(cats) {
-    if (!me) return '<p>Entra en tu cuenta para ver el ranking.</p><button class="btn alt" data-a="go" data-v="cuenta">Entrar</button>';
-    if (Date.now() - asked > 3e4) { asked = Date.now(); sync().then(() => call('ranking', { token: me.token })).then(r => { rank = r; redraw(); }).catch(() => { rank = rank || 'mal'; redraw(); }); }
-    if (!rank) return '<p>Cargando…</p>'; if (rank === 'mal') return '<p>No se ha podido cargar. Prueba más tarde.</p>';
-    const li = x => `<li class="${x.yo ? 'me' : ''}"><i>${x.pos}</i><b>${esc(x.user)}<small><span class="mini">${Art.rank(x.cat)}</span>${esc(cats[x.cat].name)}</small></b><small>${x.logros} ${x.logros === 1 ? 'logro' : 'logros'}</small></li>`;
-    // Fuera de los primeros, tu puesto entre todos. Un Code.gs anterior no manda el total: entonces va solo el puesto
-    const out = !rank.top.some(x => x.yo) && `<p class="puesto">Vas en el puesto <b>${rank.yo.pos}</b>${rank.total ? ` de <b>${rank.total}</b>` : ''}.</p>`;
-    return `${out || ''}<ol class="cats">${rank.top.map(li).join('')}${!out ? '' : (rank.yo.pos > rank.top.length + 1 ? '<li class="hueco" aria-hidden="true">···</li>' : '') + li(rank.yo)}</ol>`;
-  }
   window.Account = {
     get dev() { return me?.dev; }, set dev(n) { if (me) setMe({ ...me, dev: n }); }, // sugerencias sin leer; sin definir, no hay panel
     panel: (action, d) => call(action, { token: me.token, ...d }),
-    ranking, report: items => call('report', { token: me.token, items }),
+    get ready() { return ready; }, gente: () => sync().then(() => call('ranking', { token: me.token })), report: items => call('report', { token: me.token, items }),
     reto: d => call('reto', { token: me.token, ...d }),
     amigos: (action, d) => call(action, { token: me.token, ...d }),
     on: !!url, get user() { return me?.user; },

@@ -54,7 +54,7 @@ window.Mapa = (() => {
   const views = [
     () => { const q = what().q, a = V.a0, d = a !== undefined; return `<p class="soft">${esc(place().where)}. ${esc(place().go)}</p><p>${esc(who().desc)}</p><div class="chat">${[who().hello, ...what().d].map(line).join('')}</div><button class="btn alt" data-a="mhear">Escuchar otra vez</button>
 <h2 lang="en">${esc(q.q)}</h2><div class="opts" lang="en">${V.perm.map(o => `<button class="opt ${d ? (o === 0 ? 'good' : o === a ? 'bad' : '') : ''}" data-a="mq" data-v="${o}" ${d ? 'disabled' : ''}>${esc(q.opts[o])}</button>`).join('')}</div>
-${d ? `<div class="fb ${a === 0 ? 'ok' : ''}" role="status"><strong>${a === 0 ? 'Eso es.' : 'No era eso.'}</strong><p>${esc(q.why)}</p></div>${nextBtn('Contestarle')}` : ''}`; },
+${d ? `<div class="fb ${a === 0 ? 'ok' : ''}" role="status"><strong>${a === 0 ? 'Eso es.' + Liga.gano(`lio.${V.place}.${V.what}`) : 'No era eso.'}</strong><p>${esc(q.why)}</p></div>${nextBtn('Contestarle')}` : ''}`; },
     () => { const w = what(), t = twist(), one = V.a1 !== undefined, two = V.a2 !== undefined, turn = V.part === 1;
       return `<p>¿Qué le dices? Según lo que elijas, reacciona de una forma o de otra.</p><div class="chat">${line(w.d.at(-1))}${one ? answered(w.r, V.a1) : ''}${turn ? t.d.map(line).join('') : ''}${two ? answered(t.r, V.a2) : ''}</div>
 ${!one ? pickers(w.r) : !turn ? nextBtn('Seguir') : !two ? pickers(t.r) : nextBtn('Seguir')}`; },
@@ -65,7 +65,7 @@ ${V.model ? `<h3>Lo que podrías decirle</h3><p class="model" lang="en">${esc(k.
 ${V.sent ? `<p class="soft">${V.kept ? 'Tu mensaje se ha guardado en Mi clase, por si quieres enseñárselo a tu profesor.' : 'Compara tu mensaje con el ejemplo: fíjate en los pasados.'}</p>${nextBtn('Al reto final')}` : `<button class="btn" id="main" data-a="msend">Enviar</button><button class="link" data-a="mskip">Hoy no escribo</button>`}`; },
     () => { const q = V.quiz[V.i], a = V.qa[V.i], d = a !== undefined; return `<div class="talk">${Art.person(who().face)}<div class="bubble"><p>${V.i ? `Vas ${V.qa.filter(x => x === 0).length} de ${V.i}.` : `${who().name} se va ya. Para llevarte el recuerdo de este lío, ayúdale con tres cosas más.`}</p></div></div>
 <p class="soft">${V.i + 1} de ${V.quiz.length}. ${esc(q.from)}</p><p class="q" lang="en">${q.html}</p><div class="opts">${q.perm.map(o => `<button class="opt ${d ? (o === 0 ? 'good' : o === a ? 'bad' : '') : ''}" data-a="mquiz" data-v="${o}" ${d ? 'disabled' : ''}>${esc(q.opts[o])}</button>`).join('')}</div>
-${d ? `<div class="fb ${a === 0 ? 'ok' : ''}" role="status"><strong>${a === 0 ? 'Bien.' : 'No es esa. Va a Mis fallos.'}</strong><p>${esc(q.why)}</p></div>${nextBtn(V.i + 1 < V.quiz.length ? 'Siguiente' : 'Despedirte')}` : ''}`; },
+${d ? `<div class="fb ${a === 0 ? 'ok' : ''}" role="status"><strong>${a === 0 ? 'Bien.' + Liga.gano(q.id) : 'No es esa. Va a Mis fallos.'}</strong><p>${esc(q.why)}</p></div>${nextBtn(V.i + 1 < V.quiz.length ? 'Siguiente' : 'Despedirte')}` : ''}`; },
     () => { const e = V.end, [ic, nm] = what().gift; return `<div class="chat">${line(who().bye[e])}</div>
 <section class="prize ${e ? 'none' : ''}"><span aria-hidden="true">${e ? '👋' : ic}</span><div><h2>${e ? ['', 'Os habéis entendido a medias', 'Se va peor que vino'][e] : esc(nm)}</h2><p>${e ? 'Esta vez te quedas sin recuerdo. El lío volverá con otra persona.' : V.isnew ? 'Recuerdo nuevo para la estantería.' : 'Este ya lo tenías, pero la historia ha sido otra.'}</p></div></section>
 <button class="btn" data-a="msomewhere">Que me pase otra cosa</button><button class="btn alt" data-a="go" data-v="bloques">Volver al mapa</button>`; }
@@ -113,7 +113,7 @@ ${d ? `<div class="fb ${a === 0 ? 'ok' : ''}" role="status"><strong>${a === 0 ? 
   const actions = {
     mvisit(v) { begin(P.find(p => p.id === v)); }, msomewhere() { begin(anywhere()); },
     mline(v) { speak([v]); }, mhear() { speak([who().hello, ...what().d]); },
-    mq(v) { stop(); V.a0 = +v; V.pts.push(+v === 0 ? 1 : 0); show(); toEnd(); },
+    mq(v) { stop(); V.a0 = +v; V.pts.push(+v === 0 ? 1 : 0); Liga.hit(`lio.${V.place}.${V.what}`, +v === 0 ? 1 : 0, true); show(); toEnd(); },
     mpick(v) {
       stop(); const r = V.part ? twist().r : what().r; V[V.part ? 'a2' : 'a1'] = +v; V.pts.push(PTS[v]); show(); toEnd(); speak([r[v][1]]);
     },
@@ -138,7 +138,7 @@ ${d ? `<div class="fb ${a === 0 ? 'ok' : ''}" role="status"><strong>${a === 0 ? 
       msg = ''; V.sent = true; V.pts.push(1); V.kept = api.keep(what().title, what().write.q, V.text.trim()); show(); toEnd();
     },
     mskip() { stage(4); },
-    mquiz(v) { V.qa[V.i] = +v; V.pts.push(+v === 0 ? 1 : 0); Liga.hit(V.quiz[V.i].id, +v === 0); api.mark(V.quiz[V.i].id, +v === 0); show(); toEnd(); }
+    mquiz(v) { V.qa[V.i] = +v; V.pts.push(+v === 0 ? 1 : 0); Liga.hit(V.quiz[V.i].id, +v === 0 ? 1 : 0); api.mark(V.quiz[V.i].id, +v === 0); show(); toEnd(); }
   };
   document.addEventListener('input', e => { if (e.target.id === 'mtext' && V) { V.text = e.target.value; save(); } });
   return { map, visit, actions, stop, active: () => !!V, where: () => V && { place: V.place, stage: V.stage },

@@ -267,11 +267,18 @@ function schedule(id, right) {
   if (!right) R[id] = { step: 0, due: at, at };
   else if (isDue(id)) { if (!r.step) count('corregidos'); const n = r.step + 1; R[id] = { step: n, due: n < STEPS_BACK.length ? day(at + STEPS_BACK[n] * DAY) - DAY / 2 : null, at }; }
 }
-// Para el ranking de la semana. Lo que lleva varias preguntas cuenta una a una
-function ligar(s, a, v) {
-  const x = byId[s.id], n = k => (q, i) => Liga.hit(s.id + '#' + i, k === 'g' ? gapOk(q, a?.[i]) : heard(q, a?.[i]), k === 'o');
-  if (s.k === 'cloze') x.gaps.forEach(n('g')); else if (s.k === 'audios' || s.k === 'lectura') x.qs.forEach(n(s.k === 'audios' ? 'o' : ''));
-  else if (s.k === 'preguntas') x.qs.forEach((q, i) => Liga.hit(s.id + '#' + i, Exam.right(x, i, a?.[i]), !!x.clips)); else if (v !== null) Liga.hit(s.id, v >= .99, s.k === 'dictation');
+// Para el ranking de la semana: qué se ha acertado y cuántos puntos vale. Reconocer 1, escribir u ordenar 2, la frase entera 3. Lo que lleva varias preguntas cuenta una a una
+const VALE = { gap: 2, order: 2, fix: 3, transform: 3, translate: 3, combine: 3, kwt: 3, dictation: 3 }, vale = (x, q) => q ? x.ui ? x.ui === 'type' ? 2 : 1 : q.opts ? 1 : 2 : VALE[x.kind] || 1;
+function tantos(s, a, v) {
+  const x = byId[s.id], n = f => (q, i) => [s.id + '#' + i, f(q, i) ? vale(x, q) : 0, s.k === 'audios' || !!x.clips];
+  if (s.k === 'cloze') return x.gaps.map(n((g, i) => gapOk(g, a?.[i]))); if (s.k === 'audios' || s.k === 'lectura') return x.qs.map(n((q, i) => heard(q, a?.[i])));
+  if (s.k === 'preguntas') return x.qs.map(n((q, i) => Exam.right(x, i, a?.[i]))); return v === null ? [] : [[s.id, v >= .99 ? s.typed ? 2 : vale(x) : 0, s.k === 'dictation']];
+}
+// Lo apuntado antes de haber puntos: de un ejercicio, qué claves del ranking le tocan y cuánto valen. Nada de lo que valora uno mismo ni de lo escrito libre
+function valen(id) {
+  const x = byId[id], m = id.match(/^(.*)-(\d+)$/), g = m && byId[m[1]]?.gaps?.[m[2] - 1]; if (g) return [[m[1] + '#' + (m[2] - 1), vale(byId[m[1]], g)]];
+  if (!x || x.own || ['repeat', 'talk', 'mini', 'email', 'escrito', 'hablado', 'cloze', 'preguntas'].includes(x.kind)) return [];
+  return x.qs ? x.qs.map((q, i) => [id + '#' + i, vale(x, q)]) : [[id, x.kind === 'vocab' && st().voc[id] ? 2 : vale(x)]];
 }
 function finish() {
   clearInterval(tick); Exam.stop(); Sound.stop(); Sound.stopRecording();
@@ -286,7 +293,7 @@ function finish() {
   });
   const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1;
   S.steps.forEach((s, i) => { const v = score(i); if (v !== null && !isSelf(s.k)) Logros.hit(v >= .99); });
-  S.steps.forEach((s, i) => { if (!isSelf(s.k) && !S.over[i]) ligar(s, S.ans[i], score(i)); });
+  S.steps.forEach((s, i) => { if (!isSelf(s.k) && !S.over[i]) tantos(s, S.ans[i], score(i)).forEach(t => Liga.hit(...t)); });
   if (S.mode === 'cinco') { count('cinco'); Logros.five(S.steps.flatMap((s, i) => isSelf(s.k) || score(i) === null ? [] : [score(i)])); }
   if (S.mode === 'lectura') st().leidas[S.steps[0].id] = Math.max(st().leidas[S.steps[0].id] || 0, score(0));
   if (S.mode === 'oir') st().ears[S.steps[0].id] = Math.max(st().ears[S.steps[0].id] || 0, score(0));
@@ -607,14 +614,14 @@ const transcript = x => `<details><summary>Ver transcripción</summary><div clas
 const sayWhole = x => x.s ? `<div class="ex"><p lang="en">${x.gaps ? '<span lang="es">Escucha el texto entero</span>' : esc(x.s)}</p>${sayBtn(x.s, x.pack)}</div>` : '';
 const canOverride = k => ['gap', 'fix', 'transform', 'translate', 'combine'].includes(k);
 function feedback(i, brief) {
-  const s = S.steps[i], x = byId[s.id], v = score(i), a = S.ans[i];
-  if (s.k === 'lectura') return `<div class="fb ${v === 1 ? 'ok' : ''}"><strong>${x.qs.filter((q, n) => heard(q, a?.[n])).length} de ${x.qs.length} bien</strong><p>En el texto tienes marcado de dónde sale cada respuesta.</p></div>${readWords(x)}`;
-  if (s.k === 'audios') return `<div class="fb ${v === 1 ? 'ok' : ''}"><strong>${x.qs.filter((q, n) => heard(q, a?.[n])).length} de ${x.qs.length} bien</strong></div>${transcript(x)}`;
-  if (s.k === 'dictation') { const d = Check.diff(x.text, a); return `<div class="fb ${d.score === 1 ? 'ok' : ''}"><strong>${d.score === 1 ? 'Perfecto' : pct(d.score) + ' de las palabras'}</strong><p class="said" lang="en">${d.words.map(w => w.ok ? esc(w.w) : `<span class="miss">${esc(w.w)}</span>`).join(' ')}</p>${d.score < 1 ? '<p>Subrayado, lo que faltaba o era distinto.</p>' : ''}</div>`; }
-  if (s.k === 'cloze') return corrected(x, a || []) + sayWhole(x);
+  const s = S.steps[i], x = byId[s.id], v = score(i), a = S.ans[i], mas = brief || S.over[i] || isSelf(s.k) ? '' : Liga.mas(tantos(s, a, v));
+  if (s.k === 'lectura') return `<div class="fb ${v === 1 ? 'ok' : ''}"><strong>${x.qs.filter((q, n) => heard(q, a?.[n])).length} de ${x.qs.length} bien${mas}</strong><p>En el texto tienes marcado de dónde sale cada respuesta.</p></div>${readWords(x)}`;
+  if (s.k === 'audios') return `<div class="fb ${v === 1 ? 'ok' : ''}"><strong>${x.qs.filter((q, n) => heard(q, a?.[n])).length} de ${x.qs.length} bien${mas}</strong></div>${transcript(x)}`;
+  if (s.k === 'dictation') { const d = Check.diff(x.text, a); return `<div class="fb ${d.score === 1 ? 'ok' : ''}"><strong>${d.score === 1 ? 'Perfecto' : pct(d.score) + ' de las palabras'}${mas}</strong><p class="said" lang="en">${d.words.map(w => w.ok ? esc(w.w) : `<span class="miss">${esc(w.w)}</span>`).join(' ')}</p>${d.score < 1 ? '<p>Subrayado, lo que faltaba o era distinto.</p>' : ''}</div>`; }
+  if (s.k === 'cloze') return (mas && `<p>${mas}</p>`) + corrected(x, a || []) + sayWhole(x);
   const said = brief ? '' : ' ' + pickSay(v === 1 ? 'ok' : v ? 'half' : 'no', S.id + s.id);
   const box = h => brief ? `<div class="fb ${v === 1 ? 'ok' : ''}">${h}</div>` : `<div class="talk">${Art.rank(st().cat)}<div class="bubble fb ${v === 1 ? 'ok' : ''}">${h}</div></div>`;
-  return `${box(`<strong>${v === 1 ? 'Bien.' : v ? 'Tienes bien una mitad.' : 'No es esa.'}${said}</strong>${s.k === 'choice' || s.v === 'mean' || s.v === 'say' ? '' : `<p class="said" lang="en">${esc(s.v === 'again' ? Check.expand(x.again.a[0])[0] : solution(x))}</p>`}${sobra(s, x, a)}<p>${x.term ? `<b lang="en">${esc(x.term)}</b>: ${esc(x.es)}` : esc(x.why)}</p>${x.term && x.why ? `<p>${esc(x.why)}</p>` : ''}${x.theme ? `<div class="ex"><p lang="en">${esc(full(vsent(s, x)))}</p>${sayBtn(full(vsent(s, x)), x.pack)}</div>` : ''}${x.own1 ? sayWhole(x) : ''}${x.oops && !v ? `<p class="soft">Ojo: <s lang="en">${esc(x.oops.bad)}</s> <b lang="en">${esc(x.oops.good)}</b>. ${esc(x.oops.why)}</p>` : ''}`)}${!v && canOverride(s.k) && String(a || '').trim() ? `<button class="link" data-a="over" data-n="${i}">Mi respuesta también es correcta</button>` : ''}`;
+  return `${box(`<strong>${v === 1 ? 'Bien.' : v ? 'Tienes bien una mitad.' : 'No es esa.'}${said}${mas}</strong>${s.k === 'choice' || s.v === 'mean' || s.v === 'say' ? '' : `<p class="said" lang="en">${esc(s.v === 'again' ? Check.expand(x.again.a[0])[0] : solution(x))}</p>`}${sobra(s, x, a)}<p>${x.term ? `<b lang="en">${esc(x.term)}</b>: ${esc(x.es)}` : esc(x.why)}</p>${x.term && x.why ? `<p>${esc(x.why)}</p>` : ''}${x.theme ? `<div class="ex"><p lang="en">${esc(full(vsent(s, x)))}</p>${sayBtn(full(vsent(s, x)), x.pack)}</div>` : ''}${x.own1 ? sayWhole(x) : ''}${x.oops && !v ? `<p class="soft">Ojo: <s lang="en">${esc(x.oops.bad)}</s> <b lang="en">${esc(x.oops.good)}</b>. ${esc(x.oops.why)}</p>` : ''}`)}${!v && canOverride(s.k) && String(a || '').trim() ? `<button class="link" data-a="over" data-n="${i}">Mi respuesta también es correcta</button>` : ''}`;
 }
 const paras = (x, gap) => x.text.split('\n\n').map(p => `<p>${esc(p).replace(/\[\[(\d)\]\]/g, (_, n) => gap(n - 1))}</p>`).join('');
 function cloze(i, x, s) {
@@ -811,7 +818,7 @@ const words = {
 Libreta.init(words); Practicar.init(words);
 Retos.init({ ...words, arrow: ARROW, topics: () => TOPICS, item: id => byId[id], setLevel(v) { st().vlevel = v; Store.save(); },
   mark(id, ok, typed) { if (typed && ok) st().voc[id] = 1; mapApi.mark(id, ok); } });
-Liga.init({ head, refresh, go, arrow: ARROW, view: () => view, cats: () => LOG.categories });
+Liga.init({ head, refresh, go, arrow: ARROW, view: () => view, cats: () => LOG.categories, valen, palabra: k => { const x = byId[k.split('#')[0]]; return !!x && (x.kind === 'vocab' || !!x.scene || /^v-/.test(x.pack)); } });
 Amigos.init({ head, refresh, arrow: ARROW, view: () => view, say: words.say, cats: () => LOG.categories, face: () => Art.rank(st().cat || 0) });
 Avisos.init({ head, refresh, view: () => view }); Panel.init({ head, tabHead, refresh, go, view: () => view, level: flevel,
   // Para el panel: el nombre de cada tema, sitio, examen, texto o audio, y el enunciado de una pregunta con su respuesta
@@ -833,7 +840,7 @@ Exam.init({ shuffle, opts, recorder, refresh, say, item: id => byId[id], play: (
 const mapApi = { head, letras, arrow: ARROW, mix: shuffle, skills, quiz, go, count, render: top => { if (view === 'visita') render(top); },
   keep: (t, q, text) => Clase.keepText(t, q, text),
   mark(id, ok) { Logros.hit(ok); touch(id); schedule(id, ok); if (byId[id].kind === 'vocab') remember(id, ok); Progreso.answer(byId[id], ok ? 1 : 0); count('ejercicios'); Store.save(); },
-  done(v) { Uso.end(v.uso || 'calle'); Progreso.lio(v); if (!v.end) Liga.lio(v.key); Liga.hit(`lio.${v.place}.${v.what}`, v.a0 === 0, true); const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
+  done(v) { Uso.end(v.uso || 'calle'); Progreso.lio(v); if (!v.end) Liga.lio(v.key);  const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
 // Una palabra soltada en su sitio (arrastrar.js)
 document.addEventListener('soltar', e => { if (view !== 'practica' || step()?.k !== 'order' || S.shown) return; const { w, at } = e.detail, l = (S.ans[S.i] || []).filter(x => x !== w); if (at !== null) l.splice(at, 0, w); S.ans[S.i] = l; refresh(); });
 // Si la app se quedó abierta de ayer, al volver a ella también cuenta hoy

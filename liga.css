@@ -24,7 +24,7 @@
 .lgbarra .puesto{margin-top:10px}.lgbarra .puesto b{font-weight:400;font-size:30px}.lgbarra .lgtr{margin-top:22px}.lgbarra .btn{margin-top:16px}
 .lgazul{height:37px;border-top:3px solid #3c2a1c;background:url(azulejo.svg) 50% 0/34px 34px repeat-x}
 .lgant{display:flex;align-items:center;gap:12px;margin:0}.lgant svg{width:26px;height:39px;flex:none}
-.lgsig{border-radius:16px!important}.lgant+.lgsig{margin-top:14px}.lgsig ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.lgsig{border-radius:16px!important}.lgant+.lgsig{margin-top:14px}.lgsig ol,.lgsig ul{margin:0;padding-left:22px;display:grid;gap:8px}
 .rgdia.lgdia{padding:0;background:#59402e;text-align:left}.rgdia.lgdia[open]{display:flex;flex-direction:column;align-items:stretch}
 .lgdia .lgmuro{height:236px;flex:none}.lgdia .lgtapa{bottom:22px}.lgdia .lgbarra{position:relative;flex:1 0 auto;display:flex;flex-direction:column;padding:16px 0 0}
 .lgcol{flex:1;display:flex;flex-direction:column;width:100%;max-width:440px;margin:0 auto;padding:0 22px 20px}.lgdia h2.tz{font:400 36px/1.2 Tiza,"Lilita One",cursive;text-align:center;color:#fbf8ee;overflow-wrap:anywhere}.lgcol>.lgray{width:230px;min-width:0;margin:0 auto}
@@ -32,3 +32,4 @@
 .lgcu{display:flex;align-items:end;gap:20px}.lgcu ul{flex:1;min-width:0;list-style:none;margin:0;padding:0;font-size:28px;line-height:1.35}.lgcu li{display:flex;gap:12px}.lgcu li span{flex:1;min-width:0;overflow-wrap:anywhere}.lgcu b{font-weight:400}.lgvaso{width:58px;height:75px;flex:none}
 .lgpie{margin-top:auto;padding-top:20px;display:grid;justify-items:center;gap:4px}.lgpie .btn{width:100%;margin:0}
 .lgant span{min-width:0;overflow-wrap:anywhere}.lgn b{display:flex;gap:7px}.lgn b span{min-width:0}
+.lgmas{display:inline-block;margin-left:6px;padding:3px 9px 1px;border-radius:12px;background:#ffd21f;color:#10202f;font-weight:700;font-size:16px;line-height:1.3;position:relative}.lgoc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

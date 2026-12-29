@@ -98,7 +98,9 @@ window.Practicar = (() => {
     const same = api.themes().flatMap(t => t.items).filter(y => y.es === x.es).map(y => y.term.replace(/[{}|]/g, ''));
     return Check.matches(R.text, [x.term.replace(/[{}|]/g, ''), ...x.a, ...same]) || bare(R.text) === bare(x.term);
   }
-  function mark(x, ok, typed) { const s = cur(); R.marks.push({ x, ok }); if (s.k !== 'tarjetas' && !s.over) Liga.hit(x.id, ok, s.k === 'escuchar'); api.answer(x.id, ok, typed); }
+  // Puntos para el ranking: elegir 1, escribirla o montarla letra a letra 2
+  const tanto = (s, x, ok) => [x.id, s.k === 'tarjetas' || s.over ? null : ok ? s.k === 'escribir' || s.k === 'letras' || s.type ? 2 : 1 : 0, s.k === 'escuchar'];
+  function mark(x, ok, typed) { const s = cur(); R.marks.push({ x, ok }); Liga.hit(...tanto(s, x, ok)); api.answer(x.id, ok, typed); }
   // Se apunta al pasar a la siguiente, por si antes dices que tu respuesta también valía
   function commit() { const s = R && !R.done && cur(); if (s?.shown && !s.saved) { s.saved = true; mark(s.x, right(s), s.k === 'escribir' || !!s.type); } }
   function next() {
@@ -150,7 +152,7 @@ ${s.type ? `<p class="q" lang="en">${esc(x.q).replace('___', '<u>&emsp;&emsp;</u
   }
   function fb(s) {
     const ok = right(s), x = s.x, typed = s.k === 'escribir' || s.type;
-    return `${api.talk(`<strong>${ok ? 'Bien.' : 'No es esa.'} ${api.line(ok, R.seed + x.id)}</strong><p><b lang="en">${esc(x.term)}</b>: ${esc(x.es)}</p>${x.why ? `<p>${esc(x.why)}</p>` : ''}${ex(x)}`, ok)}${!ok && typed && R.text.trim() ? '<button class="link" data-a="pover">Mi respuesta también es correcta</button>' : ''}`;
+    return `${api.talk(`<strong>${ok ? 'Bien.' : 'No es esa.'} ${api.line(ok, R.seed + x.id)}${Liga.mas([tanto(s, x, ok)])}</strong><p><b lang="en">${esc(x.term)}</b>: ${esc(x.es)}</p>${x.why ? `<p>${esc(x.why)}</p>` : ''}${ex(x)}`, ok)}${!ok && typed && R.text.trim() ? '<button class="link" data-a="pover">Mi respuesta también es correcta</button>' : ''}`;
   }
   function ronda() {
     if (!R) return elegir(); if (R.done) return fin();

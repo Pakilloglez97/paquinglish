@@ -127,7 +127,7 @@ ${x.words.every(w => api.noted(w.term)) ? '<p class="soft" role="status">Están 
       if (j < 0) return bubble('loli', esc(m), m, i);
       const [a, w, b] = /^(.*?)\{(.+?)\}(.*)$/s.exec(m).slice(1).map(esc);
       if (j >= k) return bubble('loli', `${a}<mark class="${j === k ? 'cur' : ''}">${w}</mark>${b}`, '', i);
-      return bubble('loli', `${a}<s>${w}</s> <b>${esc(x.fixes[j].a[0])}</b>${b}`, fixed(x, i), i) + `<p class="aside ${s.a[j].ok ? 'ok' : ''}">${s.a[j].ok ? 'Bien corregido.' : `Tú: <span lang="en">${esc(s.a[j].v)}</span>.`} ${esc(x.fixes[j].why)}</p>`;
+      return bubble('loli', `${a}<s>${w}</s> <b>${esc(x.fixes[j].a[0])}</b>${b}`, fixed(x, i), i) + `<p class="aside ${s.a[j].ok ? 'ok' : ''}">${s.a[j].ok ? 'Bien corregido.' + Liga.gano(`${x.id}-${j + 1}`) : `Tú: <span lang="en">${esc(s.a[j].v)}</span>.`} ${esc(x.fixes[j].why)}</p>`;
     }).join('');
     if (!f) return `<div class="chat">${chat}${x.close.map(([w, t], i) => bubble(w, esc(t), t, n + i)).join('')}</div>${end(x, x.msgs.join(' ').replace(/[{}]/g, ''), s.a.map(a => a.v).join(' / '), x.fixes.map(f => f.a[0]).join(' / '))}`;
     const opts = [f.a[0], ...f.bad], order = [0, 1, 2].map(i => (i + k + +x.id.slice(-2)) % 3), pick = x.level === 'B1' || ask;
@@ -165,7 +165,7 @@ ${!s.done && !s.a.length && LEVELS.filter(l => of(l).length).length > 1 ? `<div 
   function finish(x, s) { if (s.a.length === 1 && !x.long) Uso.start('chat', x.level, x.id); Uso.end(Uso.token('chat', x.level, x.id)); s.done = 1; s.t = Date.now(); C().seen[x.id] = today(); C().n = (C().n || 0) + 1; if (x.who === 'loli' && s.a.every(a => a.ok)) Store.state.n.loli = (Store.state.n.loli || 0) + 1; kept = api.done().join(', '); }
   function answer(v) {
     const x = now(), s = open(x), n = s.a.length, ok = right(x, n, v); if (s.done) return;
-    s.a.push({ v, ok: ok ? 1 : 0 }); text = msg = ''; ask = false; Liga.hit(`${x.id}-${n + 1}`, ok); api.mark(`${x.id}-${n + 1}`, ok, x.fixes[n].topic);
+    s.a.push({ v, ok: ok ? 1 : 0 }); text = msg = ''; ask = false; Liga.hit(`${x.id}-${n + 1}`, ok ? 3 : 0); api.mark(`${x.id}-${n + 1}`, ok, x.fixes[n].topic);
     const last = s.a.length === x.fixes.length; if (s.a.length === 1 && !last) Uso.start('chat', x.level, x.id); if (last) finish(x, s); Store.save();
     show(last ? x.msgs.length : -1); speak([fixed(x, holes(x)[n]), ...(last ? x.close.map(c => c[1]) : [])], x);
   }

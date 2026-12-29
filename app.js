@@ -818,7 +818,7 @@ const words = {
 Libreta.init(words); Practicar.init(words);
 Retos.init({ ...words, arrow: ARROW, topics: () => TOPICS, item: id => byId[id], setLevel(v) { st().vlevel = v; Store.save(); },
   mark(id, ok, typed) { if (typed && ok) st().voc[id] = 1; mapApi.mark(id, ok); } });
-Liga.init({ head, refresh, go, arrow: ARROW, view: () => view, cats: () => LOG.categories, valen, palabra: k => { const x = byId[k.split('#')[0]]; return !!x && (x.kind === 'vocab' || !!x.scene || /^v-/.test(x.pack)); } });
+Liga.init({ head, refresh, go, arrow: ARROW, view: () => view, cats: () => LOG.categories, valen, tipo: k => { const x = byId[k.split('#')[0]]; return !x ? '' : x.kind === 'vocab' || x.scene || /^v-/.test(x.pack) ? 'v' : ['choice', 'gap', 'fix', 'transform', 'translate', 'combine', 'order', 'cloze', 'kwt'].includes(x.kind) ? 'g' : ''; } });
 Amigos.init({ head, refresh, arrow: ARROW, view: () => view, say: words.say, cats: () => LOG.categories, face: () => Art.rank(st().cat || 0) });
 Avisos.init({ head, refresh, view: () => view }); Panel.init({ head, tabHead, refresh, go, view: () => view, level: flevel,
   // Para el panel: el nombre de cada tema, sitio, examen, texto o audio, y el enunciado de una pregunta con su respuesta
@@ -840,7 +840,7 @@ Exam.init({ shuffle, opts, recorder, refresh, say, item: id => byId[id], play: (
 const mapApi = { head, letras, arrow: ARROW, mix: shuffle, skills, quiz, go, count, render: top => { if (view === 'visita') render(top); },
   keep: (t, q, text) => Clase.keepText(t, q, text),
   mark(id, ok) { Logros.hit(ok); touch(id); schedule(id, ok); if (byId[id].kind === 'vocab') remember(id, ok); Progreso.answer(byId[id], ok ? 1 : 0); count('ejercicios'); Store.save(); },
-  done(v) { Uso.end(v.uso || 'calle'); Progreso.lio(v); if (!v.end) Liga.lio(v.key);  const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
+  done(v) { Uso.end(v.uso || 'calle'); Progreso.lio(v);  const d = new Date(); st().days[`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`] = 1; count('lios'); Logros.tell(award()); Store.save(); } };
 // Una palabra soltada en su sitio (arrastrar.js)
 document.addEventListener('soltar', e => { if (view !== 'practica' || step()?.k !== 'order' || S.shown) return; const { w, at } = e.detail, l = (S.ans[S.i] || []).filter(x => x !== w); if (at !== null) l.splice(at, 0, w); S.ans[S.i] = l; refresh(); });
 // Si la app se quedó abierta de ayer, al volver a ella también cuenta hoy

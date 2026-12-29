@@ -275,15 +275,15 @@ function cerrar_(cual) { var t = tabla_('Sesiones'); t.rows.filter(cual).reverse
 /* ---------- rankings de la semana y de la racha ----------
    Cada semana (número de lunes desde 1970, hora de Madrid) se premia una cosa, en este orden. La app usa la misma cuenta en liga.js.
    Sale todo del progreso guardado: no hay hoja aparte ni nada que cerrar el domingo. Solo se mandan números, nunca qué ha hecho cada uno */
-var LIGA = ['currante', 'oreja', 'fino', 'dicc', 'callejero'], LIGA_1 = 2974;
+var LIGA = ['currante', 'fino', 'dicc', 'cate', 'oreja'], LIGA_1 = 2974;
 function premio_(w) { return LIGA[(((w - LIGA_1) % 5) + 5) % 5]; }
 function diaDe_(s) { var x = String(s).split('-'); return Math.floor(Date.UTC(x[0], x[1] - 1, x[2]) / 864e5); }
 function cuenta_(p, w, hoy) {
-  // Puntos: cada ejercicio vale de 1 a 3. Los líos valen 1
+  // Puntos: cada ejercicio vale de 1 a 3.
   var c = function (s, k) { var o = obj_(obj_(obj_(p.liga)[s])[k]), t = 0; if (s === LIGA_1 && k === 'a') return deAntes_(p, o); Object.keys(o).slice(0, 5000).forEach(function (i) { t += Math.max(1, Math.min(3, Math.floor(o[i]) || 1)); }); return t; }, son = {}, racha = 0, a = c(w, 'a');
   Object.keys(obj_(p.days)).forEach(function (k) { var d = diaDe_(k); if (d <= hoy) son[d] = 1; });
   for (var i = son[hoy] ? hoy : hoy - 1; son[i]; i--) racha++;
-  var n = { currante: a, oreja: c(w, 'o'), fino: fino_(obj_(obj_(p.liga)[w])), dicc: c(w, 'v'), callejero: c(w, 'l') }[premio_(w)];
+  var n = { currante: a, oreja: c(w, 'o'), fino: fino_(obj_(obj_(p.liga)[w])), dicc: c(w, 'v'), cate: c(w, 'g') }[premio_(w)];
   return { n: n, a: a, racha: racha };
 }
 /* Los primeros días de la primera semana, antes de que la app apuntara puntos. Es la misma cuenta que antes() en liga.js, para quien todavía no ha abierto la versión nueva.

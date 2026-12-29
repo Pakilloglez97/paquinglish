@@ -1,16 +1,16 @@
 /* Rankings: el de la semana, la racha y los logros, para todos o solo entre amigos. Pantalla #ranking, tarjeta en Hoy y aviso al abrir la app.
    Cada semana, de lunes a domingo, se premia una cosa distinta (PREMIOS, en el orden de LIGA en Code.gs). Quien gana lleva una biznaga junto a su nombre la semana siguiente.
    Todo va apuntado con tiza en la barra de una taberna: madera barra.webp, grano tiza.webp (máscara de .tz), letra tiza.woff2 (Caveat Brush, licencia OFL).
-   Store.state.liga = { semana: { a: { ejercicio: puntos }, o: lo mismo, solo de oído, l: { lío: 1 }, f: { ejercicio: 1 } lo fallado a la primera, solo la semana de El Fino, v: los puntos de vocabulario, solo la de El Diccionario } }, las tres últimas semanas. Cada ejercicio cuenta una vez por semana: reconocer 1 punto, escribir una palabra u ordenar 2, la frase entera 3. Si se acierta de dos maneras, la que más vale.
+   Store.state.liga = { semana: { a: { ejercicio: puntos }, o: lo mismo, solo de oído, f: { ejercicio: 1 } lo fallado a la primera, solo la semana de El Fino, v: los puntos de vocabulario, solo la de El Diccionario, g: los de gramática, solo la de El Catedrático } }, las tres últimas semanas. Cada ejercicio cuenta una vez por semana: reconocer 1 punto, escribir una palabra u ordenar 2, la frase entera 3. Si se acierta de dos maneras, la que más vale.
    No cuenta lo que valora uno mismo, ni «mi respuesta también es correcta», ni las palabras propias. Los días salen de Store.state.days: días practicando, no días entrando.
    El servidor manda los números de cada uno (gente) y quién ganó (antes); el orden se hace aquí. n.liga: última semana en que salió el aviso. */
 window.Liga = (() => {
   const PREMIOS = {
     currante: ['El Currante', 'quien más puntos haga. Repetir el mismo ejercicio no suma', 'punto', 'puntos'],
-    oreja: ['La Oreja de Oro', 'quien más puntos haga escuchando', 'punto', 'puntos'],
     fino: ['El Fino', 'quien más acierte a la primera, en porcentaje y con 50 preguntas o más', '% a la primera', '% a la primera'],
     dicc: ['El Diccionario', 'quien más puntos haga con palabras, phrasal verbs, conectores y verbos irregulares', 'punto', 'puntos'],
-    callejero: ['El Callejero', 'quien más líos resuelva en Sal a la calle', 'lío', 'líos']
+    cate: ['El Catedrático', 'quien más puntos haga en gramática', 'punto', 'puntos'],
+    oreja: ['La Oreja de Oro', 'quien más puntos haga escuchando', 'punto', 'puntos']
   }, ORDEN = Object.keys(PREMIOS), UNO = 2974, KEEP = 3, MIN = 50; // MIN: preguntas para entrar en El Fino, igual que en Code.gs. UNO: la primera semana, la del lunes 28 de diciembre de 2026
   const st = () => Store.state, esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = s => document.querySelector(s), size = o => Object.keys(o || {}).length, suma = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
   const LOCAL = 'paquinglish-liga', week = () => Uso.week(), premio = w => ORDEN[(((w - UNO) % 5) + 5) % 5], many = (n, p) => `${n} ${PREMIOS[p][n === 1 ? 2 : 3]}`;
@@ -23,7 +23,7 @@ window.Liga = (() => {
   }
   // Un acierto y sus puntos, 0 si está mal y null si no cuenta (lo que valora uno mismo). Lo guarda quien llama, con su Store.save
   const have = id => st().liga?.[week()]?.a?.[id] || 0, gana = {}, chapa = n => n > 0 && Account.on && Account.user ? ` <span class="lgmas" title="Puntos para el ranking"><span aria-hidden="true">+${n}</span><span class="lgoc">, ${n === 1 ? '1 punto' : n + ' puntos'}</span></span>` : '';
-  function hit(id, n, ear) { if (/^lib-/.test(id)) return; if (n === null) return; if (!n) { if (premio(week()) === 'fino' && !have(id)) put('f', id); return delete gana[id]; } gana[id] = Math.max(0, n - have(id)); put('a', id, n); if (ear) put('o', id, n); if (premio(week()) === 'dicc' && api.palabra(id)) put('v', id, n); }
+  function hit(id, n, ear) { if (/^lib-/.test(id)) return; if (n === null) return; if (!n) { if (premio(week()) === 'fino' && !have(id)) put('f', id); return delete gana[id]; } gana[id] = Math.max(0, n - have(id)); put('a', id, n); if (ear) put('o', id, n); const t = { dicc: 'v', cate: 'g' }[premio(week())]; if (t && api.tipo(id) === t) put(t, id, n); }
   // El «+2» al acertar: mas, antes de apuntarlo; gano, después. Si ya sumó esta semana no sale
   const mas = l => chapa(l.reduce((t, [id, n]) => t + (/^lib-/.test(id) ? 0 : Math.max(0, n - have(id))), 0)), gano = id => chapa(gana[id]);
   /* Los primeros días de la primera semana, antes de haber puntos. Salen de Store.state.semana, que apunta la última vez de cada ejercicio, y se cuentan con la misma regla para todos.
@@ -36,7 +36,6 @@ window.Liga = (() => {
     for (const [id, [t, ok]] of Object.entries(st().semana || {})) { const r = st().review[id]; if (t >= DESDE && t < HASTA && ok && !(r && r.step === 0 && Math.abs(r.at / 1e3 - t) < 2)) for (const [k, v] of api.valen(id)) sube(a, k, v); }
     if (n) { L[UNO] = s; Store.save(); }
   }
-  const lio = key => put('l', key);
   function merge(a = {}, b = {}) {
     const o = {}; for (const s of [a, b]) for (const w in s) for (const k in s[w]) { const d = (o[w] ??= {})[k] = { ...o[w][k] }; for (const x in s[w][k]) d[x] = Math.max(d[x] || 0, s[w][k][x]); }
     Object.keys(o).sort((x, y) => y - x).slice(KEEP).forEach(w => delete o[w]); return o;
@@ -47,7 +46,7 @@ window.Liga = (() => {
   function fino(w) { const { a = {}, f = {} } = st().liga?.[w] || {}, all = size({ ...a, ...f }); return [all < MIN ? 0 : Math.round(Object.keys(a).filter(k => !f[k]).length / all * 100), all]; }
   function num(w) {
     const s = st().liga || {}, n = (x, k) => suma(s[x]?.[k]);
-    return { currante: n(w, 'a'), oreja: n(w, 'o'), fino: fino(w)[0], dicc: n(w, 'v'), callejero: n(w, 'l') }[premio(w)];
+    return { currante: n(w, 'a'), oreja: n(w, 'o'), fino: fino(w)[0], dicc: n(w, 'v'), cate: n(w, 'g') }[premio(w)];
   }
   function mine() {
     const w = week(), d = days(), t = Uso.today(); let r = 0, i = d.has(t) ? t : t - 1; while (d.has(i)) { r++; i--; }
@@ -158,5 +157,5 @@ window.Liga = (() => {
     lgquien(v) { solo = v === 'amigos'; Store.local.set(LOCAL + '-amigos', solo || null); api.refresh(); }
   };
   document.addEventListener('visibilitychange', () => { if (!document.hidden && api && ['inicio', 'ranking'].includes(api.view())) mira(); });
-  return { init(a) { api = a; }, hit, mas, gano, lio, merge, mira, card, view, biz, actions, test: { antes, aviso, mine, premio, week, set: d => { data = d; }, lista, num } };
+  return { init(a) { api = a; }, hit, mas, gano, merge, mira, card, view, biz, actions, test: { antes, aviso, mine, premio, week, set: d => { data = d; }, lista, num } };
 })();

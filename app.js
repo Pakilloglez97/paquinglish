@@ -100,7 +100,8 @@ function levelOf(id) {
 // Mis fallos va por niveles: sale el tuyo, y se puede mirar otro sin cambiarlo. Al volver al inicio, otra vez el tuyo
 let reviewLv = null;
 const rlevel = () => reviewLv || flevel(), inLevel = (id, lv) => (levelOf(id) || flevel()) === lv, dueOf = lv => dueIds().filter(id => inLevel(id, lv));
-const comesBack = id => isDue(id) && Date.now() - st().review[id].at > DAY / 2; // en las rondas al azar, no el mismo rato
+// En las rondas al azar, no el mismo rato. Y si ya ha vuelto a salir y se quedó sin contestar (v), descansa 3 días: si no, saldría en todas
+const comesBack = id => { const r = st().review[id]; return isDue(id) && Date.now() - r.at > DAY / 2 && !(Date.now() - r.v < 3 * DAY); };
 // Primero los fallos que tocan (como mucho la mitad), luego los menos usados. No se repite hasta agotar el banco.
 // La mitad sale de los temas que ya has hecho, mientras les quede algo sin salir, y el resto de todo tu nivel
 function draw(k, n, topic, lv) {
@@ -114,12 +115,13 @@ function draw(k, n, topic, lv) {
 const RECENT = 200, turns = x => (st().used[x.id] || 0) + (recent.has(x.id) ? 1 : 0);
 let recent = new Set();
 function pickFrom(items, n) {
-  const all = shuffle(items), due = all.filter(x => comesBack(x.id)).slice(0, Math.ceil(n / 2));
+  const all = shuffle(items), due = all.filter(x => comesBack(x.id)).slice(0, Math.floor(n / 2 + Math.random())); // si solo se pide uno, la mitad de las veces
   const rest = all.filter(x => !due.includes(x)).sort((a, b) => turns(a) - turns(b));
   return shuffle([...due, ...rest.slice(0, n - due.length)]).map(x => x.id);
 }
 // Se apunta en cuanto lo ves, aunque dejes la práctica a medias
 function touch(id) {
+  if (isDue(id)) st().review[id].v = Date.now();
   st().used[id] = (st().used[id] || 0) + 1; recent.delete(id); recent.add(id);
   if (recent.size > RECENT) recent.delete(recent.values().next().value); st().recent = [...recent];
 }

@@ -418,6 +418,7 @@ function inicio() {
 <button class="five" data-a="cinco"><span><b>5 minutos</b><small>Lo que dura un café. Un poco de todo.</small></span>${Escenas.fondo('cinco')}</button>
 ${fiveLevel()}
 ${saved ? `<section class="resume sigue"><div><h3>Dejaste algo a medias</h3><button class="link" data-a="discard">Descartar</button></div><button class="btn" data-a="resume">Continuar</button></section>` : ''}
+${Panel.reply()}
 ${Novedades.card()}
 ${Liga.card()}
 ${Retos.card()}
@@ -542,6 +543,24 @@ function palabras(t) {
 ${t.talk?.length ? `<section class="rule"><h2>Ahora tú</h2><p class="soft">Contesta en voz alta o por escrito con palabras del tema.</p><div>${t.talk.map(k => `<details><summary lang="en">${esc(k.q)}</summary><div class="ex"><p class="model" lang="en">${esc(k.model)}</p>${sayBtn(k.model, t.pack)}</div></details>`).join('')}</div></section>` : ''}</div>${note()}`;
 }
 const full = x => x.q.replace('___', x.a[0]);
+// «¿Qué significa aquí?»: se marca el término entero, no solo lo que iría en el hueco («get used to», no «driving»; «as far as I know», no solo «far»)
+const SUELTAS = /^(a|an|the|to|be|of|in|on|at|for|with|it|is|and|or|as|i|you|do|not|no|my|your|his|her|by|from|that|so)$/, COMODIN = /^(sb|sth|someone|something|somebody|one's|oneself|etc)$/;
+const raiz = w => w.replace(/[’']/g, "'").replace(/(ies|ied|ying|ing|ed|es|'s|s|d|e|y)$/, ''), afin = (a, b) => a === b || (raiz(a).length > 1 && raiz(a) === raiz(b));
+function subraya(x) {
+  const [pre, post] = x.q.split('___'), gap = x.a[0], cut = s => s.match(/[A-Za-z’']+|[^A-Za-z’']+/g) || [], L = [...cut(pre).map(t => [t, 0]), ...cut(gap).map(t => [t, 1]), ...cut(post || '').map(t => [t, 0])];
+  const W = L.map(([t, g], i) => ({ i, g, w: /[A-Za-z]/.test(t) ? t.toLowerCase().replace(/’/g, "'") : '' })).filter(o => o.w), on = new Set();
+  let T = (x.term.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/’/g, "'").match(/[a-z']+/g) || []).filter(w => !COMODIN.test(w));
+  const first = W.findIndex(o => o.g), last = W.length - 1 - [...W].reverse().findIndex(o => o.g), far = k => k < first ? first - k : k > last ? k - last : 0;
+  let own = 0; for (const o of W) if (o.g) { const n = T.findIndex(t => afin(t, o.w)); if (n >= 0) { T.splice(n, 1); own++; } }
+  const all = T.length, take = (t, ok) => { const c = W.map((o, k) => ({ o, k })).filter(({ o, k }) => !o.g && !on.has(k) && afin(t, o.w) && far(k) <= 6 && ok(k)).sort((a, b) => far(a.k) - far(b.k))[0]; if (!c) return false; on.add(c.k); return true; };
+  T = T.filter(t => SUELTAS.test(t) || !take(t, () => true));
+  // Las palabras sueltas (to, a, of…) solo si van pegadas a algo ya marcado
+  for (let more = true; more;) { more = false; for (const t of [...T]) if (take(t, k => [k - 1, k + 1].some(n => on.has(n) || (W[n]?.g && (own || !all))) )) { T.splice(T.indexOf(t), 1); more = true; } }
+  if (/\b(your|one's)\b/.test(x.term)) W.forEach((o, k) => { if (!on.has(k) && /^(my|your|his|her|our|their|one's)$/.test(o.w) && [k - 1, k + 1].every(n => on.has(n) || (W[n]?.g && own))) on.add(k); }); // make up your mind: «make up my mind»
+  if (own || T.length || !all) W.forEach((o, k) => { if (o.g) on.add(k); }); // si el término está entero fuera del hueco, el hueco no se marca
+  const m = new Set([...on].map(k => W[k].i)); for (let i = 1; i < L.length - 1; i++) if (!m.has(i) && m.has(i - 1) && m.has(i + 1) && /^[\s&-]+$/.test(L[i][0])) m.add(i);
+  let h = ''; L.forEach(([t], i) => { h += (m.has(i) && !m.has(i - 1) ? '<mark>' : '') + esc(t) + (m.has(i) && !m.has(i + 1) ? '</mark>' : ''); }); return h;
+}
 function fallos() {
   const lv = rlevel(), now = dueOf(lv), later = Object.entries(st().review).filter(([id, r]) => byId[id] && r.due > Date.now() && inLevel(id, lv)).sort((a, b) => a[1].due - b[1].due), days = r => { const n = Math.max(1, Math.round((day(r.due) - day(Date.now())) / DAY)); return n === 1 ? 'mañana' : `en ${n} días`; };
   const item = id => { const x = byId[id], q = x.q && !x.title ? x.q : x.title || x.text || Check.expand(x.a[0])[0], ans = x.kind === 'choice' ? x.opts[x.a] : x.a && x.kind !== 'order' ? solution(x) : ''; return `<details><summary>${esc(q)}</summary><div class="stack"><p>${ans ? `Correcta: <b lang="en">${esc(ans)}</b>` : esc(TITLES[x.kind])}</p>${x.why ? `<p class="soft">${esc(x.why)}</p>` : ''}</div></details>`; };
@@ -638,7 +657,7 @@ function body(i) {
     case 'vocab': {
       const w = vsent(s, x), blank = esc(w.q).replace('___', '<u>&emsp;&emsp;</u>');
       if (x.type === 'phrasal' && x.sep && s.v === 'mean') return `<h2 lang="en">${esc(x.term)}</h2><p class="q" lang="en">${esc(full(x))}</p>${opts(s.m, s.p.filter(n => n < s.m.length), a, sh ? 0 : null)}`;
-      if (s.v === 'mean') return `<p class="q" lang="en">${esc(x.q).replace('___', `<mark>${esc(x.a[0])}</mark>`)}</p>${opts(s.m, s.p.filter(n => n < s.m.length), a, sh ? 0 : null)}`;
+      if (s.v === 'mean') return `<p class="q" lang="en">${subraya(x)}</p>${opts(s.m, s.p.filter(n => n < s.m.length), a, sh ? 0 : null)}`;
       if (s.v === 'say') return `<p class="q">${esc(x.say.q)}</p>${opts(x.say.opts, s.p, a, sh ? 0 : null)}`;
       return `<p class="q" lang="en">${blank}</p>${s.typed ? `<p>${esc(x.es)} <span class="soft">Empieza así: <span lang="en">${esc(hint(w.a[0]))}</span></span></p>${field()}` : opts(x.opts, s.p, a, sh ? 0 : null)}`;
     }

@@ -22,7 +22,7 @@
   /* ---------- progreso ---------- */
   // base: fecha de lo último que sabemos que hay en la cuenta. Si otro móvil ha guardado entre medias, el servidor lo devuelve, se junta y se guarda otra vez
   let nueva = false; // recién dada de alta en este móvil
-  let base = 0, line = Promise.resolve();
+  let base = 0, line = Promise.resolve(), replies = []; // replies: lo que te han contestado y no has leído
   function join(saved) { Store.adopt(me.user, saved); base = saved?.t || 0; Store.state.t = Math.max(Date.now(), base + 1); }
   async function send(n = 0) {
     clearTimeout(timer); if (!me) return; const t = Store.state.t, r = await call('save', { token: me.token, progress: JSON.stringify(Store.state), base });
@@ -33,10 +33,10 @@
   // Hasta haber traído lo del servidor no se sube nada, para no pisarlo
   const sync = () => ready ? push() : pull(), soft = () => { if (!document.activeElement?.matches('input')) redraw(); };
   async function pull() {
-    const r = await call('load', { token: me.token }); email = r.email; if (me) setMe({ user: me.user, token: me.token, dev: r.dev }); // dev: solo en la cuenta del panel
+    const r = await call('load', { token: me.token }); email = r.email; replies = r.resp || []; if (me) setMe({ user: me.user, token: me.token, dev: r.dev }); // dev: solo en la cuenta del panel
     join(r.progress ? JSON.parse(r.progress) : null); ready = true; push().catch(() => {}); Amigos.mira();
   }
-  function enter(r) { ready = false; clearTimeout(timer); setMe({ user: r.user, token: r.token }); if (r.recovery) recovery = r.recovery; }
+  function enter(r) { ready = false; replies = []; clearTimeout(timer); setMe({ user: r.user, token: r.token }); if (r.recovery) recovery = r.recovery; }
   // El progreso llega después: la pantalla no lo espera
   async function signed(r) { enter(r); pull().then(soft).catch(() => {}); }
   Store.onSave = () => { if (!url || !me) return; clearTimeout(timer); timer = setTimeout(() => sync().catch(() => {}), 2500); };
@@ -97,6 +97,7 @@
   window.Account = {
     get dev() { return me?.dev; }, set dev(n) { if (me) setMe({ ...me, dev: n }); }, // sugerencias sin leer; sin definir, no hay panel
     panel: (action, d) => call(action, { token: me.token, ...d }),
+    get replies() { return me ? replies : []; }, async replied(id) { await call('respLeida', { token: me.token, id }); replies = replies.filter(x => x.id !== id); },
     get ready() { return ready; }, gente: () => sync().then(() => call('ranking', { token: me.token })), report: items => call('report', { token: me.token, items }),
     reto: d => call('reto', { token: me.token, ...d }),
     amigos: (action, d) => call(action, { token: me.token, ...d }),

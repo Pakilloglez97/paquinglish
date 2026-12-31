@@ -72,6 +72,8 @@ var ACCIONES = {
   },
   load: function (d) {
     var r = conSesion_(d), out = { progress: COLS.slice(-TROZOS).map(function (c) { return r[c].slice(1); }).join(''), email: oculto_(r.email) };
+    var c = siHay_('Contestaciones').filter(function (x) { return x.user === r.user && !x.leido; }).slice(0, 5);
+    if (c.length) { var b = siHay_('Sugerencias').concat(siHay_('Avisos')); out.resp = c.map(function (x) { var o = b.filter(function (y) { return y.id === x.id; })[0] || {}; return { id: x.id, texto: x.texto, tuyo: o.texto || o.nota || '', frase: o.frase || '' }; }); }
     if (r.user === DEV) { var m = marcas_(); out.dev = siHay_('Sugerencias').concat(siHay_('Avisos')).filter(function (x) { return !m(x); }).length; }
     return out;
   },
@@ -132,11 +134,12 @@ var ACCIONES = {
   panel: function (d) {
     soloDev_(d);
     var hoy = Math.floor(Date.now() / 864e5), sem = Math.floor((hoy + 3) / 7);
+    var cs = {}; siHay_('Contestaciones').forEach(function (x) { cs['_' + x.id] = { texto: x.texto, leido: x.leido ? 1 : 0 }; });
     var m = marcas_(), l = tabla_('Usuarios').rows.map(function (r) { return { r: r, user: r.user, p: leer_(r) }; });
     return {
-      v: 3, users: l.map(function (x) { return resumen_(x.r, x.p, hoy, sem); }), fallos: fallos_(l), horas: horas_(l, hoy, sem), siempre: siempre_(l),
-      sug: siHay_('Sugerencias').slice(-300).reverse().map(function (x) { return { id: x.id, fecha: x.fecha, user: x.user, texto: x.texto, estado: m(x), vista: m(x) ? 1 : 0 }; }),
-      avisos: siHay_('Avisos').slice(-300).reverse().map(function (x) { return { id: x.id, estado: m(x), fecha: x.fecha, user: x.user, ejercicio: x.ejercicio, motivo: x.motivo, frase: x.frase, respuesta: x.respuesta, correcta: x.correcta, nota: x.nota }; })
+      v: 4, users: l.map(function (x) { return resumen_(x.r, x.p, hoy, sem); }), fallos: fallos_(l), horas: horas_(l, hoy, sem), siempre: siempre_(l),
+      sug: siHay_('Sugerencias').slice(-300).reverse().map(function (x) { return { id: x.id, fecha: x.fecha, user: x.user, texto: x.texto, resp: cs['_' + x.id], estado: m(x), vista: m(x) ? 1 : 0 }; }),
+      avisos: siHay_('Avisos').slice(-300).reverse().map(function (x) { return { id: x.id, resp: cs['_' + x.id], estado: m(x), fecha: x.fecha, user: x.user, ejercicio: x.ejercicio, motivo: x.motivo, frase: x.frase, respuesta: x.respuesta, correcta: x.correcta, nota: x.nota }; })
     };
   },
   // Hecho, descartado o pendiente (''). Sirve para sugerencias y para avisos. No se borra nada
@@ -145,6 +148,19 @@ var ACCIONES = {
     if (!siHay_('Sugerencias').concat(siHay_('Avisos')).some(function (r) { return r.id === id; })) throw fallo_('Ese mensaje ya no está.');
     var t = pestana_('Marcas', ['id', 'estado']), x = t.rows.filter(function (r) { return r.id === id; })[0];
     t.sheet.getRange(x ? x.row : t.rows.length + 2, 1, 1, 2).setNumberFormat('@').setValues([[id, e]]);
+  },
+  // Contestar a una sugerencia o a un aviso. Le sale a esa persona en Hoy hasta que la lee. Si se escribe otra vez, sustituye a la anterior
+  contestar: function (d) {
+    soloDev_(d); var id = String(d.id), s = String(d.texto || '').trim().slice(0, SUG_LETRAS); if (s.length < 2) throw fallo_('Escribe primero la respuesta.');
+    var o = siHay_('Sugerencias').concat(siHay_('Avisos')).filter(function (r) { return r.id === id; })[0]; if (!o) throw fallo_('Ese mensaje ya no está.');
+    if (!buscar_(tabla_('Usuarios'), o.user)) throw fallo_('Esa persona ya no tiene cuenta.');
+    var t = pestana_('Contestaciones', ['id', 'user', 'fecha', 'texto', 'leido']), x = t.rows.filter(function (r) { return r.id === id; })[0];
+    t.sheet.getRange(x ? x.row : t.rows.length + 2, 1, 1, 5).setNumberFormat('@').setValues([[id, o.user, new Date().toISOString(), plano_(s), '']]);
+    ACCIONES.marcar({ token: d.token, id: id, estado: 'hecho' });
+  },
+  respLeida: function (d) {
+    var user = conSesion_(d).user, x = siHay_('Contestaciones').filter(function (r) { return r.id === String(d.id) && r.user === user; })[0];
+    if (x && !x.leido) x.sheet.getRange(x.row, 1, 1, 5).setNumberFormat('@').setValues([[x.id, x.user, x.fecha, plano_(x.texto), new Date().toISOString()]]);
   },
   sugVista: function (d) { ACCIONES.marcar({ token: d.token, id: d.id, estado: Number(d.v) ? 'hecho' : '' }); }, // la usa la web de antes
   // Amigos. Las tres devuelven tu código y tu lista. El código se crea la primera vez que se mira
@@ -206,7 +222,7 @@ var ACCIONES = {
   deleteAccount: function (d) {
     var s = conSesion_(d), r = comprobar_(s.user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); });
     cerrar_(function (x) { return x.user === r.user; }); retos_(true).rows.filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); });
-    borrar_(parejas_(), function (x) { return x.a === r.user || x.b === r.user; }); borrar_(codigos_(), function (x) { return x.user === r.user; }); siHay_('Sugerencias').filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); }); r.sheet.deleteRow(r.row);
+    borrar_(parejas_(), function (x) { return x.a === r.user || x.b === r.user; }); borrar_(codigos_(), function (x) { return x.user === r.user; }); siHay_('Sugerencias').concat(siHay_('Contestaciones')).filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); }); r.sheet.deleteRow(r.row);
   }
 };
 

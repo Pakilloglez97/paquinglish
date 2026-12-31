@@ -143,7 +143,7 @@ window.Panel = (() => {
   const SKILLS = { grammar: 'Gramática', vocab: 'Vocabulario', reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking' };
   const WHY = { raro: 'Suena raro', mia: 'Mi respuesta era correcta', errata: 'Hay una errata', otra: 'Otra cosa' };
   const MAX = 400, DRAFT = 'paquinglish-sugerencia';
-  let api, data = null, asked = 0, off = '', tab = 'uso', F = { w: 0, lv: '', me: false }, busy = '', msg = '', sent = false; const open = new Set();
+  let api, data = null, asked = 0, off = '', tab = 'uso', F = { w: 0, lv: '', me: false }, busy = '', msg = '', sent = false; const open = new Set(); let para = '', resp = '', rmsg = '', rbusy = false;
   const old = (e, t) => e.message === 'Acción desconocida.' ? t : e.message;
   const day = d => new Date(d * 864e5).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone: 'UTC' }), wday = d => new Date(d * 864e5).toLocaleDateString('es-ES', { weekday: 'short', timeZone: 'UTC' }), date = t => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const today = Uso.today, dayOf = t => Math.floor((t - new Date().getTimezoneOffset() * 6e4) / 864e5), monday = w => w * 7 - 3;
@@ -307,10 +307,21 @@ ${look.length ? `<section class="gap"><h2>Pantallas que se miran</h2>${hbars(loo
   }
   // Una bandeja: lo pendiente, y plegado lo hecho y lo descartado. body pinta lo de dentro
   const bandeja = (l, kind, body, none, fem) => {
-    const card = x => `<article class="card one">${body(x)}${!can() || !x.id ? '' : x.estado ? `<button class="link" data-a="pnmarca" data-v="${esc(x.id)}" data-n="" ${busy ? 'disabled' : ''}>${busy === x.id ? 'Un momento…' : 'Volver a pendientes'}</button>` : `<div class="two pnmk"><button class="btn" data-a="pnmarca" data-v="${esc(x.id)}" data-n="hecho" ${busy ? 'disabled' : ''}>${busy === x.id ? 'Un momento…' : 'Hecho'}</button><button class="btn alt" data-a="pnmarca" data-v="${esc(x.id)}" data-n="descartado" ${busy ? 'disabled' : ''}>Descartar</button></div>`}</article>`;
+    const card = x => `<article class="card one">${body(x)}${respuesta(x)}${!can() || !x.id ? '' : x.estado ? `<button class="link" data-a="pnmarca" data-v="${esc(x.id)}" data-n="" ${busy ? 'disabled' : ''}>${busy === x.id ? 'Un momento…' : 'Volver a pendientes'}</button>` : `<div class="two pnmk"><button class="btn" data-a="pnmarca" data-v="${esc(x.id)}" data-n="hecho" ${busy ? 'disabled' : ''}>${busy === x.id ? 'Un momento…' : 'Hecho'}</button><button class="btn alt" data-a="pnmarca" data-v="${esc(x.id)}" data-n="descartado" ${busy ? 'disabled' : ''}>Descartar</button></div>`}</article>`;
     const fold = (e, t) => { const m = l.filter(x => x.estado === e), k = `${kind}-${e}`; return m.length ? `<details data-pd="${k}" ${open.has(k) ? 'open' : ''}><summary><span>${t}</span><small>${m.length}</small></summary><div class="cards">${m.map(card).join('')}</div></details>` : ''; }, p = l.filter(x => !x.estado);
     return `${p.length ? `<div class="cards">${p.map(card).join('')}</div>` : `<p>${none}</p>`}${can() ? `<div class="stack gap">${fold('hecho', fem ? 'Hechas' : 'Hechos')}${fold('descartado', fem ? 'Descartadas' : 'Descartados')}</div>` : `<p class="soft">${NEW}</p>`}`;
   };
+  // Lo contestado, y el sitio para escribir. Al mandarla, el mensaje pasa a hecho
+  function respuesta(x) {
+    if (!(data.v >= 4) || !x.id) return ''; const r = x.resp;
+    if (para === x.id) return `<div class="pnresp stack"><label class="field"><span>Tu respuesta a ${esc(x.user)}</span><textarea id="pn-resp" rows="5" maxlength="${MAX}">${esc(resp)}</textarea></label><p class="soft" id="pn-resp-n">${resp.length} de ${MAX} letras</p>${rmsg ? `<p role="alert"><b>${esc(rmsg)}</b></p>` : ''}<button class="btn" data-a="pnenviar" data-v="${esc(x.id)}" ${rbusy ? 'disabled' : ''}>${rbusy ? 'Enviando…' : 'Enviar respuesta'}</button><button class="link" data-a="pnresp" data-v="">Cancelar</button></div>`;
+    return `${r ? `<div class="pnresp"><p class="soft">Le has contestado. ${r.leido ? 'Ya la ha leído.' : 'Aún no la ha leído.'}</p><p class="pnt">${esc(r.texto)}</p></div>` : ''}<button class="link" data-a="pnresp" data-v="${esc(x.id)}">${r ? 'Cambiar la respuesta' : 'Responder'}</button>`;
+  }
+  // En Hoy, para quien escribió: la respuesta, de una en una, hasta que toca «Entendido»
+  function reply() {
+    const x = Account.replies[0]; if (!x) return '';
+    return `<section class="contesta" id="contesta"><h2>${ICON}<span>Paquillo te ha contestado</span></h2>${x.tuyo || x.frase ? `<div class="tuyo"><p class="soft">${x.frase ? 'Tu aviso:' : 'Tu sugerencia:'}</p>${x.frase ? `<p>${esc(x.frase)}</p>` : ''}${x.tuyo ? `<p class="pnt">${esc(x.tuyo)}</p>` : ''}</div>` : ''}<p class="pnt">${esc(x.texto)}</p>${rmsg ? `<p role="alert"><b>${esc(rmsg)}</b></p>` : ''}<button class="btn" data-a="pnleida" data-v="${esc(x.id)}" ${rbusy ? 'disabled' : ''}>${rbusy ? 'Un momento…' : 'Entendido'}</button></section>`;
+  }
   function buzon() {
     const s = semana(), n = l => l.filter(x => !x.estado).length, say = k => k ? n1(k, 'pendiente', 'pendientes') : 'Nada pendiente', ans = folk().reduce((a, u) => a + Object.keys(u.sem).length, 0);
     const T = { sug: ['Sugerencias', say(n(data.sug))], mal: ['Esto está mal', can() ? say(n(data.avisos)) : String(data.avisos.length)], resp: ['Respuestas', ans ? n1(ans, 'respuesta', 'respuestas') : 'Ninguna'] };
@@ -335,7 +346,14 @@ ${off ? `<p class="soft" role="status">${esc(off)} Esto es lo último que se car
   const actions = {
     sgenviar: enviar, sgotra() { sent = false; msg = ''; api.refresh(); $('#sg-t')?.focus(); }, pnvoto(v) { Uso.vote(+v); api.refresh(); },
     pntab(v) { tab = v; msg = ''; undo = null; api.refresh(); }, pnsiempre() { F.w = EVER; api.refresh(); }, pnotra() { off = ''; asked = 0; api.refresh(); },
-    pnbz(v) { bz = v; msg = ''; undo = null; api.refresh(); }, pndeshacer() { if (undo) actions.pnmarca(undo.id, undo.estado, 1); },
+    pnresp(id) { if (rbusy) return; para = id; rmsg = ''; resp = id ? [...data.sug, ...data.avisos].find(x => x.id === id)?.resp?.texto || '' : ''; api.refresh(); if (id) $('#pn-resp')?.focus(); },
+    async pnenviar(id) {
+      const texto = resp.trim(); if (rbusy) return; if (texto.length < 2) { $('#pn-resp')?.focus(); return; } rbusy = true; rmsg = ''; api.refresh();
+      try { await Account.panel('contestar', { id, texto }); const x = [...data.sug, ...data.avisos].find(y => y.id === id); x.resp = { texto, leido: 0 }; x.estado = 'hecho'; para = resp = ''; undo = null; msg = `Enviada. A ${x.user} le saldrá al abrir la app.`; Account.dev = fresh().length; } catch (e) { rmsg = e.message; }
+      rbusy = false; if (api.view() === 'panel') api.refresh();
+    },
+    async pnleida(id) { if (rbusy) return; rbusy = true; rmsg = ''; api.refresh(); try { await Account.replied(id); } catch (e) { rmsg = e.message; } rbusy = false; if (api.view() === 'inicio') api.refresh(); },
+    pnbz(v) { bz = v; para = ''; msg = ''; undo = null; api.refresh(); }, pndeshacer() { if (undo) actions.pnmarca(undo.id, undo.estado, 1); },
     async pnmarca(id, estado, back) {
       if (busy) return; const x = [...data.sug, ...data.avisos].find(y => y.id === id), was = x.estado || ''; busy = id; msg = ''; undo = null; api.refresh();
       try { await Account.panel('marcar', { id, estado }); x.estado = estado; Account.dev = fresh().length; if (!back && estado) { msg = estado === 'hecho' ? 'Marcado como hecho.' : 'Descartado.'; undo = { id, estado: was }; } } catch (e) { msg = e.message; }
@@ -345,11 +363,11 @@ ${off ? `<p class="soft" role="status">${esc(off)} Esto es lo último que se car
   const ICON = '<svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect x="4" y="10" width="36" height="25" rx="4" fill="var(--yellow)"/><path d="M6 13l16 13 16-13" fill="none" stroke="#10202f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function init(a) {
     api = a; Uso.init(a.level, a.where); Encuesta.init(a);
-    document.addEventListener('input', e => { if (e.target.id !== 'sg-t') return; const text = e.target.value; Store.local.set(DRAFT, { ...draft(), text }); $('#sg-n').textContent = `${text.length} de ${MAX} letras`; });
+    document.addEventListener('input', e => { if (e.target.id === 'pn-resp') { resp = e.target.value; $('#pn-resp-n').textContent = `${resp.length} de ${MAX} letras`; } if (e.target.id !== 'sg-t') return; const text = e.target.value; Store.local.set(DRAFT, { ...draft(), text }); $('#sg-n').textContent = `${text.length} de ${MAX} letras`; });
     document.addEventListener('toggle', e => { const k = e.target.dataset?.pd; if (k) open[e.target.open ? 'add' : 'delete'](k); }, true);
     document.addEventListener('change', e => { const k = e.target.dataset.pn; if (!k) return; F[k] = k === 'me' ? e.target.checked : k === 'w' ? +e.target.value : e.target.value; const id = e.target.id; api.refresh(); $('#' + id)?.focus({ preventScroll: true }); });
   }
-  return { init, actions: { ...actions, ...Encuesta.actions }, vote, icon: ICON, leave(v) { if (v !== 'sugerir') sent = false; msg = ''; Encuesta.leave(v); }, views: { panel, sugerir, ...Encuesta.views },
+  return { init, actions: { ...actions, ...Encuesta.actions }, vote, reply, icon: ICON, leave(v) { if (v !== 'sugerir') sent = false; msg = ''; Encuesta.leave(v); }, views: { panel, sugerir, ...Encuesta.views },
     // La quinta pestaña, con las sugerencias sin leer
     tab: () => Account.dev === undefined ? [] : [['panel', Account.dev ? `Panel (${Account.dev})` : 'Panel', '<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>']] };
 })();

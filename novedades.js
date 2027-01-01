@@ -4,6 +4,7 @@
    Solo salen a quien ya usaba la app antes de ese día (para los demás todo es nuevo) y durante 30 días. */
 window.Novedades = (() => {
   const LISTA = [
+    { id: 'guardar', d: '2027-01-01', t: 'Guarda lo que fallas', p: 'Si fallas una palabra, llévala a Mi libreta', ir: 'practicar' },
     { id: 'ranking', d: '2026-12-29', t: 'Ranking de la semana', p: 'Suma puntos y mira cómo vas', ir: 'ranking', a: ['lgver', 'semana'], si: () => Account.on },
     { id: 'sitios', d: '2026-12-28', t: 'Tres sitios en el mapa', p: 'Los pueblos, Teatinos y la Universidad', ir: 'bloques', nuevos: /^(teatinos|universidad|pueblos)$/ },
     { id: 'charlas', d: '2026-12-28', t: 'Charlas largas con William', p: 'Con cuatro finales distintos', ir: 'chat', si: () => !!Chat.test.now()?.long }, // solo el día que toca una

@@ -152,7 +152,7 @@ ${s.type ? `<p class="q" lang="en">${esc(x.q).replace('___', '<u>&emsp;&emsp;</u
   }
   function fb(s) {
     const ok = right(s), x = s.x, typed = s.k === 'escribir' || s.type;
-    return `${api.talk(`<strong>${ok ? 'Bien.' : 'No es esa.'} ${api.line(ok, R.seed + x.id)}${Liga.mas([tanto(s, x, ok)])}</strong><p><b lang="en">${esc(x.term)}</b>: ${esc(x.es)}</p>${x.why ? `<p>${esc(x.why)}</p>` : ''}${ex(x)}`, ok)}${!ok && typed && R.text.trim() ? '<button class="link" data-a="pover">Mi respuesta también es correcta</button>' : ''}`;
+    return `${api.talk(`<strong>${ok ? 'Bien.' : 'No es esa.'} ${api.line(ok, R.seed + x.id)}${Liga.mas([tanto(s, x, ok)])}</strong><p><b lang="en">${esc(x.term)}</b>: ${esc(x.es)}</p>${x.why ? `<p>${esc(x.why)}</p>` : ''}${ex(x)}`, ok)}${!ok && typed && R.text.trim() ? '<button class="link" data-a="pover">Mi respuesta también es correcta</button>' : ''}${ok ? '' : api.keepBtn(x)}`;
   }
   function ronda() {
     if (!R) return elegir(); if (R.done) return fin();
@@ -167,7 +167,7 @@ ${s.type ? `<p class="q" lang="en">${esc(x.q).replace('___', '<u>&emsp;&emsp;</u
     const ok = R.marks.filter(m => m.ok).length, n = R.marks.length, bad = [...new Map(R.marks.filter(m => !m.ok).map(m => [m.x.id, m.x])).values()];
     return `<header class="top"><div class="in stack">${n > 2 && ok === n ? Logros.gol(R.seed) : ''}<h1>${n ? 'Ronda terminada' : 'Sin respuestas'}</h1><p class="big">${ok} de ${n}</p>${n ? `<p>${api.end(ok / n)}</p>` : ''}</div></header><div class="in">
 ${R.won?.length ? `<div class="won"><b>${R.won.length > 1 ? 'Logros nuevos' : 'Logro nuevo'}:</b> ${R.won.map(esc).join(', ')}</div>` : ''}
-${bad.length ? `<section class="gap"><h2>Para mirar otra vez</h2><p class="soft">Vuelven en Mis fallos.</p><div class="cards">${bad.map(x => `<article class="card"><div><h3 lang="en">${esc(x.term)}</h3><p>${esc(x.es)}</p></div>${ex(x)}</article>`).join('')}</div></section>` : ''}
+${bad.length ? `<section class="gap"><h2>Para mirar otra vez</h2><p class="soft">Vuelven en Mis fallos.</p><div class="cards">${bad.map(x => `<article class="card"><div><h3 lang="en">${esc(x.term)}</h3><p>${esc(x.es)}</p></div>${ex(x)}${api.keepBtn(x)}</article>`).join('')}</div></section>` : ''}
 <div class="act"><button class="btn" data-a="pstart" data-v="${R.k}">Otra ronda</button><button class="btn alt" data-a="go" data-v="practicar">Cambiar de ejercicio</button></div></div>${api.note()}`;
   }
 

@@ -401,6 +401,9 @@ function reading(x, s, a, sh) {
 }
 // Las palabras del texto, para la libreta
 const plainTerm = t => flat(t).replace(/^to /, '').trim(), inBook = t => (st().libreta || []).some(w => !w.del && plainTerm(w.term) === plainTerm(t));
+// Al fallar una palabra de vocabulario: guardarla en Mi libreta. Las tuyas (own) ya están
+const keepWord = (term, es, ex) => { if (inBook(term)) return; const at = Date.now(), id = 'lib-' + uid(); (st().libreta ??= []).push({ id, at, t: at, term, es, ex }); st().mem[id] = today(); };
+const keepBtn = x => !x?.term || !x.q || x.own ? '' : inBook(x.term) ? '<p class="soft" role="status">Está en Mi libreta.</p>' : `<button class="link" data-a="fkeep" data-v="${x.id}">Guardar en Mi libreta</button>`;
 const readWords = x => `<section class="lpal"><h3>Palabras del texto</h3><dl>${x.vocab.map(([en, es]) => `<div><dt lang="en">${esc(en)}</dt><dd>${esc(es)}</dd></div>`).join('')}</dl>${x.vocab.every(w => inBook(w[0])) ? '<p class="soft" role="status">Están en Mi libreta.</p>' : `<button class="link" data-a="leekeep" data-v="${x.id}">Guardar en Mi libreta</button>`}</section>`;
 /* ---------- las cuatro pestañas ----------
    Cada pantalla de dentro pertenece a una: es la que se marca en la barra y a la que vuelve su botón de atrás. «inicio» es Hoy. */
@@ -643,7 +646,7 @@ function feedback(i, brief) {
   if (s.k === 'cloze') return (mas && `<p>${mas}</p>`) + corrected(x, a || []) + sayWhole(x);
   const said = brief ? '' : ' ' + pickSay(v === 1 ? 'ok' : v ? 'half' : 'no', S.id + s.id);
   const box = h => brief ? `<div class="fb ${v === 1 ? 'ok' : ''}">${h}</div>` : `<div class="talk">${Art.rank(st().cat)}<div class="bubble fb ${v === 1 ? 'ok' : ''}">${h}</div></div>`;
-  return `${box(`<strong>${v === 1 ? 'Bien.' : v ? 'Tienes bien una mitad.' : 'No es esa.'}${said}${mas}</strong>${s.k === 'choice' || s.v === 'mean' || s.v === 'say' ? '' : `<p class="said" lang="en">${esc(s.v === 'again' ? Check.expand(x.again.a[0])[0] : solution(x))}</p>`}${sobra(s, x, a)}<p>${x.term ? `<b lang="en">${esc(x.term)}</b>: ${esc(x.es)}` : esc(x.why)}</p>${x.term && x.why ? `<p>${esc(x.why)}</p>` : ''}${x.theme ? `<div class="ex"><p lang="en">${esc(full(vsent(s, x)))}</p>${sayBtn(full(vsent(s, x)), x.pack)}</div>` : ''}${x.own1 ? sayWhole(x) : ''}${x.oops && !v ? `<p class="soft">Ojo: <s lang="en">${esc(x.oops.bad)}</s> <b lang="en">${esc(x.oops.good)}</b>. ${esc(x.oops.why)}</p>` : ''}`)}${!v && canOverride(s.k) && String(a || '').trim() ? `<button class="link" data-a="over" data-n="${i}">Mi respuesta también es correcta</button>` : ''}`;
+  return `${box(`<strong>${v === 1 ? 'Bien.' : v ? 'Tienes bien una mitad.' : 'No es esa.'}${said}${mas}</strong>${s.k === 'choice' || s.v === 'mean' || s.v === 'say' ? '' : `<p class="said" lang="en">${esc(s.v === 'again' ? Check.expand(x.again.a[0])[0] : solution(x))}</p>`}${sobra(s, x, a)}<p>${x.term ? `<b lang="en">${esc(x.term)}</b>: ${esc(x.es)}` : esc(x.why)}</p>${x.term && x.why ? `<p>${esc(x.why)}</p>` : ''}${x.theme ? `<div class="ex"><p lang="en">${esc(full(vsent(s, x)))}</p>${sayBtn(full(vsent(s, x)), x.pack)}</div>` : ''}${x.own1 ? sayWhole(x) : ''}${x.oops && !v ? `<p class="soft">Ojo: <s lang="en">${esc(x.oops.bad)}</s> <b lang="en">${esc(x.oops.good)}</b>. ${esc(x.oops.why)}</p>` : ''}`)}${!v && canOverride(s.k) && String(a || '').trim() ? `<button class="link" data-a="over" data-n="${i}">Mi respuesta también es correcta</button>` : ''}${!v && s.k === 'vocab' ? keepBtn(x) : ''}`;
 }
 const paras = (x, gap) => x.text.split('\n\n').map(p => `<p>${esc(p).replace(/\[\[(\d)\]\]/g, (_, n) => gap(n - 1))}</p>`).join('');
 function cloze(i, x, s) {
@@ -791,6 +794,7 @@ const A = {
   // Al azar, primero los que no has leído
   leeazar() { const l = READS.filter(x => x.level === rdlevel() && x.id !== S?.steps[0].id), nw = l.filter(x => !(x.id in st().leidas)); A.lee1(shuffle(nw.length ? nw : l)[0].id); },
   rtab(v) { const y = scrollY; readTop[rtabs()] = y; (S.lt ??= {})[S.i] = +v; msg = ''; keep(); refresh(); scrollTo(0, (S.shown && v === '0' ? undefined : readTop[+v]) ?? Math.min(y, $('.lee').offsetTop - 160)); },
+  fkeep(v) { const x = byId[v]; keepWord(x.term, x.es, full(x)); Store.save(); Libreta.items(); msg = ''; refresh(); },
   leekeep(v) { const x = byId[v]; for (const [term, es] of x.vocab) if (!inBook(term)) { const at = Date.now(), id = 'lib-' + uid(), ex = x.text.flatMap(t => t.match(/[^.!?]+[.!?]+["”']?/g) || [t]).find(f => flat(f).includes(plainTerm(term))) || ''; (st().libreta ??= []).push({ id, at, t: at, term, es, ex: ex.trim() }); st().mem[id] = today(); } Store.save(); Libreta.items(); refresh(); },
   elevel(v) { st().elevel = v; Store.save(); refresh(); }, oir1(v) { start('oir', ['listening'], byId[v]); },
   oirazar() { A.oir1(pickFrom(EARS.filter(x => x.level === elevel() && x.id !== S?.steps[0].id), 1)[0]); },
@@ -827,6 +831,7 @@ Irregulares.init({ head, sayBtn, split, go, arrow: ARROW, levels: LEVELS, refres
 Conectores.init({ head, row, sayBtn, split, arrow: ARROW, levels: LEVELS, refresh, route, topicOf: id => TOPICS.find(t => t.id === id), start: (k, items) => start('lazos', ['vocab'], { id: k, ids: pickFrom(items, k === 'textos' ? 1 : 8) }) });
 // Practicar y Mi libreta: palabras, memoria y pantallas de siempre
 const words = {
+  keepBtn,
   head, sayBtn, spk: SPK, shuffle, go, note, levels: LEVELS, themes: () => VOC, level: vlevel, view: () => view, starred: x => starred(x.id),
   render: top => { msg = ''; render(top); }, refresh: () => { msg = ''; refresh(); }, say(t) { msg = t; refresh(); setTimeout(() => { if (msg === t) { msg = ''; $('.toast')?.remove(); } }, 4000); },
   talk: (html, ok) => `<div class="talk">${Art.rank(st().cat)}<div class="bubble fb ${ok ? 'ok' : ''}">${html}</div></div>`, line: (ok, seed) => pickSay(ok ? 'ok' : 'no', seed), end: v => SAY.end.find(x => v >= x[0])[1],

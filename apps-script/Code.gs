@@ -222,7 +222,7 @@ var ACCIONES = {
   deleteAccount: function (d) {
     var s = conSesion_(d), r = comprobar_(s.user, function (r) { return r.pass === huella_(clave_(d.key), r.salt); });
     cerrar_(function (x) { return x.user === r.user; }); retos_(true).rows.filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); });
-    borrar_(parejas_(), function (x) { return x.a === r.user || x.b === r.user; }); borrar_(codigos_(), function (x) { return x.user === r.user; }); siHay_('Sugerencias').concat(siHay_('Contestaciones')).filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); }); r.sheet.deleteRow(r.row);
+    borrar_(parejas_(), function (x) { return x.a === r.user || x.b === r.user; }); borrar_(codigos_(), function (x) { return x.user === r.user; }); siHay_('Sugerencias').concat(siHay_('Contestaciones')).concat(siHay_('Avisos')).filter(function (x) { return x.user === r.user; }).reverse().forEach(function (x) { x.sheet.deleteRow(x.row); }); r.sheet.deleteRow(r.row);
   }
 };
 

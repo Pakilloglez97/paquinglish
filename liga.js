@@ -98,9 +98,9 @@ window.Liga = (() => {
   /* ---------- la línea de Hoy ----------
      Solo tu puesto y a cuánto está el siguiente. Paco no quiere que diga si te adelantan */
   function corta() {
-    const l = lista('semana'), me = l.find(x => x.yo), first = l[0]; if (!me) return first ? `Ranking: ${esc(first.user)} va 1.º con ${first.v}${premio(week()) === 'fino' ? ' %' : ''}` : 'Ranking: aún no suma nadie';
+    const l = lista('semana'), me = l.find(x => x.yo), first = l[0]; if (!me) return first ? `Ranking: ${esc(Normas.n(first.user))} va 1.º con ${first.v}${premio(week()) === 'fino' ? ' %' : ''}` : 'Ranking: aún no suma nadie';
     const up = l.filter(x => x.pos < me.pos).at(-1), down = l.find(x => x.pos > me.pos), gap = up && up.v - me.v, u = premio(week()) === 'fino' ? ' %' : '';
-    return `Vas ${me.pos}.º${up ? gap ? `, a ${gap}${u} de ${esc(up.user)}` : `, empatas con ${esc(up.user)}` : down ? `, ${esc(down.user)} va a ${me.v - down.v}${u}` : ' esta semana'}`;
+    return `Vas ${me.pos}.º${up ? gap ? `, a ${gap}${u} de ${esc(Normas.n(up.user))}` : `, empatas con ${esc(Normas.n(up.user))}` : down ? `, ${esc(Normas.n(down.user))} va a ${me.v - down.v}${u}` : ' esta semana'}`;
   }
   function card() {
     if (!Account.on || (Account.user && mineData()?.viejo)) return ''; // un servidor de antes no sabe de semanas
@@ -109,15 +109,15 @@ window.Liga = (() => {
 
   /* ---------- el aviso ----------
      Una vez por semana, al abrir: quién ganó la anterior y qué se premia ahora. La primera vez explica de qué va. Nunca en mitad de un ejercicio */
-  const nombres = l => l.map(esc).join(', ').replace(/, ([^,]*)$/, ' y $1');
+  const nombres = l => l.map(u => esc(Normas.n(u))).join(', ').replace(/, ([^,]*)$/, ' y $1');
   function aviso() {
     const d = live(), w = week(), p = premio(w), last = st().n.liga || 0, g = d?.antes?.gana || [];
     if (!d || last >= w || !size(st().days) || api.view() !== 'inicio' || document.hidden || $('dialog[open]') || document.activeElement?.matches('input,textarea,select')) return;
     if (last && !g.length) return; // la semana pasada no jugó nadie
     st().n.liga = w; Store.save(); const won = g.includes(Account.user), old = d.antes && PREMIOS[d.antes.premio][0], e = document.createElement('dialog'); e.className = 'rgdia lgdia'; e.setAttribute('aria-labelledby', 'lg-t');
     const y = (n, yo) => `<li${yo ? ' class="yo"' : ''}><span>${n}</span><b>${yo ? num(w - 1) : d.antes.n}${d.antes.premio === 'fino' ? ' %' : ''}</b></li>`;
-    e.innerHTML = `<div class="lgmuro">${PILA}<div class="lgtapa"><p class="lgch">${!last ? 'Nuevo' : g.length > 1 ? 'Empate' : esc(g[0])}</p>${last ? `<p class="tz" aria-hidden="true">${d.antes.n}${d.antes.premio === 'fino' ? ' %' : ''}</p>` : ''}</div></div><div class="lgbarra"><div class="lgcol"><h2 id="lg-t" class="tz" tabindex="-1">${!last ? '¡Se abre la cuenta!' : won ? (g.length > 1 ? '¡Habéis ganado!' : '¡Has ganado!') : `¡A esta ${g.length > 1 ? 'invitan' : 'invita'} ${nombres(g)}!`}</h2>${RAYA}
-      ${last ? `<p class="tz lgc">${old} de la semana${won ? '. Llevas una biznaga junto a tu nombre hasta el domingo.' : ''}</p><div class="lgcu"><ul class="tz">${g.slice(0, 3).map(u => y(u === Account.user ? 'tú' : esc(u))).join('')}${won ? '' : y('tú', true)}</ul>${VASO}</div>` : '<p class="tz lgc">Cada semana hay ranking y se premia una cosa. El lunes se pasa el trapo, y de cero.</p>'}
+    e.innerHTML = `<div class="lgmuro">${PILA}<div class="lgtapa"><p class="lgch">${!last ? 'Nuevo' : g.length > 1 ? 'Empate' : esc(Normas.n(g[0]))}</p>${last ? `<p class="tz" aria-hidden="true">${d.antes.n}${d.antes.premio === 'fino' ? ' %' : ''}</p>` : ''}</div></div><div class="lgbarra"><div class="lgcol"><h2 id="lg-t" class="tz" tabindex="-1">${!last ? '¡Se abre la cuenta!' : won ? (g.length > 1 ? '¡Habéis ganado!' : '¡Has ganado!') : `¡A esta ${g.length > 1 ? 'invitan' : 'invita'} ${nombres(g)}!`}</h2>${RAYA}
+      ${last ? `<p class="tz lgc">${old} de la semana${won ? '. Llevas una biznaga junto a tu nombre hasta el domingo.' : ''}</p><div class="lgcu"><ul class="tz">${g.slice(0, 3).map(u => y(u === Account.user ? 'tú' : esc(Normas.n(u)))).join('')}${won ? '' : y('tú', true)}</ul>${VASO}</div>` : '<p class="tz lgc">Cada semana hay ranking y se premia una cosa. El lunes se pasa el trapo, y de cero.</p>'}
       <p class="tz lgam">${last ? 'Cuenta nueva' : 'Esta semana'}: ${PREMIOS[p][0]}</p><p class="tz">Gana ${PREMIOS[p][1]}.${last ? '' : ' Y lleva una biznaga junto a su nombre toda la semana siguiente.'}</p>
       <div class="lgpie"><button class="btn">Ver cómo va</button><button class="link rgno">Ahora no</button></div></div>${AZUL}${won ? Logros.confeti() : ''}</div>`;
     e.querySelector('.rgno').onclick = () => e.close(); e.onclose = () => e.remove(); e.querySelector('.btn').onclick = () => { e.close(); tab = 'semana'; solo = false; api.go('ranking'); };
@@ -132,11 +132,11 @@ window.Liga = (() => {
     const d = mineData(), old = d?.viejo, k = old ? 'logros' : tab, p = premio(week());
     const tabs = old ? '' : `<div class="lgchs" role="group" aria-label="Qué ranking">${Object.entries(TABS).map(([v, t]) => boton('lgtab', v, t, v === tab, 'lgch')).join('')}</div>`;
     const quien = old ? '' : `<div class="lgq" role="group" aria-label="Con quién">${[['todos', 'todos'], ['amigos', 'mis amigos']].map(([v, t]) => boton('lgquien', v, `<span class="tz">${t}</span>${RAYA}`, (v === 'amigos') === solo, '')).join('')}</div>`;
-    const wrap = (h, foot = '') => `<div id="lg-tabla"><div class="lgbarra"><div class="in">${tabs}<div class="lgcab"><h2 class="tz">${{ semana: PREMIOS[p][0], racha: 'La racha', logros: 'Los logros' }[k]}</h2>${quien}</div>${h}</div></div>${AZUL}${foot && `<div class="in"><section class="gap">${foot}</section></div>`}</div>`;
+    const wrap = (h, foot = '') => `<div id="lg-tabla"><div class="lgbarra"><div class="in">${tabs}<div class="lgcab"><h2 class="tz">${{ semana: PREMIOS[p][0], racha: 'La racha', logros: 'Los logros' }[k]}</h2>${quien}</div>${h}</div></div>${AZUL}${foot && `<div class="in"><section class="gap">${foot}</section></div>`}${d ? `<div class="in">${Normas.link(d.gente.map(x => x.user))}</div>` : ''}</div>`;
     if (!d) return wrap(`<p class="tz" role="status">${off ? 'No se ha podido cargar. Prueba más tarde.' : 'Cargando…'}</p>`);
     if (k === 'semana' && d.w !== week()) return wrap('<p class="tz" role="status">Ha empezado otra semana. Cargando…</p>');
     const cats = api.cats(), l = lista(k, solo && !old), i = l.findIndex(x => x.yo), me = l[i], total = old ? d.total : l.length, u = paso(l[0]?.v || 0), cosa = n => k === 'semana' ? p === 'fino' ? '%' : PREMIOS[p][n === 1 ? 2 : 3] : k === 'racha' ? n === 1 ? 'día' : 'días' : n === 1 ? 'logro' : 'logros';
-    const li = x => `<li class="${x.yo ? 'me' : ''}">${x.yo ? CERCO : ''}<div class="lgn"><b class="tz"><i>${x.pos}.</i> <span>${x.yo ? 'Tú' : esc(x.user)}</span></b>${biz(x.user)}</div>${k === 'logros' ? `<div class="lgcat"><span class="mini">${Art.rank(x.cat)}</span>${esc((cats[x.cat] || cats[0]).name)}</div>` : palos(Math.max(1, Math.floor(x.v / u)))}<div class="lgv tz"><b>${x.v}</b> <small>${cosa(x.v)}</small></div></li>`;
+    const li = x => `<li class="${x.yo ? 'me' : ''}">${x.yo ? CERCO : ''}<div class="lgn"><b class="tz"><i>${x.pos}.</i> <span>${x.yo ? 'Tú' : esc(Normas.n(x.user))}</span></b>${biz(x.user)}</div>${k === 'logros' ? `<div class="lgcat"><span class="mini">${Art.rank(x.cat)}</span>${esc((cats[x.cat] || cats[0]).name)}</div>` : palos(Math.max(1, Math.floor(x.v / u)))}<div class="lgv tz"><b>${x.v}</b> <small>${cosa(x.v)}</small></div></li>`;
     const intro = { semana: `Gana ${PREMIOS[p][1]}.`, racha: 'Días seguidos practicando. Entrar sin practicar no suma.', logros: 'Quién tiene más.' }[k];
     const alone = solo && !old && !d.gente.some(x => x.am), top = l.slice(0, 7), out = me && i >= 7;
     const where = out ? `<p class="puesto tz">Vas en el puesto <b>${me.pos}</b>${total ? ` de <b>${total}</b>` : ''}.</p>` : !me && l.length ? `<p class="puesto tz">${k === 'racha' ? 'Practica hoy y empiezas racha.' : p === 'fino' && k === 'semana' ? `Llevas ${fino(week())[1]} de las ${MIN} preguntas que hacen falta para salir aquí.` : 'Todavía no has sumado.'}</p>` : '';

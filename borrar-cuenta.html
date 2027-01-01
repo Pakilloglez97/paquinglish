@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borrar la cuenta - Paquinglish</title>
+<link rel="stylesheet" href="letras/letras.css">
+<link rel="stylesheet" href="paginas.css">
+<link rel="icon" href="icono/icono.svg" type="image/svg+xml">
+</head>
+<body>
+<header><div><a href="./">Ir a Paquinglish</a><h1>Borrar la cuenta</h1></div></header>
+<main>
+<p>Aquí puedes borrar tu cuenta de Paquinglish sin tener la app instalada.</p>
+<p>Se eliminan tu usuario, tu correo, tu progreso, tus textos, tus amigos, tus resultados y lo que nos hayas mandado. <b>No se puede deshacer.</b></p>
+<form id="f"><label>Usuario<input name="user" required autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+<label>Contraseña<input name="pass" type="password" required autocomplete="current-password"></label>
+<label class="si"><input type="checkbox" required><span>Quiero borrar mi cuenta y todo mi progreso</span></label>
+<p id="msg" role="status"></p><button>Borrar para siempre</button></form>
+<h2>¿No recuerdas la contraseña?</h2>
+<p>Escribe a <a href="mailto:paquinglish.app@gmail.com?subject=Borrar%20mi%20cuenta%20de%20Paquinglish">paquinglish.app@gmail.com</a> con tu nombre de usuario. Te pediremos algo para comprobar que la cuenta es tuya.</p>
+<h2>Lo que queda en tu móvil</h2>
+<p>El progreso guardado en el móvil se quita al desinstalar la app o al borrar los datos de esta web en el navegador.</p>
+<p><a href="privacidad.html">Política de privacidad</a></p>
+</main>
+<script src="config.js"></script>
+<script src="borrar.js"></script>
+</body>
+</html>

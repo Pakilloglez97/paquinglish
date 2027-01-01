@@ -1,0 +1,12 @@
+/* Privacidad, normas y borrar la cuenta: páginas sueltas, que se abren sin la app */
+:root{--bg:#fff;--page:#e6f1f8;--ink:#10202f;--soft:#46596b;--link:#0b4f9e;--line:#c3d3e0;--no:#a51d1d;--ok:#14603a}
+@media(prefers-color-scheme:dark){:root{--bg:#16222e;--page:#0e1822;--ink:#eef4f9;--soft:#b3c3d1;--link:#8fc4ff;--line:#3a4d5f;--no:#ff9d94;--ok:#8fdcb0}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 Overpass,"Segoe UI",system-ui,sans-serif}
+header{background:#1f2f63;color:#fff;padding:22px 20px}header>div,main{max-width:680px;margin:0 auto}header a{color:#fff;display:inline-block;padding:8px 0}
+h1{font:400 31px/1.1 "Lilita One",Overpass,sans-serif;margin:6px 0 0}h2{font-size:21px;line-height:1.25;margin:30px 0 8px}
+main{padding:8px 20px 60px}a{color:var(--link)}li{margin:6px 0}.soft{color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+label{display:block;margin:16px 0;font-weight:600}label input:not([type=checkbox]){display:block;width:100%;margin-top:6px;padding:13px;font:inherit;font-weight:400;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label.si{display:grid;grid-template-columns:26px 1fr;gap:12px;font-weight:400}label.si input{width:24px;height:24px;margin:0}
+button{width:100%;min-height:52px;border:0;border-radius:10px;background:#a51d1d;color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}button[disabled]{opacity:.6}
+#msg{font-weight:700;color:var(--no)}#msg.ok{color:var(--ok)}:focus-visible{outline:3px solid #f2b705;outline-offset:2px}

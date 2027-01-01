@@ -141,7 +141,7 @@ window.Panel = (() => {
   const SECS = { cinco: '5 minutos', calle: 'Sal a la calle', gramatica: 'Gramática', vocabulario: 'Vocabulario', phrasal: 'Phrasal verbs', conectores: 'Conectores', irregulares: 'Verbos irregulares', libreta: 'Mi libreta', reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking', examen: 'Exámenes', fallos: 'Mis fallos', retos: 'Reto del día', amigo: 'Retar a un amigo', chat: 'William y Loli', clase: 'Repaso de mi clase', nivel: 'Test de nivel' };
   const LOOKS = { teoria: 'Teoría de gramática', listas: 'Listas de palabras', miclase: 'Mi clase', plan: 'Plan de la semana', progreso: 'Tu progreso', logros: 'Logros', ranking: 'Ranking', amigos: 'Mis amigos' };
   const SKILLS = { grammar: 'Gramática', vocab: 'Vocabulario', reading: 'Reading', listening: 'Listening', writing: 'Writing', speaking: 'Speaking' };
-  const WHY = { raro: 'Suena raro', mia: 'Mi respuesta era correcta', errata: 'Hay una errata', otra: 'Otra cosa' };
+  const WHY = { raro: 'Suena raro', mia: 'Mi respuesta era correcta', errata: 'Hay una errata', otra: 'Otra cosa', usuario: 'Denuncia de un nombre' };
   const MAX = 400, DRAFT = 'paquinglish-sugerencia';
   let api, data = null, asked = 0, off = '', tab = 'uso', F = { w: 0, lv: '', me: false }, busy = '', msg = '', sent = false; const open = new Set(); let para = '', resp = '', rmsg = '', rbusy = false;
   const old = (e, t) => e.message === 'Acción desconocida.' ? t : e.message;

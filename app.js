@@ -443,7 +443,7 @@ function entrenar() {
   const due = dueOf(flevel()).length, read = !!READS.length; // Reading sale solo cuando están sus textos
   return `${tabHead('Practicar', 'A usar lo que sabes.')}<div class="in"><div class="tiles">${PLACES.length ? `<button class="tile t-bloques wide calle" data-a="go" data-v="bloques"><span><b>Sal a la calle</b><small>Un guiri, un lío y tú. Nunca es el mismo</small></span>${Escenas.fondo('calle')}</button>` : tile('go', 'bloques', 'Hoy solo una cosa', 'Poner la oreja, soltar la lengua, escribir o afinar la gramática', 'bloques', 'wide')}
 ${read ? skillTile('go', 'lecturas', 'Reading', 'Textos cortos', 'leer', 'reading') : ''}${EARS.length ? skillTile('go', 'oir', 'Listening', 'Audios por niveles', 'oir', 'listening', read ? '' : 'wide') : ''}${skillTile('go', 'writing', 'Writing', 'Frases y mensajes', 'escribir', 'writing')}${skillTile('go', 'speaking', 'Speaking', 'Repite y contesta', 'hablar', 'speaking')}
-${tile('go', 'examen', 'Exámenes', 'Tipo Cambridge')}${tile('go', 'fallos', 'Mis fallos', due ? `${due} para repasar` : 'Nada pendiente')}</div></div>`;
+${tile('go', 'examen', 'Exámenes', 'Seis por nivel')}${tile('go', 'fallos', 'Mis fallos', due ? `${due} para repasar` : 'Nada pendiente')}</div></div>`;
 }
 function yo() {
   const line = (v, face, t, d) => `<button class="chrow" data-a="go" data-v="${v}">${face}<span><b>${t}</b><small>${d}</small></span>${ARROW}</button>`, n = Object.keys(st().got).length;
@@ -451,7 +451,7 @@ function yo() {
 ${racha()}
 ${Recordar.card()}
 <div class="tiles">${tile('go', 'progreso', 'Tu progreso', Progreso.hint(), 'progreso', 'wide')}</div>
-${line('logros', Art.rank(3), 'Logros', `${n} de ${LOG.awards.length}`)}${Account.on ? line('ranking', Art.rank(LOG.categories.length - 1), 'Ranking', 'La semana, la racha y los logros') : ''}${VIEWS.amigos && Account.on && Account.user ? line('amigos', Art.rank(1), 'Mis amigos', 'Tu código, y cómo van') : ''}${Account.on ? line('cuenta', '<img src="icono/192.png" alt="" width="44" height="44">', Account.user ? 'Tu cuenta' : 'Entrar o crear cuenta', Account.user ? esc(Account.user) : 'Para no perder lo que llevas') : ''}${Account.on ? line('sugerir', Panel.icon, 'Sugerencias', 'Dinos qué cambiarías') : ''}</div>`;
+${line('logros', Art.rank(3), 'Logros', `${n} de ${LOG.awards.length}`)}${Account.on ? line('ranking', Art.rank(LOG.categories.length - 1), 'Ranking', 'La semana, la racha y los logros') : ''}${VIEWS.amigos && Account.on && Account.user ? line('amigos', Art.rank(1), 'Mis amigos', 'Tu código, y cómo van') : ''}${Account.on ? line('cuenta', '<img src="icono/192.png" alt="" width="44" height="44">', Account.user ? 'Tu cuenta' : 'Entrar o crear cuenta', Account.user ? esc(Account.user) : 'Para no perder lo que llevas') : ''}${Account.on ? line('sugerir', Panel.icon, 'Sugerencias', 'Dinos qué cambiarías') : ''}${Normas.pie}</div>`;
 }
 /* Writing y Speaking: eliges nivel y sale una ronda de lo tuyo */
 const SKILL = { writing: ['Writing', 'Ordenas frases, dices lo mismo de otra manera y escribes un mensaje corto.', 'Ronda de Writing', 'La app corrige las frases. Lo que escribes tú lo comparas con un modelo, y se guarda en Mi clase para tu profesor.'], speaking: ['Speaking', 'Escuchas, repites en voz alta y contestas a una pregunta.', 'Ronda de Speaking', 'Te grabas y te comparas con el modelo. Lo que grabas no sale de tu móvil y se borra al cerrar la app.'] };
@@ -601,14 +601,14 @@ function examen() {
   const chosen = EX.parts.filter(p => picked.includes(p.id));
   return `${head(esc(EX.title), 'Sin reloj y sin pistas. La corrección sale al final.', 'inicio', 'Inicio', Art.motif('examen'))}<div class="in stack gap">
 ${paso('examen', Object.keys(st().exams).filter(k => k.startsWith(EX.level)).length / SETS, EX.level)}
-${EXAMS.length > 1 ? `<div class="seg" role="group" aria-label="Nivel">${LEVELS.map(l => { const e = EXAMS.find(e => e.level === l); return `<button data-a="xlevel" data-v="${l}" aria-pressed="${e === EX}" ${e ? '' : 'disabled'}><b>${l}</b><small>${e ? esc(e.title.replace(/^[ABC]\d /, '')) : 'Pronto'}</small></button>`; }).join('')}</div>` : ''}
+${EXAMS.length > 1 ? `<div class="seg" role="group" aria-label="Nivel">${LEVELS.map(l => { const e = EXAMS.find(e => e.level === l); return `<button data-a="xlevel" data-v="${l}" aria-pressed="${e === EX}" ${e ? '' : 'disabled'}><b>${l}</b><small>${e ? { B1: 'Intermedio', B2: 'Intermedio alto', C1: 'Avanzado' }[l] : 'Pronto'}</small></button>`; }).join('')}</div>` : ''}
 ${completos(long(mins(EX.parts)))}
 <section class="stack gap"><h2>Al azar o por partes</h2><p class="soft">Con textos mezclados de los seis. Elige qué quieres hacer.</p>
 <div class="quick"><button class="opt" data-a="xset" data-v="use" aria-pressed="${picked.length === first().length && first().every(p => picked.includes(p))}">${use().length === 4 ? 'Use of English' : 'Reading'}</button><button class="opt" data-a="xset" data-v="all" aria-pressed="${picked.length === EX.parts.length}">Todo</button><button class="opt" data-a="xset" data-v="none" aria-pressed="${!picked.length}">Nada</button></div>
 ${EX.parts.some(p => p.paper === BOTH) ? `<p class="soft">En el examen de verdad, Use of English y Reading van juntos en una sola prueba, ${long(mins(EX.parts.filter(p => p.paper === BOTH)))}.</p>` : ''}
 ${papers.map(n => { const ps = EX.parts.filter(p => paper(p) === n), some = ps.filter(p => picked.includes(p.id)).length; return `<details class="paper" data-p="${esc(n)}" ${papersOpen.has(n) ? 'open' : ''}><summary><b>${esc(n)}</b><span class="soft">${cap(long(mins(ps)))}. ${some ? `${some} de ${ps.length} partes` : 'Sin elegir'}</span></summary><div class="pick">${ps.map(p => `<label><input type="checkbox" id="p-${p.id}" data-c="pick" value="${p.id}" ${picked.includes(p.id) ? 'checked' : ''}><span><b>${p.title}: ${esc(p.name)}</b><br><span class="soft">Unos ${p.min} min. ${esc(p.desc)}</span></span></label>`).join('')}</div></details>`; }).join('')}
 <button class="btn" data-a="exam" ${chosen.length ? '' : 'disabled'}>${chosen.length ? `Empezar, ${long(mins(chosen))}` : 'Elige al menos una parte'}</button></section>
-<p class="soft">Sigue el formato del examen, pero los textos son propios: no es material oficial. Los tiempos y la nota son orientativos. <a href="${esc(EX.official)}" target="_blank" rel="noopener" class="out">Muestras oficiales gratuitas en la web de Cambridge</a></p></div>`;
+<p class="soft">Los textos son propios: no es material oficial ni tiene relación con quien hace los exámenes. Los tiempos y la nota son orientativos.</p></div>`;
 }
 const papersOpen = new Set(['Use of English', 'Reading']);
 
@@ -820,7 +820,7 @@ const A = {
   over(v, n) { S.over[n] = true; if (S.done) { st().review[S.steps[n].id] = { step: 0, due: null, at: Date.now() }; saveMarks(); } refresh(); },
   async copy(v) { try { await navigator.clipboard.writeText(S.ans[v]); msg = 'Texto copiado.'; } catch { msg = 'No he podido copiar. Selecciona el texto a mano.'; } refresh(); }
 };
-Object.assign(A, Exam.actions, Clase.actions, Profe.actions, Chat.actions, Practicar.actions, Libreta.actions, Retos.actions, Amigos.actions, Liga.actions, Novedades.actions, Avisos.actions, Panel.actions, Instalar.actions, Recordar.actions, Mapa.actions, Phrasal.actions, Conectores.actions, Irregulares.actions);
+Object.assign(A, Exam.actions, Clase.actions, Profe.actions, Chat.actions, Practicar.actions, Libreta.actions, Retos.actions, Amigos.actions, Liga.actions, Novedades.actions, Avisos.actions, Normas.actions, Panel.actions, Instalar.actions, Recordar.actions, Mapa.actions, Phrasal.actions, Conectores.actions, Irregulares.actions);
 Clase.init({ head, glass, mix: shuffle, levels: LEVELS, arrow: ARROW, level, complete, goal, learnt, render, refresh, note, topics: () => TOPICS, themes: () => VOC.filter(t => !t.pv), add: x => { byId[x.id] = x; },
   draw: (items, n) => pickFrom(items, n), start: ids => start('clase', ['grammar'], { ids }), go, ears: () => EARS, say(t) { msg = t; refresh(); }, ear: id => byId[id], pickEar: (lv, not) => pickFrom(EARS.filter(x => x.level === lv && x.id !== not), 1)[0] || pickFrom(EARS.filter(x => x.id !== not), 1)[0] });
 Profe.init({ head, mix: shuffle, arrow: ARROW, render, refresh, go, note, view: () => view, say(t) { msg = t; refresh(); }, item: id => byId[id], add: x => { byId[x.id] = x; }, theme: id => VOC.find(t => t.id === id),
@@ -848,7 +848,7 @@ Retos.init({ ...words, arrow: ARROW, topics: () => TOPICS, item: id => byId[id],
 Novedades.init({ go, arrow: ARROW, view: () => view, act: (a, v) => A[a](v) });
 Liga.init({ head, refresh, go, arrow: ARROW, view: () => view, cats: () => LOG.categories, valen, tipo: k => { const x = byId[k.split('#')[0]]; return !x ? '' : x.kind === 'vocab' || x.scene || /^v-/.test(x.pack) ? 'v' : ['choice', 'gap', 'fix', 'transform', 'translate', 'combine', 'order', 'cloze', 'kwt'].includes(x.kind) ? 'g' : ''; } });
 Amigos.init({ head, refresh, arrow: ARROW, view: () => view, say: words.say, cats: () => LOG.categories, face: () => Art.rank(st().cat || 0) });
-Avisos.init({ head, refresh, view: () => view }); Panel.init({ head, tabHead, refresh, go, view: () => view, level: flevel,
+Avisos.init({ head, refresh, view: () => view }); Normas.init({ refresh }); Panel.init({ head, tabHead, refresh, go, view: () => view, level: flevel,
   // Para el panel: el nombre de cada tema, sitio, examen, texto o audio, y el enunciado de una pregunta con su respuesta
   name: (sec, id) => ({ calle: PLACES.find(p => p.id === id)?.name, examen: id.replace(/^(\w+)-(\d+)$/, 'Examen $2 de $1'), chat: Chat.test.days().find(d => d.id === id)?.title }[sec]) || [...TOPICS, ...VOC].find(t => t.id === id)?.title || byId[id]?.title,
   // Todo lo que hay en cada sección, para que en el panel salga también lo que nadie ha tocado

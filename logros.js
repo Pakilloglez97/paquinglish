@@ -22,7 +22,7 @@ window.Logros = (() => {
     sitio: () => Math.floor(Math.max(0, ...api.places().map(p => p.what.filter(w => st().gifts[w.id]).length / p.what.length)) * 100),
     chat: () => size(st().chat?.seen), retos: () => retos(r => r.d), retoPleno: () => retos(full), amigos: () => retos(r => size(r.vs)),
     clases: () => live('clases').length, dudas: () => live('dudas').filter(d => d.done).length, correg: () => live('correg').length,
-    vuelve: () => dayNo().some((d, i, a) => i && d - a[i - 1] > 14) ? 1 : 0, avisos: () => (st().avisos || []).length
+    vuelve: () => dayNo().some((d, i, a) => i && d - a[i - 1] > 14) ? 1 : 0, avisos: () => (st().avisos || []).filter(x => !x.id.startsWith('avu')).length
   };
   const value = a => STATS[a.stat] ? STATS[a.stat]() : api.stat(a.stat);
   const got = a => st().got[a.id], count = () => LOG.awards.filter(got).length;

@@ -155,8 +155,8 @@ window.Retos = (() => {
     if (!online()) return open('<p>Entra en tu cuenta para ver cómo van los demás y salir en la tabla.</p><button class="btn alt" data-a="go" data-v="cuenta">Entrar</button>');
     table = r; if (!got) ask(r); const b = board?.k === keyOf(r.d, r.lv, '') ? board : null, l = b?.l;
     const at = b?.at ? new Date(b.at).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : '';
-    return open(!l ? `<p class="soft">${b ? 'No hay conexión con el servidor.' : 'Cargando…'}</p>` : l.length ? `<ol class="retors">${l.map(x => `<li class="${x.yo ? 'me' : ''} ${x.pos < 4 ? 'p' + x.pos : ''}"><i>${x.pos}</i><span>${esc(x.user)}</span><b>${x.hits} de ${x.n}</b></li>`).join('')}</ol>` : '<p>Todavía no lo ha hecho nadie. Sé el primero.</p>',
-      l ? `<p class="soft">Cuenta el primer intento. ${b.off ? `Sin conexión, esto es de las ${at}.` : `Se actualiza sola, última vez a las ${at}.`}</p>` : '');
+    return open(!l ? `<p class="soft">${b ? 'No hay conexión con el servidor.' : 'Cargando…'}</p>` : l.length ? `<ol class="retors">${l.map(x => `<li class="${x.yo ? 'me' : ''} ${x.pos < 4 ? 'p' + x.pos : ''}"><i>${x.pos}</i><span>${esc(Normas.n(x.user))}</span><b>${x.hits} de ${x.n}</b></li>`).join('')}</ol>` : '<p>Todavía no lo ha hecho nadie. Sé el primero.</p>',
+      l ? `<p class="soft">Cuenta el primer intento. ${b.off ? `Sin conexión, esto es de las ${at}.` : `Se actualiza sola, última vez a las ${at}.`}</p>${Normas.link(l.map(x => x.user))}` : '');
   }
 
   /* ---------- pantallas ---------- */
